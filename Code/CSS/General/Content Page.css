@@ -478,6 +478,124 @@ iframe
    Page-specific layouts live in their own file (e.g. Profile Page.css).
    ========================================================================== */
 
+/* ----- Card hover ----- */
+
+#content_container .page_content .page_card
+{
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+#content_container .page_content .page_card
+{
+    display: flex;
+    flex-direction: column;
+}
+
+#content_container .page_content .page_card .page_tags
+{
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference)
+{
+    #content_container .page_content .page_card:hover
+    {
+        position: relative;
+        z-index: 2;
+
+        transform: translateY(-4px) scale(1.015);
+        border-color: #8cab99;
+        box-shadow: 0 8px 25px black, 0 0 12px #8cab9944;
+    }
+}
+
+#content_container .page_content .page_card .page_image
+{
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+#content_container .page_content .page_card .page_card_image
+{
+    transition: transform 0.4s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference)
+{
+    #content_container .page_content .page_card:hover .page_card_image
+    {
+        transform: scale(1.05);
+    }
+}
+
+/* ----- Horizontal scroll row (add page_scroll to page_stats or page_cards) ----- */
+
+#content_container .page_content .page_section .page_cards.page_scroll,
+#content_container .page_content .page_section .page_stats.page_scroll
+{
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-columns: none;
+
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+
+    padding: 24px 24px 40px 24px;
+    margin: -12px -24px -16px -24px;   /* cancels the padding so the layout doesn't shift */
+    scroll-padding-inline: 24px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #8cab99 #181818AA;
+}
+
+/* Highlight tiles share the width when they fit, and scroll when they don't */
+#content_container .page_content .page_section .page_stats.page_scroll
+{
+    grid-auto-columns: minmax(200px, 1fr);
+}
+
+/* Cards show about two at a time, with the next one peeking in */
+#content_container .page_content .page_section .page_cards.page_scroll
+{
+    grid-auto-columns: clamp(300px, 45%, 560px);
+}
+
+#content_container .page_content .page_scroll > *
+{
+    scroll-snap-align: start;
+}
+
+/* ----- Hover: highlight tiles and tags ----- */
+
+#content_container .page_content .page_stats li,
+#content_container .page_content .page_tags li
+{
+    transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference)
+{
+    #content_container .page_content .page_stats li:hover
+    {
+        position: relative;
+        z-index: 2;
+
+        transform: translateY(-3px) scale(1.03);
+        border-color: #8cab99;
+        background-color: #202020CC;
+        box-shadow: 0 6px 18px black;
+    }
+
+    #content_container .page_content .page_tags li:hover
+    {
+        transform: translateY(-2px);
+        border-color: #8cab99;
+        background-color: #8cab9933;
+    }
+}
+
 /* ----- Sections ----- */
 
 #content_container .page_content .page_section
@@ -778,3 +896,4 @@ iframe
 {
     #content_container .page_content .page_cards.page_cards_wide { grid-template-columns: 1fr; }
 }
+
