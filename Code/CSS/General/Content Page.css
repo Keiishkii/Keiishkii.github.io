@@ -469,23 +469,28 @@ iframe
 
 
 /* ==========================================================================
-   Profile page components (MyProfile.html)
-   Layout and component styles only. Text colours and fonts for p, li and
-   h1-h3 still come from the rules above and the Variables.css file.
+   Page components (shared by profile, career and other content pages)
+
+   Usage: wrap a page's content in <section class="page_section"> blocks inside
+   .page_content, then use page_cards / page_stats / page_timeline / page_tags /
+   page_button / page_meta as needed. Text colours and fonts for p, li and h1-h3
+   still come from the rules above and the Variables.css file.
+   Page-specific layouts live in their own file (e.g. Profile Page.css).
    ========================================================================== */
 
-#content_container .page_content .profile_section
+/* ----- Sections ----- */
+
+#content_container .page_content .page_section
 {
     margin: 55px 0 0 0;
 }
 
-#content_container .page_content .profile_section:first-child
+#content_container .page_content .page_section:first-child
 {
     margin-top: 0;
 }
 
-/* Looser text spacing, scoped to the profile page sections only */
-#content_container .page_content .profile_section h2
+#content_container .page_content .page_section h2
 {
     font-size: 26px;
     text-decoration: none;
@@ -496,25 +501,26 @@ iframe
     border-image: linear-gradient(90deg, #8cab99, #00000000) 1;
 }
 
-#content_container .page_content .profile_section p
+/* Looser text spacing, scoped to page sections only */
+#content_container .page_content .page_section p
 {
     line-height: 1.6;
     margin-top: 12px;
 }
 
-#content_container .page_content .profile_section > p
+#content_container .page_content .page_section > p
 {
-    max-width: 1200px;
+    max-width: 900px;
 }
 
-#content_container .page_content .profile_section li
+#content_container .page_content .page_section li
 {
     line-height: 1.6;
     margin-top: 8px;
 }
 
 /* Small grey-green line under a heading or card title (role, dates, employer) */
-#content_container .page_content .profile_meta
+#content_container .page_content .page_meta
 {
     font-size: 14px;
     color: #a2c0b5;
@@ -523,7 +529,7 @@ iframe
 
 /* ----- Highlights strip ----- */
 
-#content_container .page_content .profile_stats
+#content_container .page_content .page_stats
 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
@@ -534,7 +540,7 @@ iframe
     padding: 0;
 }
 
-#content_container .page_content .profile_stats li
+#content_container .page_content .page_stats li
 {
     margin: 0;
     padding: 15px 18px;
@@ -545,7 +551,7 @@ iframe
     border-radius: 5px;
 }
 
-#content_container .page_content .profile_stats strong
+#content_container .page_content .page_stats strong
 {
     display: block;
     font-size: 24px;
@@ -553,22 +559,101 @@ iframe
     color: var(--content_paragraph_colour_strong);
 }
 
-#content_container .page_content .profile_stats span
+#content_container .page_content .page_stats span
 {
     font-size: 14px;
     color: #a2c0b5;
 }
 
-/* ----- Cards (current roles, projects) ----- */
+/* Add to the end of the "Page components" block in Content Page.css.
+   If you already pasted the earlier "Images" block, replace it with this one. */
 
-#content_container .page_content .profile_cards
+/* ----- Images ----- */
+
+/* An inset shadow can't be drawn on an <img> itself (the image paints over it),
+   so images sit inside a .page_image wrapper that draws the shadow on top. */
+
+#content_container .page_content .page_image
+{
+    position: relative;
+    line-height: 0;
+}
+
+#content_container .page_content .page_image img
+{
+    display: block;
+    box-sizing: border-box;
+}
+
+#content_container .page_content .page_image::after
+{
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    border-radius: 5px;
+    box-shadow: inset 0 0 20px 3px #050505;
+    pointer-events: none;
+}
+
+/* Card images */
+
+#content_container .page_content .page_card .page_image
+{
+    margin: 16px 0 0 0;
+}
+
+#content_container .page_content .page_card .page_card_image
+{
+    width: 100%;
+    aspect-ratio: 3 / 1;      /* banner crop: try 2.5 / 1 for taller, 4 / 1 for shorter */
+    object-fit: cover;
+    object-position: center 35%;   /* which part of the image stays visible when cropped */
+
+    margin: 0;
+    border: 1px solid #273a31;
+    border-radius: 5px;
+}
+
+/* Photo blocks (existing single_photo and double_photo classes) */
+
+#content_container .page_content .page_section .single_photo
+{
+    margin: 30px auto 0 auto;
+}
+
+#content_container .page_content .page_section .double_photo
+{
+    margin: 30px auto 0 auto;
+}
+
+#content_container .page_content .double_photo .page_image
+{
+    display: inline-block;
+    vertical-align: top;
+    width: 40%;
+    margin: 0 1%;
+}
+
+#content_container .page_content .double_photo .page_image img
+{
+    width: 100%;
+    margin: 0;
+}
+
+/* ----- Cards ----- */
+
+#content_container .page_content .page_cards
 {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 22px;
 }
 
-#content_container .page_content .profile_card
+#content_container .page_content .page_card
 {
     padding: 8px 24px 24px 24px;
 
@@ -579,15 +664,15 @@ iframe
     box-shadow: 0 0 10px black;
 }
 
-#content_container .page_content .profile_card h3
+#content_container .page_content .page_card h3
 {
     font-size: 22px;
     margin: 18px 0 4px 0;
 }
 
-/* ----- Experience timeline ----- */
+/* ----- Timeline ----- */
 
-#content_container .page_content .profile_timeline
+#content_container .page_content .page_timeline
 {
     list-style: none;
     margin: 0;
@@ -595,18 +680,18 @@ iframe
     border-left: 2px solid #273a31;
 }
 
-#content_container .page_content .profile_timeline > li
+#content_container .page_content .page_timeline > li
 {
     position: relative;
     margin: 0 0 40px 0;
 }
 
-#content_container .page_content .profile_timeline > li:last-child
+#content_container .page_content .page_timeline > li:last-child
 {
     margin-bottom: 0;
 }
 
-#content_container .page_content .profile_timeline > li::before
+#content_container .page_content .page_timeline > li::before
 {
     content: "";
     position: absolute;
@@ -619,19 +704,19 @@ iframe
     background-color: #8cab99;
 }
 
-#content_container .page_content .profile_timeline h3
+#content_container .page_content .page_timeline h3
 {
     margin: 0 0 4px 0;
 }
 
-#content_container .page_content .profile_timeline ul
+#content_container .page_content .page_timeline ul
 {
     margin-top: 10px;
 }
 
-/* ----- Tags and skills ----- */
+/* ----- Tags ----- */
 
-#content_container .page_content .profile_tags
+#content_container .page_content .page_tags
 {
     display: flex;
     flex-wrap: wrap;
@@ -642,7 +727,7 @@ iframe
     padding: 0;
 }
 
-#content_container .page_content .profile_tags li
+#content_container .page_content .page_tags li
 {
     margin: 0;
     padding: 3px 12px;
@@ -655,51 +740,13 @@ iframe
     font-size: 14px;
 }
 
-#content_container .page_content .profile_skills
-{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+/* ----- Button (e.g. "View paper") ----- */
 
-    margin-top: 25px;
-}
-
-@media (max-width: 1100px)
-{
-    #content_container .page_content .profile_skills { grid-template-columns: repeat(2, 1fr); }
-}
-
-@media (max-width: 650px)
-{
-    #content_container .page_content .profile_skills { grid-template-columns: 1fr; }
-}
-
-#content_container .page_content .profile_skills > div
-{
-    padding: 20px;
-
-    background-color: #00000066;
-    border-radius: 5px;
-}
-
-#content_container .page_content .profile_skills h3
-{
-    font-size: 20px;
-    line-height: 1.2;
-    margin: 0;
-}
-
-#content_container .page_content .profile_skills .profile_tags
-{
-    margin: 14px 0 0 0;
-}
-
-#content_container .page_content .profile_button
+#content_container .page_content .page_button
 {
     display: block;
     width: fit-content;
     margin: 12px 0 24px 0;
-
     padding: 2px 12px;
 
     background-color: #181818AA;
@@ -714,20 +761,20 @@ iframe
     white-space: nowrap;
 }
 
-#content_container .page_content .profile_button:visited { color: whitesmoke; }
+#content_container .page_content .page_button:visited { color: whitesmoke; }
 
-#content_container .page_content .profile_button:hover,
-#content_container .page_content .profile_button:focus-visible
+#content_container .page_content .page_button:hover,
+#content_container .page_content .page_button:focus-visible
 {
     border-color: var(--UI_hightlight_secondary_colour);
 }
 
-#content_container .page_content .profile_cards.profile_cards_wide
+#content_container .page_content .page_cards.page_cards_wide
 {
     grid-template-columns: repeat(2, 1fr);
 }
 
 @media (max-width: 900px)
 {
-    #content_container .page_content .profile_cards.profile_cards_wide { grid-template-columns: 1fr; }
+    #content_container .page_content .page_cards.page_cards_wide { grid-template-columns: 1fr; }
 }

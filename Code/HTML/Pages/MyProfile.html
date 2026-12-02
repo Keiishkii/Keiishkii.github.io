@@ -3,7 +3,7 @@
 <head>
     <!--#region [ Page Meta ]  -->
     <title>My Profile - Charlie Lloyd‑Buckingham | Game Developer & Software Engineer</title>
-    <link rel = "icon" href = "/Data/Images/Icons/Page Logo.png">
+    <link rel = "icon" href = "/Assets/Images/Icons/Page Logo.png">
     <meta name = "description" content = "Charlie Lloyd-Buckingham: games course lead and developer. Shipped VR titles, published research, and an independent studio in development.">
     <meta charset="UTF-8">
     <!--#endregion [ Page Meta ] -->
@@ -14,9 +14,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
     <!--#endregion [ Fonts ] -->
 
-    <!--#region [ Data Stylesheets ] -->
+    <!--#region [ Assets Stylesheets ] -->
     <link rel = "stylesheet" href = "/Code/CSS/Data/Variables.css">
-    <!--#endregion [ Data Stylesheets ] -->
+    <!--#endregion [ Assets Stylesheets ] -->
 
     <!--#region [ Stylesheets ]  -->
     <link rel = "stylesheet" href = "/Code/CSS/General/Image Effects.css">
@@ -24,7 +24,8 @@
     <link rel = "stylesheet" href = "/Code/CSS/Title Banner.css">
     <link rel = "stylesheet" href = "/Code/CSS/Navigation Banner.css">
     <link rel = "stylesheet" href = "/Code/CSS/Link Banner.css">
-    <link rel = "stylesheet" href = "/Code/CSS/Content Page.css">
+    <link rel = "stylesheet" href = "/Code/CSS/General/Content Page.css">
+    <link rel = "stylesheet" href = "/Code/CSS/Profile Page.css">
     <link rel = "stylesheet" href = "/Code/CSS/Fade.css">
     <!--#endregion [ Stylesheets ] -->
 
@@ -59,7 +60,7 @@
                 <article class="page_content">
 
                     <!-- Profile -->
-                    <section class="profile_section">
+                    <section class="page_section">
                         <h2>Profile</h2>
                         <p>
                             I am the Course lead for the 'L2 Games and Animation' course at Brighton MET college and software engineer with extensive experience across game development, VR and research,
@@ -71,7 +72,7 @@
                             teaching students from beginners to advanced.
                         </p>
 
-                        <ul class="profile_stats">
+                        <ul class="page_stats">
                             <li><strong>Over 200,000 Players</strong><span>On Cleansheet, the INCISIV Ltd VR title I worked as lead developer on.</span></li>
                             <li><strong>Released Across 3 Storefronts</strong><span>Meta Quest, PlayStation VR, Pico</span></li>
                             <li><strong>BSc (Hons) - First Class</strong><span>From Bournemouth University's 'Game Software Engineering' course.</span></li>
@@ -81,20 +82,20 @@
                     </section>
 
                     <!-- Current roles -->
-                    <section class="profile_section">
+                    <section class="page_section">
                         <h2>Current Roles</h2>
-                        <div class="profile_cards">
-                            <article class="profile_card">
+                        <div class="page_cards">
+                            <article class="page_card">
                                 <h3>Course Lead, Games and Animation</h3>
-                                <p class="profile_meta">Brighton Met College</p>
+                                <p class="page_meta">Brighton Met College</p>
                                 <p>
                                     I lead the 'L2 Games and Animation' course. This has had me redevelop course content, delivering teaching in software such as Unity, Blender and the Adobe Suite as well as covering topics like the graphics pipeline,
                                     audio and electronics. Every day, I adapt my teaching to support my students, whether that be for those that are struggling with the work, or those with special educational needs.
                                 </p>
                             </article>
-                            <article class="profile_card">
+                            <article class="page_card">
                                 <h3>Director and Lead Game Developer</h3>
-                                <p class="profile_meta">Grimoire Mathematica</p>
+                                <p class="page_meta">Grimoire Mathematica</p>
                                 <p>
                                     I founded the studio from an initial game‑jam prototype, and expanded the team to continue development of our first and second titles.
                                     I mainly operate as the lead programmer and technical artist, while resolving any business related activities that need to be completed - such as setting technical roadmaps for team, writing contracts, networking and completing company filings.
@@ -104,7 +105,7 @@
                     </section>
 
                     <!-- Philosophy -->
-                    <section class="profile_section">
+                    <section class="page_section">
                         <h2>My Development Philosophy</h2>
                         <p>
                             Development begins with research: understanding the problem deeply before writing code.
@@ -114,12 +115,13 @@
                     </section>
 
                     <!-- Projects -->
-                    <section class="profile_section">
+                    <section class="page_section">
                         <h2>Notable Projects</h2>
-                        <div class="profile_cards profile_cards_wide">
-                            <article class="profile_card">
+                        <div class="page_cards page_cards_wide">
+                            <article class="page_card">
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Cleansheet VR.jpg" alt="Placeholder: screenshot of the avatar scene or EEG setup" loading="lazy"></div>
                                 <h3>INCISIV: Cleansheet VR</h3>
-                                <p class="profile_meta">VR Goalkeeping</p>
+                                <p class="page_meta">VR Goalkeeping</p>
                                 <p>
                                     Cleansheet VR initially began as Cleansheet Pro, a training tool for professional football goalkeepers on <strong>HTC Vive</strong>.
                                     In this, I developed a timeline‑based set system for passing sequences and shooting drills, alongside a full body IK tracking system using the Vive's additional trackers.
@@ -128,46 +130,49 @@
                                     with Cleansheet VR on the Quest Store on launch day. The game has since <strong>passed 200,000 players</strong> across
                                     the Meta Quest, PlayStation VR and Pico storefronts.
                                 </p>
-                                <ul class="profile_tags"><li>Unity</li><li>C#</li><li>VR</li><li>Multiplayer</li><li>In‑App Purchases</li></ul>
+                                <ul class="page_tags"><li>Unity</li><li>C#</li><li>VR</li><li>Multiplayer</li><li>In‑App Purchases</li></ul>
                             </article>
-                            <article class="profile_card">
+                            <article class="page_card">
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/The Deep Dark.png" alt="Placeholder: screenshot of the avatar scene or EEG setup" loading="lazy"></div>
                                 <h3>Grimoire Mathematica: The Deep Dark</h3>
-                                <p class="profile_meta">Cellular Automata Fantasy Game, for Windows and Linux</p>
+                                <p class="page_meta">Cellular Automata Fantasy Game, for Windows and Linux</p>
                                 <p>
                                     The Deep Dark began as a prototype for the 2025 Pirate Software game-jam themed around shadows, from this we explored simulating shadows as liquid using a <strong>cell‑based fluid simulation</strong>.
                                     Since then, it has expanded into a larger project with procedural world generation, fully <strong>GPU‑driven</strong> simulation and a field‑based magic system for spell casting.
                                     I also used it as a platform for custom Unity editor tooling, for implementing efficient geometry instancing and material‑driven animation for use in other projects.
                                 </p>
-                                <ul class="profile_tags"><li>Unity</li><li>Compute Shaders</li><li>HLSL</li><li>Procedural Generation</li><li>Editor Tooling</li></ul>
+                                <ul class="page_tags"><li>Unity</li><li>Compute Shaders</li><li>HLSL</li><li>Procedural Generation</li><li>Editor Tooling</li></ul>
                             </article>
-                            <article class="profile_card">
+                            <article class="page_card">
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Embodied N170.png" alt="Placeholder: screenshot of the avatar scene or EEG setup" loading="lazy"></div>
                                 <h3>MINE: Embodied N170</h3>
-                                <p class="profile_meta">VR Research Study on Human Facial Perception</p>
+                                <p class="page_meta">VR Research Study on Human Facial Perception</p>
                                 <p>
                                     The N170 project was a VR study in which I developed the software for, in which participants would be exposed to different humanoid like avatars, as they went through the VR scene.
                                     Their neural data was then collected via EEG electrodes worn during the VR sessions and sent over the local network via LSL. This study later became a <strong>published work in the IEEE ISMAR 2025 poster</strong>.
                                 </p>
-                                <ul class="profile_tags"><li>Unity</li><li>C#</li><li>LSL</li><li>Data Analysis</li><li>EEG / EMG</li></ul>
+                                <ul class="page_tags"><li>Unity</li><li>C#</li><li>LSL</li><li>Data Analysis</li><li>EEG / EMG</li></ul>
                             </article>
-                            <article class="profile_card">
+                            <article class="page_card">
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Dissertation Screen Shot.png" alt="Placeholder: screenshot of the avatar scene or EEG setup" loading="lazy"></div>
                                 <h3>Dissertation: Neurophysiological Input Research</h3>
-                                <p class="profile_meta">My Dissertation Project: Mapping Neural Activity For Avatar Control and Adaptive Difficulty</p>
+                                <p class="page_meta">My Dissertation Project: Mapping Neural Activity For Avatar Control and Adaptive Difficulty</p>
                                 <p>
                                     My dissertation focused on the real‑time use of EEG and EMG data as inputs for a neural network. This network was trained by me and then put to use for classifying player behaviour, allowing for
                                     modifying game states and adapting difficulty to their skill set. A secondary network was also trained for processing motor-imagery information, allowing for simple control over the player character's arms.
                                 </p>
-                                <ul class="profile_tags"><li>EEG / EMG</li><li>Neural Networks</li><li>Python</li><li>Unity</li><li>C#</li></ul>
+                                <ul class="page_tags"><li>EEG / EMG</li><li>Neural Networks</li><li>Python</li><li>Unity</li><li>C#</li></ul>
                             </article>
                         </div>
                     </section>
 
                     <!-- Experience -->
-                    <section class="profile_section">
+                    <section class="page_section">
                         <h2>Experience</h2>
-                        <ol class="profile_timeline">
+                        <ol class="page_timeline">
                             <li>
                                 <h3>Course Lead and Lecturer in Games and Animation</h3>
-                                <p class="profile_meta">Brighton Met College | Nov 2025 – Present</p>
+                                <p class="page_meta">Brighton Met College | Nov 2025 – Present</p>
                                 <ul>
                                     <li>Delivers lectures and workshops in Unity 3D and Blender, alongside graphics rasterisation, audio mixing, electronics and 3D printing</li>
                                     <li>Redesigned the course with new software and topics, writing schemes of work, unit briefs, lesson plans and marking criteria</li>
@@ -176,7 +181,7 @@
                             </li>
                             <li>
                                 <h3>Director and Lead Game Developer</h3>
-                                <p class="profile_meta">Grimoire Mathematica | Jul 2025 – Present</p>
+                                <p class="page_meta">Grimoire Mathematica | Jul 2025 – Present</p>
                                 <ul>
                                     <li>Leads system design and optimisation of cellular‑automata simulations and GPU‑bound procedural world generation</li>
                                     <li>Uses compute shaders for simulation and rendering, and vertex shaders to render millions of animated geometry instances</li>
@@ -186,7 +191,7 @@
                             </li>
                             <li>
                                 <h3>Research Assistant and Part‑Time Lecturer</h3>
-                                <p class="profile_meta">Bournemouth University, MINE Cluster | Apr 2022 – Dec 2022; Sep 2023 – Oct 2025</p>
+                                <p class="page_meta">Bournemouth University, MINE Cluster | Apr 2022 – Dec 2022; Sep 2023 – Oct 2025</p>
                                 <ul>
                                     <li>Built VR and multimodal data systems in Unity 3D for PhD, MSc and commercial projects</li>
                                     <li>Integrated EEG, EMG and facial motion capture, with neural networks for motor‑imagery processing and motion matching</li>
@@ -197,7 +202,7 @@
                             </li>
                             <li>
                                 <h3>Gameplay Developer, then Lead Developer</h3>
-                                <p class="profile_meta">INCISIV, Belfast | May 2020 – Sep 2023 (Lead Developer from Dec 2022)</p>
+                                <p class="page_meta">INCISIV, Belfast | May 2020 – Sep 2023 (Lead Developer from Dec 2022)</p>
                                 <ul>
                                     <li>Designed and developed sports and health VR products from start to release as part of a five‑person studio</li>
                                     <li>Released Cleansheet, Cleansheet Pro, and Movir, a rehabilitation tool for patients with limited mobility</li>
@@ -209,57 +214,57 @@
                     </section>
 
                     <!-- Skills -->
-                    <section class="profile_section">
+                    <section class="page_section">
                         <h2>Technical Skills</h2>
                         <div class="profile_skills">
                             <div>
                                 <h3>Languages</h3>
-                                <ul class="profile_tags"><li>C#</li><li>HLSL</li><li>C++</li><li>Python</li><li>JavaScript</li><li>HTML / CSS</li><li>Java</li><li>SQL</li></ul>
+                                <ul class="page_tags"><li>C#</li><li>HLSL</li><li>C++</li><li>Python</li><li>JavaScript</li><li>HTML / CSS</li><li>Java</li><li>SQL</li></ul>
                             </div>
                             <div>
                                 <h3>Engines and Tools</h3>
-                                <ul class="profile_tags"><li>Unity 3D</li><li>Blender</li><li>Rider</li><li>PyCharm</li><li>WebStorm</li><li>IntelliJ IDEA</li><li>GitHub</li><li>GitKraken</li><li>Custom Unity editors</li></ul>
+                                <ul class="page_tags"><li>Unity 3D</li><li>Blender</li><li>Rider</li><li>PyCharm</li><li>WebStorm</li><li>IntelliJ IDEA</li><li>GitHub</li><li>GitKraken</li><li>Custom Unity editors</li></ul>
                             </div>
                             <div>
                                 <h3>VR and Hardware</h3>
-                                <ul class="profile_tags"><li>Meta Quest</li><li>HTC Vive</li><li>Pico Neo</li><li>Arduino</li><li>Microcontrollers</li><li>EEG / EMG</li></ul>
+                                <ul class="page_tags"><li>Meta Quest</li><li>HTC Vive</li><li>Pico Neo</li><li>Arduino</li><li>Microcontrollers</li><li>EEG / EMG</li></ul>
                             </div>
                             <div>
                                 <h3>AI and Machine Learning</h3>
-                                <ul class="profile_tags"><li>Feed‑forward neural networks</li><li>EEG / EMG classification</li><li>Trajectory data</li><li>LLM integration in Python</li></ul>
+                                <ul class="page_tags"><li>Feed‑forward neural networks</li><li>EEG / EMG classification</li><li>Trajectory data</li><li>LLM integration in Python</li></ul>
                             </div>
                             <div>
                                 <h3>Networking and Data</h3>
-                                <ul class="profile_tags"><li>LSL</li><li>XDF</li><li>Normcore</li><li>Oculus Leaderboard API</li><li>Firestore</li><li>Async online services</li></ul>
+                                <ul class="page_tags"><li>LSL</li><li>XDF</li><li>Normcore</li><li>Oculus Leaderboard API</li><li>Firestore</li><li>Async online services</li></ul>
                             </div>
                             <div>
                                 <h3>Mathematics and Art</h3>
-                                <ul class="profile_tags"><li>Matrices and quaternions</li><li>Custom physics</li><li>Noise fields</li><li>3D modelling and rigging</li><li>Animation</li><li>Texturing</li></ul>
+                                <ul class="page_tags"><li>Matrices and quaternions</li><li>Custom physics</li><li>Noise fields</li><li>3D modelling and rigging</li><li>Animation</li><li>Texturing</li></ul>
                             </div>
                         </div>
                     </section>
 
                     <!-- Publications -->
-                    <section class="profile_section">
+                    <section class="page_section">
                         <h2>Publications</h2>
                         <ul>
                             <li>
                                 D. Kuleli, X. He, <strong>C. Lloyd‑Buckingham</strong>, L. Guo, A. J. Hanson, L. Vuillier, N. J. Gregory, C. H. Liu, C. Liu and F. Charles.
                                 <em>Towards a Methodological Framework for Multimodal Input in Social Interaction in Virtual Reality.</em> Poster, IEEE ISMAR, 2025.
                                 <!-- ISMAR 2025 entry -->
-                                <a class="profile_button" href="..." target="_blank" rel="https://ieeexplore.ieee.org/document/11236193">View poster</a>
+                                <a class="page_button" href="..." target="_blank" rel="https://ieeexplore.ieee.org/document/11236193">View poster</a>
                             </li>
                             <li>
                                 W. Xu, I. Alarab, <strong>C. Lloyd‑Buckingham</strong>, S. Bowden, B. Noer, F. Charles, S. Prakoonwit, A. Callaway, S. Ellis and C. Jones.
                                 <em>Re‑enacting Football Matches in VR using Virtual Agents’ Realistic Behaviours.</em> IEEE International Conference on Artificial Intelligence and Virtual Reality (AIVR), 2022. DOI: 10.1109/AIVR56993.2022.00024.
                                 <!-- AIVR 2022 entry -->
-                                <a class="profile_button" href="https://doi.org/10.1109/AIVR56993.2022.00024" target="_blank" rel="noopener noreferrer">View paper</a>
+                                <a class="page_button" href="https://doi.org/10.1109/AIVR56993.2022.00024" target="_blank" rel="noopener noreferrer">View paper</a>
                             </li>
                         </ul>
                     </section>
 
                     <!-- Education -->
-                    <section class="profile_section">
+                    <section class="page_section">
                         <h2>Education and Awards</h2>
                         <ul>
                             <li><strong>BSc (Hons) Game Software Engineering, First Class</strong>, Bournemouth University, 2018–2022</li>
@@ -269,7 +274,7 @@
                     </section>
 
                     <!-- Contact -->
-                    <section class="profile_section">
+                    <section class="page_section">
                         <h2>Contact</h2>
                         <p>
                             I am always open to new opportunities and job offers, please feel free to contact me by clicking on one of the links in the page footer or at keiishkii@gmail.com.

@@ -1,0 +1,40 @@
+/* ----- Skills panels ----- */
+
+#content_container .page_content .profile_skills
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+
+    margin-top: 25px;
+}
+
+@media (max-width: 1100px)
+{
+    #content_container .page_content .profile_skills { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 650px)
+{
+    #content_container .page_content .profile_skills { grid-template-columns: 1fr; }
+}
+
+#content_container .page_content .profile_skills > div
+{
+    padding: 20px;
+
+    background-color: #00000066;
+    border-radius: 5px;
+}
+
+#content_container .page_content .profile_skills h3
+{
+    font-size: 20px;
+    line-height: 1.2;
+    margin: 0;
+}
+
+#content_container .page_content .profile_skills .page_tags
+{
+    margin: 14px 0 0 0;
+}
