@@ -504,7 +504,7 @@ iframe
 
 #content_container .page_content .profile_section > p
 {
-    max-width: 900px;
+    max-width: 1200px;
 }
 
 #content_container .page_content .profile_section li
@@ -720,4 +720,14 @@ iframe
 #content_container .page_content .profile_button:focus-visible
 {
     border-color: var(--UI_hightlight_secondary_colour);
+}
+
+#content_container .page_content .profile_cards.profile_cards_wide
+{
+    grid-template-columns: repeat(2, 1fr);
+}
+
+@media (max-width: 900px)
+{
+    #content_container .page_content .profile_cards.profile_cards_wide { grid-template-columns: 1fr; }
 }

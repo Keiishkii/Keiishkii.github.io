@@ -14,6 +14,10 @@ const NavigationGroups = {
             label: "My Career",
             children: [
                 {
+                    label: "Brighton MET College",
+                    action: () => window.location.href = "/Keiishkii.github.io/Code/HTML/Pages/PageNotFound.html"
+                },
+                {
                     label: "INCISIV Ltd",
                     action: () => window.location.href = "/Keiishkii.github.io/Code/HTML/Pages/PageNotFound.html"
                 },
