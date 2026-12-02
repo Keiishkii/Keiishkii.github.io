@@ -48,8 +48,32 @@
 <!-- Page Content -->
 <main id="content_container_root">
     <section id="content_container_center">
-        <article id="content_container">
 
+        <div class="page_stage">
+            <figure class="page_code" aria-label="Profile summarised as a code snippet">
+                <figcaption class="page_code_title"><span>Developer.cs</span><span>C#</span></figcaption>
+                <pre><code><span class="tok_com">// who, what, where</span>
+<span class="tok_kw">var</span> charlie = <span class="tok_kw">new</span> <span class="tok_type">Developer</span>(<span class="tok_str">"Charlie Lloyd-Buckingham"</span>)
+{
+    Role = <span class="tok_str">"Games Course Lead &amp; Developer"</span>,
+    Focus =
+    {
+        <span class="tok_str">"GPU simulation"</span>, <span class="tok_str">"VR"</span>,
+        <span class="tok_str">"Editor tooling"</span>, <span class="tok_str">"EEG / EMG ML"</span>,
+    },
+    Languages = { <span class="tok_str">"C#"</span>, <span class="tok_str">"HLSL"</span>, <span class="tok_str">"C++"</span>, <span class="tok_str">"Python"</span> },
+    Shipped = { <span class="tok_str">"Cleansheet VR"</span> },  <span class="tok_com">// 200,000+ players</span>
+    Papers = <span class="tok_num">2</span>,
+    Studio = <span class="tok_str">"Grimoire Mathematica"</span>,
+};
+
+charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunities"</span>);</code></pre>
+            </figure>
+            <a class="page_stage_hint" href="#content_container">Scroll</a>
+        </div>
+
+
+        <article id="content_container">
             <!-- Title -->
             <header class="page_title">
                 <h1>Game Developer | Software Engineer | Course Lead</h1>
@@ -72,7 +96,7 @@
                             teaching students from beginners to advanced.
                         </p>
 
-                        <ul class="page_stats page_scroll" tabindex="0">
+                        <ul class="page_stats">
                             <li><strong>Over 200,000 Players</strong><span>On Cleansheet, the INCISIV Ltd VR title I worked as lead developer on.</span></li>
                             <li><strong>Released Across 3 Storefronts</strong><span>Meta Quest, PlayStation VR, Pico</span></li>
                             <li><strong>BSc (Hons) - First Class</strong><span>From Bournemouth University's 'Game Software Engineering' course.</span></li>

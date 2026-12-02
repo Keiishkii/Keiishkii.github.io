@@ -897,3 +897,139 @@ iframe
     #content_container .page_content .page_cards.page_cards_wide { grid-template-columns: 1fr; }
 }
 
+/* ----- Hero: text beside a code window ----- */
+
+#content_container .page_content .page_hero
+{
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 30px;
+    align-items: start;
+}
+
+@media (max-width: 1000px)
+{
+    #content_container .page_content .page_hero { grid-template-columns: 1fr; }
+}
+
+#content_container .page_content .page_hero_text > p:first-child
+{
+    margin-top: 0;
+}
+
+/* ----- Code window ----- */
+
+/* ----- Code window ----- */
+
+.page_code
+{
+    width: min(1200px, 100%);
+    margin: 0;
+
+    background-color: #050505CC;
+    border: 1px solid #273a31;
+    border-radius: 5px;
+    box-shadow: 0 0 20px black;
+    overflow: hidden;
+}
+
+.page_code_title
+{
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 8px 14px;
+    background-color: #181818AA;
+    border-bottom: 1px solid #273a31;
+
+    color: #a2c0b5;
+    font-family: 'Agency FB', sans-serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+.page_code pre
+{
+    margin: 0;
+    padding: 18px 22px;
+    overflow-x: auto;
+    box-shadow: inset 0 0 20px 3px #050505;
+}
+
+.page_code code
+{
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, 'DejaVu Sans Mono', monospace;
+    font-size: clamp(13px, 1.2vw, 17px);
+    line-height: 1.65;
+    color: #d7e0db;
+    white-space: pre;
+    background: none;
+    padding: 0;
+}
+
+.page_code .tok_com  { color: #6c7a73; font-style: italic; }
+.page_code .tok_kw   { color: #7fb5d6; }
+.page_code .tok_type { color: #8cab99; }
+.page_code .tok_fn   { color: #8cab99; }
+.page_code .tok_str  { color: #d4b483; }
+.page_code .tok_num  { color: #d4b483; }
+
+/* ----- Stage: full-height intro above the content panel ----- */
+
+#content_container_center > .page_stage
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+
+    margin-top: 200px;                  /* clears the title banner and nav */
+    min-height: calc(100vh - 260px);    /* pushes the panel below the fold */
+    padding-bottom: 40px;
+}
+
+/* The content panel follows the stage, so its own 200px top margin isn't needed */
+#content_container_center > .page_stage + #content_container
+{
+    margin-top: 0;
+    scroll-margin-top: 180px;           /* so the "Scroll" link lands below the fixed banner */
+}
+
+.page_stage_hint
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    color: #a2c0b5;
+    font-family: 'Agency FB', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-decoration: none;
+}
+
+.page_stage_hint:hover { color: whitesmoke; }
+
+.page_stage_hint::after
+{
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-right: 2px solid currentColor;
+    border-bottom: 2px solid currentColor;
+    transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference)
+{
+    .page_stage_hint::after { animation: page_stage_bob 1.6s ease-in-out infinite; }
+}
+
+@keyframes page_stage_bob
+{
+    0%, 100% { transform: translateY(0) rotate(45deg); }
+    50%      { transform: translateY(5px) rotate(45deg); }
+}
