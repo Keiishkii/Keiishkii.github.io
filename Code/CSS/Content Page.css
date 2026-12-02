@@ -291,13 +291,11 @@
 {
     text-align: left;
 
-    background: -webkit-gradient(
-            linear,
-            left top,
-            right top,
-            color-stop(1, rgba(0,0,0,0.0)), /* Top */
-            color-stop(0.75, rgba(0,0,0,0.5)), /* Bottom */
-            color-stop(0, rgba(0,0,0,0.5)) /* Bottom */
+    background: linear-gradient(
+            to right,
+            rgba(0,0,0,0.5) 0%,
+            rgba(0,0,0,0.5) 75%,
+            rgba(0,0,0,0.0) 100%
     );
 
     border-image: linear-gradient(90deg, #8cab99, #00000000) 1;
@@ -321,13 +319,11 @@
 {
     text-align: left;
 
-    background: -webkit-gradient(
-            linear,
-            left top,
-            right top,
-            color-stop(1, rgba(0,0,0,0.0)), /* Top */
-            color-stop(0.75, rgba(0,0,0,0.5)), /* Bottom */
-            color-stop(0, rgba(0,0,0,0.5)) /* Bottom */
+    background: linear-gradient(
+            to right,
+            rgba(0,0,0,0.5) 0%,
+            rgba(0,0,0,0.5) 75%,
+            rgba(0,0,0,0.0) 100%
     );
 
     border-image: linear-gradient(90deg, #115448, #00000000) 1;
@@ -471,3 +467,192 @@ iframe
     height: 100%;
 }
 
+
+/* ==========================================================================
+   Profile page components (MyProfile.html)
+   Layout and component styles only. Text colours and fonts for p, li and
+   h1-h3 still come from the rules above and the Variables.css file.
+   ========================================================================== */
+
+#content_container .page_content .profile_section
+{
+    margin: 55px 0 0 0;
+}
+
+#content_container .page_content .profile_section:first-child
+{
+    margin-top: 0;
+}
+
+/* Looser text spacing, scoped to the profile page sections only */
+#content_container .page_content .profile_section h2
+{
+    margin: 0 0 20px 0;
+}
+
+#content_container .page_content .profile_section p
+{
+    line-height: 1.6;
+    margin-top: 12px;
+}
+
+#content_container .page_content .profile_section li
+{
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+/* Small grey-green line under a heading or card title (role, dates, employer) */
+#content_container .page_content .profile_meta
+{
+    font-size: 14px;
+    color: #a2c0b5;
+    margin: 0 0 12px 0;
+}
+
+/* ----- Highlights strip ----- */
+
+#content_container .page_content .profile_stats
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+
+    list-style: none;
+    margin: 35px 0 0 0;
+    padding: 0;
+}
+
+#content_container .page_content .profile_stats li
+{
+    margin: 0;
+    padding: 15px 18px;
+
+    background-color: #181818AA;
+    border: 1px solid #273a31;
+    border-left: 3px solid #8cab99;
+    border-radius: 5px;
+}
+
+#content_container .page_content .profile_stats strong
+{
+    display: block;
+    font-size: 24px;
+    margin-bottom: 4px;
+    color: var(--content_paragraph_colour_strong);
+}
+
+#content_container .page_content .profile_stats span
+{
+    font-size: 14px;
+    color: #a2c0b5;
+}
+
+/* ----- Cards (current roles, projects) ----- */
+
+#content_container .page_content .profile_cards
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 22px;
+}
+
+#content_container .page_content .profile_card
+{
+    padding: 8px 24px 24px 24px;
+
+    background-color: #00000066;
+    border: 1px solid #273a31;
+    border-left: 3px solid #8cab99;
+    border-radius: 5px;
+    box-shadow: 0 0 10px black;
+}
+
+#content_container .page_content .profile_card h3
+{
+    font-size: 22px;
+    margin: 18px 0 4px 0;
+}
+
+/* ----- Experience timeline ----- */
+
+#content_container .page_content .profile_timeline
+{
+    list-style: none;
+    margin: 0;
+    padding: 0 0 0 30px;
+    border-left: 2px solid #273a31;
+}
+
+#content_container .page_content .profile_timeline > li
+{
+    position: relative;
+    margin: 0 0 40px 0;
+}
+
+#content_container .page_content .profile_timeline > li:last-child
+{
+    margin-bottom: 0;
+}
+
+#content_container .page_content .profile_timeline > li::before
+{
+    content: "";
+    position: absolute;
+    left: -36px;
+    top: 10px;
+
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: #8cab99;
+}
+
+#content_container .page_content .profile_timeline h3
+{
+    margin: 0 0 4px 0;
+}
+
+#content_container .page_content .profile_timeline ul
+{
+    margin-top: 10px;
+}
+
+/* ----- Tags and skills ----- */
+
+#content_container .page_content .profile_tags
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    list-style: none;
+    margin: 16px 0 0 0;
+    padding: 0;
+}
+
+#content_container .page_content .profile_tags li
+{
+    margin: 0;
+    padding: 3px 12px;
+
+    background-color: #181818AA;
+    border: 1px solid #FFFFFF55;
+    border-radius: 5px;
+
+    color: whitesmoke;
+    font-size: 14px;
+}
+
+#content_container .page_content .profile_skills
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 15px 40px;
+}
+
+#content_container .page_content .profile_skills h3
+{
+    font-size: 20px;
+    margin: 20px 0 0 0;
+}
