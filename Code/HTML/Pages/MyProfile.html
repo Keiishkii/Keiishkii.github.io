@@ -35,6 +35,7 @@
     <script src = "/Code/Javascript/Background.js"></script>
     <script src = "/Code/Javascript/Content.js"></script>
     <script src = "/Code/Javascript/Navigation Banner.js"></script>
+    <script src = "/Code/Javascript/Profile Boot.js"></script>
     <!--#endregion [ Scripts ] -->
 </head>
 <body>
@@ -51,24 +52,34 @@
 
         <div class="page_stage">
             <figure class="page_code" aria-label="Profile summarised as a code snippet">
-                <figcaption class="page_code_title"><span>Developer.cs</span><span>C#</span></figcaption>
-                <pre><code><span class="tok_com">// who, what, where</span>
-<span class="tok_kw">var</span> charlie = <span class="tok_kw">new</span> <span class="tok_type">Developer</span>(<span class="tok_str">"Charlie Lloyd-Buckingham"</span>)
-{
-    Role = <span class="tok_str">"Games Course Lead &amp; Developer"</span>,
-    Focus =
-    {
-        <span class="tok_str">"GPU simulation"</span>, <span class="tok_str">"VR"</span>,
-        <span class="tok_str">"Editor tooling"</span>, <span class="tok_str">"EEG / EMG ML"</span>,
-    },
-    Languages = { <span class="tok_str">"C#"</span>, <span class="tok_str">"HLSL"</span>, <span class="tok_str">"C++"</span>, <span class="tok_str">"Python"</span> },
-    Shipped = { <span class="tok_str">"Cleansheet VR"</span> },  <span class="tok_com">// 200,000+ players</span>
-    Papers = <span class="tok_num">2</span>,
-    Studio = <span class="tok_str">"Grimoire Mathematica"</span>,
-};
-
-charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunities"</span>);</code></pre>
+                <figcaption class="page_code_title"><span>Main.cs</span><span>C#</span></figcaption>
+                <pre><code class="code_lines"><span class="code_line"><span class="tok_com">// Main function to create and initialise a Developer</span></span>
+<span class="code_line"><span class="tok_kw">public static void</span> Main()</span>
+<span class="code_line">{</span>
+<span class="code_line">    <span class="tok_type">Developer</span> developer = <span class="tok_kw">new</span> <span class="tok_type">Developer</span>(<span class="tok_str">"Charlie Lloyd-Buckingham"</span>)</span>
+<span class="code_line">    {</span>
+<span class="code_line">        Role = <span class="tok_str">"Games Course Lead &amp; Developer"</span>,</span>
+<span class="code_line">        Focus = <span class="tok_kw">new</span> <span class="tok_type">List</span>&lt;<span class="tok_type">string</span>&gt; { <span class="tok_str">"GPU simulation"</span>, <span class="tok_str">"VR"</span>, <span class="tok_str">"Editor tooling"</span>, <span class="tok_str">"EEG / EMG ML"</span> },</span>
+<span class="code_line">        Languages = <span class="tok_kw">new</span> <span class="tok_type">List</span>&lt;<span class="tok_type">Language</span>&gt; { <span class="tok_type">Language</span>.CSharp, <span class="tok_type">Language</span>.HLSL, <span class="tok_type">Language</span>.CPlusPlus, <span class="tok_type">Language</span>.Python },</span>
+<span class="code_line">        Shipped = <span class="tok_kw">new</span> <span class="tok_type">List</span>&lt;<span class="tok_type">string</span>&gt; { <span class="tok_str">"Cleansheet VR"</span> },</span>
+<span class="code_line">        Papers = <span class="tok_num">2</span>,</span>
+<span class="code_line">        Studio = <span class="tok_str">"Grimoire Mathematica"</span></span>
+<span class="code_line">    };</span>
+<span class="code_line"></span>
+<span class="code_line" data-init="profile">    developer.<span class="tok_fn">LoadProfile</span>();</span>
+<span class="code_line" data-init="projects">    developer.<span class="tok_fn">LoadProjects</span>();</span>
+<span class="code_line" data-init="experience">    developer.<span class="tok_fn">LoadExperience</span>();</span>
+<span class="code_line" data-init="skills">    developer.<span class="tok_fn">LoadTechnicalSkills</span>();</span>
+<span class="code_line"></span>
+<span class="code_line">    developer.Availability = <span class="tok_type">Availability</span>.OpenToOpportunities;</span>
+<span class="code_line">}</span></code></pre>
             </figure>
+
+            <div class="page_code_controls" data-state="ready">
+                <button type="button" class="page_run" data-boot-run><span class="page_run_icon" aria-hidden="true"></span><span class="page_run_text">Run</span></button>
+                <button type="button" class="page_skip" data-boot-skip>Skip</button>
+            </div>
+
             <a class="page_stage_hint" href="#content_container">Scroll</a>
         </div>
 
@@ -84,7 +95,7 @@ charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunit
                 <article class="page_content">
 
                     <!-- Profile -->
-                    <section class="page_section">
+                    <section class="page_section" id="section_profile" data-boot="profile" data-boot-label="Profile">
                         <h2>Profile</h2>
                         <p>
                             I am the Course lead for the 'L2 Games and Animation' course at Brighton MET college and software engineer with extensive experience across game development, VR and research,
@@ -106,7 +117,7 @@ charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunit
                     </section>
 
                     <!-- Current roles -->
-                    <section class="page_section">
+                    <section class="page_section" data-boot="profile">
                         <h2>Current Roles</h2>
                         <div class="page_cards">
                             <article class="page_card">
@@ -129,7 +140,7 @@ charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunit
                     </section>
 
                     <!-- Philosophy -->
-                    <section class="page_section">
+                    <section class="page_section" data-boot="profile">
                         <h2>My Development Philosophy</h2>
                         <p>
                             Development begins with research: understanding the problem deeply before writing code.
@@ -139,11 +150,11 @@ charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunit
                     </section>
 
                     <!-- Projects -->
-                    <section class="page_section">
+                    <section class="page_section" id="section_projects" data-boot="projects" data-boot-label="Projects">
                         <h2>Notable Projects</h2>
                         <div class="page_cards page_cards_wide page_scroll" tabindex="0">
                             <article class="page_card">
-                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Cleansheet VR.jpg" alt="Placeholder: screenshot of the avatar scene or EEG setup" loading="lazy"></div>
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Cleansheet VR.jpg" alt="Cleansheet VR: a goalkeeper's gloved hand reaching for a football" loading="lazy"></div>
                                 <h3>INCISIV: Cleansheet VR</h3>
                                 <p class="page_meta">VR Goalkeeping</p>
                                 <p>
@@ -157,7 +168,7 @@ charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunit
                                 <ul class="page_tags"><li>Unity</li><li>C#</li><li>VR</li><li>Multiplayer</li><li>In‑App Purchases</li></ul>
                             </article>
                             <article class="page_card">
-                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/The Deep Dark.png" alt="Placeholder: screenshot of the avatar scene or EEG setup" loading="lazy"></div>
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/The Deep Dark.png" alt="The Deep Dark: procedurally generated forested terrain" loading="lazy"></div>
                                 <h3>Grimoire Mathematica: The Deep Dark</h3>
                                 <p class="page_meta">Cellular Automata Fantasy Game, for Windows and Linux</p>
                                 <p>
@@ -168,7 +179,7 @@ charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunit
                                 <ul class="page_tags"><li>Unity</li><li>Compute Shaders</li><li>HLSL</li><li>Procedural Generation</li><li>Editor Tooling</li></ul>
                             </article>
                             <article class="page_card">
-                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Embodied N170.png" alt="Placeholder: screenshot of the avatar scene or EEG setup" loading="lazy"></div>
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Embodied N170.png" alt="Embodied N170: a humanoid avatar seated at a desk in the VR study" loading="lazy"></div>
                                 <h3>MINE: Embodied N170</h3>
                                 <p class="page_meta">VR Research Study on Human Facial Perception</p>
                                 <p>
@@ -178,7 +189,7 @@ charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunit
                                 <ul class="page_tags"><li>Unity</li><li>C#</li><li>LSL</li><li>Data Analysis</li><li>EEG / EMG</li></ul>
                             </article>
                             <article class="page_card">
-                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Dissertation Screen Shot.png" alt="Placeholder: screenshot of the avatar scene or EEG setup" loading="lazy"></div>
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Dissertation Screen Shot.png" alt="Dissertation project: first-person VR view with a virtual hand controlled by EEG and EMG input" loading="lazy"></div>
                                 <h3>Dissertation: Neurophysiological Input Research</h3>
                                 <p class="page_meta">My Dissertation Project: Mapping Neural Activity For Avatar Control and Adaptive Difficulty</p>
                                 <p>
@@ -191,7 +202,7 @@ charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunit
                     </section>
 
                     <!-- Experience -->
-                    <section class="page_section">
+                    <section class="page_section" id="section_experience" data-boot="experience" data-boot-label="Experience">
                         <h2>Experience</h2>
                         <ol class="page_timeline">
                             <li>
@@ -238,7 +249,7 @@ charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunit
                     </section>
 
                     <!-- Skills -->
-                    <section class="page_section">
+                    <section class="page_section" id="section_skills" data-boot="skills" data-boot-label="Skills">
                         <h2>Technical Skills</h2>
                         <div class="profile_skills">
                             <div>
@@ -269,14 +280,14 @@ charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunit
                     </section>
 
                     <!-- Publications -->
-                    <section class="page_section">
+                    <section class="page_section" data-boot="skills">
                         <h2>Publications</h2>
                         <ul>
                             <li>
                                 D. Kuleli, X. He, <strong>C. Lloyd‑Buckingham</strong>, L. Guo, A. J. Hanson, L. Vuillier, N. J. Gregory, C. H. Liu, C. Liu and F. Charles.
                                 <em>Towards a Methodological Framework for Multimodal Input in Social Interaction in Virtual Reality.</em> Poster, IEEE ISMAR, 2025.
                                 <!-- ISMAR 2025 entry -->
-                                <a class="page_button" href="..." target="_blank" rel="https://ieeexplore.ieee.org/document/11236193">View poster</a>
+                                <a class="page_button" href="https://ieeexplore.ieee.org/document/11236193" target="_blank" rel="noopener noreferrer">View poster</a>
                             </li>
                             <li>
                                 W. Xu, I. Alarab, <strong>C. Lloyd‑Buckingham</strong>, S. Bowden, B. Noer, F. Charles, S. Prakoonwit, A. Callaway, S. Ellis and C. Jones.
@@ -288,7 +299,7 @@ charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunit
                     </section>
 
                     <!-- Education -->
-                    <section class="page_section">
+                    <section class="page_section" data-boot="skills">
                         <h2>Education and Awards</h2>
                         <ul>
                             <li><strong>BSc (Hons) Game Software Engineering, First Class</strong>, Bournemouth University, 2018–2022</li>
@@ -298,7 +309,7 @@ charlie.<span class="tok_fn">OpenTo</span>(<span class="tok_str">"new opportunit
                     </section>
 
                     <!-- Contact -->
-                    <section class="page_section">
+                    <section class="page_section" data-boot="skills">
                         <h2>Contact</h2>
                         <p>
                             I am always open to new opportunities and job offers, please feel free to contact me by clicking on one of the links in the page footer or at keiishkii@gmail.com.

@@ -58,3 +58,428 @@
         box-shadow: 0 8px 25px black, 0 0 12px #8cab9944;
     }
 }
+
+
+/* ==========================================================================
+   Boot sequence (Profile Boot.js)
+   The code window "runs" line by line, and each Initialise() call reveals
+   part of the page and adds an item to the side navigation.
+   ========================================================================== */
+
+/* Stops the page jumping sideways when the scrollbar appears as content is revealed */
+html.boot_js
+{
+    scrollbar-gutter: stable;
+}
+
+/* Hidden state: visually hidden, but still in the page for screen readers,
+   search engines and keyboard focus (focusing it skips the intro). */
+.boot_pending #content_container:not(.boot_revealed),
+.boot_pending .page_section[data-boot]:not(.boot_revealed)
+{
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference)
+{
+    .boot_animate
+    {
+        animation: boot_in 0.6s ease both;
+    }
+}
+
+@keyframes boot_in
+{
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* Section targets sit below the fixed banner when jumped to */
+.page_section[id]
+{
+    scroll-margin-top: 180px;
+}
+
+/* The "Scroll" hint only appears once the sequence has finished */
+.page_stage_hint
+{
+    transition: opacity 0.6s ease;
+}
+
+.boot_pending .page_stage_hint
+{
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ----- Run / Skip buttons ----- */
+
+.page_code_controls
+{
+    display: none;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.boot_js .page_code_controls
+{
+    display: flex;
+}
+
+.page_run,
+.page_skip
+{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 18px;
+    background-color: #181818AA;
+    border: 2px solid #FFFFFFAA;
+    border-radius: 5px;
+
+    color: whitesmoke;
+    font-family: 'Agency FB', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    cursor: pointer;
+
+    transition: border-color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.page_run
+{
+    border-color: #8cab99;
+}
+
+.page_skip
+{
+    border-color: #FFFFFF44;
+    color: #a2c0b5;
+}
+
+.page_run:hover,
+.page_run:focus-visible,
+.page_skip:hover,
+.page_skip:focus-visible
+{
+    border-color: var(--UI_hightlight_secondary_colour, #8cab99);
+    background-color: #202020CC;
+}
+
+.page_run:disabled
+{
+    opacity: 0.6;
+    cursor: default;
+}
+
+/* Play triangle, drawn in CSS so it doesn't depend on a font glyph */
+.page_run_icon
+{
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent;
+    border-bottom: 6px solid transparent;
+    border-left: 10px solid #8cab99;
+}
+
+.page_code_controls[data-state="done"] .page_skip
+{
+    display: none;
+}
+
+@media (prefers-reduced-motion: no-preference)
+{
+    .page_code_controls[data-state="ready"] .page_run
+    {
+        animation: page_run_pulse 2s ease-in-out infinite;
+    }
+}
+
+@keyframes page_run_pulse
+{
+    0%, 100% { box-shadow: 0 0 0 0 #8cab9900; }
+    50%      { box-shadow: 0 0 14px 2px #8cab9966; }
+}
+
+/* ----- Side navigation (built by the script as sections are initialised) ----- */
+
+.page_nav
+{
+    position: fixed;
+    left: 56px;                         /* clears the site's icon bar */
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 40;
+}
+
+.page_nav ol
+{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.page_nav li
+{
+    margin: 0;
+}
+
+.page_nav_link
+{
+    display: flex;
+    align-items: center;
+    width: fit-content;
+
+    padding: 7px 10px;
+    background-color: #181818CC;
+    border: 1px solid #273a31;
+    border-radius: 5px;
+
+    color: #a2c0b5;
+    font-family: 'Agency FB', sans-serif;
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-decoration: none;
+    overflow: hidden;
+
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+}
+
+.page_nav_link:hover,
+.page_nav_link:focus-visible
+{
+    border-color: #8cab99;
+    color: whitesmoke;
+}
+
+.page_nav_dot
+{
+    flex: none;
+    box-sizing: border-box;
+    width: 12px;
+    height: 12px;
+
+    border: 2px solid #8cab99;
+    border-radius: 50%;
+    transition: background-color 0.25s ease;
+}
+
+.page_nav_link.is_active
+{
+    color: whitesmoke;
+}
+
+.page_nav_link.is_active .page_nav_dot
+{
+    background-color: #8cab99;
+}
+
+/* Labels are hidden on narrower screens (dots only) and shown on hover, focus,
+   and for the moment an item is announced. They are always shown on wide screens. */
+.page_nav_label,
+.page_nav_status
+{
+    max-width: 0;
+    margin-left: 0;
+    opacity: 0;
+    overflow: hidden;
+    white-space: nowrap;
+
+    transition: max-width 0.3s ease, margin-left 0.3s ease, opacity 0.25s ease;
+}
+
+.page_nav_status
+{
+    color: #8cab99;
+}
+
+.page_nav_link:hover .page_nav_label,
+.page_nav_link:focus-visible .page_nav_label,
+.page_nav_link.is_new .page_nav_label,
+.page_nav_link.is_new .page_nav_status
+{
+    max-width: 150px;
+    margin-left: 10px;
+    opacity: 1;
+}
+
+.page_nav_link.is_new
+{
+    border-color: #8cab99;
+    box-shadow: 0 0 14px #8cab9966;
+}
+
+@media (min-width: 1700px)
+{
+    .page_nav_label
+    {
+        max-width: 150px;
+        margin-left: 10px;
+        opacity: 1;
+    }
+}
+
+@media (max-width: 800px)
+{
+    .page_nav { display: none; }
+}
+
+@media (prefers-reduced-motion: no-preference)
+{
+    .page_nav li
+    {
+        animation: page_nav_in 0.35s ease both;
+    }
+}
+
+@keyframes page_nav_in
+{
+    from { opacity: 0; transform: translateX(-14px); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ----- "More below" cue (built by the script, shown when the sequence finishes) ----- */
+
+/* The script replaces the plain "Scroll" link; it stays as the fallback when scripts are off */
+.boot_js .page_stage_hint
+{
+    display: none;
+}
+
+.page_scroll_cue
+{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 30;
+
+    box-sizing: border-box;
+    height: 190px;
+    padding-bottom: 34px;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    pointer-events: none;
+
+    /* a soft green glow rising from the bottom edge, over a dark base for legibility */
+    background:
+            radial-gradient(ellipse 60% 100% at 50% 100%, #8cab9966 0%, #8cab9922 45%, transparent 75%),
+            linear-gradient(to top, #000000AA, transparent);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease, visibility 0s linear 0.6s;
+}
+
+.page_scroll_cue.is_visible
+{
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition-delay: 0s;
+}
+
+.page_scroll_cue_link
+{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+
+    padding: 10px 28px 12px 28px;
+    background-color: #101010E6;
+    border: 1px solid #8cab99;
+    border-radius: 5px;
+    box-shadow: 0 0 22px #8cab9955;
+    pointer-events: auto;
+
+    color: whitesmoke;
+    font-family: 'Agency FB', sans-serif;
+    font-size: 20px;
+    letter-spacing: 3px;
+    text-decoration: none;
+    text-shadow: 2px 2px black;
+
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.page_scroll_cue_link:hover,
+.page_scroll_cue_link:focus-visible
+{
+    background-color: #181818;
+    box-shadow: 0 0 32px #8cab99AA;
+}
+
+/* Chevron drawn in CSS, so it doesn't depend on a font glyph */
+.page_scroll_cue_arrow
+{
+    width: 12px;
+    height: 12px;
+    border-right: 3px solid #8cab99;
+    border-bottom: 3px solid #8cab99;
+    transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference)
+{
+    .page_scroll_cue.is_visible .page_scroll_cue_arrow
+    {
+        animation: page_cue_bob 1.4s ease-in-out infinite;
+    }
+
+    .page_scroll_cue.is_visible .page_scroll_cue_link
+    {
+        animation: page_cue_glow 2.4s ease-in-out infinite;
+    }
+}
+
+@keyframes page_cue_bob
+{
+    0%, 100% { transform: translateY(0) rotate(45deg); }
+    50%      { transform: translateY(6px) rotate(45deg); }
+}
+
+@keyframes page_cue_glow
+{
+    0%, 100% { box-shadow: 0 0 14px #8cab9944; }
+    50%      { box-shadow: 0 0 32px #8cab99AA; }
+}
+
+/* ----- Print: show everything, no controls ----- */
+
+@media print
+{
+    .boot_pending #content_container:not(.boot_revealed),
+    .boot_pending .page_section[data-boot]:not(.boot_revealed)
+    {
+        position: static;
+        width: auto;
+        height: auto;
+        overflow: visible;
+        clip-path: none;
+        pointer-events: auto;
+    }
+
+    .page_code_controls,
+    .page_nav,
+    .page_scroll_cue
+    {
+        display: none;
+    }
+}

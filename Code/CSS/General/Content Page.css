@@ -897,28 +897,6 @@ iframe
     #content_container .page_content .page_cards.page_cards_wide { grid-template-columns: 1fr; }
 }
 
-/* ----- Hero: text beside a code window ----- */
-
-#content_container .page_content .page_hero
-{
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 30px;
-    align-items: start;
-}
-
-@media (max-width: 1000px)
-{
-    #content_container .page_content .page_hero { grid-template-columns: 1fr; }
-}
-
-#content_container .page_content .page_hero_text > p:first-child
-{
-    margin-top: 0;
-}
-
-/* ----- Code window ----- */
-
 /* ----- Code window ----- */
 
 .page_code
@@ -966,6 +944,52 @@ iframe
     white-space: pre;
     background: none;
     padding: 0;
+}
+
+/* Line-based code: one <span class="code_line"> per line, inside <code class="code_lines">.
+   Gives line numbers, and a highlight for the line that is "executing" (is_current). */
+
+.page_code code.code_lines
+{
+    white-space: normal;
+    counter-reset: code_line;
+}
+
+.page_code .code_line
+{
+    display: block;
+    position: relative;
+    min-height: 1.65em;
+
+    margin: 0 -22px;                /* lets the highlight bar run edge to edge */
+    padding: 0 22px 0 58px;         /* 58px leaves room for the line numbers */
+
+    white-space: pre;
+    counter-increment: code_line;
+    transition: background-color 0.15s ease;
+}
+
+.page_code .code_line::before
+{
+    content: counter(code_line);
+    position: absolute;
+    left: 14px;
+    width: 30px;
+
+    text-align: right;
+    color: #4f5b55;
+    user-select: none;
+}
+
+.page_code .code_line.is_current
+{
+    background-color: #8cab9922;
+    box-shadow: inset 3px 0 0 #8cab99;
+}
+
+.page_code .code_line.is_current::before
+{
+    color: #8cab99;
 }
 
 .page_code .tok_com  { color: #6c7a73; font-style: italic; }
