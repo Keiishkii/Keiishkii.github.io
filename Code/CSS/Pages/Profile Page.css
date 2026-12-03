@@ -60,6 +60,24 @@
 }
 
 
+/* ----- Roomy layout (pairs with page_roomy in Content Page.css) ----- */
+
+#content_container .page_content.page_roomy .profile_skills
+{
+    gap: 26px;
+    margin-top: 32px;
+}
+
+#content_container .page_content.page_roomy .profile_skills > div
+{
+    padding: 26px;
+}
+
+#content_container .page_content.page_roomy .profile_skills .page_tags
+{
+    margin-top: 18px;
+}
+
 /* ==========================================================================
    Boot sequence (Profile Boot.js)
    The code window "runs" line by line, and each Initialise() call reveals
@@ -210,7 +228,8 @@ html.boot_js
     50%      { box-shadow: 0 0 14px 2px #8cab9966; }
 }
 
-/* ----- Side navigation (built by the script as sections are initialised) ----- */
+/* ----- Side navigation: a rail with dots, echoing the Experience timeline.
+         Built by the script as each section is initialised. ----- */
 
 .page_nav
 {
@@ -225,11 +244,17 @@ html.boot_js
 {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 28px;
 
     list-style: none;
     margin: 0;
-    padding: 0;
+    padding: 4px 0 4px 24px;
+    border-left: 2px solid #273a31;
+}
+
+.page_nav ol:empty
+{
+    display: none;
 }
 
 .page_nav li
@@ -239,42 +264,49 @@ html.boot_js
 
 .page_nav_link
 {
+    position: relative;
     display: flex;
     align-items: center;
     width: fit-content;
 
-    padding: 7px 10px;
-    background-color: #181818CC;
-    border: 1px solid #273a31;
+    padding: 4px 14px 4px 12px;
     border-radius: 5px;
 
     color: #a2c0b5;
     font-family: 'Agency FB', sans-serif;
-    font-size: 16px;
+    font-size: 17px;
     letter-spacing: 1px;
     text-decoration: none;
-    overflow: hidden;
+    text-shadow: 2px 2px black;
 
-    transition: border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+    transition: color 0.25s ease, background 0.25s ease;
 }
 
+/* A soft fade from the left, like the site's section title banners */
 .page_nav_link:hover,
-.page_nav_link:focus-visible
+.page_nav_link:focus-visible,
+.page_nav_link.is_new
 {
-    border-color: #8cab99;
     color: whitesmoke;
+    background: linear-gradient(90deg, #000000AA, #00000000);
 }
 
+/* The dot sits on the rail */
 .page_nav_dot
 {
-    flex: none;
+    position: absolute;
+    left: -31px;
+    top: 50%;
     box-sizing: border-box;
     width: 12px;
     height: 12px;
+    margin-top: -6px;
 
+    background-color: #050505;
     border: 2px solid #8cab99;
     border-radius: 50%;
-    transition: background-color 0.25s ease;
+
+    transition: background-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .page_nav_link.is_active
@@ -285,6 +317,12 @@ html.boot_js
 .page_nav_link.is_active .page_nav_dot
 {
     background-color: #8cab99;
+    box-shadow: 0 0 10px #8cab99AA;
+}
+
+.page_nav_link.is_new .page_nav_dot
+{
+    box-shadow: 0 0 14px 2px #8cab99AA;
 }
 
 /* Labels are hidden on narrower screens (dots only) and shown on hover, focus,
@@ -314,12 +352,6 @@ html.boot_js
     max-width: 150px;
     margin-left: 10px;
     opacity: 1;
-}
-
-.page_nav_link.is_new
-{
-    border-color: #8cab99;
-    box-shadow: 0 0 14px #8cab9966;
 }
 
 @media (min-width: 1700px)

@@ -36,6 +36,7 @@
     <script src = "/Code/Javascript/Content.js"></script>
     <script src = "/Code/Javascript/Navigation Banner.js"></script>
     <script src = "/Code/Javascript/Profile Boot.js"></script>
+    <script src = "/Code/Javascript/Page Cards.js"></script>
     <!--#endregion [ Scripts ] -->
 </head>
 <body>
@@ -92,7 +93,7 @@
 
             <!-- Content -->
             <section class="content">
-                <article class="page_content">
+                <article class="page_content page_roomy">
 
                     <!-- Profile -->
                     <section class="page_section" id="section_profile" data-boot="profile" data-boot-label="Profile">
@@ -152,51 +153,63 @@
                     <!-- Projects -->
                     <section class="page_section" id="section_projects" data-boot="projects" data-boot-label="Projects">
                         <h2>Notable Projects</h2>
-                        <div class="page_cards page_cards_wide page_scroll" tabindex="0">
+                        <div class="page_cards page_cards_wide page_scroll" tabindex="0" data-autoscroll="24">
                             <article class="page_card">
                                 <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Cleansheet VR.jpg" alt="Cleansheet VR: a goalkeeper's gloved hand reaching for a football" loading="lazy"></div>
                                 <h3>INCISIV: Cleansheet VR</h3>
                                 <p class="page_meta">VR Goalkeeping</p>
-                                <p>
-                                    Cleansheet VR initially began as Cleansheet Pro, a training tool for professional football goalkeepers on <strong>HTC Vive</strong>.
-                                    In this, I developed a timeline‑based set system for passing sequences and shooting drills, alongside a full body IK tracking system using the Vive's additional trackers.
-                                    It later evolved into Cleansheet VR for <strong>Meta Quest</strong>, changing target audience for to general consumers, where I worked on multiplayer game modes, in‑app purchasing and
-                                    further set‑system improvements. These features shipped in time for the <strong>Meta Quest 3</strong> launch,
-                                    with Cleansheet VR on the Quest Store on launch day. The game has since <strong>passed 200,000 players</strong> across
-                                    the Meta Quest, PlayStation VR and Pico storefronts.
-                                </p>
                                 <ul class="page_tags"><li>Unity</li><li>C#</li><li>VR</li><li>Multiplayer</li><li>In‑App Purchases</li></ul>
+                                <details class="page_more">
+                                    <summary><span class="page_more_closed">Read more</span><span class="page_more_open">Show less</span></summary>
+                                    <p>
+                                        Cleansheet VR initially began as Cleansheet Pro, a training tool for professional football goalkeepers on <strong>HTC Vive</strong>.
+                                        In this, I developed a timeline‑based set system for passing sequences and shooting drills, alongside a full body IK tracking system using the Vive's additional trackers.
+                                        It later evolved into Cleansheet VR for <strong>Meta Quest</strong>, changing target audience for to general consumers, where I worked on multiplayer game modes, in‑app purchasing and
+                                        further set‑system improvements. These features shipped in time for the <strong>Meta Quest 3</strong> launch,
+                                        with Cleansheet VR on the Quest Store on launch day. The game has since <strong>passed 200,000 players</strong> across
+                                        the Meta Quest, PlayStation VR and Pico storefronts.
+                                    </p>
+                                </details>
                             </article>
                             <article class="page_card">
                                 <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/The Deep Dark.png" alt="The Deep Dark: procedurally generated forested terrain" loading="lazy"></div>
                                 <h3>Grimoire Mathematica: The Deep Dark</h3>
                                 <p class="page_meta">Cellular Automata Fantasy Game, for Windows and Linux</p>
-                                <p>
-                                    The Deep Dark began as a prototype for the 2025 Pirate Software game-jam themed around shadows, from this we explored simulating shadows as liquid using a <strong>cell‑based fluid simulation</strong>.
-                                    Since then, it has expanded into a larger project with procedural world generation, fully <strong>GPU‑driven</strong> simulation and a field‑based magic system for spell casting.
-                                    I also used it as a platform for custom Unity editor tooling, for implementing efficient geometry instancing and material‑driven animation for use in other projects.
-                                </p>
                                 <ul class="page_tags"><li>Unity</li><li>Compute Shaders</li><li>HLSL</li><li>Procedural Generation</li><li>Editor Tooling</li></ul>
+                                <details class="page_more">
+                                    <summary><span class="page_more_closed">Read more</span><span class="page_more_open">Show less</span></summary>
+                                    <p>
+                                        The Deep Dark began as a prototype for the 2025 Pirate Software game-jam themed around shadows, from this we explored simulating shadows as liquid using a <strong>cell‑based fluid simulation</strong>.
+                                        Since then, it has expanded into a larger project with procedural world generation, fully <strong>GPU‑driven</strong> simulation and a field‑based magic system for spell casting.
+                                        I also used it as a platform for custom Unity editor tooling, for implementing efficient geometry instancing and material‑driven animation for use in other projects.
+                                    </p>
+                                </details>
                             </article>
                             <article class="page_card">
                                 <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Embodied N170.png" alt="Embodied N170: a humanoid avatar seated at a desk in the VR study" loading="lazy"></div>
                                 <h3>MINE: Embodied N170</h3>
                                 <p class="page_meta">VR Research Study on Human Facial Perception</p>
-                                <p>
-                                    The N170 project was a VR study in which I developed the software for, in which participants would be exposed to different humanoid like avatars, as they went through the VR scene.
-                                    Their neural data was then collected via EEG electrodes worn during the VR sessions and sent over the local network via LSL. This study later became a <strong>published work in the IEEE ISMAR 2025 poster</strong>.
-                                </p>
                                 <ul class="page_tags"><li>Unity</li><li>C#</li><li>LSL</li><li>Data Analysis</li><li>EEG / EMG</li></ul>
+                                <details class="page_more">
+                                    <summary><span class="page_more_closed">Read more</span><span class="page_more_open">Show less</span></summary>
+                                    <p>
+                                        The N170 project was a VR study in which I developed the software for, in which participants would be exposed to different humanoid like avatars, as they went through the VR scene.
+                                        Their neural data was then collected via EEG electrodes worn during the VR sessions and sent over the local network via LSL. This study later became a <strong>published work in the IEEE ISMAR 2025 poster</strong>.
+                                    </p>
+                                </details>
                             </article>
                             <article class="page_card">
                                 <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Dissertation Screen Shot.png" alt="Dissertation project: first-person VR view with a virtual hand controlled by EEG and EMG input" loading="lazy"></div>
                                 <h3>Dissertation: Neurophysiological Input Research</h3>
                                 <p class="page_meta">My Dissertation Project: Mapping Neural Activity For Avatar Control and Adaptive Difficulty</p>
-                                <p>
-                                    My dissertation focused on the real‑time use of EEG and EMG data as inputs for a neural network. This network was trained by me and then put to use for classifying player behaviour, allowing for
-                                    modifying game states and adapting difficulty to their skill set. A secondary network was also trained for processing motor-imagery information, allowing for simple control over the player character's arms.
-                                </p>
                                 <ul class="page_tags"><li>EEG / EMG</li><li>Neural Networks</li><li>Python</li><li>Unity</li><li>C#</li></ul>
+                                <details class="page_more">
+                                    <summary><span class="page_more_closed">Read more</span><span class="page_more_open">Show less</span></summary>
+                                    <p>
+                                        My dissertation focused on the real‑time use of EEG and EMG data as inputs for a neural network. This network was trained by me and then put to use for classifying player behaviour, allowing for
+                                        modifying game states and adapting difficulty to their skill set. A secondary network was also trained for processing motor-imagery information, allowing for simple control over the player character's arms.
+                                    </p>
+                                </details>
                             </article>
                         </div>
                     </section>
@@ -317,7 +330,6 @@
                     </section>
                 </article>
             </section>
-            <div class = "content_fade_overlay"><div class = "Fade"></div></div>
         </article>
     </section>
 </main>
