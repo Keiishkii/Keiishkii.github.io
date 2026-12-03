@@ -122,7 +122,7 @@
             state = next;
             controls.setAttribute('data-state', next);
             runButton.disabled = (next === 'running');
-            runText.textContent = next === 'ready' ? 'Run' : (next === 'running' ? 'Running' : 'Replay');
+            runText.textContent = next === 'ready' ? 'Run' : (next === 'running' ? 'Running' : 'Rerun');
             updateCue();
         }
 

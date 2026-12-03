@@ -1,11 +1,13 @@
 /* Page Cards.js
  *
- * 1. Click-to-expand cards
- *    A card containing <details class="page_more"> opens and closes when it is clicked anywhere (links
- *    and buttons are ignored, and so is a click that ends a text selection). The "Read more" summary
- *    still works and shows the state. The height animates, and the page scrolls by the same amount the
- *    card's centre moves, so the card grows upward and downward together. Visitors who prefer reduced
- *    motion get an instant toggle.
+ * 1. Focus mode for expandable cards
+ *    A card containing <details class="page_more"> becomes the "active" card when it is clicked
+ *    anywhere (links and buttons are ignored, and so is a click that ends a text selection). It opens,
+ *    slides to the middle of its row, and the page scrolls so it sits in the middle of the screen,
+ *    while the other cards in its row dim. Clicking another card makes that the active card and
+ *    closes the previous one. Clicking the active card again, clicking elsewhere, or pressing Escape
+ *    closes it and brings the other cards back. Visitors who prefer reduced motion get the same
+ *    states without the animation.
  *
  * 2. Draggable rows
  *    Rows with data-autoscroll or data-drag can be dragged sideways with the mouse. The row trails the
@@ -34,6 +36,9 @@
     var ACCEL_MS = 900;         // time constant for speeding up (higher = gentler start)
     var DECEL_MS = 420;         // time constant for slowing down, and the length of a flick's glide
     var MAX_FLICK = 3000;       // cap on flick speed, pixels per second
+    var CENTRE_LAG = 160;       // ms: how quickly a clicked card slides to the middle of its row
+    var SEEK_LAG = 140;         // ms: how quickly the page scrolls to put the active card mid-screen
+    var VIEW_INSET_TOP = 100;   // pixels at the top of the window covered by the fixed banner
     var EXPAND_MS = 420;        // how long a card takes to open or close
     var EXPAND_EASING = 'cubic-bezier(0.22, 0.7, 0.2, 1)';
 
@@ -46,7 +51,7 @@
     }
 
     function init() {
-        setupCardToggles();
+        setupCardFocus();
         Array.prototype.forEach.call(document.querySelectorAll('[data-autoscroll], [data-drag]'), setupRow);
     }
 
@@ -54,32 +59,94 @@
         return Math.min(max, Math.max(min, value));
     }
 
-    /* ---------- click to expand ---------- */
+    /* ---------- cards: click to focus ---------- */
 
-    function setupCardToggles() {
-        document.addEventListener('click', function (event) {
-            var card = event.target.closest('.page_card');
-            if (!card) { return; }
+    var active = null;      // the card currently in focus
+    var steering = 0;       // id of the running page-scroll animation, so a newer one replaces it
 
-            var details = card.querySelector('details.page_more');
-            if (!details) { return; }
+    function setupCardFocus() {
+        document.addEventListener('click', onDocumentClick);
 
-            // The "Read more" summary: take over the native toggle so it can be animated.
-            if (event.target.closest('summary')) {
-                event.preventDefault();
-                toggleDetails(details);
-                return;
-            }
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && active) { deactivate(active); }
+        });
 
+        // Taking over the wheel or touch ends any automatic page movement.
+        window.addEventListener('wheel', stopSteering, { passive: true });
+        window.addEventListener('touchstart', stopSteering, { passive: true });
+    }
+
+    function stopSteering() {
+        steering++;
+    }
+
+    function detailsOf(card) {
+        return card ? card.querySelector('details.page_more') : null;
+    }
+
+    function onDocumentClick(event) {
+        var card = event.target.closest('.page_card');
+
+        // Not an expandable card: a click elsewhere puts the active card away.
+        if (!detailsOf(card)) {
+            if (active) { deactivate(active); }
+            return;
+        }
+
+        if (event.target.closest('summary')) {
+            event.preventDefault();   // take over the native toggle so it can be animated
+        } else {
             // Leave links and buttons alone.
             if (event.target.closest('a, button')) { return; }
 
-            // A click that finishes selecting text should not close the card.
+            // A click that finishes selecting text should not change the card.
             var selection = window.getSelection ? window.getSelection() : null;
             if (selection && String(selection).length > 0 && card.contains(selection.anchorNode)) { return; }
+        }
 
-            toggleDetails(details);
-        });
+        if (card === active) {
+            deactivate(card);
+        } else {
+            activate(card);
+        }
+    }
+
+    function activate(card) {
+        var container = card.closest('.page_cards');
+
+        // Put the previous card away. The dimming stays if it is in the same row.
+        if (active && active !== card) {
+            release(active, active.closest('.page_cards') !== container);
+        }
+
+        active = card;
+        card.classList.add('is_active');
+        if (container) { container.classList.add('has_active'); }
+
+        animateDetails(detailsOf(card), true);
+        centreInRow(card);
+        steer(card, 'centre');
+    }
+
+    function deactivate(card) {
+        release(card, true);
+        steer(card, 'hold');
+    }
+
+    function release(card, clearDimming) {
+        card.classList.remove('is_active');
+
+        var container = card.closest('.page_cards');
+        if (container && clearDimming) { container.classList.remove('has_active'); }
+
+        animateDetails(detailsOf(card), false);
+        if (active === card) { active = null; }
+    }
+
+    // Ask a scrolling row to slide so the card is in the middle of it.
+    function centreInRow(card) {
+        var row = card.closest('[data-autoscroll], [data-drag]');
+        if (row) { row.dispatchEvent(new CustomEvent('page-centre', { detail: { card: card } })); }
     }
 
     function centreOf(node) {
@@ -87,22 +154,30 @@
         return rect.top + rect.height / 2;
     }
 
-    function toggleDetails(details) {
-        if (details.hasAttribute('data-animating')) { return; }
+    // Opens or closes the details with an animated height. It can be redirected part-way through,
+    // which is what happens when a second card is clicked while the first is still moving.
+    function animateDetails(details, open) {
+        if (!details) { return; }
+        if (!open && !details.open) { return; }
+        if (open && details.open && !details.hasAttribute('data-animating')) { return; }
 
         if (reducedMotion || typeof details.animate !== 'function') {
-            details.open = !details.open;
+            details.open = open;
             return;
         }
 
-        var card = details.closest('.page_card') || details;
-        var opening = !details.open;
-        var startCentre = centreOf(card);
+        var startHeight = details.offsetHeight;   // what is on screen right now, even mid-animation
+
+        var previous = details._pageAnimation;
+        if (previous) {
+            previous.onfinish = null;
+            previous.oncancel = null;
+            previous.cancel();
+        }
 
         // Measure the collapsed and expanded heights without painting either.
-        var startHeight = details.offsetHeight;
         var endHeight;
-        if (opening) {
+        if (open) {
             details.open = true;
             endHeight = details.offsetHeight;
         } else {
@@ -118,28 +193,66 @@
             [{ height: startHeight + 'px' }, { height: endHeight + 'px' }],
             { duration: EXPAND_MS, easing: EXPAND_EASING }
         );
-
-        var running = true;
-
-        // Each frame, scroll the page by however far the card's centre has drifted, which keeps the
-        // centre still: the card grows (or shrinks) equally upward and downward.
-        (function follow() {
-            var drift = centreOf(card) - startCentre;
-            if (Math.abs(drift) >= 0.5) { scrollPage(drift); }
-            if (running) { requestAnimationFrame(follow); }
-        })();
+        details._pageAnimation = animation;
 
         function done() {
-            running = false;
+            details._pageAnimation = null;
             details.style.overflow = '';
             details.removeAttribute('data-animating');
-            if (!opening) { details.open = false; }
-            var drift = centreOf(card) - startCentre;
-            if (Math.abs(drift) >= 0.5) { scrollPage(drift); }
+            if (!open) { details.open = false; }
         }
 
         animation.onfinish = done;
         animation.oncancel = done;
+    }
+
+    // Scrolls the page while cards open and close.
+    //   'centre': glide until the card sits in the middle of the visible window
+    //   'hold':   keep the card's centre exactly where it is while it shrinks
+    function steer(card, mode) {
+        var id = ++steering;
+        var held = centreOf(card);
+        var started = performance.now();
+        var lastTime = started;
+        var lastY = window.scrollY;
+        var stalled = 0;
+
+        function wantedCentre() {
+            if (mode === 'hold') { return held; }
+
+            var height = card.getBoundingClientRect().height;
+            var visible = window.innerHeight - VIEW_INSET_TOP;
+
+            // A card taller than the window lines up with the top instead of the middle.
+            if (height > visible - 40) { return VIEW_INSET_TOP + 20 + height / 2; }
+            return VIEW_INSET_TOP + visible / 2;
+        }
+
+        function tick(now) {
+            if (id !== steering) { return; }
+
+            var dt = Math.min(now - lastTime, 100);
+            lastTime = now;
+
+            var animating = !!document.querySelector('details[data-animating]');
+            var drift = centreOf(card) - wantedCentre();
+
+            if (Math.abs(drift) < 1 && !animating) { return; }
+
+            var move = (mode === 'hold' || reducedMotion) ? drift : drift * (1 - Math.exp(-dt / SEEK_LAG));
+            if (Math.abs(move) >= 0.25) { scrollPage(move); }
+
+            // Give up if the page can't scroll any further (top or bottom of the page).
+            if (!animating) {
+                stalled = (Math.abs(window.scrollY - lastY) < 0.5) ? stalled + 1 : 0;
+                if (stalled > 6 || now - started > 3000) { return; }
+            }
+            lastY = window.scrollY;
+
+            requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
     }
 
     function scrollPage(amount) {
@@ -182,6 +295,9 @@
         var lastMoveTime = 0;
         var suppressClick = false;
 
+        var centreCard = null;     // a card the row is currently sliding to the middle
+        var centreUntil = 0;
+
         if ('IntersectionObserver' in window) {
             new IntersectionObserver(function (entries) {
                 visible = entries[0].isIntersecting;
@@ -201,6 +317,14 @@
         }
         row.addEventListener('touchend', endTouch, { passive: true });
         row.addEventListener('touchcancel', endTouch, { passive: true });
+
+        /* ----- slide a clicked card to the middle of the row ----- */
+
+        row.addEventListener('page-centre', function (event) {
+            centreCard = event.detail.card;
+            centreUntil = performance.now() + 2500;
+            velocity = 0;
+        });
 
         /* ----- mouse drag ----- */
 
@@ -225,6 +349,7 @@
                 try { row.setPointerCapture(pointerId); } catch (error) { /* not supported */ }
                 if (window.getSelection) { window.getSelection().removeAllRanges(); }
 
+                centreCard = null;   // the visitor has taken over
                 dragTarget = pos;
                 pointerVelocity = 0;
                 lastMoveTime = performance.now();
@@ -314,6 +439,19 @@
                 pos += (dragTarget - pos) * follow;
                 velocity = 0;
                 resumeAt = now + RESUME_DELAY;
+            } else if (centreCard) {
+                // Slide so the clicked card ends up in the middle of the row. Measuring the card each
+                // frame means this keeps working while cards are moved round the loop.
+                var cardBox = centreCard.getBoundingClientRect();
+                var rowBox = row.getBoundingClientRect();
+                var offset = (cardBox.left + cardBox.width / 2) - (rowBox.left + rowBox.width / 2);
+
+                var glide = smooth ? 1 - Math.exp(-dt / CENTRE_LAG) : 1;
+                pos += offset * glide;
+                velocity = 0;
+                resumeAt = now + RESUME_DELAY;
+
+                if (Math.abs(offset) < 0.5 || now > centreUntil) { centreCard = null; }
             } else {
                 var held = touching ||
                     row.matches(':focus-visible') ||

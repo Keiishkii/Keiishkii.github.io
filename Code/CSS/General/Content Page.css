@@ -469,7 +469,7 @@ iframe
 
 #content_container .page_content .page_card
 {
-    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, opacity 0.4s ease, filter 0.4s ease;
 }
 
 #content_container .page_content .page_card
@@ -1347,4 +1347,45 @@ iframe
     {
         align-content: flex-start;
     }
+}
+
+
+/* ==========================================================================
+   Focus mode (Page Cards.js): the clicked card is "active" and its row dims around it
+   ========================================================================== */
+
+/* The script keeps the active card in the middle of the screen, so the browser's own
+   scroll anchoring must not move the page as well */
+#content_container .page_content
+{
+    overflow-anchor: none;
+}
+
+#content_container .page_content .page_cards.has_active > .page_card:not(.is_active)
+{
+    opacity: 0.45;
+    filter: saturate(0.7) brightness(0.85);
+}
+
+@media (hover: hover)
+{
+    #content_container .page_content .page_cards.has_active > .page_card:not(.is_active):hover
+    {
+        opacity: 0.8;
+    }
+}
+
+#content_container .page_content .page_card.is_active
+{
+    position: relative;
+    z-index: 3;
+
+    transform: translateY(-4px) scale(1.02);
+    border-color: #8cab99;
+    box-shadow: 0 14px 40px black, 0 0 22px #8cab9966;
+}
+
+#content_container .page_content .page_card.is_active .page_card_image
+{
+    filter: none;
 }
