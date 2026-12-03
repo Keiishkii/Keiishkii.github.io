@@ -1200,11 +1200,6 @@ iframe
     cursor: pointer;
 }
 
-#content_container .page_content .page_card .page_more > :not(summary)
-{
-    cursor: auto;
-}
-
 #content_container .page_content .page_more summary
 {
     display: flex;
@@ -1282,15 +1277,74 @@ iframe
     to   { opacity: 1; transform: none; }
 }
 
-/* An expanded card keeps its own height instead of stretching its neighbours' content */
-#content_container .page_content .page_cards.page_scroll:has(details[open])
-{
-    align-items: start;
-}
-
-/* Auto-scrolling rows (data-autoscroll): no snapping, and no smooth-scroll animation fighting the script */
+/* Auto-scrolling rows (data-autoscroll): no snapping, no smooth-scroll animation fighting the script,
+   and no scrollbar (the row is dragged, or scrolled with a trackpad or touch) */
 #content_container .page_content .page_section .page_cards.page_scroll[data-autoscroll]
 {
     scroll-snap-type: none;
     scroll-behavior: auto;
+    scrollbar-width: none;
+}
+
+#content_container .page_content .page_section .page_cards.page_scroll[data-autoscroll]::-webkit-scrollbar
+{
+    display: none;
+}
+
+/* Draggable rows (data-autoscroll or data-drag): the grab hand shows on the row itself,
+   while cards keep the pointer, since clicking a card opens it */
+#content_container .page_content .page_section .page_cards.page_scroll[data-autoscroll]
+{
+    cursor: grab;
+}
+
+#content_container .page_content .page_section .page_scroll.is_dragging
+{
+    scroll-snap-type: none;
+    user-select: none;
+}
+
+#content_container .page_content .page_section .page_cards.page_scroll[data-autoscroll].is_dragging,
+#content_container .page_content .page_section .page_cards.page_scroll[data-autoscroll].is_dragging *
+{
+    cursor: grabbing;
+}
+
+
+
+/* ==========================================================================
+   Aligned cards (opt-in): <div class="page_cards page_cards_aligned">
+   Every card in the row shares the same rows, so a two-line title or a second line of tags
+   takes the same space in every card. A card must have exactly 5 children (image, title,
+   meta line, tags, details); change --page_card_rows for a different count.
+   Browsers without subgrid support keep the normal layout.
+   ========================================================================== */
+
+@supports (grid-template-rows: subgrid)
+{
+    #content_container .page_content .page_section .page_cards.page_cards_aligned
+    {
+        grid-template-rows: repeat(var(--page_card_rows, 5), auto);
+        row-gap: 0;
+    }
+
+    #content_container .page_content .page_section .page_cards.page_cards_aligned > .page_card
+    {
+        display: grid;
+        grid-template-rows: subgrid;
+        grid-row: span var(--page_card_rows, 5);
+        row-gap: 0;
+    }
+
+    /* Keep each piece at its natural size inside its (shared) row */
+    #content_container .page_content .page_cards.page_cards_aligned > .page_card > *
+    {
+        align-self: start;
+        min-width: 0;
+    }
+
+    #content_container .page_content .page_cards.page_cards_aligned .page_tags
+    {
+        align-content: flex-start;
+    }
 }
