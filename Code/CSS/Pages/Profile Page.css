@@ -493,6 +493,42 @@ html.boot_js
     50%      { box-shadow: 0 0 32px #8cab99AA; }
 }
 
+/* ----- Flash along the bottom edge each time a section appears (same glow as the cue above) ----- */
+
+.page_scroll_flash
+{
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 29;
+    height: 190px;
+
+    pointer-events: none;
+    opacity: 0;
+
+    background:
+            radial-gradient(ellipse 60% 100% at 50% 100%, #8cab9988 0%, #8cab9933 45%, transparent 75%),
+            linear-gradient(to top, #000000AA, transparent);
+}
+
+.page_scroll_flash.is_flashing
+{
+    animation: page_flash 1.1s ease-out both;
+}
+
+@keyframes page_flash
+{
+    0%   { opacity: 0; }
+    15%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .page_scroll_flash { display: none; }
+}
+
 /* ----- Print: show everything, no controls ----- */
 
 @media print
@@ -510,7 +546,8 @@ html.boot_js
 
     .page_code_controls,
     .page_nav,
-    .page_scroll_cue
+    .page_scroll_cue,
+    .page_scroll_flash
     {
         display: none;
     }

@@ -563,10 +563,11 @@ iframe
     grid-auto-columns: minmax(200px, 1fr);
 }
 
-/* Cards show about two at a time, with the next one peeking in */
+/* Cards show about two at a time, with the next one peeking in. Each column is as wide as its
+   card (see "Card widths in scrolling rows" below), so the active card can be wider. */
 #content_container .page_content .page_section .page_cards.page_scroll
 {
-    grid-auto-columns: clamp(300px, 45%, 560px);
+    grid-auto-columns: auto;
 }
 
 #content_container .page_content .page_scroll > *
@@ -1191,6 +1192,7 @@ iframe
 
 #content_container .page_content .page_card .page_more
 {
+    box-sizing: border-box;   /* the height animation uses measured heights, which include the border */
     margin-top: 18px;
     border-top: 1px solid #273a31;
 }
@@ -1316,15 +1318,26 @@ iframe
    Aligned cards (opt-in): <div class="page_cards page_cards_aligned">
    Every card in the row shares the same rows, so a two-line title or a second line of tags
    takes the same space in every card. A card must have exactly 5 children (image, title,
-   meta line, tags, details); change --page_card_rows for a different count.
+   meta line, tags, details); for a different count change --page_card_rows (total) and
+   --page_card_head_rows (total minus one, the rows above the details).
    Browsers without subgrid support keep the normal layout.
    ========================================================================== */
+
+/* Defaults for the settings below. --page_card_last is replaced by the script (as a pixel height)
+   while cards change size, and goes back to auto afterwards. */
+#content_container .page_content .page_cards.page_cards_aligned
+{
+    --page_card_rows: 5;
+    --page_card_head_rows: 4;
+    --page_card_last: auto;
+}
 
 @supports (grid-template-rows: subgrid)
 {
     #content_container .page_content .page_section .page_cards.page_cards_aligned
     {
-        grid-template-rows: repeat(var(--page_card_rows, 5), auto);
+        /* The last track can be held at a set height (--page_card_last) while cards change size */
+        grid-template-rows: repeat(var(--page_card_head_rows, 4), auto) var(--page_card_last, auto);
         row-gap: 0;
     }
 
@@ -1369,9 +1382,11 @@ iframe
 
 @media (hover: hover)
 {
+    /* Neighbours brighten on hover but don't move, so nothing shifts while a card is being read */
     #content_container .page_content .page_cards.has_active > .page_card:not(.is_active):hover
     {
         opacity: 0.8;
+        transform: none;
     }
 }
 
@@ -1380,7 +1395,7 @@ iframe
     position: relative;
     z-index: 3;
 
-    transform: translateY(-4px) scale(1.02);
+    transform: none;
     border-color: #8cab99;
     box-shadow: 0 14px 40px black, 0 0 22px #8cab9966;
 }
@@ -1388,4 +1403,78 @@ iframe
 #content_container .page_content .page_card.is_active .page_card_image
 {
     filter: none;
+}
+
+
+/* ==========================================================================
+   Card widths in scrolling rows
+   Cards are sized from the row's width (cqw units). The active card (Page Cards.js) is wider than
+   the rest, so its text isn't squeezed into a tall, thin column. Image height stays the same for
+   every card, so the shared image row doesn't change size when one card widens.
+   ========================================================================== */
+
+#content_container .page_content .page_section .page_cards.page_scroll
+{
+    container-type: inline-size;
+
+    --page_card_w: clamp(300px, 45cqw, 560px);
+    --page_card_w_open: max(var(--page_card_w), min(100cqw, 800px));
+    --page_card_image_h: calc(var(--page_card_w) / 3);
+}
+
+#content_container .page_content .page_section .page_cards.page_scroll > .page_card
+{
+    /* border-box, so the width includes the padding and border. The script animates the card between
+       two measured widths, and those measurements include the padding and border too. */
+    box-sizing: border-box;
+    width: var(--page_card_w);
+}
+
+#content_container .page_content .page_section .page_cards.page_scroll > .page_card.is_active
+{
+    width: var(--page_card_w_open);
+}
+
+#content_container .page_content .page_section .page_cards.page_scroll .page_card_image
+{
+    aspect-ratio: auto;
+    height: var(--page_card_image_h);
+}
+
+/* Browsers without container units keep fixed card widths */
+@supports not (width: 1cqw)
+{
+    #content_container .page_content .page_section .page_cards.page_scroll
+    {
+        --page_card_w: clamp(300px, 45vw, 560px);
+        --page_card_w_open: var(--page_card_w);
+    }
+}
+
+/* Narrow screens (roomy pages only): a wider panel and tighter padding, so a card has room */
+@media (max-width: 700px)
+{
+    #content_container_center:has(.page_roomy)
+    {
+        width: 94vw;
+    }
+
+    #content_container .content:has(> .page_roomy)
+    {
+        margin-left: 14px;
+        margin-right: 14px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #content_container .page_content.page_roomy
+    {
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    #content_container .page_content.page_roomy .page_card
+    {
+        padding: 10px 18px 22px 18px;
+    }
 }

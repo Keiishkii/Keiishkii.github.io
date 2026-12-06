@@ -5,7 +5,10 @@
  *    anywhere (links and buttons are ignored, and so is a click that ends a text selection). It opens,
  *    slides to the middle of its row, and the page scrolls so it sits in the middle of the screen,
  *    while the other cards in its row dim. Clicking another card makes that the active card and
- *    closes the previous one. Clicking the active card again, clicking elsewhere, or pressing Escape
+ *    closes the previous one. While two cards change at once, the row holds the larger of the two
+ *    sizes and eases from one to the other, so the cards don't shrink and re-grow. The active card
+ *    also widens (and the card it replaces narrows) in step with the height change. Clicking the
+ *    active card again, clicking elsewhere, or pressing Escape
  *    closes it and brings the other cards back. Visitors who prefer reduced motion get the same
  *    states without the animation.
  *
@@ -41,6 +44,8 @@
     var VIEW_INSET_TOP = 100;   // pixels at the top of the window covered by the fixed banner
     var EXPAND_MS = 420;        // how long a card takes to open or close
     var EXPAND_EASING = 'cubic-bezier(0.22, 0.7, 0.2, 1)';
+
+    var SUBGRID = !!(window.CSS && CSS.supports && CSS.supports('grid-template-rows', 'subgrid'));
 
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
@@ -111,36 +116,45 @@
         }
     }
 
-    function activate(card) {
+    function markActive(card) {
         var container = card.closest('.page_cards');
-
-        // Put the previous card away. The dimming stays if it is in the same row.
-        if (active && active !== card) {
-            release(active, active.closest('.page_cards') !== container);
-        }
-
-        active = card;
         card.classList.add('is_active');
         if (container) { container.classList.add('has_active'); }
+        active = card;
+    }
 
-        animateDetails(detailsOf(card), true);
+    function markInactive(card, clearDimming) {
+        var container = card.closest('.page_cards');
+        card.classList.remove('is_active');
+        if (container && clearDimming) { container.classList.remove('has_active'); }
+        if (active === card) { active = null; }
+    }
+
+    function activate(card) {
+        var container = card.closest('.page_cards');
+        var previous = (active && active !== card) ? active : null;
+        var sameRow = !!previous && previous.closest('.page_cards') === container;
+
+        if (sameRow) {
+            // One smooth hand-over: the dimming stays, one card narrows as the other widens.
+            changeCards(card, previous, function () {
+                markInactive(previous, false);
+                markActive(card);
+            });
+        } else {
+            changeCards(card, null, function () { markActive(card); });
+            if (previous) {
+                changeCards(null, previous, function () { markInactive(previous, true); });
+            }
+        }
+
         centreInRow(card);
         steer(card, 'centre');
     }
 
     function deactivate(card) {
-        release(card, true);
+        changeCards(null, card, function () { markInactive(card, true); });
         steer(card, 'hold');
-    }
-
-    function release(card, clearDimming) {
-        card.classList.remove('is_active');
-
-        var container = card.closest('.page_cards');
-        if (container && clearDimming) { container.classList.remove('has_active'); }
-
-        animateDetails(detailsOf(card), false);
-        if (active === card) { active = null; }
     }
 
     // Ask a scrolling row to slide so the card is in the middle of it.
@@ -149,43 +163,91 @@
         if (row) { row.dispatchEvent(new CustomEvent('page-centre', { detail: { card: card } })); }
     }
 
+    // The card's centre, measured from layout rather than from where it is drawn. Hover and focus
+    // effects move and scale cards, and measuring those would feed back into the scrolling.
     function centreOf(node) {
-        var rect = node.getBoundingClientRect();
-        return rect.top + rect.height / 2;
+        var top = 0;
+        for (var element = node; element; element = element.offsetParent) { top += element.offsetTop; }
+        return top - window.scrollY + node.offsetHeight / 2;
     }
 
-    // Opens or closes the details with an animated height. It can be redirected part-way through,
-    // which is what happens when a second card is clicked while the first is still moving.
-    function animateDetails(details, open) {
-        if (!details) { return; }
-        if (!open && !details.open) { return; }
-        if (open && details.open && !details.hasAttribute('data-animating')) { return; }
+    /* ----- opening and closing ----- */
 
-        if (reducedMotion || typeof details.animate !== 'function') {
-            details.open = open;
+    // Opens one card and/or closes another. applyState() makes the real change (the is_active and
+    // has_active classes, which also set each card's final width); it is called once the starting
+    // sizes have been read and before the final sizes are measured.
+    //
+    // When two cards change together (a hand-over), or a row is already being held, the row's own
+    // size is eased from where it is to where it ends up. Without that, the row would be only as tall
+    // as the taller of the two animations at each moment, which dips and re-grows as one card
+    // shrinks while the other grows. Widths need no such help: the two widths change by the same
+    // amount at the same pace, so their total stays steady.
+    function changeCards(openCard, closeCard, applyState) {
+        var openDetails = detailsOf(openCard);
+        var closeDetails = detailsOf(closeCard);
+
+        if (!openDetails && !closeDetails) { applyState(); return; }
+
+        if (reducedMotion || typeof Element.prototype.animate !== 'function') {
+            applyState();
+            if (openDetails) { openDetails.open = true; }
+            if (closeDetails) { closeDetails.open = false; }
             return;
         }
 
-        var startHeight = details.offsetHeight;   // what is on screen right now, even mid-animation
+        var container = (openCard || closeCard).closest('.page_cards');
+        var useHold = !!container && ((openDetails && closeDetails) || container._pageHold === true);
 
-        var previous = details._pageAnimation;
-        if (previous) {
-            previous.onfinish = null;
-            previous.oncancel = null;
-            previous.cancel();
+        // 1. Where everything is right now, including anything mid-animation.
+        var fromRow = useHold ? measureRow(container) : 0;
+        var startOpen = openDetails ? freeze(openDetails) : 0;
+        var startClose = closeDetails ? freeze(closeDetails) : 0;
+        var widthOpen = openCard ? freezeWidth(openCard) : 0;
+        var widthClose = closeCard ? freezeWidth(closeCard) : 0;
+
+        // 2. Make the change, then measure where everything will end up, without painting either.
+        applyState();
+        if (useHold) { clearHold(container); }
+
+        var closeWasOpen = closeDetails ? closeDetails.open : false;
+        if (openDetails) { openDetails.open = true; }
+        if (closeDetails) { closeDetails.open = false; }
+
+        var endOpen = openDetails ? openDetails.offsetHeight : 0;
+        var endClose = closeDetails ? closeDetails.offsetHeight : 0;
+        var endWidthOpen = openCard ? openCard.offsetWidth : 0;
+        var endWidthClose = closeCard ? closeCard.offsetWidth : 0;
+        var toRow = useHold ? measureRow(container) : 0;
+
+        if (closeDetails) { closeDetails.open = closeWasOpen; }   // stays open until its animation ends
+
+        // 3. Play heights and widths together, and ease the row between its two sizes.
+        var openAnimation = openDetails ? play(openDetails, true, startOpen, endOpen) : null;
+        var closeAnimation = (closeDetails && closeWasOpen) ? play(closeDetails, false, startClose, endClose) : null;
+
+        if (openCard) { playWidth(openCard, widthOpen, endWidthOpen); }
+        if (closeCard) { playWidth(closeCard, widthClose, endWidthClose); }
+
+        var lead = openAnimation || closeAnimation;
+        if (useHold && lead) { holdRow(container, fromRow, toRow, lead); }
+    }
+
+    // The height on screen now, after stopping any animation already running on it.
+    function freeze(details) {
+        var height = details.offsetHeight;
+        var running = details._pageAnimation;
+        if (running) {
+            running.onfinish = null;
+            running.oncancel = null;
+            running.cancel();
+            details._pageAnimation = null;
         }
+        details.style.overflow = '';
+        details.removeAttribute('data-animating');
+        return height;
+    }
 
-        // Measure the collapsed and expanded heights without painting either.
-        var endHeight;
-        if (open) {
-            details.open = true;
-            endHeight = details.offsetHeight;
-        } else {
-            details.open = false;
-            endHeight = details.offsetHeight;
-            details.open = true;   // stays open until the animation has finished
-        }
-
+    function play(details, open, startHeight, endHeight) {
         details.style.overflow = 'hidden';
         details.setAttribute('data-animating', '');
 
@@ -196,6 +258,7 @@
         details._pageAnimation = animation;
 
         function done() {
+            if (details._pageAnimation !== animation) { return; }   // replaced by a newer animation
             details._pageAnimation = null;
             details.style.overflow = '';
             details.removeAttribute('data-animating');
@@ -204,7 +267,100 @@
 
         animation.onfinish = done;
         animation.oncancel = done;
+        return animation;
     }
+
+    // The width on screen now, after stopping any width animation already running on the card.
+    function freezeWidth(card) {
+        var width = card.offsetWidth;
+        var running = card._pageWidthAnimation;
+        if (running) {
+            running.onfinish = null;
+            running.oncancel = null;
+            running.cancel();
+            card._pageWidthAnimation = null;
+        }
+        return width;
+    }
+
+    // The card's width changes by class, so once this ends it simply returns to its CSS width.
+    function playWidth(card, startWidth, endWidth) {
+        if (Math.abs(startWidth - endWidth) < 1) { return null; }
+
+        var animation = card.animate(
+            [{ width: startWidth + 'px' }, { width: endWidth + 'px' }],
+            { duration: EXPAND_MS, easing: EXPAND_EASING }
+        );
+        card._pageWidthAnimation = animation;
+
+        function done() {
+            if (card._pageWidthAnimation === animation) { card._pageWidthAnimation = null; }
+        }
+
+        animation.onfinish = done;
+        animation.oncancel = done;
+        return animation;
+    }
+
+    /* ----- holding a row's size steady while its cards change ----- */
+
+    function isAligned(row) {
+        return SUBGRID && row.classList.contains('page_cards_aligned');
+    }
+
+    // Aligned rows: the height of the shared bottom row. Other rows: the row's own height.
+    function measureRow(row) {
+        if (isAligned(row)) {
+            var tracks = window.getComputedStyle(row).gridTemplateRows.split(' ');
+            return parseFloat(tracks[tracks.length - 1]) || 0;
+        }
+        return parseFloat(window.getComputedStyle(row).height) || 0;
+    }
+
+    function setHold(row, pixels) {
+        if (isAligned(row)) {
+            row.style.setProperty('--page_card_last', pixels + 'px');
+        } else {
+            row.style.minHeight = pixels + 'px';
+        }
+    }
+
+    function clearHold(row) {
+        row.style.removeProperty('--page_card_last');
+        row.style.minHeight = '';
+    }
+
+    // Follows the card animation's own progress, so the row and the cards stay in step.
+    function holdRow(row, from, to, animation) {
+        var id = (row._pageHoldId || 0) + 1;
+        row._pageHoldId = id;
+        row._pageHold = true;
+
+        setHold(row, from);
+
+        function stop() {
+            if (row._pageHoldId !== id) { return; }
+            row._pageHold = false;
+            clearHold(row);   // back to the natural size, which is where this ended up
+        }
+
+        function tick() {
+            if (row._pageHoldId !== id) { return; }
+
+            var state = animation.playState;
+            if (state === 'finished' || state === 'idle') { stop(); return; }
+
+            var progress = animation.effect.getComputedTiming().progress;
+            if (progress !== null && progress !== undefined) {
+                setHold(row, from + (to - from) * progress);
+            }
+            requestAnimationFrame(tick);
+        }
+
+        requestAnimationFrame(tick);
+    }
+
+    /* ----- scrolling the page ----- */
 
     // Scrolls the page while cards open and close.
     //   'centre': glide until the card sits in the middle of the visible window
@@ -220,7 +376,7 @@
         function wantedCentre() {
             if (mode === 'hold') { return held; }
 
-            var height = card.getBoundingClientRect().height;
+            var height = card.offsetHeight;
             var visible = window.innerHeight - VIEW_INSET_TOP;
 
             // A card taller than the window lines up with the top instead of the middle.
@@ -237,7 +393,8 @@
             var animating = !!document.querySelector('details[data-animating]');
             var drift = centreOf(card) - wantedCentre();
 
-            if (Math.abs(drift) < 1 && !animating) { return; }
+            // Close enough: stop, and don't chase small differences.
+            if (Math.abs(drift) < 2 && !animating) { return; }
 
             var move = (mode === 'hold' || reducedMotion) ? drift : drift * (1 - Math.exp(-dt / SEEK_LAG));
             if (Math.abs(move) >= 0.25) { scrollPage(move); }
@@ -477,17 +634,23 @@
 
             if (loop) {
                 // Forward: the first card has fully left the view, so move it to the end.
-                if (first.getBoundingClientRect().right <= row.getBoundingClientRect().left) {
+                if (first.getBoundingClientRect().right <= row.getBoundingClientRect().left &&
+                    !first.classList.contains('is_active')) {
                     row.appendChild(first);
                     pos -= step;
                     dragTarget -= step;
                     wrapped = true;
                 }
                 // Backward (manual scrolling only): bring the last card round to the front.
-                else if (pos <= 0 && (dragging || hovering)) {
-                    row.insertBefore(row.lastElementChild, first);
-                    pos += step;
-                    dragTarget += step;
+                else if (pos <= 0 && (dragging || hovering) &&
+                    !row.lastElementChild.classList.contains('is_active')) {
+                    // The room to make is that card's own width (plus the gap), which is no longer
+                    // the same for every card.
+                    var lastCard = row.lastElementChild;
+                    var shift = lastCard.offsetWidth + (parseFloat(window.getComputedStyle(row).columnGap) || 0);
+                    row.insertBefore(lastCard, first);
+                    pos += shift;
+                    dragTarget += shift;
                     wrapped = true;
                 }
             } else {

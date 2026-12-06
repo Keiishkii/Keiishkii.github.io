@@ -11,8 +11,9 @@
  *   [data-boot="<group>"]           sections that belong to a group
  *   [data-boot-label="<text>"]      on the first section of a group: the navigation label
  *
- * When the sequence has finished, a "More below" cue appears at the bottom of the
- * window until the visitor scrolls.
+ * Each time a group is revealed, the bottom edge of the window flashes briefly, so something
+ * happening below the fold is noticed. When the sequence has finished, a "More below" cue
+ * appears at the bottom of the window until the visitor scrolls.
  *
  * The page content always stays in the HTML. This script only hides it visually,
  * and the intro is skipped automatically when:
@@ -122,7 +123,7 @@
             state = next;
             controls.setAttribute('data-state', next);
             runButton.disabled = (next === 'running');
-            runText.textContent = next === 'ready' ? 'Run' : (next === 'running' ? 'Running' : 'Rerun');
+            runText.textContent = next === 'ready' ? 'Run' : (next === 'running' ? 'Running' : 'Replay');
             updateCue();
         }
 
@@ -215,6 +216,24 @@
             });
 
             addNavItem(group, animate);
+            if (animate) { flashBottom(); }
+        }
+
+        // A brief glow along the bottom of the window: something has appeared below.
+        var flash = null;
+
+        function flashBottom() {
+            if (reducedMotion) { return; }
+
+            if (!flash) {
+                flash = element('div', 'page_scroll_flash');
+                flash.setAttribute('aria-hidden', 'true');
+                document.body.appendChild(flash);
+            }
+
+            flash.classList.remove('is_flashing');
+            void flash.offsetWidth;   // restart the animation if one is still fading
+            flash.classList.add('is_flashing');
         }
 
         function revealEverything(animate) {
