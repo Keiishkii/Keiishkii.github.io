@@ -1,40 +1,73 @@
+/* Title bar: a thin full-width back layer, with a raised plate for the name hanging from it.
+   The plate's slanted ends echo the navigation tabs and the footer. */
+
 #title_banner
 {
     position: fixed;
-
     top: 0;
-
-    min-width: 100%;
-    padding: 8px 0;
-
-    background-color: var(--UI_secondary_colour);
-    box-shadow: 0px 5px 20px 0px #000000;
-
+    left: 0;
     z-index: var(--title_banner_z-index);
+
+    display: flex;
+    justify-content: center;
+
+    width: 100%;
+    height: var(--title_banner_height);
+
+    background-color: var(--UI_chrome_back_colour);
+    border-bottom: 1px solid var(--UI_chrome_line_colour);
+    box-shadow: 0 4px 18px #000000;
+
+    /* the plate's outline: a 1px line that follows its slanted edges */
+    filter: drop-shadow(0 1px 0 var(--UI_chrome_line_colour));
 }
 
 #title_banner_foreground
 {
-    position: relative;
-    min-width: 100%;
+    display: flex;
+    align-items: center;
 
-    padding: 10px 0;
+    height: calc(100% + 6px);       /* hangs just below the bar */
+    padding: 0 56px;
 
-    background-color: var(--UI_primary_colour);
-    box-shadow: 0 5px 20px 0 #000000;
+    background-color: var(--UI_chrome_front_colour);
+    clip-path: polygon(0% 0%, 100% 0%, calc(100% - 22px) 100%, 22px 100%);
 }
 
 #title_banner_foreground h1
 {
-    position: relative;
-
-    text-align: center;
-    text-shadow: 0.25vw 0.25vw #000;
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
     margin: 0;
 
     color: var(--page_title_colour);
     font-family: var(--page_title_font);
     font-size: var(--page_title_font_size);
-
+    font-weight: 600;
+    letter-spacing: 0.5px;
     white-space: nowrap;
+}
+
+/* The handle, set like a username in the code window */
+.title_banner_handle
+{
+    color: var(--UI_chrome_accent_colour);
+    font-family: var(--font_mono);
+    font-size: 0.6em;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+.title_banner_handle::before
+{
+    content: '@';
+    color: var(--UI_chrome_line_colour);
+}
+
+/* On narrow screens, the name alone */
+@media (max-width: 600px)
+{
+    #title_banner_foreground { padding: 0 34px; }
+    .title_banner_handle { display: none; }
 }

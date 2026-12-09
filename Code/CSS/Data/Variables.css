@@ -1,5 +1,3 @@
-@import url('https://fonts.cdnfonts.com/css/agency-fb');
-
 :root
 {
     /*#region [ UI Colours ]*/
@@ -7,6 +5,13 @@
     --UI_secondary_colour: #101013;
     --UI_hightlight_primary_colour: #4f967e;
     --UI_hightlight_secondary_colour: #41c090;
+
+    /* Site chrome (title bar, navigation, footer): flat layered panels matching the code window */
+    --UI_chrome_back_colour: #050706;       /* outer layer */
+    --UI_chrome_front_colour: #101513;      /* inner, raised layer */
+    --UI_chrome_line_colour: #273a31;       /* thin borders */
+    --UI_chrome_text_colour: #a2c0b5;       /* muted labels and icons */
+    --UI_chrome_accent_colour: #8cab99;     /* hover, current page */
     /*#endregion*/
 
     /*#region [ Z-Indexes ]*/
@@ -18,40 +23,59 @@
     /*endregion*/
 
     /*#region [ Layout ]*/
-    --navigation_banner_height: 44px;
+    --title_banner_height: 56px;
+    --navigation_banner_height: 34px;
+    --header_clearance: 140px;              /* space the fixed title bar and navigation take at the top */
     /*endregion*/
+
+    /*#region [ Font Families ]*/
+    /* Three roles. Space Grotesk, IBM Plex Sans and IBM Plex Mono are loaded from Google Fonts in each page's <head>. */
+    --font_display: 'Space Grotesk', 'Segoe UI', sans-serif;                           /* titles, headers, labels, buttons */
+    --font_body: 'IBM Plex Sans', 'Segoe UI', Tahoma, sans-serif;                   /* paragraphs and lists */
+    --font_mono: 'IBM Plex Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace;  /* code */
+    /*#endregion*/
+
+    /*#region [ Font Sizes ]*/
+    --font_size_xs: 12px;
+    --font_size_sm: 14px;
+    --font_size_md: 16px;
+    --font_size_lg: 20px;
+    --font_size_xl: 24px;
+    --font_size_xxl: 32px;
+    --font_size_xxxl: 40px;
+    /*#endregion*/
 
     /*#region [ Title Font ]*/
     --page_title_colour: white;
-    --page_title_font: 'Antonio', sans-serif;
-    --page_title_font_size: min(50px, max(4.5vw, 20px));
+    --page_title_font: var(--font_display);
+    --page_title_font_size: clamp(18px, 1.8vw, 26px);
     /*#endregion*/
 
     /*#region [ Navigation Elements Font ]*/
-    --navigation_banner_font: 'Antonio', sans-serif;
+    --navigation_banner_font: var(--font_display);
     --navigation_banner_colour: whitesmoke;
-    --navigation_banner_font_size: 1px;
+    --navigation_banner_font_size: 15px;
 
-    --navigation_dropdown_font: 'Antonio', sans-serif;
+    --navigation_dropdown_font: var(--font_display);
     --navigation_dropdown_colour: whitesmoke;
-    --navigation_dropdown_font_size: 22px;
+    --navigation_dropdown_font_size: 16px;
     /*#endregion*/
 
     /*#region [ Content Fonts ]*/
-    --content_header_font:  'Antonio', sans-serif;
+    --content_header_font:  var(--font_display);
     --content_header_colour: #486a87;
 
-    --content_subheader_font:  'Antonio', sans-serif;
+    --content_subheader_font:  var(--font_display);
     --content_subheader_colour: #e1e2e3;
 
-    --content_subsubheader_font:  'Antonio', sans-serif;
+    --content_subsubheader_font:  var(--font_display);
     --content_subsubheader_colour: #d3dce3;
 
-    --content_paragraph_font:  'Tahoma', sans-serif;
+    --content_paragraph_font:  var(--font_body);
     --content_paragraph_colour: #c0cad1;
     --content_paragraph_colour_strong: #e1eaf0;
 
-    --content_list_font:  'Tahoma', sans-serif;
+    --content_list_font:  var(--font_body);
     --content_list_colour: #9bacba;
     /*#endregion*/
 

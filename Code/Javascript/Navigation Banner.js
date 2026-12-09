@@ -1,7 +1,5 @@
-document.addEventListener('page-resized', () => NavigationBanner.OnWindowResized(), false);
 document.addEventListener('initialisation', () => NavigationBanner.OnPageLoad(), false);
 document.addEventListener("click", (event) => NavigationBanner.OnGlobalMouseDown(event), false);
-document.addEventListener('update', () => NavigationBanner.Update(), false);
 
 const NavigationGroups = {
     Home: { action: () => window.location.href = "/Keiishkii.github.io/index.html" },
@@ -75,30 +73,12 @@ const NavigationGroups = {
 
 const NavigationBanner =
 {
-    titleBanner: { },
-    titleBannerText: { },
-    navigationBanner: { },
-
-    lastLinkElement: {},
-
-    minFontSize: 16,
-    minHeightSize: 25,
-
+    // Sizes and positions of the title bar and navigation are set in CSS (Variables.css).
 
 
     OnPageLoad: function OnPageLoad()
     {
         console.log("OnPageLoad")
-
-        NavigationBanner.titleBanner = document.getElementById("title_banner");
-        NavigationBanner.titleBannerText = document.getElementById("title_banner_foreground").querySelector('h1');
-
-        NavigationBanner.navigationBanner = document.getElementById("navigation_banner_container");
-        NavigationBanner.OnWindowResized();
-
-        let navigationLinkElements = document.getElementById("navigation_banner").getElementsByTagName("li");
-
-        NavigationBanner.lastLinkElement = navigationLinkElements.item(navigationLinkElements.length - 1);
 
         document.querySelectorAll(".navigation_group").forEach(btn =>
         {
@@ -108,31 +88,6 @@ const NavigationBanner =
                 NavigationBanner.OnNavigationGroupPressed(btn.dataset.group, btn);
             });
         });
-    },
-
-    Update: function Update()
-    {
-        let innerRingRadius = 40 + 33 * ((1 + Math.sin(PageManager.timeSincePageLoad * 0.5)) / 2);
-        let outerRingRadius = 65 + 10 * ((1 + Math.sin(PageManager.timeSincePageLoad * 0.5)) / 2);
-
-        PageManager.root.style.setProperty('--inner_ring_radius', (innerRingRadius) + "%");
-        PageManager.root.style.setProperty('--outer_ring_radius', (outerRingRadius) + "%");
-    },
-
-    OnWindowResized: function OnWindowResized()
-    {
-        let fontStyle = window.getComputedStyle(NavigationBanner.titleBannerText).getPropertyValue('font-size');
-        let fontSize = parseFloat(fontStyle);
-
-        let topDisplacement = NavigationBanner.titleBanner.clientHeight;
-
-        let scaledFontSize = 0.9 * Math.max(NavigationBanner.minFontSize, (fontSize * 0.65));
-        let scaledHeight = 0.95 * Math.max(NavigationBanner.minHeightSize, (topDisplacement * 0.575));
-
-        NavigationBanner.navigationBanner.style.top = (topDisplacement - 1) + "px";
-
-        PageManager.root.style.setProperty('--navigation_banner_font_size', (scaledFontSize) + "px");
-        PageManager.root.style.setProperty('--navigation_banner_height', (scaledHeight) + "px");
     },
 
     OnNavigationGroupPressed: function OnNavigationGroupPressed(navigationGroupKey, buttonElement)
@@ -161,12 +116,15 @@ const NavigationBanner =
         dropdown.innerHTML = "";
         NavigationBanner.BuildNavigationDropdown(navigationGroup, dropdown);
 
-        // Show dropdown (you can style this however you want)
-        const contentDiv = buttonElement.getElementsByClassName("navigation_banner_content")[0];
+        // Mark the tab whose menu is open
+        document.querySelectorAll(".navigation_group").forEach(btn => btn.classList.toggle("is_open", btn === buttonElement));
+
+        // Open below the tab, level with the bottom of the navigation's back layer
         const rect = buttonElement.getBoundingClientRect();
+        const bar = document.querySelector(".navigation_banner_content_background").getBoundingClientRect();
 
         dropdown.style.left = rect.left + "px";
-        dropdown.style.top = rect.bottom + "px";
+        dropdown.style.top = bar.bottom + "px";
 
         PageManager.root.style.setProperty('--navigation_dropdown_height', (dropdown.scrollHeight) + "px");
     },
@@ -176,10 +134,6 @@ const NavigationBanner =
         items.forEach(item => {
             const button = document.createElement("button");
             button.classList.add("dropdown_item");
-
-            const background = document.createElement("div");
-            background.classList.add("dropdown_element_background", "background-image-multiply-blend");
-            button.appendChild(background);
 
             const label = document.createElement("h1");
             label.textContent = item.label;
@@ -229,6 +183,7 @@ const NavigationBanner =
 
         // Close main dropdown
         dropdown.classList.remove("open");
+        document.querySelectorAll(".navigation_group.is_open").forEach(btn => btn.classList.remove("is_open"));
         console.log("Setting Dropdown To Closed")
         dropdown.dataset.openFor = "";
     }

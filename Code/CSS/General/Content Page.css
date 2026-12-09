@@ -29,7 +29,7 @@
     position: relative;
     width: 100%;
 
-    margin-top: 200px;
+    margin-top: var(--header_clearance);
     margin-bottom: 40px;
 
     top: 0;
@@ -70,7 +70,7 @@
     color: var(--content_header_colour);
     font-family: var(--content_header_font), sans-serif;
     letter-spacing: 1px;
-    font-size: 36px;
+    font-size: var(--font_size_xxxl);
     margin-bottom: 5px;
     margin-top: 20px;
 }
@@ -80,7 +80,7 @@
     color: var(--content_subheader_colour);
     font-family: var(--content_subheader_font), sans-serif;
     letter-spacing: 1px;
-    font-size: 30px;
+    font-size: var(--font_size_xxl);
     margin-bottom: 15px;
     margin-top: 20px;
     text-decoration: underline;
@@ -91,7 +91,7 @@
     color: var(--content_subsubheader_colour);
     font-family: var(--content_subsubheader_font), sans-serif;
     letter-spacing: 1px;
-    font-size: 24px;
+    font-size: var(--font_size_xl);
     margin-bottom: 5px;
     margin-top: 20px;
 }
@@ -101,7 +101,7 @@
     color: var(--content_subheader_colour);
     font-family: var(--content_subheader_font), sans-serif;
     letter-spacing: 1px;
-    font-size: 24px;
+    font-size: var(--font_size_xl);
     margin-bottom: 5px;
     margin-top: 20px;
 }
@@ -124,7 +124,7 @@
 
 #content_container .page_content .links_title
 {
-    font-size: 12px;
+    font-size: var(--font_size_xs);
     margin: 20px 0 0 0;
     color: #8cab99;
 }
@@ -162,8 +162,8 @@
 
     color: whitesmoke;
     text-decoration: none;
-    font-family: 'Agency FB', sans-serif;
-    font-size: 16px;
+    font-family: var(--font_display);
+    font-size: var(--font_size_md);
     letter-spacing: 1px;
 }
 
@@ -211,8 +211,8 @@
 
     color: whitesmoke;
     text-decoration: none;
-    font-family: 'Agency FB', sans-serif;
-    font-size: 16px;
+    font-family: var(--font_display);
+    font-size: var(--font_size_md);
     letter-spacing: 1px;
 }
 
@@ -255,7 +255,7 @@
     box-shadow: 0px 5px 10px black;
     text-shadow: 4px 4px black;
 
-    font-family: 'Agency FB', sans-serif;
+    font-family: var(--font_display);
     color: whitesmoke;
 }
 
@@ -269,8 +269,8 @@
     box-shadow: 0px 5px 10px black;
     text-shadow: 4px 4px black;
 
-    font-size: 20px;
-    font-family: 'Agency FB', sans-serif;
+    font-size: var(--font_size_lg);
+    font-family: var(--font_display);
     color: lightgray;
 }
 
@@ -292,13 +292,13 @@
     border-right: 0px;
     border-style: solid;
 
-    font-size: 32px;
+    font-size: var(--font_size_xxl);
     margin: 15px 0px 15px 20px;
     width: fit-content;
     padding: 10px 100px 10px 30px;
     text-shadow: 4px 4px black;
 
-    font-family: 'Agency FB', sans-serif;
+    font-family: var(--font_display);
     color: whitesmoke;
 }
 
@@ -320,13 +320,13 @@
     border-right: 0px;
     border-style: solid;
 
-    font-size: 20px;
+    font-size: var(--font_size_lg);
     margin: 15px 0px 15px 0px;
     width: fit-content;
     padding: 7px 100px 7px 20px;
     text-shadow: 4px 4px black;
 
-    font-family: 'Agency FB', sans-serif;
+    font-family: var(--font_display);
     color: whitesmoke;
 }
 
@@ -349,7 +349,7 @@
 
     margin: 0;
     padding: 20px;
-    font-size: 16px;
+    font-size: var(--font_size_md);
 
     height: 300px;
 }
@@ -428,7 +428,7 @@
 
 #content_container .caption .caption_text
 {
-    font-size: 12px;
+    font-size: var(--font_size_xs);
     color: #a2c0b5;
 }
 
@@ -618,7 +618,7 @@ iframe
 
 #content_container .page_content .page_section h2
 {
-    font-size: 26px;
+    font-size: var(--font_size_xl);
     text-decoration: none;
     margin: 0 0 20px 0;
     padding-bottom: 8px;
@@ -648,7 +648,7 @@ iframe
 /* Small grey-green line under a heading or card title (role, dates, employer) */
 #content_container .page_content .page_meta
 {
-    font-size: 14px;
+    font-size: var(--font_size_sm);
     color: #a2c0b5;
     margin: 0 0 12px 0;
 }
@@ -680,14 +680,14 @@ iframe
 #content_container .page_content .page_stats strong
 {
     display: block;
-    font-size: 24px;
+    font-size: var(--font_size_xl);
     margin-bottom: 4px;
     color: var(--content_paragraph_colour_strong);
 }
 
 #content_container .page_content .page_stats span
 {
-    font-size: 14px;
+    font-size: var(--font_size_sm);
     color: #a2c0b5;
 }
 
@@ -792,7 +792,7 @@ iframe
 
 #content_container .page_content .page_card h3
 {
-    font-size: 22px;
+    font-size: var(--font_size_lg);
     margin: 18px 0 4px 0;
 }
 
@@ -863,7 +863,7 @@ iframe
     border-radius: 5px;
 
     color: whitesmoke;
-    font-size: 14px;
+    font-size: var(--font_size_sm);
 }
 
 /* ----- Button (e.g. "View paper") ----- */
@@ -880,8 +880,8 @@ iframe
     border-radius: 5px;
 
     color: whitesmoke;
-    font-family: 'Agency FB', sans-serif;
-    font-size: 14px;
+    font-family: var(--font_display);
+    font-size: var(--font_size_sm);
     letter-spacing: 1px;
     text-decoration: none;
     white-space: nowrap;
@@ -930,8 +930,8 @@ iframe
     border-bottom: 1px solid #273a31;
 
     color: #a2c0b5;
-    font-family: 'Agency FB', sans-serif;
-    font-size: 14px;
+    font-family: var(--font_display);
+    font-size: var(--font_size_sm);
     letter-spacing: 1px;
 }
 
@@ -945,7 +945,7 @@ iframe
 
 .page_code code
 {
-    font-family: 'Cascadia Code', 'Fira Code', Consolas, 'DejaVu Sans Mono', monospace;
+    font-family: var(--font_mono);
     font-size: clamp(13px, 1.2vw, 17px);
     line-height: 1.65;
     color: #d7e0db;
@@ -1017,16 +1017,16 @@ iframe
     justify-content: center;
     gap: 40px;
 
-    margin-top: 200px;                  /* clears the title banner and nav */
+    margin-top: var(--header_clearance);    /* clears the title banner and nav */
     min-height: calc(100vh - 260px);    /* pushes the panel below the fold */
     padding-bottom: 40px;
 }
 
-/* The content panel follows the stage, so its own 200px top margin isn't needed */
+/* The content panel follows the stage, so its own top margin isn't needed */
 #content_container_center > .page_stage + #content_container
 {
     margin-top: 0;
-    scroll-margin-top: 180px;           /* so the "Scroll" link lands below the fixed banner */
+    scroll-margin-top: calc(var(--header_clearance) - 20px);           /* so the "Scroll" link lands below the fixed banner */
 }
 
 .page_stage_hint
@@ -1037,8 +1037,8 @@ iframe
     gap: 8px;
 
     color: #a2c0b5;
-    font-family: 'Agency FB', sans-serif;
-    font-size: 14px;
+    font-family: var(--font_display);
+    font-size: var(--font_size_sm);
     letter-spacing: 2px;
     text-decoration: none;
 }
@@ -1214,8 +1214,8 @@ iframe
     user-select: none;
 
     color: #8cab99;
-    font-family: 'Agency FB', sans-serif;
-    font-size: 17px;
+    font-family: var(--font_display);
+    font-size: var(--font_size_md);
     letter-spacing: 1px;
 }
 

@@ -1,8 +1,5 @@
-:root
-{
-    --inner_ring_radius: 0;
-    --outer_ring_radius: 0;
-}
+/* Navigation: a row of flat tabs on a darker back layer, hanging below the title bar on the left.
+   The last tab and the back layer have slanted right ends, layered like the footer. */
 
 #navigation_banner button
 {
@@ -12,243 +9,194 @@
     padding: 0;
     margin: 0;
     border: 0;
+    color: inherit;
 }
 
 #navigation_banner_container
 {
     position: fixed;
-    width: 100%;
-
-    top: 100px;
-
-    overflow: hidden;
+    top: var(--title_banner_height);
+    left: 0;
     z-index: var(--navigation_banner_z-index);
-}
 
-#navigation_banner
-{
-    width: max(100%, 2000px);
+    /* 1px outline along the bottom and slanted edge, then a soft shadow */
+    filter: drop-shadow(0 1px 0 var(--UI_chrome_line_colour)) drop-shadow(0 0 10px #000000);
 }
 
 .navigation_banner_content_background
 {
-    display: block;
-
     width: fit-content;
-    height: fit-content;
+    padding: 6px 10px 6px 0;      /* leaves a 6px gap beside the last tab's slant, like the gaps between tabs */
 
-    padding: 8px 12px 8px 0px;
-
-    background-color: var(--UI_secondary_colour);
-    clip-path: polygon(0% 0%, 100% 0%, calc(100% - 26px) 100%, 0% 100%);
-    filter: drop-shadow(0px 0px 10px rgba(0,0,0,1));
+    background-color: var(--UI_chrome_back_colour);
+    /* same angle as the last tab's slant (16px over its height), over the layer's extra 12px of height */
+    clip-path: polygon(0% 0%, 100% 0%, calc(100% - (var(--navigation_banner_height) + 12px) * 16 / 34) 100%, 0% 100%);
 }
-
 
 #navigation_banner ul
 {
-    margin: 0px;
-    padding: 0px;
+    display: flex;
+    gap: 6px;
 
-    width: fit-content;
-    height: var(--navigation_banner_height);
-
-    overflow: hidden;
-
+    margin: 0;
+    padding: 0;
     list-style-type: none;
-
-    filter: drop-shadow(0px 0px 10px rgba(0,0,0,1));
 }
-
-#navigation_banner li
-{
-    float: left;
-}
-
 
 li .navigation_banner_content
 {
-    position: relative;
-    overflow: hidden;
-    
-    padding: 5px 6px;
-    margin-left: 8px;
-    background-color: var(--UI_primary_colour);
-    height: calc(var(--navigation_banner_height) - 10px);
+    display: flex;
+    align-items: center;
+    height: var(--navigation_banner_height);
+    padding: 0 18px;
 
-    text-decoration: none;
+    color: var(--UI_chrome_text_colour);
+    background-color: var(--UI_chrome_front_colour);
+    box-shadow: inset 0 -2px 0 transparent;
+
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-li:first-child .navigation_banner_content { margin-left: 0px; }
-
-
-#navigation_banner a:hover, #navigation_banner a:visited, #navigation_banner a:link, #navigation_banner a:active
+li:last-child .navigation_banner_content
 {
-    text-decoration: none;
-}
-
-#navigation_banner button:hover, #navigation_banner  button:visited, #navigation_banner button:link, #navigation_banner button:active
-{
-    text-decoration: none;
+    padding-right: 34px;
+    clip-path: polygon(0% 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
 }
 
 .navigation_banner_content h1
 {
-    pointer-events: none;
+    margin: 0;
 
-    position: relative;
-    display: inline;
-
-    color: var(--navigation_banner_colour);
     font-family: var(--navigation_banner_font);
     font-size: var(--navigation_banner_font_size);
-
+    font-weight: 500;
+    letter-spacing: 0.5px;
     white-space: nowrap;
-    padding: 0px 1vw;
-    margin: 0px 0px;
-
-    text-shadow: 3px 3px black;
+    pointer-events: none;
 }
 
-
-
-li .navigation_banner_content:hover
+.navigation_home_icon
 {
-    background-image: radial-gradient(circle, var(--UI_hightlight_primary_colour) var(--inner_ring_radius), var(--UI_hightlight_secondary_colour) var(--outer_ring_radius), var(--UI_hightlight_primary_colour) 85%, black 125%);
-    box-shadow: 0px 0px 5px var(--UI_primary_colour) inset;
+    width: 18px;
+    height: 18px;
 }
 
-
-
-
-
-
-li:last-child .navigation_banner_content
+/* Hover, keyboard focus, and the group whose menu is open: brighter text and an accent underline */
+#navigation_banner button:hover .navigation_banner_content,
+#navigation_banner button:focus-visible .navigation_banner_content,
+#navigation_banner button.is_open .navigation_banner_content
 {
-    pointer-events: bounding-box;
-    padding: 5px 22px 5px 10px;
-    margin-left: 8px;
-    background-color: var(--UI_primary_colour);
-    background-position: -5px 0;
-    height: calc(var(--navigation_banner_height) - 10px);
-    clip-path: polygon(0% 0%, 100% 0%, calc(100% - 20px) 100%, 0% 100%);
-
-    text-decoration: none;
+    color: whitesmoke;
+    background-color: #16201b;
+    box-shadow: inset 0 -2px 0 var(--UI_chrome_accent_colour);
 }
 
+#navigation_banner button:focus-visible { outline: none; }
 
-#navigation_banner li:last-child .navigation_banner_content:hover:before
+/* On narrow screens, tighter tabs */
+@media (max-width: 600px)
 {
-    position: relative;
-    display: block;
-    z-index: calc(var(--navigation_banner_z-index) - 1);
-
-    color: red;
-
-    left: 0px;
-    width: calc(100%);
-    height: 20px;
-    top: calc(5px - var(--navigation_banner_height));
-
-    border-top: calc(var(--navigation_banner_height)) solid black;
-    border-right: 15px solid transparent;
-
-    box-shadow: 0px 0px 5px var(--UI_primary_colour) inset;
-    background-clip: border-box;
-    background-image: radial-gradient(circle, seagreen var(--inner_ring_radius), mediumseagreen var(--outer_ring_radius), seagreen 85%, black 125%);
+    li .navigation_banner_content { padding: 0 10px; }
+    li:last-child .navigation_banner_content { padding-right: 24px; }
 }
+
+/* ----- Dropdown: a panel like the code window, opening below a tab ----- */
 
 #dropdown
 {
     position: fixed;
-    display: block;
     z-index: var(--navigation_dropdown_z-index);
-    background-color: transparent;
+    min-width: 220px;
 
-    flex-direction: column; /* forces vertical stacking */
+    background-color: var(--UI_chrome_front_colour);
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-top: 0;
+    box-shadow: 0 8px 20px #000000;
+
+    opacity: 0;
     transform: translateY(calc(-1 * var(--navigation_dropdown_height)));
     pointer-events: none;
 
-    transition: opacity 0.25s ease, transform 0.25s ease;
+    transition: opacity 0.2s ease, transform 0.25s ease;
 }
+
+#dropdown:empty { display: none; }
 
 #dropdown.open
 {
-    display: block;
+    opacity: 1;
     transform: translateY(0);
     pointer-events: auto;
 }
 
-#dropdown button 
+#dropdown button
 {
     position: relative;
     display: block;
     width: 100%;
-    padding: 5px 15px 5px 15px;
+    padding: 9px 18px;
 
     cursor: pointer;
 
-    background-color: var(--UI_primary_colour);
-    color: var(--navigation_dropdown_colour);
+    background-color: transparent;
+    color: var(--UI_chrome_text_colour);
     font-family: var(--navigation_dropdown_font);
     font-size: var(--navigation_dropdown_font_size);
-
-    border: 6px solid black;
-    text-shadow: 3px 3px black;
     text-align: left;
 
-    filter: drop-shadow(0px 0px 10px rgba(0,0,0,1));
-    z-index: var(--navigation_dropdown_z-index);
-}
+    border: 0;
+    border-bottom: 1px solid #1a2620;
+    box-shadow: inset 0 0 0 transparent;
 
-#dropdown button .dropdown_element_background
-{
-    position: absolute; /* ignores parent content flow */
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-
-    background-image: url('/Assets/Images/Backgrounds/Rock 2.png');
-    background-size: cover;
-
-    pointer-events: none;
-    z-index: var(--navigation_dropdown_z-index);
+    transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 #dropdown button h1
 {
-    position: relative; /* enables z-index */
-    z-index: calc(var(--navigation_dropdown_z-index) + 1);
-    font-size: var(--navigation_dropdown_font_size);
-
     margin: 0;
     padding: 0;
+
+    font-size: inherit;
+    font-weight: 500;
+    white-space: nowrap;
 }
 
-#dropdown button:hover
+#dropdown button:hover,
+#dropdown button:focus-visible,
+#dropdown button.open
 {
-    background-image: radial-gradient(circle, var(--UI_hightlight_primary_colour) var(--inner_ring_radius), var(--UI_hightlight_secondary_colour) var(--outer_ring_radius), var(--UI_hightlight_primary_colour) 85%, black 125%);
-    box-shadow: 0px 0px 5px var(--UI_primary_colour) inset
+    color: whitesmoke;
+    background-color: #16201b;
+    box-shadow: inset 2px 0 0 var(--UI_chrome_accent_colour);
+    outline: none;
 }
 
-.submenu {
+.submenu
+{
     display: none;
-    margin-left: 20px;
-    border-left: 2px solid rgba(255,255,255,0.2);
-    padding-left: 10px;
+    background-color: var(--UI_chrome_back_colour);
 }
 
-.submenu.open {
+.submenu.open
+{
     display: block;
 }
 
-.dropdown_item.has-children h1::after {
-    content: "▶";
-    float: right;
-    opacity: 0.7;
+#dropdown .submenu button
+{
+    padding-left: 34px;
+    font-size: var(--font_size_sm);
 }
 
-.dropdown_item.has-children.open h1::after {
-    content: "▼";
+.dropdown_item.has-children h1::after
+{
+    content: "▸";
+    float: right;
+    margin-left: 16px;
+    color: var(--UI_chrome_accent_colour);
+}
+
+.dropdown_item.has-children.open h1::after
+{
+    content: "▾";
 }

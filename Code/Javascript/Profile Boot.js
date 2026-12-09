@@ -31,14 +31,12 @@
  * and the intro is skipped automatically when:
  *   - the visitor prefers reduced motion
  *   - the URL has a #hash (a direct link to a section)
- *   - the intro has already played in this browser session
  *   - keyboard focus moves into the content, or the page is printed
  */
 (function () {
     'use strict';
 
     var CONFIG = {
-        storageKey: 'profileBootSeen',
         toastMs: 1900,          // how long a new navigation item shows "initialised"
         delays: { line: 150, brace: 90, blank: 50, comment: 100, init: 550 },
         splitMs: 650,           // time for the code window to shift left before the wireframe builds
@@ -57,7 +55,7 @@
     root.classList.add('boot_js');
 
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var gated = !(reducedMotion || location.hash.length > 1 || wasSeen());
+    var gated = !(reducedMotion || location.hash.length > 1);
 
     // Set before the page paints, so hidden sections never flash on screen.
     if (gated) {
@@ -68,14 +66,6 @@
         document.addEventListener('DOMContentLoaded', init);
     } else {
         init();
-    }
-
-    function wasSeen() {
-        try { return sessionStorage.getItem(CONFIG.storageKey) === '1'; } catch (e) { return false; }
-    }
-
-    function markSeen() {
-        try { sessionStorage.setItem(CONFIG.storageKey, '1'); } catch (e) { /* storage unavailable */ }
     }
 
     function sleep(ms) {
@@ -133,6 +123,7 @@
             setState('ready');
         } else {
             revealEverything(false);
+            stage.classList.add('is_split');
             lines.forEach(function (line) { line.classList.add('is_done'); });
             setState('done');
         }
@@ -205,8 +196,8 @@
 
         function finish() {
             revealEverything(false);   // safety net: nothing may stay hidden
+            stage.classList.add('is_split');   // the wireframe shows too, also after Skip
             root.classList.remove('boot_pending');
-            markSeen();
             setState('done');
         }
 
