@@ -6,7 +6,8 @@
  *
  * Markup it relies on (see MyProfile.html):
  *   .page_stage > .page_code        the code window, with one span.code_line per line
- *   .page_code_controls             contains [data-boot-run] and [data-boot-skip] buttons
+ *   .page_code_controls             contains [data-boot-run] and [data-boot-skip] buttons, and a
+ *                                 .page_run_hint; styled by the data-state set here
  *   #content_container              the content panel, hidden until the first group appears
  *   [data-boot="<group>"]           sections that belong to a group
  *   [data-boot-label="<text>"]      on the first section of a group: the navigation label

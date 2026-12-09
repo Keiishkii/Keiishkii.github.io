@@ -142,9 +142,37 @@ html.boot_js
 .page_code_controls
 {
     display: none;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
     gap: 12px;
+
+    /* lines up with the left edge of the code window, which is centred and at most 1200px wide */
+    align-self: flex-start;
+    margin-left: max(0px, calc((100% - 1200px) / 2));
+
+    box-sizing: border-box;
+    max-width: 100%;
+    padding: 12px 20px 12px 12px;
+
+    /* dark backing, so the buttons and text stay legible over the bright background */
+    background-color: #080808;
+    border: 1px solid #273a31;
+    border-radius: 5px;
+    box-shadow: 0 0 20px black;
+}
+
+/* Until the sequence has finished, the controls stay in view on windows too short for the whole code window */
+.page_code_controls:not([data-state="done"])
+{
+    position: sticky;
+    bottom: 30px;
+    z-index: 5;
+}
+
+/* On narrow windows, sit above the site's link icons in the bottom right corner */
+@media (max-width: 800px)
+{
+    .page_code_controls:not([data-state="done"]) { bottom: 90px; }
 }
 
 .boot_js .page_code_controls
@@ -209,9 +237,27 @@ html.boot_js
     border-left: 10px solid #8cab99;
 }
 
+.page_run_hint
+{
+    margin-left: 8px;
+
+    color: whitesmoke;
+    font-family: 'Agency FB', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1px;
+    text-shadow: 2px 2px black;
+}
+
+/* The hint only applies before the first run; afterwards the button reads "Running" or "Replay" */
+.page_code_controls:not([data-state="ready"]) .page_run_hint,
 .page_code_controls[data-state="done"] .page_skip
 {
     display: none;
+}
+
+.page_code_controls[data-state="done"]
+{
+    padding-right: 12px;
 }
 
 @media (prefers-reduced-motion: no-preference)
@@ -224,8 +270,8 @@ html.boot_js
 
 @keyframes page_run_pulse
 {
-    0%, 100% { box-shadow: 0 0 0 0 #8cab9900; }
-    50%      { box-shadow: 0 0 14px 2px #8cab9966; }
+    0%, 100% { box-shadow: 0 0 6px 0 #8cab9955; border-color: #8cab99; }
+    50%      { box-shadow: 0 0 26px 6px #8cab99CC, inset 0 0 12px #8cab9966; border-color: #d7efe2; }
 }
 
 /* ----- Side navigation: a rail with dots, echoing the Experience timeline.
