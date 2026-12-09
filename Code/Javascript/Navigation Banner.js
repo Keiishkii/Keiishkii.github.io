@@ -135,7 +135,8 @@ const NavigationBanner =
             const button = document.createElement("button");
             button.classList.add("dropdown_item");
 
-            const label = document.createElement("h1");
+            const label = document.createElement("span");
+            label.classList.add("dropdown_label");
             label.textContent = item.label;
             button.appendChild(label);
 

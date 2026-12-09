@@ -47,6 +47,8 @@
             projects: '<span class="w_grid"><span></span><span></span><span></span></span>',
             experience: '<span class="w_time"><span></span><span></span><span></span></span>',
             skills: '<span class="w_grid w_grid_small"><span></span><span></span><span></span><span></span></span>',
+            publications: '<span class="w_lines"><span></span><span class="w_short"></span><span></span><span class="w_short"></span></span>',
+            contact: '<span class="w_lines"><span></span><span class="w_short"></span></span>',
             'default': '<span class="w_lines"><span></span><span></span></span>'
         }
     };
@@ -116,7 +118,11 @@
             if (isPending() && panel.contains(event.target)) { skip(); }
         });
         window.addEventListener('hashchange', function () {
-            if (isPending()) { skip(); }
+            if (!isPending()) { return; }
+            skip();
+            // the jump happened while the target was hidden, so go to it again now it is shown
+            var target = document.getElementById(location.hash.slice(1));
+            if (target) { target.scrollIntoView({ block: 'start' }); }
         });
 
         if (gated) {
@@ -446,6 +452,7 @@
             cueFrame = requestAnimationFrame(function () {
                 cueFrame = null;
                 updateCue();
+                activateLastAtBottom();
             });
         }
 
@@ -460,6 +467,19 @@
                     if (group && group.revealed && group.link) { setActive(group); }
                 });
             }, { rootMargin: '-30% 0px -60% 0px' });
+        }
+
+        // The last sections can be too short to ever reach the band the scroll spy watches,
+        // so at the very bottom of the page the last revealed group is the one being read.
+        function activateLastAtBottom() {
+            var atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
+            if (!atBottom) { return; }
+            for (var i = groups.list.length - 1; i >= 0; i--) {
+                if (groups.list[i].revealed && groups.list[i].link) {
+                    setActive(groups.list[i]);
+                    return;
+                }
+            }
         }
 
         function setActive(activeGroup) {

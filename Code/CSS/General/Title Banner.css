@@ -34,7 +34,7 @@
     clip-path: polygon(0% 0%, 100% 0%, calc(100% - 22px) 100%, 22px 100%);
 }
 
-#title_banner_foreground h1
+#title_banner_foreground .title_banner_name
 {
     display: flex;
     align-items: baseline;

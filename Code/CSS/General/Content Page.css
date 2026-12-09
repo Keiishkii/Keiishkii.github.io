@@ -1007,6 +1007,21 @@ iframe
 .page_code .tok_str  { color: #d4b483; }
 .page_code .tok_num  { color: #d4b483; }
 
+/* A link inside the code: looks like code, with a dotted underline */
+.page_code .code_link
+{
+    color: inherit;
+    text-decoration: underline dotted #8cab99;
+    text-underline-offset: 3px;
+}
+
+.page_code .code_link:hover,
+.page_code .code_link:focus-visible
+{
+    color: whitesmoke;
+    text-decoration-style: solid;
+}
+
 /* ----- Stage: full-height intro above the content panel ----- */
 
 #content_container_center > .page_stage

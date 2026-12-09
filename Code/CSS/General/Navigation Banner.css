@@ -63,7 +63,7 @@ li:last-child .navigation_banner_content
     clip-path: polygon(0% 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
 }
 
-.navigation_banner_content h1
+.navigation_banner_content .navigation_banner_label
 {
     margin: 0;
 
@@ -151,8 +151,9 @@ li:last-child .navigation_banner_content
     transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-#dropdown button h1
+#dropdown button .dropdown_label
 {
+    display: block;
     margin: 0;
     padding: 0;
 
@@ -188,7 +189,7 @@ li:last-child .navigation_banner_content
     font-size: var(--font_size_sm);
 }
 
-.dropdown_item.has-children h1::after
+.dropdown_item.has-children .dropdown_label::after
 {
     content: "▸";
     float: right;
@@ -196,7 +197,7 @@ li:last-child .navigation_banner_content
     color: var(--UI_chrome_accent_colour);
 }
 
-.dropdown_item.has-children.open h1::after
+.dropdown_item.has-children.open .dropdown_label::after
 {
     content: "▾";
 }

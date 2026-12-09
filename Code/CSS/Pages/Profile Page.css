@@ -672,7 +672,8 @@ html.wire_docked .page_stage .page_wire    /* beats the is_split rule below */
     visibility: hidden;
 }
 
-.page_wire_page.is_built .page_wire_title { visibility: visible; }
+.page_wire_page.is_built .page_wire_title,
+.page_minimap.is_built .page_wire_title { visibility: visible; }
 
 .page_wire_section
 {

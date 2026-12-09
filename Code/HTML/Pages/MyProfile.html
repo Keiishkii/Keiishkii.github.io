@@ -2,10 +2,19 @@
 <html lang = "en">
 <head>
     <!--#region [ Page Meta ]  -->
-    <title>My Profile - Charlie Lloyd‑Buckingham | Game Developer & Software Engineer</title>
+    <meta charset="UTF-8">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1">
+    <title>My Profile - Charlie Lloyd-Buckingham | Game Developer &amp; Software Engineer</title>
     <link rel = "icon" href = "/Assets/Images/Icons/Page Logo.png">
     <meta name = "description" content = "Charlie Lloyd-Buckingham: games course lead and developer. Shipped VR titles, published research, and an independent studio in development.">
-    <meta charset="UTF-8">
+
+    <!-- Link previews (LinkedIn, Discord, etc.) -->
+    <meta property = "og:type" content = "profile">
+    <meta property = "og:title" content = "Charlie Lloyd-Buckingham | Game Developer & Software Engineer">
+    <meta property = "og:description" content = "Games course lead and developer. Shipped VR titles, published research, and an independent studio in development.">
+    <meta property = "og:url" content = "https://www.keiishkii.com/Code/HTML/Pages/MyProfile.html">
+    <meta property = "og:image" content = "https://www.keiishkii.com/Assets/Images/Page%20Images/Cleansheet%20VR.jpg">
+    <meta name = "twitter:card" content = "summary_large_image">
     <!--#endregion [ Page Meta ] -->
 
     <!--#region [ Fonts ]  -->
@@ -24,7 +33,7 @@
     <link rel = "stylesheet" href = "/Code/CSS/General/Title%20Banner.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Navigation%20Banner.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Link%20Banner.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Content Page.css">
+    <link rel = "stylesheet" href = "/Code/CSS/General/Content%20Page.css">
     <link rel = "stylesheet" href = "/Code/CSS/Pages/Profile%20Page.css">
     <link rel = "stylesheet" href = "/Code/CSS/Effects/Fade.css">
     <!--#endregion [ Stylesheets ] -->
@@ -63,7 +72,7 @@
 <span class="code_line">        Role = <span class="tok_str">"Games Course Lead &amp; Developer"</span>,</span>
 <span class="code_line">        Focus = <span class="tok_kw">new</span> <span class="tok_type">List</span>&lt;<span class="tok_type">string</span>&gt; { <span class="tok_str">"GPU simulation"</span>, <span class="tok_str">"VR"</span>, <span class="tok_str">"Editor tooling"</span>, <span class="tok_str">"EEG / EMG ML"</span> },</span>
 <span class="code_line">        Languages = <span class="tok_kw">new</span> <span class="tok_type">List</span>&lt;<span class="tok_type">Language</span>&gt; { <span class="tok_type">Language</span>.CSharp, <span class="tok_type">Language</span>.HLSL, <span class="tok_type">Language</span>.CPlusPlus, <span class="tok_type">Language</span>.Python },</span>
-<span class="code_line">        Shipped = <span class="tok_kw">new</span> <span class="tok_type">List</span>&lt;<span class="tok_type">string</span>&gt; { <span class="tok_str">"Cleansheet VR"</span> },</span>
+<span class="code_line">        Shipped = <span class="tok_kw">new</span> <span class="tok_type">List</span>&lt;<span class="tok_type">string</span>&gt; { <span class="tok_str">"Cleansheet VR"</span>, <span class="tok_str">"Cleansheet Pro"</span>, <span class="tok_str">"Movir"</span> },</span>
 <span class="code_line">        Papers = <span class="tok_num">2</span>,</span>
 <span class="code_line">        Studio = <span class="tok_str">"Grimoire Mathematica"</span></span>
 <span class="code_line">    };</span>
@@ -72,8 +81,9 @@
 <span class="code_line" data-init="projects">    developer.<span class="tok_fn">LoadProjects</span>();</span>
 <span class="code_line" data-init="experience">    developer.<span class="tok_fn">LoadExperience</span>();</span>
 <span class="code_line" data-init="skills">    developer.<span class="tok_fn">LoadTechnicalSkills</span>();</span>
+<span class="code_line" data-init="publications">    developer.<span class="tok_fn">LoadPublications</span>();</span>
 <span class="code_line"></span>
-<span class="code_line">    developer.Availability = <span class="tok_type">Availability</span>.OpenToOpportunities;</span>
+<span class="code_line" data-init="contact">    developer.Availability = <a class="code_link" href="#section_contact"><span class="tok_type">Availability</span>.OpenToOpportunities</a>;</span>
 <span class="code_line">}</span></code></pre>
             </figure>
 
@@ -101,7 +111,8 @@
                     <section class="page_section" id="section_profile" data-boot="profile" data-boot-label="Profile">
                         <h2>Profile</h2>
                         <p>
-                            I am the Course lead for the 'L2 Games and Animation' course at Brighton MET college and software engineer with extensive experience across game development, VR and research,
+                            I am the Course Lead for the 'L2 Games and Animation' course at Brighton Met College.
+                            I am also a software engineer with extensive experience across game development, VR and research,
                             including several <strong>shipped titles</strong> and <strong>co‑authored published research papers</strong>.
                             I specialise in Unity, VR and interactive systems, and have a focus on writing optimised CPU and GPU code in C#, C++ and HLSL.
                         </p>
@@ -136,7 +147,7 @@
                                 <p class="page_meta">Grimoire Mathematica</p>
                                 <p>
                                     I founded the studio from an initial game‑jam prototype, and expanded the team to continue development of our first and second titles.
-                                    I mainly operate as the lead programmer and technical artist, while resolving any business related activities that need to be completed - such as setting technical roadmaps for team, writing contracts, networking and completing company filings.
+                                    I mainly operate as the lead programmer and technical artist, while resolving any business-related activities that need to be completed - such as setting technical roadmaps for the team, writing contracts, networking and completing company filings.
                                 </p>
                             </article>
                         </div>
@@ -155,7 +166,7 @@
                     <!-- Projects -->
                     <section class="page_section" id="section_projects" data-boot="projects" data-boot-label="Projects">
                         <h2>Notable Projects</h2>
-                        <div class="page_cards page_cards_wide page_cards_aligned page_scroll" tabindex="0" data-autoscroll="24">
+                        <div class="page_cards page_cards_wide page_cards_aligned page_scroll" tabindex="0" aria-label="Notable projects" data-autoscroll="24">
                             <article class="page_card">
                                 <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Cleansheet VR.jpg" alt="Cleansheet VR: a goalkeeper's gloved hand reaching for a football" loading="lazy"></div>
                                 <h3>INCISIV: Cleansheet VR</h3>
@@ -166,7 +177,7 @@
                                     <p>
                                         Cleansheet VR initially began as Cleansheet Pro, a training tool for professional football goalkeepers on <strong>HTC Vive</strong>.
                                         In this, I developed a timeline‑based set system for passing sequences and shooting drills, alongside a full body IK tracking system using the Vive's additional trackers.
-                                        It later evolved into Cleansheet VR for <strong>Meta Quest</strong>, changing target audience for to general consumers, where I worked on multiplayer game modes, in‑app purchasing and
+                                        It later evolved into Cleansheet VR for <strong>Meta Quest</strong>, changing its target audience to general consumers, where I worked on multiplayer game modes, in‑app purchasing and
                                         further set‑system improvements. These features shipped in time for the <strong>Meta Quest 3</strong> launch,
                                         with Cleansheet VR on the Quest Store on launch day. The game has since <strong>passed 200,000 players</strong> across
                                         the Meta Quest, PlayStation VR and Pico storefronts.
@@ -181,7 +192,7 @@
                                 <details class="page_more">
                                     <summary><span class="page_more_closed">Read more</span><span class="page_more_open">Show less</span></summary>
                                     <p>
-                                        The Deep Dark began as a prototype for the 2025 Pirate Software game-jam themed around shadows, from this we explored simulating shadows as liquid using a <strong>cell‑based fluid simulation</strong>.
+                                        The Deep Dark began as a prototype for the 2025 Pirate Software game-jam themed around shadows. From this, we explored simulating shadows as liquid using a <strong>cell‑based fluid simulation</strong>.
                                         Since then, it has expanded into a larger project with procedural world generation, fully <strong>GPU‑driven</strong> simulation and a field‑based magic system for spell casting.
                                         I also used it as a platform for custom Unity editor tooling, for implementing efficient geometry instancing and material‑driven animation for use in other projects.
                                     </p>
@@ -195,8 +206,8 @@
                                 <details class="page_more">
                                     <summary><span class="page_more_closed">Read more</span><span class="page_more_open">Show less</span></summary>
                                     <p>
-                                        The N170 project was a VR study in which I developed the software for, in which participants would be exposed to different humanoid like avatars, as they went through the VR scene.
-                                        Their neural data was then collected via EEG electrodes worn during the VR sessions and sent over the local network via LSL. This study later became a <strong>published work in the IEEE ISMAR 2025 poster</strong>.
+                                        The N170 project was a VR study I built the software for, in which participants were exposed to different humanoid avatars as they went through the VR scene.
+                                        Their neural data was then collected via EEG electrodes worn during the VR sessions and sent over the local network via LSL. This study was later <strong>published as a poster at IEEE ISMAR 2025</strong>.
                                     </p>
                                 </details>
                             </article>
@@ -224,40 +235,40 @@
                                 <h3>Course Lead and Lecturer in Games and Animation</h3>
                                 <p class="page_meta">Brighton Met College | Nov 2025 – Present</p>
                                 <ul>
-                                    <li>Delivers lectures and workshops in Unity 3D and Blender, alongside graphics rasterisation, audio mixing, electronics and 3D printing</li>
-                                    <li>Redesigned the course with new software and topics, writing schemes of work, unit briefs, lesson plans and marking criteria</li>
-                                    <li>Supervises student projects, setting milestones and giving technical guidance</li>
+                                    <li>I deliver lectures and workshops in Unity 3D and Blender, alongside graphics rasterisation, audio mixing, electronics and 3D printing</li>
+                                    <li>I redesigned the course with new software and topics, writing schemes of work, unit briefs, lesson plans and marking criteria</li>
+                                    <li>I supervise student projects, setting milestones and giving technical guidance</li>
                                 </ul>
                             </li>
                             <li>
                                 <h3>Director and Lead Game Developer</h3>
                                 <p class="page_meta">Grimoire Mathematica | Jul 2025 – Present</p>
                                 <ul>
-                                    <li>Leads system design and optimisation of cellular‑automata simulations and GPU‑bound procedural world generation</li>
-                                    <li>Uses compute shaders for simulation and rendering, and vertex shaders to render millions of animated geometry instances</li>
-                                    <li>Parallelises CPU code with multithreading and the Unity Job System, and reduces allocation and garbage collection through memory reuse</li>
-                                    <li>Builds custom editor tools, benchmarking and profiling frameworks, and hand‑modelled, rigged and animated 3D assets</li>
+                                    <li>I lead system design and optimisation of cellular‑automata simulations and GPU‑bound procedural world generation</li>
+                                    <li>I use compute shaders for simulation and rendering, and vertex shaders to render millions of animated geometry instances</li>
+                                    <li>I parallelise CPU code with multithreading and the Unity Job System, and reduce allocation and garbage collection through memory reuse</li>
+                                    <li>I build custom editor tools, benchmarking and profiling frameworks, and hand‑modelled, rigged and animated 3D assets</li>
                                 </ul>
                             </li>
                             <li>
                                 <h3>Research Assistant and Part‑Time Lecturer</h3>
                                 <p class="page_meta">Bournemouth University, MINE Cluster | Apr 2022 – Dec 2022; Sep 2023 – Oct 2025</p>
                                 <ul>
-                                    <li>Built VR and multimodal data systems in Unity 3D for PhD, MSc and commercial projects</li>
-                                    <li>Integrated EEG, EMG and facial motion capture, with neural networks for motor‑imagery processing and motion matching</li>
-                                    <li>Synchronised specialised hardware and data streams across local networks for multi‑device data collection</li>
-                                    <li>Designed and ran experimental protocols, with Python pipelines for statistical, behavioural and machine learning analysis</li>
-                                    <li>Co‑authored papers, marked BSc coursework, and presented at the Dorchester Science Festival and the 2022 IEEE AIVR conference</li>
+                                    <li>I built VR and multimodal data systems in Unity 3D for PhD, MSc and commercial projects</li>
+                                    <li>I integrated EEG, EMG and facial motion capture, with neural networks for motor‑imagery processing and motion matching</li>
+                                    <li>I synchronised specialised hardware and data streams across local networks for multi‑device data collection</li>
+                                    <li>I designed and ran experimental protocols, with Python pipelines for statistical, behavioural and machine learning analysis</li>
+                                    <li>I co‑authored papers, marked BSc coursework, and presented at the Dorchester Science Festival and the 2022 IEEE AIVR conference</li>
                                 </ul>
                             </li>
                             <li>
                                 <h3>Gameplay Developer, then Lead Developer</h3>
                                 <p class="page_meta">INCISIV, Belfast | May 2020 – Sep 2023 (Lead Developer from Dec 2022)</p>
                                 <ul>
-                                    <li>Designed and developed sports and health VR products from start to release as part of a five‑person studio</li>
-                                    <li>Released Cleansheet, Cleansheet Pro, and Movir, a rehabilitation tool for patients with limited mobility</li>
-                                    <li>Developed multiplayer networking, online scoreboards, virtual purchases and VR storefront front ends</li>
-                                    <li>Implemented full‑body VR avatar IK with HTC Vive trackers, graphics and compute shaders, and runtime procedural meshes</li>
+                                    <li>I designed and developed sports and health VR products from start to release as part of a five‑person studio</li>
+                                    <li>I released Cleansheet, Cleansheet Pro, and Movir, a rehabilitation tool for patients with limited mobility</li>
+                                    <li>I developed multiplayer networking, online scoreboards, virtual purchases and VR storefront front ends</li>
+                                    <li>I implemented full‑body VR avatar IK with HTC Vive trackers, graphics and compute shaders, and runtime procedural meshes</li>
                                 </ul>
                             </li>
                         </ol>
@@ -295,7 +306,7 @@
                     </section>
 
                     <!-- Publications -->
-                    <section class="page_section" data-boot="skills">
+                    <section class="page_section" id="section_publications" data-boot="publications" data-boot-label="Publications">
                         <h2>Publications</h2>
                         <ul>
                             <li>
@@ -314,7 +325,7 @@
                     </section>
 
                     <!-- Education -->
-                    <section class="page_section" data-boot="skills">
+                    <section class="page_section" data-boot="publications">
                         <h2>Education and Awards</h2>
                         <ul>
                             <li><strong>BSc (Hons) Game Software Engineering, First Class</strong>, Bournemouth University, 2018–2022</li>
@@ -324,10 +335,10 @@
                     </section>
 
                     <!-- Contact -->
-                    <section class="page_section" data-boot="skills">
+                    <section class="page_section" id="section_contact" data-boot="contact" data-boot-label="Contact">
                         <h2>Contact</h2>
                         <p>
-                            I am always open to new opportunities and job offers, please feel free to contact me by clicking on one of the links in the page footer or at keiishkii@gmail.com.
+                            I am currently open to new opportunities and job offers, so please feel free to get in touch. You can contact me through one of the links in the page footer, or email me at <a href="mailto:keiishkii@gmail.com">keiishkii@gmail.com</a>.
                         </p>
                     </section>
                 </article>
