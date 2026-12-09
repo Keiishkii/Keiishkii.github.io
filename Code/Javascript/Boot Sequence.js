@@ -5,9 +5,10 @@
  * Any page can use it: everything it needs is in the markup (see MyProfile.html for an example).
  *
  * Markup it relies on:
- *   .page_stage > .page_code        the code window, with one span.code_line per line
- *   .page_code_controls             contains [data-boot-run] and [data-boot-skip] buttons, and a
- *                                 .page_run_hint; styled by the data-state set here
+ *   .page_stage > .page_code        the code window, with one span.code_line per line; it may be
+ *                                 wrapped in a .page_code_block (with a .page_run_prompt above it)
+ *   .page_code_controls             contains [data-boot-run] and [data-boot-skip] buttons; styled by
+ *                                 the data-state set here (ready, running or done)
  *   #content_container              the content panel, hidden until the first group appears
  *   [data-boot="<group>"]           sections that belong to a group
  *   [data-boot-label="<text>"]      on the first section of a group: the navigation label
@@ -339,8 +340,9 @@
 
         function buildWire() {
             var row = element('div', 'page_stage_row');
-            code.parentNode.insertBefore(row, code);
-            row.appendChild(code);
+            var block = code.closest('.page_code_block') || code;
+            block.parentNode.insertBefore(row, block);
+            row.appendChild(block);
 
             // Large copy beside the code window: clickable, but hidden from assistive technology.
             var stageFrame = buildWireFrame(false);

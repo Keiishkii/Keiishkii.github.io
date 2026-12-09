@@ -17,3 +17,4 @@ exclude:
   - README.md
   - .idea
   - vendor
+  - .bundle

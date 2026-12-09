@@ -20,8 +20,22 @@ scripts:
     <section id="content_container_center">
 
         <div class="page_stage">
-            <figure class="page_code" aria-label="Profile summarised as a code snippet">
-                <figcaption class="page_code_title"><span>Main.cs</span><span>C#</span></figcaption>
+            <div class="page_code_block">
+            <p class="page_run_prompt">To learn more about me, click <strong>Run</strong> to load my profile</p>
+
+            <figure class="page_code page_code_ide" aria-label="Profile summarised as a code snippet">
+                <div class="page_code_toolbar">
+                    <span class="page_code_project">Keiishkii<span class="page_code_branch">master</span></span>
+                    <div class="page_code_controls" data-state="ready">
+                        <span class="page_run_config" aria-hidden="true">Main</span>
+                        <button type="button" class="page_run" data-boot-run><span class="page_run_icon" aria-hidden="true"></span><span class="page_run_text">Run</span></button>
+                        <button type="button" class="page_skip" data-boot-skip>Skip</button>
+                    </div>
+                </div>
+                <div class="page_code_tabs" aria-hidden="true">
+                    <span class="page_code_tab">Main.cs</span>
+                    <span class="page_code_tab">Developer.cs</span>
+                </div>
                 <pre><code class="code_lines"><span class="code_line"><span class="tok_com">// Main function to create and initialise a Developer</span></span>
 <span class="code_line"><span class="tok_kw">public static void</span> Main()</span>
 <span class="code_line">{</span>
@@ -43,12 +57,12 @@ scripts:
 <span class="code_line"></span>
 <span class="code_line" data-init="contact">    developer.Availability = <a class="code_link" href="#section_contact"><span class="tok_type">Availability</span>.OpenToOpportunities</a>;</span>
 <span class="code_line">}</span></code></pre>
+                <div class="page_code_status" aria-hidden="true">
+                    <span class="page_code_state"></span>
+                    <span>UTF-8</span>
+                    <span>C#</span>
+                </div>
             </figure>
-
-            <div class="page_code_controls" data-state="ready">
-                <button type="button" class="page_run" data-boot-run><span class="page_run_icon" aria-hidden="true"></span><span class="page_run_text">Run</span></button>
-                <button type="button" class="page_skip" data-boot-skip>Skip</button>
-                <span class="page_run_hint">Press Run to learn more about me</span>
             </div>
 
             <a class="page_stage_hint" href="#content_container">Scroll</a>
