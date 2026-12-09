@@ -400,17 +400,8 @@ html.boot_js
     opacity: 1;
 }
 
-@media (min-width: 1700px)
-{
-    .page_nav_label
-    {
-        max-width: 150px;
-        margin-left: 10px;
-        opacity: 1;
-    }
-}
-
-@media (max-width: 800px)
+/* Wide windows use the wireframe minimap instead (see below) */
+@media (max-width: 800px), (min-width: 1700px)
 {
     .page_nav { display: none; }
 }
@@ -575,6 +566,342 @@ html.boot_js
     .page_scroll_flash { display: none; }
 }
 
+/* ----- Wireframe: an abstract copy of the page, built beside the code window while the
+         sequence runs. The script wraps the code window in .page_stage_row and adds
+         .page_wire; .page_stage.is_split opens the second column. Once the code window has
+         mostly scrolled away (html.wire_docked), the wireframe leaves to the right and the
+         minimap copy (.page_minimap) arrives on the left. ----- */
+
+.boot_js .page_stage
+{
+    overflow-x: clip;       /* the wireframe slides out past the right edge */
+}
+
+.page_stage_row
+{
+    display: grid;
+    grid-template-columns: minmax(0, 1200px) 0px;
+    column-gap: 0px;
+    max-width: 100%;
+    transition: grid-template-columns 0.6s ease, column-gap 0.6s ease;
+}
+
+.page_wire
+{
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    opacity: 0;
+
+    background-color: #050505CC;
+    border: 1px solid #273a31;
+    border-radius: 5px;
+    box-shadow: 0 0 20px black;
+    transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+html.wire_docked .page_stage .page_wire    /* beats the is_split rule below */
+{
+    opacity: 0;
+    transform: translateX(60vw);
+    transition: opacity 0.4s ease, transform 0.5s ease;
+}
+
+@media (min-width: 1000px)
+{
+    .page_stage.is_split .page_stage_row
+    {
+        grid-template-columns: minmax(0, 1200px) 340px;
+        column-gap: 28px;
+    }
+
+    .page_stage.is_split .page_wire
+    {
+        opacity: 1;
+        transition: opacity 0.4s ease 0.25s, transform 0.5s ease;
+    }
+
+    /* keep the controls lined up with the code window as it moves left */
+    .page_code_controls { transition: margin-left 0.6s ease; }
+
+    .page_stage.is_split .page_code_controls
+    {
+        margin-left: max(0px, calc((100% - 1568px) / 2));
+    }
+}
+
+@media (max-width: 999px)
+{
+    .page_wire { display: none; }
+}
+
+/* mini browser bar */
+.page_wire_bar
+{
+    display: flex;
+    gap: 5px;
+    padding: 8px 10px;
+    background-color: #181818AA;
+    border-bottom: 1px solid #273a31;
+}
+
+.page_wire_bar span
+{
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #273a31;
+}
+
+.page_wire_page
+{
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 14px;
+}
+
+.page_wire_title
+{
+    height: 14px;
+    width: 70%;
+    margin: 0 auto 4px;
+    border-radius: 3px;
+    background-color: #8cab9955;
+    visibility: hidden;
+}
+
+.page_wire_page.is_built .page_wire_title { visibility: visible; }
+
+.page_wire_section
+{
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    padding: 10px;
+    border: 1px solid #273a31;
+    border-radius: 4px;
+    transition: border-color 0.6s ease, box-shadow 0.6s ease;
+}
+
+.page_wire_section.is_built { display: flex; }
+
+.page_wire_section.is_new
+{
+    border-color: #8cab99;
+    box-shadow: 0 0 12px #8cab9955;
+}
+
+.page_wire_section span { display: block; }
+
+/* the section's name, in place of a heading bar */
+.page_wire_section .w_label
+{
+    width: fit-content;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+
+    color: #a2c0b5;
+    font-family: 'Cascadia Code', 'Fira Code', Consolas, 'DejaVu Sans Mono', monospace;
+    font-size: 12px;
+    line-height: 1.3;
+    letter-spacing: 0;
+}
+
+/* placeholder shapes */
+.page_wire_section .w_lines
+{
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.page_wire_section .w_lines span
+{
+    height: 5px;
+    border-radius: 2px;
+    background-color: #d7e0db33;
+}
+
+.page_wire_section .w_lines .w_short { width: 60%; }
+
+.page_wire_section .w_split
+{
+    display: flex;
+    gap: 10px;
+}
+
+.page_wire_section .w_img
+{
+    flex: 0 0 38px;
+    height: 38px;
+    border-radius: 3px;
+    background-color: #d7e0db22;
+}
+
+.page_wire_section .w_grid
+{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.page_wire_section .w_grid span
+{
+    height: 34px;
+    border-radius: 3px;
+    background-color: #d7e0db22;
+    border: 1px solid #273a31;
+}
+
+.page_wire_section .w_grid_small { grid-template-columns: repeat(4, 1fr); }
+.page_wire_section .w_grid_small span { height: 20px; }
+
+/* experience: a timeline of dots and lines */
+.page_wire_section .w_time
+{
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-left: 4px;
+    padding-left: 10px;
+    border-left: 1px solid #273a31;
+}
+
+.page_wire_section .w_time span
+{
+    position: relative;
+    height: 5px;
+    width: 85%;
+    border-radius: 2px;
+    background-color: #d7e0db33;
+}
+
+.page_wire_section .w_time span::before
+{
+    content: '';
+    position: absolute;
+    left: -14px;
+    top: -1px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #8cab99;
+}
+
+/* each shape drops into place in turn */
+@media (prefers-reduced-motion: no-preference)
+{
+    .page_wire_section.is_built span
+    {
+        animation: wire_in 0.35s ease both;
+        animation-delay: calc(var(--i, 0) * 60ms);
+    }
+
+    /* the label types itself in, one character per step, with a caret that then goes */
+    .page_wire_section.is_built .w_label
+    {
+        border-right: 1px solid transparent;
+        animation: wire_type 0.5s steps(var(--n, 8)) both, wire_caret 0.9s step-end both;
+    }
+}
+
+@keyframes wire_type
+{
+    from { width: 0; }
+    to   { width: calc(var(--n, 8) * 1ch); }
+}
+
+@keyframes wire_caret
+{
+    0%, 30%, 60% { border-right-color: #8cab99; }
+    15%, 45%, 100% { border-right-color: transparent; }
+}
+
+@keyframes wire_in
+{
+    from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ----- Minimap: the docked wireframe, used as the page navigation on wide windows ----- */
+
+.page_minimap
+{
+    display: none;
+    position: fixed;
+    left: 56px;                                 /* clears the site's icon bar */
+    top: 50%;
+    z-index: 40;
+    width: clamp(96px, calc(10vw - 72px), 170px); /* fits the margin beside the 80vw content */
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(calc(-100% - 80px), -50%);
+    transition: opacity 0.4s ease, transform 0.5s ease, visibility 0s linear 0.5s;
+}
+
+@media (min-width: 1700px)
+{
+    .page_minimap { display: block; }
+}
+
+.wire_docked .page_minimap.is_built
+{
+    opacity: 1;
+    visibility: visible;
+    transform: translate(0, -50%);
+    transition: opacity 0.4s ease, transform 0.5s ease, visibility 0s;
+}
+
+.page_wire_mini
+{
+    opacity: 1;
+}
+
+.page_wire_mini .page_wire_bar { padding: 6px 8px; }
+.page_wire_mini .page_wire_bar span { width: 5px; height: 5px; }
+.page_wire_mini .page_wire_page { gap: 8px; padding: 9px; }
+.page_wire_mini .page_wire_title { height: 9px; }
+.page_wire_mini .page_wire_section { gap: 6px; padding: 7px; }
+.page_wire_mini .w_label { font-size: 10px; }
+.page_wire_mini .w_img { flex-basis: 24px; height: 24px; }
+.page_wire_mini .w_grid span { height: 20px; }
+.page_wire_mini .w_grid_small span { height: 12px; }
+.page_wire_mini .w_lines span,
+.page_wire_mini .w_time span { height: 4px; }
+
+/* Blocks in both copies are links to their sections */
+.page_wire .page_wire_section
+{
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.page_wire .page_wire_section:hover,
+.page_wire .page_wire_section:focus-visible
+{
+    border-color: #8cab99;
+    outline: none;
+}
+
+.page_wire .page_wire_section.is_active
+{
+    border-color: #8cab99;
+    background-color: #8cab9922;
+    box-shadow: 0 0 10px #8cab9955;
+}
+
+.page_wire .page_wire_section.is_active .w_label,
+.page_wire .page_wire_section:hover .w_label
+{
+    color: whitesmoke;
+}
+
 /* ----- Print: show everything, no controls ----- */
 
 @media print
@@ -593,7 +920,9 @@ html.boot_js
     .page_code_controls,
     .page_nav,
     .page_scroll_cue,
-    .page_scroll_flash
+    .page_scroll_flash,
+    .page_wire,
+    .page_minimap
     {
         display: none;
     }

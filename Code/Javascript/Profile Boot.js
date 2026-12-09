@@ -12,6 +12,17 @@
  *   [data-boot="<group>"]           sections that belong to a group
  *   [data-boot-label="<text>"]      on the first section of a group: the navigation label
  *
+ * While the sequence runs, the code window shifts left at the first developer.Load...() line and an
+ * abstract wireframe of the page (.page_wire, built here) is constructed beside it, one block of
+ * placeholder shapes per group, headed by the group's label, which types itself in. Its blocks can be
+ * clicked to jump to their section; for assistive technology it is hidden (aria-hidden, out of the tab
+ * order), as the minimap or dot rail offer the same links. It is hidden on narrow windows.
+ *
+ * When the code window scrolls out of view, the wireframe slides off to the right and a small copy
+ * of it (.page_minimap, also built here) slides in on the left as the page navigation: each block
+ * links to its section and the section being read is highlighted. On windows too narrow for it,
+ * the dot rail (.page_nav) is used instead.
+ *
  * Each time a group is revealed, the bottom edge of the window flashes briefly, so something
  * happening below the fold is noticed. When the sequence has finished, a "More below" cue
  * appears at the bottom of the window until the visitor scrolls.
@@ -29,7 +40,17 @@
     var CONFIG = {
         storageKey: 'profileBootSeen',
         toastMs: 1900,          // how long a new navigation item shows "initialised"
-        delays: { line: 150, brace: 90, blank: 50, comment: 100, init: 550 }
+        delays: { line: 150, brace: 90, blank: 50, comment: 100, init: 550 },
+        splitMs: 650,           // time for the code window to shift left before the wireframe builds
+        wireNewMs: 1400,        // how long a freshly built wireframe block stays highlighted
+        // Abstract shapes for each group's block in the wireframe; any other group gets 'default'.
+        wire: {
+            profile: '<span class="w_split"><span class="w_img"></span><span class="w_lines"><span></span><span></span><span class="w_short"></span></span></span>',
+            projects: '<span class="w_grid"><span></span><span></span><span></span></span>',
+            experience: '<span class="w_time"><span></span><span></span><span></span></span>',
+            skills: '<span class="w_grid w_grid_small"><span></span><span></span><span></span><span></span></span>',
+            'default': '<span class="w_lines"><span></span><span></span></span>'
+        }
     };
 
     var root = document.documentElement;
@@ -88,6 +109,8 @@
         var navList = buildNav();
         var spy = createScrollSpy();
         var cue = buildCue();
+        var wire = buildWire();
+        watchDocking();
 
         var state = 'ready';     // 'ready' | 'running' | 'done'
         var runId = 0;           // changes whenever a run is cancelled
@@ -147,6 +170,11 @@
 
                 var groupId = line.getAttribute('data-init');
                 if (groupId && groups.map[groupId]) {
+                    if (!stage.classList.contains('is_split')) {
+                        stage.classList.add('is_split');
+                        await sleep(CONFIG.splitMs);
+                        if (id !== runId) { return; }
+                    }
                     revealGroup(groups.map[groupId], true);
                     await sleep(CONFIG.delays.init);
                     if (id !== runId) { return; }
@@ -196,6 +224,14 @@
             });
 
             while (navList.firstChild) { navList.removeChild(navList.firstChild); }
+            stage.classList.remove('is_split');
+            wire.page.classList.remove('is_built');
+            wire.mini.classList.remove('is_built');
+            groups.list.forEach(function (group) {
+                group.wire.classList.remove('is_built', 'is_new', 'is_active');
+                group.mini.classList.remove('is_built', 'is_new', 'is_active');
+                group.mini.removeAttribute('aria-current');
+            });
             lines.forEach(function (line) { line.classList.remove('is_done', 'is_current'); });
         }
 
@@ -217,6 +253,7 @@
             });
 
             addNavItem(group, animate);
+            buildWireGroup(group, animate);
             if (animate) { flashBottom(); }
         }
 
@@ -300,6 +337,93 @@
             }
         }
 
+        /* ---------- wireframe of the page, built beside the code window ---------- */
+
+        function buildWire() {
+            var row = element('div', 'page_stage_row');
+            code.parentNode.insertBefore(row, code);
+            row.appendChild(code);
+
+            // Large copy beside the code window: clickable, but hidden from assistive technology.
+            var stageFrame = buildWireFrame(false);
+            stageFrame.frame.setAttribute('aria-hidden', 'true');
+            row.appendChild(stageFrame.frame);
+
+            // Small copy docked on the left: the navigation.
+            var miniFrame = buildWireFrame(true);
+            var mini = element('nav', 'page_minimap');
+            mini.setAttribute('aria-label', 'Page sections');
+            mini.appendChild(miniFrame.frame);
+            document.body.appendChild(mini);
+
+            return { row: row, page: stageFrame.page, mini: mini };
+        }
+
+        function buildWireFrame(isMini) {
+            var frame = element('div', 'page_wire' + (isMini ? ' page_wire_mini' : ''));
+
+            var bar = element('div', 'page_wire_bar');
+            bar.appendChild(element('span', ''));
+            bar.appendChild(element('span', ''));
+            bar.appendChild(element('span', ''));
+            frame.appendChild(bar);
+
+            var page = element('div', 'page_wire_page');
+            page.appendChild(element('div', 'page_wire_title'));
+
+            groups.list.forEach(function (group) {
+                var block = element('a', 'page_wire_section');
+
+                var label = element('span', 'w_label', group.label);
+                label.style.setProperty('--n', group.label.length);
+                block.appendChild(label);
+                block.insertAdjacentHTML('beforeend', CONFIG.wire[group.id] || CONFIG.wire['default']);
+
+                Array.prototype.forEach.call(block.querySelectorAll('span'), function (piece, index) {
+                    piece.style.setProperty('--i', index);
+                });
+
+                block.href = '#' + (group.target.id || '');
+                block.addEventListener('click', function (event) {
+                    event.preventDefault();
+                    group.target.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+                });
+
+                if (isMini) {
+                    group.mini = block;
+                } else {
+                    block.tabIndex = -1;
+                    group.wire = block;
+                }
+                page.appendChild(block);
+            });
+
+            frame.appendChild(page);
+            return { frame: frame, page: page };
+        }
+
+        function buildWireGroup(group, animate) {
+            wire.page.classList.add('is_built');   // the title bar appears with the first block
+            wire.mini.classList.add('is_built');   // the minimap only shows once it has something in it
+            group.wire.classList.add('is_built');
+            group.mini.classList.add('is_built');
+            if (animate) {
+                [group.wire, group.mini].forEach(function (block) {
+                    block.classList.add('is_new');
+                    setTimeout(function () { block.classList.remove('is_new'); }, CONFIG.wireNewMs);
+                });
+            }
+        }
+
+        // Docked: the code window is mostly scrolled out of view, so the wireframe hands over to the minimap.
+        function watchDocking() {
+            if (!('IntersectionObserver' in window)) { return; }
+            new IntersectionObserver(function (entries) {
+                var entry = entries[entries.length - 1];
+                root.classList.toggle('wire_docked', !entry.isIntersecting || entry.intersectionRatio < 0.5);
+            }, { threshold: [0, 0.25, 0.5, 0.75, 1] }).observe(wire.row);
+        }
+
         /* ---------- "More below" cue ---------- */
 
         function buildCue() {
@@ -351,12 +475,14 @@
             groups.list.forEach(function (group) {
                 if (!group.link) { return; }
                 var isActive = (group === activeGroup);
-                group.link.classList.toggle('is_active', isActive);
-                if (isActive) {
-                    group.link.setAttribute('aria-current', 'true');
-                } else {
-                    group.link.removeAttribute('aria-current');
-                }
+                [group.link, group.mini, group.wire].forEach(function (link) {
+                    link.classList.toggle('is_active', isActive);
+                    if (isActive) {
+                        link.setAttribute('aria-current', 'true');
+                    } else {
+                        link.removeAttribute('aria-current');
+                    }
+                });
             });
         }
     }
