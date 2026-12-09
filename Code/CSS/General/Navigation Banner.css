@@ -1,8 +1,10 @@
 /* Navigation: a row of flat tabs on a darker back layer, hanging below the title bar on the left.
    The last tab and the back layer have slanted right ends, layered like the footer. */
 
-#navigation_banner button
+#navigation_banner button,
+#navigation_banner a
 {
+    display: block;
     background-color: transparent;
     cursor: pointer;
 
@@ -10,6 +12,7 @@
     margin: 0;
     border: 0;
     color: inherit;
+    text-decoration: none;
 }
 
 #navigation_banner_container
@@ -57,11 +60,14 @@ li .navigation_banner_content
     transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* The last visible tab has a slanted right end: the last group on wide screens, "Menu" on phones */
 li:last-child .navigation_banner_content
 {
     padding-right: 34px;
     clip-path: polygon(0% 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
 }
+
+.navigation_menu_item { display: none; }
 
 .navigation_banner_content .navigation_banner_label
 {
@@ -81,23 +87,33 @@ li:last-child .navigation_banner_content
     height: 18px;
 }
 
-/* Hover, keyboard focus, and the group whose menu is open: brighter text and an accent underline */
-#navigation_banner button:hover .navigation_banner_content,
-#navigation_banner button:focus-visible .navigation_banner_content,
-#navigation_banner button.is_open .navigation_banner_content
+/* Hover, keyboard focus, the group whose menu is open, and the section of the current page:
+   brighter text and an accent underline */
+#navigation_banner :is(button, a):hover .navigation_banner_content,
+#navigation_banner :is(button, a):focus-visible .navigation_banner_content,
+#navigation_banner button[aria-expanded="true"] .navigation_banner_content,
+#navigation_banner .is_current .navigation_banner_content
 {
     color: whitesmoke;
     background-color: #16201b;
     box-shadow: inset 0 -2px 0 var(--UI_chrome_accent_colour);
 }
 
-#navigation_banner button:focus-visible { outline: none; }
+#navigation_banner :is(button, a):focus-visible { outline: none; }
 
-/* On narrow screens, tighter tabs */
+/* Phones: Home and a single "Menu" tab, which opens every group in one dropdown */
 @media (max-width: 600px)
 {
-    li .navigation_banner_content { padding: 0 10px; }
-    li:last-child .navigation_banner_content { padding-right: 24px; }
+    li .navigation_banner_content { padding: 0 14px; }
+
+    .navigation_group_item { display: none; }
+    .navigation_menu_item { display: list-item; }
+
+    .navigation_menu_item .navigation_banner_content
+    {
+        padding-right: 30px;
+        clip-path: polygon(0% 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
+    }
 }
 
 /* ----- Dropdown: a panel like the code window, opening below a tab ----- */
@@ -114,25 +130,28 @@ li:last-child .navigation_banner_content
     box-shadow: 0 8px 20px #000000;
 
     opacity: 0;
+    visibility: hidden;     /* closed menus can't be reached with Tab */
     transform: translateY(calc(-1 * var(--navigation_dropdown_height)));
     pointer-events: none;
 
-    transition: opacity 0.2s ease, transform 0.25s ease;
+    transition: opacity 0.2s ease, transform 0.25s ease, visibility 0s linear 0.25s;
 }
 
-#dropdown:empty { display: none; }
 
 #dropdown.open
 {
     opacity: 1;
+    visibility: visible;
     transform: translateY(0);
     pointer-events: auto;
+    transition: opacity 0.2s ease, transform 0.25s ease, visibility 0s;
 }
 
-#dropdown button
+#dropdown .dropdown_item
 {
     position: relative;
     display: block;
+    box-sizing: border-box;
     width: 100%;
     padding: 9px 18px;
 
@@ -143,6 +162,7 @@ li:last-child .navigation_banner_content
     font-family: var(--navigation_dropdown_font);
     font-size: var(--navigation_dropdown_font_size);
     text-align: left;
+    text-decoration: none;
 
     border: 0;
     border-bottom: 1px solid #1a2620;
@@ -151,7 +171,7 @@ li:last-child .navigation_banner_content
     transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-#dropdown button .dropdown_label
+#dropdown .dropdown_item .dropdown_label
 {
     display: block;
     margin: 0;
@@ -162,14 +182,28 @@ li:last-child .navigation_banner_content
     white-space: nowrap;
 }
 
-#dropdown button:hover,
-#dropdown button:focus-visible,
-#dropdown button.open
+#dropdown .dropdown_item:hover,
+#dropdown .dropdown_item:focus-visible,
+#dropdown .dropdown_item[aria-expanded="true"],
+#dropdown .dropdown_item[aria-current="page"]
 {
     color: whitesmoke;
     background-color: #16201b;
     box-shadow: inset 2px 0 0 var(--UI_chrome_accent_colour);
     outline: none;
+}
+
+/* Group names in the phone menu */
+#dropdown .dropdown_heading
+{
+    display: block;
+    padding: 12px 18px 6px;
+
+    color: var(--UI_chrome_accent_colour);
+    font-family: var(--font_mono);
+    font-size: var(--font_size_xs);
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
 .submenu
@@ -183,7 +217,7 @@ li:last-child .navigation_banner_content
     display: block;
 }
 
-#dropdown .submenu button
+#dropdown .submenu .dropdown_item
 {
     padding-left: 34px;
     font-size: var(--font_size_sm);
@@ -197,7 +231,7 @@ li:last-child .navigation_banner_content
     color: var(--UI_chrome_accent_colour);
 }
 
-.dropdown_item.has-children.open .dropdown_label::after
+.dropdown_item.has-children[aria-expanded="true"] .dropdown_label::after
 {
     content: "▾";
 }

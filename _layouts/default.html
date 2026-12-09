@@ -1,0 +1,94 @@
+<!doctype html>
+{%- comment -%}
+    The frame shared by every page: head, fonts, shared stylesheets and scripts, title bar, navigation,
+    background and footer. A page supplies only its content, and sets these in its front matter:
+
+      title:          shown in the tab before the site title (leave out on the home page)
+      description:    for search results and link previews
+      image:          link preview image, e.g. /Assets/Images/Page%20Images/Cleansheet%20VR.jpg
+      image_alt:      optional description of that image
+      og_type:        optional, "website" by default ("profile" on the profile page)
+      twitter_card:   optional, "summary_large_image" by default
+      robots:         optional, e.g. "noindex"
+      styles:         page-specific stylesheets, as a list of addresses
+      scripts:        page-specific scripts, as a list of addresses
+      no_content:     true on pages with no content (the home page): leaves out "Skip to content"
+      permalink:      the page's address, without ".html", e.g. /MyProfile
+{%- endcomment -%}
+{%- if page.title -%}
+    {%- assign full_title = page.title | append: " - " | append: site.title -%}
+    {%- assign share_title = page.title | append: " - Charlie Lloyd-Buckingham" -%}
+{%- else -%}
+    {%- assign full_title = site.title -%}
+    {%- assign share_title = site.title -%}
+{%- endif -%}
+{%- assign description = page.description | default: site.default_description -%}
+{%- assign image = page.image | default: site.default_image -%}
+{%- assign canonical = page.url | absolute_url -%}
+<html lang = "en">
+<head>
+    <!--#region [ Page Meta ]  -->
+    <meta charset="UTF-8">
+    <meta name = "viewport" content = "width=device-width, initial-scale=1">
+    <title>{{ full_title | escape }}</title>
+    <link rel = "icon" type = "image/png" href = "/Assets/Images/Icons/Favicon.png">
+    <link rel = "apple-touch-icon" href = "/Assets/Images/Icons/Apple%20Touch%20Icon.png">
+    <meta name = "description" content = "{{ description | escape }}">
+    {%- if page.robots %}
+    <meta name = "robots" content = "{{ page.robots }}">
+    {%- else %}
+    <link rel = "canonical" href = "{{ canonical }}">
+
+    <!-- Link previews (LinkedIn, Discord, etc.) -->
+    <meta property = "og:site_name" content = "{{ site.site_name }}">
+    <meta property = "og:type" content = "{{ page.og_type | default: 'website' }}">
+    <meta property = "og:title" content = "{{ share_title | escape }}">
+    <meta property = "og:description" content = "{{ description | escape }}">
+    <meta property = "og:url" content = "{{ canonical }}">
+    <meta property = "og:image" content = "{{ image | absolute_url }}">
+    {%- if page.image_alt %}
+    <meta property = "og:image:alt" content = "{{ page.image_alt | escape }}">
+    {%- endif %}
+    <meta name = "twitter:card" content = "{{ page.twitter_card | default: 'summary_large_image' }}">
+    {%- endif %}
+    <!--#endregion [ Page Meta ] -->
+
+    <!--#region [ Fonts ]  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!--#endregion [ Fonts ] -->
+
+    <!--#region [ Stylesheets ]  -->
+    <link rel = "stylesheet" href = "/Code/CSS/Data/Variables.css">
+    <link rel = "stylesheet" href = "/Code/CSS/General/Background.css">
+    <link rel = "stylesheet" href = "/Code/CSS/General/Title%20Banner.css">
+    <link rel = "stylesheet" href = "/Code/CSS/General/Navigation%20Banner.css">
+    <link rel = "stylesheet" href = "/Code/CSS/General/Link%20Banner.css">
+    <link rel = "stylesheet" href = "/Code/CSS/General/Content%20Base.css">
+    <link rel = "stylesheet" href = "/Code/CSS/General/Components.css">
+    {%- for style in page.styles %}
+    <link rel = "stylesheet" href = "{{ style }}">
+    {%- endfor %}
+    <!--#endregion [ Stylesheets ] -->
+
+    <!--#region [ Scripts ]  -->
+    <script src = "/Code/Javascript/Background.js"></script>
+    <script src = "/Code/Javascript/Navigation%20Banner.js"></script>
+    <script src = "/Code/Javascript/Smooth%20Scroll.js"></script>
+    {%- for script in page.scripts %}
+    <script src = "{{ script }}"></script>
+    {%- endfor %}
+    <!--#endregion [ Scripts ] -->
+</head>
+<body>
+<!--#region [ Default Layout ]  -->
+<header>{% include title-banner.html %}</header>
+<nav aria-label = "Site">{% include navigation.html %}</nav>
+{% include background.html %}
+<footer>{% include footer.html %}</footer>
+<!--#endregion [ Default Layout ] -->
+
+{{ content }}
+</body>
+</html>

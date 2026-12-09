@@ -1,0 +1,350 @@
+/* Gallery.css  (with Gallery.js)
+   An image gallery inside the content panel: a size slider, a grid of square tiles that rise into
+   view, and a full-screen viewer that zooms out of the clicked tile.
+
+   Markup:
+     <div class="gallery_toolbar"> label + <input type="range" data-gallery-size> + count </div>
+     <ul class="gallery_grid" data-gallery>
+       <li><button class="gallery_tile" type="button" data-src="full.jpg" data-title="Armour" data-series="Celestial Mechanism">
+             <span class="gallery_tile_image"><img src="full.jpg" alt="..." loading="lazy"></span>
+             <span class="gallery_tile_caption">...</span>
+       </button></li>
+     </ul>
+   The viewer (<dialog class="gallery_viewer">) is built by the script. */
+
+/* ----- Toolbar: tile size and count ----- */
+
+#content_container .page_content .gallery_toolbar
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 18px;
+
+    margin: 10px 0 28px 0;
+    padding: 12px 18px;
+
+    background-color: var(--UI_chrome_front_colour);
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+}
+
+#content_container .page_content .gallery_toolbar label,
+#content_container .page_content .gallery_count
+{
+    color: var(--UI_chrome_text_colour);
+    font-family: var(--font_mono);
+    font-size: var(--font_size_xs);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#content_container .page_content .gallery_count
+{
+    margin-left: auto;
+}
+
+#content_container .page_content .gallery_toolbar input[type="range"]
+{
+    width: min(260px, 50vw);
+    accent-color: var(--UI_chrome_accent_colour);
+    cursor: pointer;
+}
+
+/* ----- Grid: as many columns of --gallery_tile_size as fit ----- */
+
+#content_container .page_content .gallery_grid
+{
+    --gallery_tile_size: 260px;     /* set by the slider */
+
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(var(--gallery_tile_size), 100%), 1fr));
+    gap: 22px;
+
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+#content_container .page_content .gallery_grid > li
+{
+    margin: 0;
+    padding: 0;
+}
+
+/* ----- Tiles: shaped like the page cards ----- */
+
+#content_container .page_content .gallery_tile
+{
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    padding: 10px 10px 14px 10px;
+
+    background-color: #00000066;
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-left: 3px solid var(--UI_chrome_accent_colour);
+    border-radius: 5px;
+    box-shadow: 0 0 10px black;
+
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: zoom-in;
+
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+#content_container .page_content .gallery_tile_image
+{
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+}
+
+#content_container .page_content .gallery_tile_image img
+{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+
+    filter: saturate(0.85) brightness(0.9);
+    transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+/* The same inset shadow as other page images */
+#content_container .page_content .gallery_tile_image::after
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+    box-shadow: inset 0 0 20px 3px #050505;
+    pointer-events: none;
+}
+
+#content_container .page_content .gallery_tile_caption
+{
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 12px;
+    padding: 0 4px;
+}
+
+#content_container .page_content .gallery_tile_series
+{
+    color: var(--UI_chrome_accent_colour);
+    font-family: var(--font_mono);
+    font-size: var(--font_size_xs);
+    letter-spacing: 1px;
+}
+
+#content_container .page_content .gallery_tile_title
+{
+    color: var(--content_subheader_colour);
+    font-family: var(--font_display);
+    font-size: var(--font_size_md);
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+#content_container .page_content .gallery_tile:hover,
+#content_container .page_content .gallery_tile:focus-visible
+{
+    border-color: var(--UI_chrome_accent_colour);
+    outline: none;
+}
+
+#content_container .page_content .gallery_tile:hover .gallery_tile_image img,
+#content_container .page_content .gallery_tile:focus-visible .gallery_tile_image img
+{
+    filter: none;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference)
+{
+    #content_container .page_content .gallery_tile:hover
+    {
+        transform: translateY(-4px) scale(1.015);
+        box-shadow: 0 8px 25px black, 0 0 12px #8cab9944;
+    }
+
+    #content_container .page_content .gallery_tile:hover .gallery_tile_image img
+    {
+        transform: scale(1.04);
+    }
+}
+
+/* ----- Tiles rise into view as they are scrolled to (Gallery.js adds gallery_js and is_visible) ----- */
+
+@media (prefers-reduced-motion: no-preference)
+{
+    .gallery_js #content_container .page_content .gallery_grid > li
+    {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        transition-delay: calc(var(--i, 0) * 60ms);
+    }
+
+    .gallery_js #content_container .page_content .gallery_grid > li.is_visible
+    {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ==========================================================================
+   Viewer: a full-screen dialog, built by Gallery.js
+   ========================================================================== */
+
+html:has(.gallery_viewer[open])
+{
+    overflow: hidden;       /* no page scrolling behind the viewer */
+}
+
+.gallery_viewer
+{
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    background-color: #000000D9;
+    border: 0;
+    color: whitesmoke;
+
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery_viewer:not([open]) { display: none; }
+.gallery_viewer.is_shown { opacity: 1; }
+.gallery_viewer::backdrop { background: transparent; }
+
+/* The image in a frame like the code window: a title bar above it */
+.gallery_viewer_frame
+{
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    max-width: 90vw;
+
+    background-color: var(--UI_chrome_back_colour);
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+    box-shadow: 0 0 30px black;
+    overflow: hidden;
+}
+
+.gallery_viewer_bar
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 20px;
+    padding: 8px 14px;
+
+    background-color: var(--UI_chrome_front_colour);
+    border-bottom: 1px solid var(--UI_chrome_line_colour);
+
+    color: var(--UI_chrome_text_colour);
+    font-family: var(--font_mono);
+    font-size: var(--font_size_sm);
+}
+
+.gallery_viewer_title
+{
+    color: whitesmoke;
+    font-family: var(--font_display);
+    font-size: var(--font_size_md);
+    font-weight: 500;
+}
+
+.gallery_viewer_series
+{
+    margin-right: 10px;
+    color: var(--UI_chrome_accent_colour);
+    font-family: var(--font_mono);
+    font-size: var(--font_size_xs);
+}
+
+.gallery_viewer_image
+{
+    display: block;
+    max-width: 90vw;
+    max-height: calc(100vh - 170px);
+    width: auto;
+    height: auto;
+}
+
+/* Controls under the image */
+.gallery_viewer_controls
+{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.gallery_viewer button
+{
+    min-width: 44px;
+    padding: 8px 14px;
+
+    background-color: var(--UI_chrome_front_colour);
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+
+    color: var(--UI_chrome_text_colour);
+    font-family: var(--font_mono);
+    font-size: var(--font_size_sm);
+    cursor: pointer;
+
+    transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.gallery_viewer button:hover,
+.gallery_viewer button:focus-visible
+{
+    color: whitesmoke;
+    background-color: #16201b;
+    border-color: var(--UI_chrome_accent_colour);
+    outline: none;
+}
+
+.gallery_viewer button:disabled
+{
+    opacity: 0.35;
+    cursor: default;
+}
+
+.gallery_viewer_count
+{
+    min-width: 64px;
+    color: var(--UI_chrome_text_colour);
+    font-family: var(--font_mono);
+    font-size: var(--font_size_sm);
+    text-align: center;
+}
+
+.gallery_viewer_close
+{
+    position: absolute;
+    top: 16px;
+    right: 16px;
+}

@@ -1,62 +1,20 @@
-<!doctype html>
-<html lang = "en">
-<head>
-    <!--#region [ Page Meta ]  -->
-    <meta charset="UTF-8">
-    <meta name = "viewport" content = "width=device-width, initial-scale=1">
-    <title>My Profile - Charlie Lloyd-Buckingham | Game Developer &amp; Software Engineer</title>
-    <link rel = "icon" href = "/Assets/Images/Icons/Page Logo.png">
-    <meta name = "description" content = "Charlie Lloyd-Buckingham: games course lead and developer. Shipped VR titles, published research, and an independent studio in development.">
-
-    <!-- Link previews (LinkedIn, Discord, etc.) -->
-    <meta property = "og:type" content = "profile">
-    <meta property = "og:title" content = "Charlie Lloyd-Buckingham | Game Developer & Software Engineer">
-    <meta property = "og:description" content = "Games course lead and developer. Shipped VR titles, published research, and an independent studio in development.">
-    <meta property = "og:url" content = "https://www.keiishkii.com/MyProfile">
-    <meta property = "og:image" content = "https://www.keiishkii.com/Assets/Images/Page%20Images/Cleansheet%20VR.jpg">
-    <meta name = "twitter:card" content = "summary_large_image">
-    <!--#endregion [ Page Meta ] -->
-
-    <!--#region [ Fonts ]  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!--#endregion [ Fonts ] -->
-
-    <!--#region [ Assets Stylesheets ] -->
-    <link rel = "stylesheet" href = "/Code/CSS/Data/Variables.css">
-    <!--#endregion [ Assets Stylesheets ] -->
-
-    <!--#region [ Stylesheets ]  -->
-    <link rel = "stylesheet" href = "/Code/CSS/General/Background.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Title%20Banner.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Navigation%20Banner.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Link%20Banner.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Content%20Base.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Components.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Code%20Window.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Boot%20Sequence.css">
-    <link rel = "stylesheet" href = "/Code/CSS/Pages/Profile%20Page.css">
-    <!--#endregion [ Stylesheets ] -->
-
-    <!--#region [ Scripts ]  -->
-    <script src = "/Code/Javascript/Page Manager.js"></script>
-    <script src = "/Code/Javascript/Include HTML.js"></script>
-    <script src = "/Code/Javascript/Background.js"></script>
-    <script src = "/Code/Javascript/Navigation Banner.js"></script>
-    <script src = "/Code/Javascript/Boot Sequence.js"></script>
-    <script src = "/Code/Javascript/Page Cards.js"></script>
-    <script src = "/Code/Javascript/Smooth Scroll.js"></script>
-    <!--#endregion [ Scripts ] -->
-</head>
-<body>
-<!--#region [ Default Layout ]  -->
-<header html-include="/Code/HTML/Include/Title Banner.html"></header>
-<nav html-include="/Code/HTML/Include/Navigation Bar.html"></nav>
-<div html-include="/Code/HTML/Include/Page Background.html"></div>
-<footer html-include="/Code/HTML/Include/Footer Links Banner.html"></footer>
-<!--#endregion [ Default Layout ] -->
-
+---
+layout: default
+title: My Profile
+permalink: /MyProfile
+description: "Charlie Lloyd-Buckingham: games course lead and developer. Shipped VR titles, published research, and an independent studio in development."
+image: /Assets/Images/Page%20Images/Cleansheet%20VR.jpg
+og_type: profile
+redirect_from:
+  - /Code/HTML/Pages/MyProfile.html
+styles:
+  - /Code/CSS/General/Code%20Window.css
+  - /Code/CSS/General/Boot%20Sequence.css
+  - /Code/CSS/Pages/Profile%20Page.css
+scripts:
+  - /Code/Javascript/Boot%20Sequence.js
+  - /Code/Javascript/Page%20Cards.js
+---
 <!-- Page Content -->
 <main id="content_container_root">
     <section id="content_container_center">
@@ -168,7 +126,7 @@
                         <h2>Notable Projects</h2>
                         <div class="page_cards page_cards_wide page_cards_aligned page_scroll" tabindex="0" aria-label="Notable projects" data-autoscroll="24">
                             <article class="page_card">
-                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Cleansheet VR.jpg" alt="Cleansheet VR: a goalkeeper's gloved hand reaching for a football" loading="lazy"></div>
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Cleansheet VR.webp" alt="Cleansheet VR: a goalkeeper's gloved hand reaching for a football" loading="lazy" width="1280" height="720"></div>
                                 <h3>INCISIV: Cleansheet VR</h3>
                                 <p class="page_meta">VR Goalkeeping</p>
                                 <ul class="page_tags"><li>Unity</li><li>C#</li><li>VR</li><li>Multiplayer</li><li>In‑App Purchases</li></ul>
@@ -185,7 +143,7 @@
                                 </details>
                             </article>
                             <article class="page_card">
-                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/The Deep Dark.png" alt="The Deep Dark: procedurally generated forested terrain" loading="lazy"></div>
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/The Deep Dark.webp" alt="The Deep Dark: procedurally generated forested terrain" loading="lazy" width="544" height="307"></div>
                                 <h3>Grimoire Mathematica: The Deep Dark</h3>
                                 <p class="page_meta">Cellular Automata Fantasy Game, for Windows and Linux</p>
                                 <ul class="page_tags"><li>Unity</li><li>Compute Shaders</li><li>HLSL</li><li>Procedural Generation</li><li>Editor Tooling</li></ul>
@@ -199,7 +157,7 @@
                                 </details>
                             </article>
                             <article class="page_card">
-                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Embodied N170.png" alt="Embodied N170: a humanoid avatar seated at a desk in the VR study" loading="lazy"></div>
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Embodied N170.webp" alt="Embodied N170: a humanoid avatar seated at a desk in the VR study" loading="lazy" width="450" height="450"></div>
                                 <h3>MINE: Embodied N170</h3>
                                 <p class="page_meta">VR Research Study on Human Facial Perception</p>
                                 <ul class="page_tags"><li>Unity</li><li>C#</li><li>LSL</li><li>Data Analysis</li><li>EEG / EMG</li></ul>
@@ -212,7 +170,7 @@
                                 </details>
                             </article>
                             <article class="page_card">
-                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Dissertation Screen Shot.png" alt="Dissertation project: first-person VR view with a virtual hand controlled by EEG and EMG input" loading="lazy"></div>
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Dissertation Screen Shot.webp" alt="Dissertation project: first-person VR view with a virtual hand controlled by EEG and EMG input" loading="lazy" width="1600" height="901"></div>
                                 <h3>Dissertation: Neurophysiological Input Research</h3>
                                 <p class="page_meta">My Dissertation Project: Mapping Neural Activity For Avatar Control and Adaptive Difficulty</p>
                                 <ul class="page_tags"><li>EEG / EMG</li><li>Neural Networks</li><li>Python</li><li>Unity</li><li>C#</li></ul>
@@ -346,5 +304,3 @@
         </article>
     </section>
 </main>
-</body>
-</html>

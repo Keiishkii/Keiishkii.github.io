@@ -1,0 +1,13 @@
+{%- comment -%} Dropdown entries for one menu group. Pages are links; entries with children open a sub-menu. {%- endcomment -%}
+{%- for item in include.items -%}
+{%- if item.children -%}
+<button type = "button" class = "dropdown_item has-children" aria-expanded = "false"><span class = "dropdown_label">{{ item.label }}</span></button>
+<div class = "submenu">
+    {%- for child in item.children %}
+    <a class = "dropdown_item" href = "{{ child.url }}"{% if child.url == page.url %} aria-current = "page"{% endif %}><span class = "dropdown_label">{{ child.label }}</span></a>
+    {%- endfor %}
+</div>
+{%- else %}
+<a class = "dropdown_item" href = "{{ item.url }}"{% if item.url == page.url %} aria-current = "page"{% endif %}><span class = "dropdown_label">{{ item.label }}</span></a>
+{%- endif -%}
+{%- endfor -%}

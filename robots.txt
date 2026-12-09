@@ -1,5 +1,4 @@
 User-agent: *
-Disallow: /Data/
-
-# Allow everything else
 Allow: /
+
+Sitemap: https://www.keiishkii.com/sitemap.xml

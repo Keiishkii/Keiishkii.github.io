@@ -1,0 +1,19 @@
+# Site settings, used by _layouts/default.html
+title: "Charlie Lloyd-Buckingham | Game Developer & Software Engineer"
+site_name: Keiishkii
+url: "https://www.keiishkii.com"
+default_description: "Portfolio of Charlie Lloyd-Buckingham: games course lead, game developer and software engineer working on VR, GPU simulation and research software."
+default_image: /Assets/Images/Icons/Page%20Logo.png
+
+# Both are supported by GitHub Pages
+plugins:
+  - jekyll-redirect-from    # "redirect_from:" in a page's front matter: old addresses forward to it
+  - jekyll-sitemap          # builds /sitemap.xml from every page (leave a page out with "sitemap: false")
+
+# Files that are for working on the site, not for publishing
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - .idea
+  - vendor

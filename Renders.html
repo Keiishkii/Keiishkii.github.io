@@ -1,81 +1,57 @@
-<!doctype html>
-<html lang = "en">
-<head>
-    <!--#region [ Page Meta ]  -->
-    <title>Renders - Charlie Lloyd‑Buckingham | Game Developer & Software Engineer</title>
-    <link rel = "icon" href = "/Assets/Images/Icons/Page Logo.png">
-    <meta name = "description" content = "Web portfolio for Charlie Lloyd-Buckingham.">
-    <meta charset="UTF-8">
-    <!--#endregion [ Page Meta ] -->
+---
+layout: default
+title: Renders
+permalink: /Renders
+description: "3D models and renders by Charlie Lloyd-Buckingham."
+image: /Assets/Images/Gallery%20Images/Renders/Gauntlet.png
+redirect_from:
+  - /Code/HTML/Pages/Renders.html
+styles:
+  - /Code/CSS/General/Gallery.css
+scripts:
+  - /Code/Javascript/Gallery.js
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+        <article id="content_container">
+            <!-- Title -->
+            <header class="page_title">
+                <h1>3D Models and Renders</h1>
+            </header>
 
-    <!--#region [ Fonts ]  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!--#endregion [ Fonts ] -->
+            <!-- Content -->
+            <section class="content">
+                <article class="page_content page_roomy">
 
-    <!--#region [ Assets Stylesheets ] -->
-    <link rel = "stylesheet" href = "/Code/CSS/Data/Variables.css">
-    <!--#endregion [ Assets Stylesheets ] -->
+                    <section class="page_section" id="section_gallery">
+                        <p>3D models and renders. Select a piece to view it full size.</p>
 
-    <!--#region [ Stylesheets ]  -->
-    <link rel = "stylesheet", href = "/Code/Plugins/Prism/prism.css">
-
-    <link rel = "stylesheet", href = "/Code/CSS/General/Background.css">
-    <link rel = "stylesheet", href = "/Code/CSS/General/Title%20Banner.css">
-    <link rel = "stylesheet", href = "/Code/CSS/General/Navigation%20Banner.css">
-    <link rel = "stylesheet", href = "/Code/CSS/General/Link%20Banner.css">
-    <link rel = "stylesheet", href = "/Code/CSS/General/Content%20Gallery.css">
-    <link rel = "stylesheet", href = "/Code/CSS/Effects/Fade.css">
-    <!--#endregion [ Stylesheets ] -->
-
-    <!--#region [ Scripts ]  -->
-    <script src = "/Code/Javascript/Page Manager.js"></script>
-    <script src = "/Code/Javascript/Maths.js"></script>
-    <script src = "/Code/Javascript/Include HTML.js"></script>
-    <script src = "/Code/Javascript/Background.js"></script>
-    <script src = "/Code/Javascript/Content.js"></script>
-    <script src = "/Code/Javascript/Navigation Banner.js"></script>
-    <script src = "/Code/Javascript/Gallery Layout.js"></script>
-    <script src = "/Code/Plugins/Prism/prism.js"></script>
-    <!--#endregion [ Scripts ] -->
-</head>
-<body>
-    <!--#region [ Default Layout ]  -->
-    <div html-include = "/Code/HTML/Include/Page Background.html"></div>
-    <div html-include = "/Code/HTML/Include/Title Banner.html"></div>
-    <div html-include = "/Code/HTML/Include/Navigation Bar.html"></div>
-    <div html-include = "/Code/HTML/Include/Footer Links Banner.html"></div>
-    <!--#endregion [ Default Layout ] -->
-
-    <div id = "content_container_root">
-        <div id = "content_container_center">
-            <div id = "content_container">
-                <!-- Title -->
-                <div id = "page_title"><h1>3D Models and Renders:</h1></div>
-
-                <!-- Gallery Controls -->
-                <div id = "gallery_control">
-                    <h1>Tile Scale</h1>
-                    <input type="range" min="1" max="100" value="50" class="slider" id = "tile-scaling-slider">
-                </div>
-
-                <!-- Gallery -->
-                <div id = "gallery_grid">
-                    <div class = "grid-cell">
-                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Renders/Gauntlet.png')">
-                            <div class = "cell-title"><h1>[ Gauntlet ]</h1></div>
+                        <div class="gallery_toolbar">
+                            <label for="gallery_size">Tile size</label>
+                            <input type="range" id="gallery_size" min="0" max="100" value="40" data-gallery-size>
+                            <span class="gallery_count">1 piece</span>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Gallery Image Display -->
-    <div id = "image_display">
-        <div id = "image", style = "background-image: url('/Assets/Images/Backgrounds/Background.png')"></div>
-        <div id = "display-text"><h1>HI THIS IS A TEST</h1></div>
-    </div>
-</body>
-</html>
+                        <ul class="gallery_grid" data-gallery aria-label="Renders">
+                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Renders/Gauntlet.webp" data-title="Gauntlet" data-series="">
+                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Renders/Thumbnails/Gauntlet.webp" alt="3D render of a gauntlet" loading="lazy" width="600" height="521"></span>
+                            <span class="gallery_tile_caption"><span class="gallery_tile_title">Gauntlet</span></span>
+                        </button></li>
+                        </ul>
+                    </section>
+
+                    <!-- More -->
+                    <section class="page_section">
+                        <h2>More Galleries</h2>
+                        <div class="page_links">
+                            <a class="page_button" href="/ConceptArt">Character and concept art</a>
+                            <a class="page_button" href="/MyProfile">Back to my profile</a>
+                        </div>
+                    </section>
+
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

@@ -1,47 +1,15 @@
-<!doctype html>
-<html lang = "en">
-<head>
-    <!--#region [ Page Meta ]  -->
-    <meta charset="UTF-8">
-    <meta name = "viewport" content = "width=device-width, initial-scale=1">
-    <title>Page Not Found - Charlie Lloyd-Buckingham</title>
-    <link rel = "icon" href = "/Assets/Images/Icons/Page Logo.png">
-    <meta name = "description" content = "This page doesn't exist yet. Head back to the home page or view Charlie Lloyd-Buckingham's profile.">
-    <meta name = "robots" content = "noindex">
-    <!--#endregion [ Page Meta ] -->
-
-    <!--#region [ Fonts ]  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!--#endregion [ Fonts ] -->
-
-    <!--#region [ Stylesheets ]  -->
-    <link rel = "stylesheet" href = "/Code/CSS/Data/Variables.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Background.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Title%20Banner.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Navigation%20Banner.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Link%20Banner.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Content%20Base.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Components.css">
-    <link rel = "stylesheet" href = "/Code/CSS/Pages/Page%20Not%20Found.css">
-    <!--#endregion [ Stylesheets ] -->
-
-    <!--#region [ Scripts ]  -->
-    <script src = "/Code/Javascript/Page Manager.js"></script>
-    <script src = "/Code/Javascript/Include HTML.js"></script>
-    <script src = "/Code/Javascript/Background.js"></script>
-    <script src = "/Code/Javascript/Navigation Banner.js"></script>
-    <!--#endregion [ Scripts ] -->
-</head>
-<body>
-<!--#region [ Default Layout ]  -->
-<header html-include="/Code/HTML/Include/Title Banner.html"></header>
-<nav html-include="/Code/HTML/Include/Navigation Bar.html"></nav>
-<div html-include="/Code/HTML/Include/Page Background.html"></div>
-<footer html-include="/Code/HTML/Include/Footer Links Banner.html"></footer>
-<!--#endregion [ Default Layout ] -->
-
+---
+layout: default
+title: Page Not Found
+permalink: /404.html
+description: "This page doesn't exist yet. Head back to the home page or view Charlie Lloyd-Buckingham's profile."
+robots: noindex
+sitemap: false
+redirect_from:
+  - /Code/HTML/Pages/PageNotFound.html
+styles:
+  - /Code/CSS/Pages/Page%20Not%20Found.css
+---
 <!-- Page Content -->
 <main id="content_container_root">
     <section id="content_container_center">
@@ -74,5 +42,3 @@
         </article>
     </section>
 </main>
-</body>
-</html>

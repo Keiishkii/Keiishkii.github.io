@@ -1,0 +1,52 @@
+{%- comment -%}
+    The tabs below the title bar, built from _data/navigation.yml. Every menu is written into the page
+    (so its links work without JavaScript and can be followed by search engines); Navigation Banner.js
+    only shows, places and hides them. The tab for the current page's section is marked here.
+{%- endcomment -%}
+<div id = "navigation_banner_container">
+<div id = "navigation_banner">
+<div class = "navigation_banner_content_background">
+  <ul>
+    <li{% if page.url == "/" %} class = "is_current"{% endif %}>
+      <a class = "navigation_home" href = "/" aria-label = "Home"{% if page.url == "/" %} aria-current = "page"{% endif %}>
+        <div class = "navigation_banner_content">
+          <svg class = "navigation_home_icon" viewBox = "0 0 24 24" aria-hidden = "true"><path d = "M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill = "none" stroke = "currentColor" stroke-width = "1.8" stroke-linejoin = "round" stroke-linecap = "round"/></svg>
+        </div>
+      </a>
+    </li>
+    <!-- Phones: one "Menu" tab holding every group -->
+    <li class = "navigation_menu_item">
+      <button type = "button" class = "navigation_group" data-menu = "menu_all" aria-haspopup = "true" aria-expanded = "false" aria-controls = "menu_all">
+        <div class = "navigation_banner_content"><span class = "navigation_banner_label">Menu</span></div>
+      </button>
+    </li>
+    {%- for group in site.data.navigation %}
+    {%- assign group_current = false %}
+    {%- for item in group.items %}
+      {%- if item.url == page.url %}{% assign group_current = true %}{% endif %}
+      {%- for child in item.children %}{% if child.url == page.url %}{% assign group_current = true %}{% endif %}{% endfor %}
+    {%- endfor %}
+    <li class = "navigation_group_item{% if group_current %} is_current{% endif %}">
+      <button type = "button" class = "navigation_group" data-menu = "menu_{{ group.key }}" aria-haspopup = "true" aria-expanded = "false" aria-controls = "menu_{{ group.key }}">
+        <div class = "navigation_banner_content"><span class = "navigation_banner_label">{{ group.label }}</span></div>
+      </button>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>
+</div>
+</div>
+
+<div id = "dropdown" class = "dropdown">
+    {%- for group in site.data.navigation %}
+    <div class = "dropdown_menu" id = "menu_{{ group.key }}" hidden>
+        {% include navigation-items.html items=group.items %}
+    </div>
+    {%- endfor %}
+    <div class = "dropdown_menu" id = "menu_all" hidden>
+        {%- for group in site.data.navigation %}
+        <span class = "dropdown_heading">{{ group.label }}</span>
+        {% include navigation-items.html items=group.items %}
+        {%- endfor %}
+    </div>
+</div>

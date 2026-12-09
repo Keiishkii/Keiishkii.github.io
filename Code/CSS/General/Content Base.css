@@ -1,7 +1,6 @@
 /* Content Base.css
    The content panel (#content_container) and its basic text: paragraphs, headings, lists and the
-   page title. Load with Components.css; pages that still use the old content classes also load
-   Legacy Content.css. */
+   page title. Load with Components.css. */
 
 #content_container_root
 {
@@ -55,6 +54,14 @@
 {
     margin: 20px 40px 20px 40px;
     padding: 20px 10px 20px 10px;
+}
+
+/* Images carry width and height in the HTML, so the page reserves their space before they load.
+   They still scale down with the layout, keeping their shape. */
+#content_container img
+{
+    max-width: 100%;
+    height: auto;
 }
 
 #content_container .page_content p

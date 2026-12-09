@@ -1,188 +1,95 @@
-document.addEventListener('initialisation', () => NavigationBanner.OnPageLoad(), false);
-document.addEventListener("click", (event) => NavigationBanner.OnGlobalMouseDown(event), false);
+/* Navigation Banner.js  (markup: _includes/navigation.html, menus: _data/navigation.yml, styles: Navigation Banner.css)
+ *
+ * The menus are already in the page (Jekyll writes them in, along with which tab and link belong to
+ * the current page). This script only opens, places and closes them:
+ *   - Clicking a tab opens its menu below it; clicking it again, clicking elsewhere, or Esc closes it.
+ *   - Tabs report their menu as open or closed to screen readers (aria-expanded).
+ *   - Opening from the keyboard (Enter / Space) moves focus to the menu's first entry.
+ *   - Entries with children open and close their sub-menu.
+ */
+(function () {
+    'use strict';
 
-const NavigationGroups = {
-    Home: { action: () => window.location.href = "/" },
-    AboutMe: [
-        {
-            label: "My Profile",
-            action: () => window.location.href = "/MyProfile"
-        },
-        {
-            label: "My Education",
-            action: () => window.location.href = "/404"
-        }
-    ],
-    Work: [
-        {
-            label: "Brighton Met College",
-            action: () => window.location.href = "/BrightonMet"
-        },
-        {
-            label: "INCISIV Ltd",
-            action: () => window.location.href = "/INCISIV"
-        },
-        {
-            label: "MINE Research Cluster",
-            action: () => window.location.href = "/MineCluster"
-        }
-    ],
-    Galleries: [
-        {
-            label: "Concept Art",
-            action: () => window.location.href = "/ConceptArt"
-        },
-        {
-            label: "Renders",
-            action: () => window.location.href = "/Renders"
-        }
-    ],
-    Learning: [
-        {
-            label: "C# Programming",
-            children: [
-                {
-                    label: "Variable Types",
-                    action: () => window.location.href = "/404"
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
+
+    function init() {
+        var dropdown = document.getElementById('dropdown');
+        var bar = document.querySelector('.navigation_banner_content_background');
+        if (!dropdown || !bar) { return; }
+
+        var openTab = null;
+
+        Array.prototype.forEach.call(document.querySelectorAll('.navigation_group'), function (tab) {
+            tab.addEventListener('click', function (event) {
+                event.stopPropagation();
+                if (openTab === tab) {
+                    close();
+                } else {
+                    open(tab, event.detail === 0);
                 }
-            ],
-        },
-        {
-            label: "Unity",
-            children: [
-                {
-                    label: "Basics",
-                    action: () => window.location.href = "/404"
-                }
-            ],
-        },
-        {
-            label: "Blender",
-            children: [
-                {
-                    label: "Rigging",
-                    action: () => window.location.href = "/404"
-                }
-            ]
-        }
-    ],
-};
-
-const NavigationBanner =
-{
-    // Sizes and positions of the title bar and navigation are set in CSS (Variables.css).
-
-
-    OnPageLoad: function OnPageLoad()
-    {
-        console.log("OnPageLoad")
-
-        document.querySelectorAll(".navigation_group").forEach(btn =>
-        {
-            btn.addEventListener("click", e =>
-            {
-                e.stopPropagation();
-                NavigationBanner.OnNavigationGroupPressed(btn.dataset.group, btn);
             });
         });
-    },
 
-    OnNavigationGroupPressed: function OnNavigationGroupPressed(navigationGroupKey, buttonElement)
-    {
-        console.log("Navigation Group Pressed: " + navigationGroupKey);
+        // Sub-menus
+        Array.prototype.forEach.call(dropdown.querySelectorAll('.has-children'), function (button) {
+            button.addEventListener('click', function (event) {
+                event.stopPropagation();
+                var submenu = button.nextElementSibling;
+                var isOpen = submenu.classList.toggle('open');
+                button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+                setHeight();
+            });
+        });
 
-        const navigationGroup = NavigationGroups[navigationGroupKey];
-        const dropdown = document.getElementById("dropdown");
+        document.addEventListener('click', function (event) {
+            if (openTab && !dropdown.contains(event.target)) { close(); }
+        });
 
-        if (!navigationGroup) {
-            console.warn("No menu found for key:", navigationGroupKey);
-            return;
-        }
-
-        if (!Array.isArray(navigationGroup)) {
-            navigationGroup.action();
-            return;
-        }
-
-        if (!dropdown.classList.contains("open"))
-        {
-            console.log("Setting Dropdown To Open")
-            dropdown.classList.add("open")    // --- Positioning logic ---
-        }
-
-        dropdown.innerHTML = "";
-        NavigationBanner.BuildNavigationDropdown(navigationGroup, dropdown);
-
-        // Mark the tab whose menu is open
-        document.querySelectorAll(".navigation_group").forEach(btn => btn.classList.toggle("is_open", btn === buttonElement));
-
-        // Open below the tab, level with the bottom of the navigation's back layer
-        const rect = buttonElement.getBoundingClientRect();
-        const bar = document.querySelector(".navigation_banner_content_background").getBoundingClientRect();
-
-        dropdown.style.left = rect.left + "px";
-        dropdown.style.top = bar.bottom + "px";
-
-        PageManager.root.style.setProperty('--navigation_dropdown_height', (dropdown.scrollHeight) + "px");
-    },
-
-    BuildNavigationDropdown: function BuildNavigation(items, container)
-    {
-        items.forEach(item => {
-            const button = document.createElement("button");
-            button.classList.add("dropdown_item");
-
-            const label = document.createElement("span");
-            label.classList.add("dropdown_label");
-            label.textContent = item.label;
-            button.appendChild(label);
-
-            container.appendChild(button);
-
-            // If the item has children, create a nested submenu
-            if (item.children && item.children.length > 0) {
-                button.classList.add("has-children");
-
-                const submenu = document.createElement("div");
-                submenu.classList.add("submenu");
-                container.appendChild(submenu);
-
-                // Recursively build children
-                NavigationBanner.BuildNavigationDropdown(item.children, submenu);
-
-                // Expand/collapse behaviour
-                button.addEventListener("click", e => {
-                    e.stopPropagation();
-                    const isOpen = submenu.classList.toggle("open");
-                    button.classList.toggle("open", isOpen);
-                });
-            } else if (item.action) {
-                // Leaf node → perform action
-                button.addEventListener("click", item.action);
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape' && openTab) {
+                var tab = openTab;
+                close();
+                tab.focus();
             }
         });
-    },
 
-    OnGlobalMouseDown : function OnGlobalMouseDown(event)
-    {
-        const dropdown = document.getElementById("dropdown");
+        function open(tab, focusFirst) {
+            if (openTab) { openTab.setAttribute('aria-expanded', 'false'); }
 
-        // If dropdown is not open, ignore
-        if (!dropdown.classList.contains("open")) return;
+            var menu = document.getElementById(tab.getAttribute('data-menu'));
+            if (!menu) { return; }
+            Array.prototype.forEach.call(dropdown.children, function (child) { child.hidden = (child !== menu); });
 
-        // If click is inside dropdown, ignore
-        if (dropdown.contains(event.target)) return;
+            // Below the tab, level with the bottom of the navigation, and kept on screen
+            var tabRect = tab.getBoundingClientRect();
+            var left = Math.min(tabRect.left, window.innerWidth - dropdown.offsetWidth - 8);
+            dropdown.style.left = Math.max(0, left) + 'px';
+            dropdown.style.top = bar.getBoundingClientRect().bottom + 'px';
+            setHeight();
 
-        // If click is on a navigation button, ignore
-        if (event.target.closest(".navigation_button_class")) return;
+            dropdown.classList.add('open');
+            tab.setAttribute('aria-expanded', 'true');
+            openTab = tab;
 
-        // Close ALL open submenus
-        dropdown.querySelectorAll(".open").forEach(el => el.classList.remove("open"));
+            if (focusFirst) {
+                var first = menu.querySelector('.dropdown_item');
+                if (first) { first.focus(); }
+            }
+        }
 
-        // Close main dropdown
-        dropdown.classList.remove("open");
-        document.querySelectorAll(".navigation_group.is_open").forEach(btn => btn.classList.remove("is_open"));
-        console.log("Setting Dropdown To Closed")
-        dropdown.dataset.openFor = "";
+        function close() {
+            dropdown.classList.remove('open');
+            if (openTab) { openTab.setAttribute('aria-expanded', 'false'); }
+            openTab = null;
+        }
+
+        // The closed menu slides up behind the navigation by its own height
+        function setHeight() {
+            document.documentElement.style.setProperty('--navigation_dropdown_height', dropdown.scrollHeight + 'px');
+        }
     }
-}
+})();

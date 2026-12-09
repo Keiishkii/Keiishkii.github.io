@@ -71,3 +71,31 @@
     #title_banner_foreground { padding: 0 34px; }
     .title_banner_handle { display: none; }
 }
+
+/* "Skip to content": hidden until reached with Tab, then shown over the title bar */
+.skip_link
+{
+    position: fixed;
+    top: 8px;
+    left: 8px;
+    z-index: calc(var(--title_banner_z-index) + 1);
+
+    padding: 8px 14px;
+    background-color: var(--UI_chrome_front_colour);
+    border: 1px solid var(--UI_chrome_accent_colour);
+    border-radius: 5px;
+
+    color: whitesmoke;
+    font-family: var(--font_mono);
+    font-size: var(--font_size_sm);
+    text-decoration: none;
+
+    transform: translateY(-200%);
+    transition: transform 0.2s ease;
+}
+
+.skip_link:focus
+{
+    transform: none;
+    outline: none;
+}

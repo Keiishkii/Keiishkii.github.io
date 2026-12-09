@@ -1,0 +1,45 @@
+# The navigation menus (rendered by _includes/navigation.html).
+# Each group is a tab; "items" are its dropdown entries. An entry has a url, or "children" for a sub-menu.
+# Addresses have no ".html": GitHub Pages finds the file.
+
+- key: AboutMe
+  label: About
+  items:
+    - label: My Profile
+      url: /MyProfile
+    - label: My Education
+      url: /404
+
+- key: Work
+  label: Work
+  items:
+    - label: Brighton Met College
+      url: /BrightonMet
+    - label: INCISIV Ltd
+      url: /INCISIV
+    - label: MINE Research Cluster
+      url: /MineCluster
+
+- key: Galleries
+  label: Galleries
+  items:
+    - label: Concept Art
+      url: /ConceptArt
+    - label: Renders
+      url: /Renders
+
+- key: Learning
+  label: Learning Resources
+  items:
+    - label: C# Programming
+      children:
+        - label: Variable Types
+          url: /404
+    - label: Unity
+      children:
+        - label: Basics
+          url: /404
+    - label: Blender
+      children:
+        - label: Rigging
+          url: /404

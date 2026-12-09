@@ -34,6 +34,7 @@
 
     function onWheel(event) {
         if (event.ctrlKey || event.shiftKey || event.defaultPrevented) { return; }
+        if (document.querySelector('dialog[open]')) { return; }   // a modal (e.g. the gallery viewer) is open
         if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) { return; }
         if (!isMouseWheel(event)) { return; }
         if (scrollsItself(event.target, event.deltaY)) { return; }

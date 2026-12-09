@@ -1,12 +1,16 @@
 /* Background.js
  *
- * The page background (Page Background.html) drifts slightly against the mouse: the background
+ * The page background (_includes/background.html) drifts slightly against the mouse: the background
  * image moves one way and the shadow layer the other, both easing towards the pointer.
  *
  * Both layers are sized 5% larger than the window, so their edges never show. The easing runs on
  * animation frames, and only while the layers are still catching up with the pointer.
  */
-document.addEventListener('initialisation', () => Background.OnPageLoad(), false);
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => Background.OnPageLoad(), false);
+} else {
+    queueMicrotask(() => Background.OnPageLoad());
+}
 
 const Background =
 {

@@ -1,106 +1,77 @@
-<!doctype html>
-<html lang = "en">
-<head>
-    <!--#region [ Page Meta ]  -->
-    <title>Concept Art - Charlie Lloyd‑Buckingham | Game Developer & Software Engineer</title>
-    <link rel = "icon" href = "/Assets/Images/Icons/Page Logo.png">
-    <meta name = "description" content = "Web portfolio for Charlie Lloyd-Buckingham.">
-    <meta charset="UTF-8">
-    <!--#endregion [ Page Meta ] -->
+---
+layout: default
+title: Concept Art
+permalink: /ConceptArt
+description: "Character and concept artwork by Charlie Lloyd-Buckingham."
+image: /Assets/Images/Gallery%20Images/Concept%20Art/Celestial%20Armour.jpg
+redirect_from:
+  - /Code/HTML/Pages/ConceptArt.html
+styles:
+  - /Code/CSS/General/Gallery.css
+scripts:
+  - /Code/Javascript/Gallery.js
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+        <article id="content_container">
+            <!-- Title -->
+            <header class="page_title">
+                <h1>Character and Concept Art</h1>
+            </header>
 
-    <!--#region [ Fonts ]  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!--#endregion [ Fonts ] -->
+            <!-- Content -->
+            <section class="content">
+                <article class="page_content page_roomy">
 
-    <!--#region [ Assets Stylesheets ] -->
-    <link rel = "stylesheet" href = "/Code/CSS/Data/Variables.css">
-    <!--#endregion [ Assets Stylesheets ] -->
+                    <section class="page_section" id="section_gallery">
+                        <p>Character and concept artwork. Select a piece to view it full size, and use the arrow keys to move between pieces.</p>
 
-    <!--#region [ Stylesheets ]  -->
-    <link rel = "stylesheet", href = "/Code/Plugins/Prism/prism.css">
-
-    <link rel = "stylesheet", href = "/Code/CSS/General/Background.css">
-    <link rel = "stylesheet", href = "/Code/CSS/General/Title%20Banner.css">
-    <link rel = "stylesheet", href = "/Code/CSS/General/Navigation%20Banner.css">
-    <link rel = "stylesheet", href = "/Code/CSS/General/Link%20Banner.css">
-    <link rel = "stylesheet", href = "/Code/CSS/General/Content%20Gallery.css">
-    <link rel = "stylesheet", href = "/Code/CSS/Effects/Fade.css">
-    <!--#endregion [ Stylesheets ] -->
-
-    <!--#region [ Scripts ]  -->
-    <script src = "/Code/Javascript/Page Manager.js"></script>
-    <script src = "/Code/Javascript/Maths.js"></script>
-    <script src = "/Code/Javascript/Include HTML.js"></script>
-    <script src = "/Code/Javascript/Background.js"></script>
-    <script src = "/Code/Javascript/Content.js"></script>
-    <script src = "/Code/Javascript/Navigation Banner.js"></script>
-    <script src = "/Code/Javascript/Gallery Layout.js"></script>
-    <script src = "/Code/Plugins/Prism/prism.js"></script>
-    <!--#endregion [ Scripts ] -->
-</head>
-<body>
-    <!--#region [ Default Layout ]  -->
-    <div html-include = "/Code/HTML/Include/Page Background.html"></div>
-    <div html-include = "/Code/HTML/Include/Title Banner.html"></div>
-    <div html-include = "/Code/HTML/Include/Navigation Bar.html"></div>
-    <div html-include = "/Code/HTML/Include/Footer Links Banner.html"></div>
-    <!--#endregion [ Default Layout ] -->
-
-    <div id = "content_container_root">
-        <div id = "content_container_center">
-            <div id = "content_container">
-                <!-- Title -->
-                <div id = "page_title"><h1>Character and Concept Artwork:</h1></div>
-
-                <!-- Gallery Controls -->
-                <div id = "gallery_control">
-                    <h1>Tile Scale</h1>
-                    <input type="range" min="1" max="100" value="50" class="slider" id = "tile-scaling-slider">
-                </div>
-
-                <!-- Gallery -->
-                <div id = "gallery_grid">
-                    <div class = "grid-cell">
-                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Concept Art/Celestial Armour.jpg')">
-                            <div class = "cell-title"><h1>[ Celestial Mechanism: Armour ]</h1></div>
+                        <div class="gallery_toolbar">
+                            <label for="gallery_size">Tile size</label>
+                            <input type="range" id="gallery_size" min="0" max="100" value="40" data-gallery-size>
+                            <span class="gallery_count">6 pieces</span>
                         </div>
-                    </div>
-                    <div class = "grid-cell">
-                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Concept Art/Celestial Gateway.jpg')">
-                            <div class = "cell-title"><h1>[ Celestial Mechanism: Gateway ]</h1></div>
-                        </div>
-                    </div>
-                    <div class = "grid-cell">
-                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Concept Art/Eia.png')">
-                            <div class = "cell-title"><h1>[ Celestial Mechanism: Eia ]</h1></div>
-                        </div>
-                    </div>
-                    <div class = "grid-cell">
-                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Concept Art/Gauntlet.jpg')">
-                            <div class = "cell-title"><h1>[ Celestial Mechanism: Gauntlet ]</h1></div>
-                        </div>
-                    </div>
-                    <div class = "grid-cell">
-                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Concept Art/Ghost.jpg')">
-                            <div class = "cell-title"><h1>[ Morph: Bob the Ghost ]</h1></div>
-                        </div>
-                    </div>
-                    <div class = "grid-cell">
-                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Concept Art/Theta Shell.jpg')">
-                            <div class = "cell-title"><h1>[ Static Void: Theta Shell ]</h1></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
 
-    <!-- Gallery Image Display -->
-    <div id = "image_display">
-        <div id = "image", style = "background-image: url('/Assets/Images/Backgrounds/Background.png')"></div>
-        <div id = "display-text"><h1>HI THIS IS A TEST</h1></div>
-    </div>
-</body>
-</html>
+                        <ul class="gallery_grid" data-gallery aria-label="Concept Art">
+                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Concept Art/Celestial Armour.webp" data-title="Armour" data-series="Celestial Mechanism">
+                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Concept Art/Thumbnails/Celestial Armour.webp" alt="Celestial Mechanism concept art: armour design" loading="lazy" width="600" height="600"></span>
+                            <span class="gallery_tile_caption"><span class="gallery_tile_series">Celestial Mechanism</span><span class="gallery_tile_title">Armour</span></span>
+                        </button></li>
+                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Concept Art/Celestial Gateway.webp" data-title="Gateway" data-series="Celestial Mechanism">
+                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Concept Art/Thumbnails/Celestial Gateway.webp" alt="Celestial Mechanism concept art: a gateway" loading="lazy" width="600" height="344"></span>
+                            <span class="gallery_tile_caption"><span class="gallery_tile_series">Celestial Mechanism</span><span class="gallery_tile_title">Gateway</span></span>
+                        </button></li>
+                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Concept Art/Eia.webp" data-title="Eia" data-series="Celestial Mechanism">
+                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Concept Art/Thumbnails/Eia.webp" alt="Celestial Mechanism character art: Eia" loading="lazy" width="600" height="455"></span>
+                            <span class="gallery_tile_caption"><span class="gallery_tile_series">Celestial Mechanism</span><span class="gallery_tile_title">Eia</span></span>
+                        </button></li>
+                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Concept Art/Gauntlet.webp" data-title="Gauntlet" data-series="Celestial Mechanism">
+                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Concept Art/Thumbnails/Gauntlet.webp" alt="Celestial Mechanism concept art: a gauntlet" loading="lazy" width="600" height="531"></span>
+                            <span class="gallery_tile_caption"><span class="gallery_tile_series">Celestial Mechanism</span><span class="gallery_tile_title">Gauntlet</span></span>
+                        </button></li>
+                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Concept Art/Ghost.webp" data-title="Bob the Ghost" data-series="Morph">
+                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Concept Art/Thumbnails/Ghost.webp" alt="Morph character art: Bob the Ghost" loading="lazy" width="600" height="600"></span>
+                            <span class="gallery_tile_caption"><span class="gallery_tile_series">Morph</span><span class="gallery_tile_title">Bob the Ghost</span></span>
+                        </button></li>
+                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Concept Art/Theta Shell.webp" data-title="Theta Shell" data-series="Static Void">
+                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Concept Art/Thumbnails/Theta Shell.webp" alt="Static Void concept art: the Theta Shell" loading="lazy" width="483" height="604"></span>
+                            <span class="gallery_tile_caption"><span class="gallery_tile_series">Static Void</span><span class="gallery_tile_title">Theta Shell</span></span>
+                        </button></li>
+                        </ul>
+                    </section>
+
+                    <!-- More -->
+                    <section class="page_section">
+                        <h2>More Galleries</h2>
+                        <div class="page_links">
+                            <a class="page_button" href="/Renders">3D models and renders</a>
+                            <a class="page_button" href="/MyProfile">Back to my profile</a>
+                        </div>
+                    </section>
+
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

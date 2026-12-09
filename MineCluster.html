@@ -1,56 +1,17 @@
-<!doctype html>
-<html lang = "en">
-<head>
-    <!--#region [ Page Meta ]  -->
-    <meta charset="UTF-8">
-    <meta name = "viewport" content = "width=device-width, initial-scale=1">
-    <title>MINE Research Cluster - Charlie Lloyd-Buckingham | Game Developer &amp; Software Engineer</title>
-    <link rel = "icon" href = "/Assets/Images/Icons/Page Logo.png">
-    <meta name = "description" content = "Charlie Lloyd-Buckingham at Bournemouth University&#39;s MINE Research Cluster: VR and multimodal research software, EEG studies and published papers.">
-
-    <!-- Link previews (LinkedIn, Discord, etc.) -->
-    <meta property = "og:type" content = "website">
-    <meta property = "og:title" content = "MINE Research Cluster - Charlie Lloyd-Buckingham">
-    <meta property = "og:description" content = "Charlie Lloyd-Buckingham at Bournemouth University&#39;s MINE Research Cluster: VR and multimodal research software, EEG studies and published papers.">
-    <meta property = "og:url" content = "https://www.keiishkii.com/MineCluster">
-    <meta property = "og:image" content = "https://www.keiishkii.com/Assets/Images/Page%20Images/MINE%20Cluster%20Page%20Image.png">
-    <meta name = "twitter:card" content = "summary_large_image">
-    <!--#endregion [ Page Meta ] -->
-
-    <!--#region [ Fonts ]  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
-    <!--#endregion [ Fonts ] -->
-
-    <!--#region [ Stylesheets ]  -->
-    <link rel = "stylesheet" href = "/Code/CSS/Data/Variables.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Background.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Title%20Banner.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Navigation%20Banner.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Link%20Banner.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Content%20Base.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Components.css">
-    <link rel = "stylesheet" href = "/Code/CSS/General/Code%20Window.css">
-    <!--#endregion [ Stylesheets ] -->
-
-    <!--#region [ Scripts ]  -->
-    <script src = "/Code/Javascript/Page Manager.js"></script>
-    <script src = "/Code/Javascript/Include HTML.js"></script>
-    <script src = "/Code/Javascript/Background.js"></script>
-    <script src = "/Code/Javascript/Navigation Banner.js"></script>
-    <script src = "/Code/Javascript/Page Cards.js"></script>
-    <script src = "/Code/Javascript/Smooth Scroll.js"></script>
-    <!--#endregion [ Scripts ] -->
-</head>
-<body>
-<!--#region [ Default Layout ]  -->
-<header html-include="/Code/HTML/Include/Title Banner.html"></header>
-<nav html-include="/Code/HTML/Include/Navigation Bar.html"></nav>
-<div html-include="/Code/HTML/Include/Page Background.html"></div>
-<footer html-include="/Code/HTML/Include/Footer Links Banner.html"></footer>
-<!--#endregion [ Default Layout ] -->
-
+---
+layout: default
+title: MINE Research Cluster
+permalink: /MineCluster
+description: "Charlie Lloyd-Buckingham at Bournemouth University's MINE Research Cluster: VR and multimodal research software, EEG studies and published papers."
+image: /Assets/Images/Page%20Images/MINE%20Cluster%20Page%20Image.png
+redirect_from:
+  - /Code/HTML/Pages/MineCluster.html
+  - /Code/HTML/Pages/BournemouthUniversity.html
+styles:
+  - /Code/CSS/General/Code%20Window.css
+scripts:
+  - /Code/Javascript/Page%20Cards.js
+---
 <!-- Page Content -->
 <main id="content_container_root">
     <section id="content_container_center">
@@ -82,7 +43,7 @@
                         </p>
 
                         <figure class="page_figure page_banner">
-                            <div class="page_image"><img src="/Assets/Images/Page Images/MINE Cluster Page Image.png" alt="Research software built at the MINE Research Cluster" loading="lazy"></div>
+                            <div class="page_image"><img src="/Assets/Images/Page Images/MINE Cluster Page Image.webp" alt="Research software built at the MINE Research Cluster" loading="lazy" width="1000" height="667"></div>
                         </figure>
 
                         <ul class="page_stats">
@@ -103,14 +64,14 @@
                         <h2>Research Projects</h2>
                         <div class="page_cards">
                             <article class="page_card">
-                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Embodied N170.png" alt="Embodied N170: a humanoid avatar seated at a desk in the VR study" loading="lazy"></div>
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Embodied N170.webp" alt="Embodied N170: a humanoid avatar seated at a desk in the VR study" loading="lazy" width="450" height="450"></div>
                                 <h3>Embodied N170</h3>
                                 <p class="page_meta">VR EEG study | IEEE ISMAR 2025 poster</p>
                                 <p>How the brain responds to human and human-like faces in VR. I built the study software; it is covered in detail below.</p>
                                 <ul class="page_tags"><li>Unity</li><li>C#</li><li>LSL</li><li>EEG</li></ul>
                             </article>
                             <article class="page_card">
-                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Football Avatar.png" alt="A virtual football player re-enacting match play" loading="lazy"></div>
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Football Avatar.webp" alt="A virtual football player re-enacting match play" loading="lazy" width="723" height="507"></div>
                                 <h3>Re-enacting Football Matches in VR</h3>
                                 <p class="page_meta">Motion matching | IEEE AIVR 2022</p>
                                 <p>
@@ -153,11 +114,11 @@
 
                         <div class="page_gallery">
                             <figure class="page_figure">
-                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Desk View - Real Avatar.PNG" alt="A human avatar seated at a desk" loading="lazy"></div>
+                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Desk View - Real Avatar.webp" alt="A human avatar seated at a desk" loading="lazy" width="835" height="519"></div>
                                 <figcaption>Human avatar</figcaption>
                             </figure>
                             <figure class="page_figure">
-                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Desk View - Statue Avatar.PNG" alt="A human-like statue avatar with cracked skin, seated at a desk" loading="lazy"></div>
+                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Desk View - Statue Avatar.webp" alt="A human-like statue avatar with cracked skin, seated at a desk" loading="lazy" width="835" height="519"></div>
                                 <figcaption>Human-like statue</figcaption>
                             </figure>
                         </div>
@@ -170,7 +131,7 @@
                         </p>
 
                         <figure class="page_figure">
-                            <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Flowchart.PNG" alt="Flow diagram of the experiment's state machine" loading="lazy"></div>
+                            <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Flowchart.webp" alt="Flow diagram of the experiment's state machine" loading="lazy" width="1262" height="363"></div>
                             <figcaption>The state machine's flow through the experiment.</figcaption>
                         </figure>
 
@@ -229,11 +190,11 @@
 
                         <div class="page_gallery">
                             <figure class="page_figure">
-                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Birds Eye View - EmBodied_N170.PNG" alt="Bird's-eye view of the VR scene layout" loading="lazy"></div>
+                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Birds Eye View - EmBodied_N170.webp" alt="Bird's-eye view of the VR scene layout" loading="lazy" width="820" height="445"></div>
                                 <figcaption>The scene from above</figcaption>
                             </figure>
                             <figure class="page_figure">
-                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/VR_ScenarioView.jpg" alt="The participant's view inside the VR scenario" loading="lazy"></div>
+                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/VR_ScenarioView.webp" alt="The participant's view inside the VR scenario" loading="lazy" width="1022" height="947"></div>
                                 <figcaption>The participant's view</figcaption>
                             </figure>
                         </div>
@@ -342,5 +303,3 @@
         </article>
     </section>
 </main>
-</body>
-</html>
