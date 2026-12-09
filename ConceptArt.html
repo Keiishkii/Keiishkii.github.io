@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang = "en">
+<head>
+    <!--#region [ Page Meta ]  -->
+    <title>Concept Art - Charlie Lloyd‑Buckingham | Game Developer & Software Engineer</title>
+    <link rel = "icon" href = "/Assets/Images/Icons/Page Logo.png">
+    <meta name = "description" content = "Web portfolio for Charlie Lloyd-Buckingham.">
+    <meta charset="UTF-8">
+    <!--#endregion [ Page Meta ] -->
+
+    <!--#region [ Fonts ]  -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!--#endregion [ Fonts ] -->
+
+    <!--#region [ Assets Stylesheets ] -->
+    <link rel = "stylesheet" href = "/Code/CSS/Data/Variables.css">
+    <!--#endregion [ Assets Stylesheets ] -->
+
+    <!--#region [ Stylesheets ]  -->
+    <link rel = "stylesheet", href = "/Code/Plugins/Prism/prism.css">
+
+    <link rel = "stylesheet", href = "/Code/CSS/General/Background.css">
+    <link rel = "stylesheet", href = "/Code/CSS/General/Title%20Banner.css">
+    <link rel = "stylesheet", href = "/Code/CSS/General/Navigation%20Banner.css">
+    <link rel = "stylesheet", href = "/Code/CSS/General/Link%20Banner.css">
+    <link rel = "stylesheet", href = "/Code/CSS/General/Content%20Gallery.css">
+    <link rel = "stylesheet", href = "/Code/CSS/Effects/Fade.css">
+    <!--#endregion [ Stylesheets ] -->
+
+    <!--#region [ Scripts ]  -->
+    <script src = "/Code/Javascript/Page Manager.js"></script>
+    <script src = "/Code/Javascript/Maths.js"></script>
+    <script src = "/Code/Javascript/Include HTML.js"></script>
+    <script src = "/Code/Javascript/Background.js"></script>
+    <script src = "/Code/Javascript/Content.js"></script>
+    <script src = "/Code/Javascript/Navigation Banner.js"></script>
+    <script src = "/Code/Javascript/Gallery Layout.js"></script>
+    <script src = "/Code/Plugins/Prism/prism.js"></script>
+    <!--#endregion [ Scripts ] -->
+</head>
+<body>
+    <!--#region [ Default Layout ]  -->
+    <div html-include = "/Code/HTML/Include/Page Background.html"></div>
+    <div html-include = "/Code/HTML/Include/Title Banner.html"></div>
+    <div html-include = "/Code/HTML/Include/Navigation Bar.html"></div>
+    <div html-include = "/Code/HTML/Include/Footer Links Banner.html"></div>
+    <!--#endregion [ Default Layout ] -->
+
+    <div id = "content_container_root">
+        <div id = "content_container_center">
+            <div id = "content_container">
+                <!-- Title -->
+                <div id = "page_title"><h1>Character and Concept Artwork:</h1></div>
+
+                <!-- Gallery Controls -->
+                <div id = "gallery_control">
+                    <h1>Tile Scale</h1>
+                    <input type="range" min="1" max="100" value="50" class="slider" id = "tile-scaling-slider">
+                </div>
+
+                <!-- Gallery -->
+                <div id = "gallery_grid">
+                    <div class = "grid-cell">
+                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Concept Art/Celestial Armour.jpg')">
+                            <div class = "cell-title"><h1>[ Celestial Mechanism: Armour ]</h1></div>
+                        </div>
+                    </div>
+                    <div class = "grid-cell">
+                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Concept Art/Celestial Gateway.jpg')">
+                            <div class = "cell-title"><h1>[ Celestial Mechanism: Gateway ]</h1></div>
+                        </div>
+                    </div>
+                    <div class = "grid-cell">
+                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Concept Art/Eia.png')">
+                            <div class = "cell-title"><h1>[ Celestial Mechanism: Eia ]</h1></div>
+                        </div>
+                    </div>
+                    <div class = "grid-cell">
+                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Concept Art/Gauntlet.jpg')">
+                            <div class = "cell-title"><h1>[ Celestial Mechanism: Gauntlet ]</h1></div>
+                        </div>
+                    </div>
+                    <div class = "grid-cell">
+                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Concept Art/Ghost.jpg')">
+                            <div class = "cell-title"><h1>[ Morph: Bob the Ghost ]</h1></div>
+                        </div>
+                    </div>
+                    <div class = "grid-cell">
+                        <div class = "cell-image" style= "background-image: url('/Assets/Images/Gallery Images/Concept Art/Theta Shell.jpg')">
+                            <div class = "cell-title"><h1>[ Static Void: Theta Shell ]</h1></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Image Display -->
+    <div id = "image_display">
+        <div id = "image", style = "background-image: url('/Assets/Images/Backgrounds/Background.png')"></div>
+        <div id = "display-text"><h1>HI THIS IS A TEST</h1></div>
+    </div>
+</body>
+</html>

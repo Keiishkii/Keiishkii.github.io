@@ -1,16 +1,18 @@
-/* Profile Boot.js
+/* Boot Sequence.js  (styles: Code Window.css and Boot Sequence.css)
  *
- * The code window on the profile page "runs" line by line. Each line marked
- * data-init="<group>" reveals the sections tagged data-boot="<group>" and adds
- * a matching item to the side navigation.
+ * A page's code window "runs" line by line. Each line marked data-init="<group>" reveals the
+ * sections tagged data-boot="<group>" and adds a matching item to the page navigation.
+ * Any page can use it: everything it needs is in the markup (see MyProfile.html for an example).
  *
- * Markup it relies on (see MyProfile.html):
+ * Markup it relies on:
  *   .page_stage > .page_code        the code window, with one span.code_line per line
  *   .page_code_controls             contains [data-boot-run] and [data-boot-skip] buttons, and a
  *                                 .page_run_hint; styled by the data-state set here
  *   #content_container              the content panel, hidden until the first group appears
  *   [data-boot="<group>"]           sections that belong to a group
  *   [data-boot-label="<text>"]      on the first section of a group: the navigation label
+ *   [data-wire="<shape>"]           optional, on the same section: the shapes for its wireframe block,
+ *                                 one of media, cards, timeline, tiles, list or text (the default)
  *
  * While the sequence runs, the code window shifts left at the first developer.Load...() line and an
  * abstract wireframe of the page (.page_wire, built here) is constructed beside it, one block of
@@ -41,15 +43,14 @@
         delays: { line: 150, brace: 90, blank: 50, comment: 100, init: 550 },
         splitMs: 650,           // time for the code window to shift left before the wireframe builds
         wireNewMs: 1400,        // how long a freshly built wireframe block stays highlighted
-        // Abstract shapes for each group's block in the wireframe; any other group gets 'default'.
+        // Abstract shapes for a group's wireframe block, chosen with data-wire="<shape>".
         wire: {
-            profile: '<span class="w_split"><span class="w_img"></span><span class="w_lines"><span></span><span></span><span class="w_short"></span></span></span>',
-            projects: '<span class="w_grid"><span></span><span></span><span></span></span>',
-            experience: '<span class="w_time"><span></span><span></span><span></span></span>',
-            skills: '<span class="w_grid w_grid_small"><span></span><span></span><span></span><span></span></span>',
-            publications: '<span class="w_lines"><span></span><span class="w_short"></span><span></span><span class="w_short"></span></span>',
-            contact: '<span class="w_lines"><span></span><span class="w_short"></span></span>',
-            'default': '<span class="w_lines"><span></span><span></span></span>'
+            media: '<span class="w_split"><span class="w_img"></span><span class="w_lines"><span></span><span></span><span class="w_short"></span></span></span>',
+            cards: '<span class="w_grid"><span></span><span></span><span></span></span>',
+            timeline: '<span class="w_time"><span></span><span></span><span></span></span>',
+            tiles: '<span class="w_grid w_grid_small"><span></span><span></span><span></span><span></span></span>',
+            list: '<span class="w_lines"><span></span><span class="w_short"></span><span></span><span class="w_short"></span></span>',
+            text: '<span class="w_lines"><span></span><span class="w_short"></span></span>'
         }
     };
 
@@ -374,7 +375,7 @@
                 var label = element('span', 'w_label', group.label);
                 label.style.setProperty('--n', group.label.length);
                 block.appendChild(label);
-                block.insertAdjacentHTML('beforeend', CONFIG.wire[group.id] || CONFIG.wire['default']);
+                block.insertAdjacentHTML('beforeend', CONFIG.wire[group.target.getAttribute('data-wire')] || CONFIG.wire.text);
 
                 Array.prototype.forEach.call(block.querySelectorAll('span'), function (piece, index) {
                     piece.style.setProperty('--i', index);

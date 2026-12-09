@@ -8,12 +8,10 @@ const PageManager =
 {
     root: { },
 
-    preInitialisation: new Event("pre-initialisation"),
-    initialisation: new Event("initialisation"),
-    postInitialisation: new Event("post-initialisation"),
-
-    update: new Event("update"),
+    initialisation: new Event("initialisation"),     // fired once the shared HTML includes are in place
     pageResized: new Event("page-resized"),
+
+    updateListeners: [],                             // see OnUpdate
 
     timeSincePageLoad: 0,
     deltaTime: 0,
@@ -36,11 +34,20 @@ const PageManager =
 
     Initialise: function Initialise()
     {
-        document.dispatchEvent(PageManager.preInitialisation);
         document.dispatchEvent(PageManager.initialisation);
-        document.dispatchEvent(PageManager.postInitialisation);
 
-        window.requestAnimationFrame(PageManager.Update);
+        // The per-frame loop only runs on pages that asked for it
+        if (PageManager.updateListeners.length > 0)
+        {
+            window.requestAnimationFrame(PageManager.Update);
+        }
+    },
+
+    // Calls the callback every animation frame, with deltaTime and timeSincePageLoad kept up to date.
+    // Register before the page finishes loading (e.g. when the script is first run).
+    OnUpdate: function OnUpdate(callback)
+    {
+        PageManager.updateListeners.push(callback);
     },
 
     Update: function Update(timeStamp)
@@ -50,7 +57,7 @@ const PageManager =
         PageManager.deltaTime = timeInSeconds - PageManager.timeSincePageLoad;
         PageManager.timeSincePageLoad = timeInSeconds;
 
-        document.dispatchEvent(PageManager.update);
+        PageManager.updateListeners.forEach(callback => callback());
         window.requestAnimationFrame(PageManager.Update);
     },
 

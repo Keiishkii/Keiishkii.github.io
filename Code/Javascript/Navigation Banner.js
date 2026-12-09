@@ -2,42 +2,39 @@ document.addEventListener('initialisation', () => NavigationBanner.OnPageLoad(),
 document.addEventListener("click", (event) => NavigationBanner.OnGlobalMouseDown(event), false);
 
 const NavigationGroups = {
-    Home: { action: () => window.location.href = "/Keiishkii.github.io/index.html" },
+    Home: { action: () => window.location.href = "/" },
     AboutMe: [
         {
             label: "My Profile",
-            action: () => window.location.href = "/Keiishkii.github.io/Code/HTML/Pages/MyProfile.html"
-        },
-        {
-            label: "My Career",
-            children: [
-                {
-                    label: "Brighton MET College",
-                    action: () => window.location.href = "/Keiishkii.github.io/Code/HTML/Pages/PageNotFound.html"
-                },
-                {
-                    label: "INCISIV Ltd",
-                    action: () => window.location.href = "/Keiishkii.github.io/Code/HTML/Pages/PageNotFound.html"
-                },
-                {
-                    label: "MINE Cluster",
-                    action: () => window.location.href = "/Keiishkii.github.io/Code/HTML/Pages/PageNotFound.html"
-                }
-            ],
+            action: () => window.location.href = "/MyProfile"
         },
         {
             label: "My Education",
-            action: () => window.location.href = "/Keiishkii.github.io/Code/HTML/Pages/PageNotFound.html"
+            action: () => window.location.href = "/404"
+        }
+    ],
+    Work: [
+        {
+            label: "Brighton Met College",
+            action: () => window.location.href = "/BrightonMet"
+        },
+        {
+            label: "INCISIV Ltd",
+            action: () => window.location.href = "/INCISIV"
+        },
+        {
+            label: "MINE Research Cluster",
+            action: () => window.location.href = "/MineCluster"
         }
     ],
     Galleries: [
         {
             label: "Concept Art",
-            action: () => window.location.href = "/Keiishkii.github.io/Code/HTML/Pages/ConceptArt.html"
+            action: () => window.location.href = "/ConceptArt"
         },
         {
             label: "Renders",
-            action: () => window.location.href = "/Keiishkii.github.io/Code/HTML/Pages/Renders.html"
+            action: () => window.location.href = "/Renders"
         }
     ],
     Learning: [
@@ -46,7 +43,7 @@ const NavigationGroups = {
             children: [
                 {
                     label: "Variable Types",
-                    action: () => window.location.href = "/Keiishkii.github.io/Code/HTML/Pages/PageNotFound.html"
+                    action: () => window.location.href = "/404"
                 }
             ],
         },
@@ -55,7 +52,7 @@ const NavigationGroups = {
             children: [
                 {
                     label: "Basics",
-                    action: () => window.location.href = "/Keiishkii.github.io/Code/HTML/Pages/PageNotFound.html"
+                    action: () => window.location.href = "/404"
                 }
             ],
         },
@@ -64,7 +61,7 @@ const NavigationGroups = {
             children: [
                 {
                     label: "Rigging",
-                    action: () => window.location.href = "/Keiishkii.github.io/Code/HTML/Pages/PageNotFound.html"
+                    action: () => window.location.href = "/404"
                 }
             ]
         }

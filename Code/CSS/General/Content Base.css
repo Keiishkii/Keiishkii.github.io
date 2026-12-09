@@ -1,0 +1,168 @@
+/* Content Base.css
+   The content panel (#content_container) and its basic text: paragraphs, headings, lists and the
+   page title. Load with Components.css; pages that still use the old content classes also load
+   Legacy Content.css. */
+
+#content_container_root
+{
+    position: absolute;
+    top: 0;
+    right: 0;
+
+    margin: 0;
+    padding: 0;
+
+    width: 100vw;
+    min-height: 100vh;
+    height: fit-content;
+}
+
+#content_container_center
+{
+    position: relative;
+    top: 0;
+
+    margin-left: auto;
+    margin-right: auto;
+
+    width: 80vw;
+    height: fit-content;
+}
+
+#content_container
+{
+    position: relative;
+    width: 100%;
+
+    margin-top: var(--header_clearance);
+    margin-bottom: 40px;
+
+    top: 0;
+    min-height: 100px;
+
+    background-color: #000000BB;
+    box-shadow: 0 0 5px;
+    padding: 0;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+    border: 10px black;
+    color: #282828;
+}
+
+.content
+{
+    margin: 20px 40px 20px 40px;
+    padding: 20px 10px 20px 10px;
+}
+
+#content_container .page_content p
+{
+    color: var(--content_paragraph_colour);
+    font-family: var(--content_paragraph_font), sans-serif;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* Plain text links (e.g. the email address): the theme's green, brighter on hover.
+   Styled components such as .page_button keep their own look. */
+#content_container .page_content a:not([class]),
+#content_container .page_content a:not([class]):visited
+{
+    color: var(--UI_chrome_accent_colour);
+    text-decoration: underline;
+    text-decoration-color: var(--UI_chrome_line_colour);
+    text-underline-offset: 3px;
+    transition: color 0.2s ease, text-decoration-color 0.2s ease;
+}
+
+#content_container .page_content a:not([class]):hover,
+#content_container .page_content a:not([class]):focus-visible
+{
+    color: whitesmoke;
+    text-decoration-color: var(--UI_chrome_accent_colour);
+}
+
+#content_container .page_content p strong
+{
+    color: var(--content_paragraph_colour_strong);
+}
+
+#content_container .page_content h1
+{
+    color: var(--content_header_colour);
+    font-family: var(--content_header_font), sans-serif;
+    letter-spacing: 1px;
+    font-size: var(--font_size_xxxl);
+    margin-bottom: 5px;
+    margin-top: 20px;
+}
+
+#content_container .page_content h2
+{
+    color: var(--content_subheader_colour);
+    font-family: var(--content_subheader_font), sans-serif;
+    letter-spacing: 1px;
+    font-size: var(--font_size_xxl);
+    margin-bottom: 15px;
+    margin-top: 20px;
+    text-decoration: underline;
+}
+
+#content_container .page_content h3
+{
+    color: var(--content_subsubheader_colour);
+    font-family: var(--content_subsubheader_font), sans-serif;
+    letter-spacing: 1px;
+    font-size: var(--font_size_xl);
+    margin-bottom: 5px;
+    margin-top: 20px;
+}
+
+#content_container .page_content h4
+{
+    color: var(--content_subheader_colour);
+    font-family: var(--content_subheader_font), sans-serif;
+    letter-spacing: 1px;
+    font-size: var(--font_size_xl);
+    margin-bottom: 5px;
+    margin-top: 20px;
+}
+
+#content_container .page_content li
+{
+    color: var(--content_list_colour);
+    font-family: var(--content_list_font), sans-serif;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+#content_container .page_content hr
+{
+    margin-bottom: 20px;
+    margin-top: 20px;
+}
+
+
+#content_container .page_title h1
+{
+    text-align: center;
+
+    background-color: #00000088;
+    font-size: min(42px, max(24px, 3vw));
+    margin: 0;
+    padding: 20px 20px 20px 20px;
+    box-shadow: 0px 5px 10px black;
+    text-shadow: 4px 4px black;
+
+    font-family: var(--font_display);
+    color: whitesmoke;
+}
+
+
+#content_container code:not(pre code)
+{
+    background-color: #00000066;
+    padding: 1px 2px 1px 4px;
+}

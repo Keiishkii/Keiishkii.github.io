@@ -1,6 +1,6 @@
 document.addEventListener('page-resized', () => GalleryLayout.OnWindowResized(), false);
 document.addEventListener('initialisation', () => GalleryLayout.OnPageLoad(), false);
-document.addEventListener('update', () => GalleryLayout.Update(), false);
+PageManager.OnUpdate(() => GalleryLayout.Update());
 
 const GalleryLayout =
 {

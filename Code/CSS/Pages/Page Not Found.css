@@ -1,0 +1,120 @@
+/* Page Not Found: a small content box in the middle of the window, sized to its text. The message
+   is on the left, and an "Explore" panel of links on the right. */
+
+/* Centre the box in the space between the header and the footer */
+#content_container_center
+{
+    box-sizing: border-box;
+    min-height: 100vh;
+    padding: var(--header_clearance) 0 90px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* The box fits its content instead of filling the page width */
+#content_container_center > #content_container
+{
+    width: fit-content;
+    max-width: min(820px, 100%);
+    margin: 0;
+}
+
+#content_container .content
+{
+    margin: 0;
+    padding: 28px clamp(20px, 3vw, 36px) 32px;
+}
+
+#content_container .page_content.not_found
+{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+    gap: clamp(24px, 3vw, 40px);
+    align-items: center;
+}
+
+/* ----- Message ----- */
+
+#content_container .page_content.not_found p
+{
+    margin: 0 0 12px 0;
+}
+
+#content_container .page_content.not_found p:last-child
+{
+    margin-bottom: 0;
+}
+
+/* A small label above the message, like the code window's caption */
+#content_container .page_content.not_found .not_found_code
+{
+    margin-bottom: 14px;
+
+    color: var(--UI_chrome_accent_colour);
+    font-family: var(--font_mono);
+    font-size: var(--font_size_sm);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* ----- Explore panel: a raised panel, like the wireframe blocks ----- */
+
+#content_container .page_content .not_found_links
+{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    padding: 18px;
+    background-color: var(--UI_chrome_front_colour);
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 8px;
+}
+
+#content_container .page_content .not_found_links h2
+{
+    margin: 0 0 4px 0;
+
+    color: var(--UI_chrome_text_colour);
+    font-family: var(--font_mono);
+    font-size: var(--font_size_sm);
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+}
+
+/* Full-width buttons with an arrow on the right */
+#content_container .page_content .not_found_links .page_button
+{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: auto;
+    margin: 0;
+    padding: 8px 12px;
+}
+
+#content_container .page_content .not_found_links .page_button::after
+{
+    content: '→';
+    color: var(--UI_chrome_accent_colour);
+    transition: transform 0.2s ease;
+}
+
+#content_container .page_content .not_found_links .page_button:hover::after,
+#content_container .page_content .not_found_links .page_button:focus-visible::after
+{
+    transform: translateX(3px);
+}
+
+/* Narrow screens: the panel goes under the message */
+@media (max-width: 650px)
+{
+    #content_container .page_content.not_found
+    {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,12 +1,9 @@
 :root
 {
     /*#region [ UI Colours ]*/
-    --UI_primary_colour: #3f3e3e;
-    --UI_secondary_colour: #101013;
-    --UI_hightlight_primary_colour: #4f967e;
     --UI_hightlight_secondary_colour: #41c090;
 
-    /* Site chrome (title bar, navigation, footer): flat layered panels matching the code window */
+    /* Theme: flat layered panels, thin lines and a green-grey accent, matching the code window */
     --UI_chrome_back_colour: #050706;       /* outer layer */
     --UI_chrome_front_colour: #101513;      /* inner, raised layer */
     --UI_chrome_line_colour: #273a31;       /* thin borders */
@@ -53,11 +50,9 @@
 
     /*#region [ Navigation Elements Font ]*/
     --navigation_banner_font: var(--font_display);
-    --navigation_banner_colour: whitesmoke;
     --navigation_banner_font_size: 15px;
 
     --navigation_dropdown_font: var(--font_display);
-    --navigation_dropdown_colour: whitesmoke;
     --navigation_dropdown_font_size: 16px;
     /*#endregion*/
 
