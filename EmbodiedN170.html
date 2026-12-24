@@ -1,0 +1,155 @@
+---
+layout: default
+title: Embodied N170
+permalink: /EmbodiedN170
+description: "Embodied N170, a VR EEG study at Bournemouth University's MINE Research Cluster into how the brain responds to human and human-like faces: Charlie Lloyd-Buckingham built the study software."
+image: /Assets/Images/Page%20Images/Embodied%20N170.png
+styles:
+  - /Code/CSS/General/Code%20Window.css
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+        <article id="content_container">
+            <!-- Title -->
+            <header class="page_title">
+                <h1>MINE Research Cluster | Embodied N170</h1>
+            </header>
+
+            <!-- Content -->
+            <section class="content">
+                <article class="page_content page_roomy">
+
+                    <!-- Overview -->
+                    <section class="page_section" id="section_overview">
+                        <h2>Embodied N170</h2>
+                        <p class="page_meta">VR EEG study | MINE Research Cluster, Bournemouth University | IEEE ISMAR 2025 poster</p>
+                        <p>
+                            The Embodied N170 project explored the brain's response to human and human-like faces in VR. Participants walk
+                            through a scene and get a sudden, direct view of an avatar's face, then deliver an envelope to the avatar's desk.
+                            Each avatar is either a human or a human-like statue. Statues are still, with cracked skin, while human avatars react:
+                            they blink, look at the participant as they enter the room, and thank them for the letter, both aloud and with
+                            facial motion capture animation.
+                        </p>
+
+                        <div class="page_gallery">
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Desk View - Real Avatar.webp" alt="A human avatar seated at a desk" loading="lazy" width="835" height="519"></div>
+                                <figcaption>Human avatar</figcaption>
+                            </figure>
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Desk View - Statue Avatar.webp" alt="A human-like statue avatar with cracked skin, seated at a desk" loading="lazy" width="835" height="519"></div>
+                                <figcaption>Human-like statue</figcaption>
+                            </figure>
+                        </div>
+
+                        <ul class="page_tags"><li>Unity</li><li>C#</li><li>LSL</li><li>EEG</li><li>Meta Quest 2</li><li>Facial motion capture</li></ul>
+
+                        <div class="page_links">
+                            <span class="page_links_label">Project links</span>
+                            <a class="page_button" href="https://github.com/Keiishkii/EmBodied_N170" target="_blank" rel="noopener noreferrer">GitHub repository</a>
+                            <a class="page_button" href="https://doi.org/10.1109/ISMAR-Adjunct68609.2025.00143" target="_blank" rel="noopener noreferrer">ISMAR 2025 poster</a>
+                        </div>
+                    </section>
+
+                    <!-- Session flow -->
+                    <section class="page_section" id="section_session">
+                        <h2>Session Flow</h2>
+                        <p>
+                            The experiment is split into blocks and trials, run by a state machine so that each state's logic finishes before
+                            the next begins: loading and removing entities as trials start and end, setting up each new block, and waiting for
+                            the participant's actions within a trial.
+                        </p>
+
+                        <figure class="page_figure">
+                            <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Flowchart.webp" alt="Flow diagram of the experiment's state machine" loading="lazy" width="1262" height="363"></div>
+                            <figcaption>The state machine's flow through the experiment.</figcaption>
+                        </figure>
+
+                        <p>
+                            The state machine is a MonoBehaviour component, <code>SessionStateMachine</code>. Each state inherits from
+                            <code>SessionStateInterface</code> and is stored as a public property of the state machine.
+                        </p>
+
+                        <figure class="page_code page_code_sample" aria-label="The interface class for the state machine's states">
+                            <figcaption class="page_code_title"><span>SessionStateInterface.cs</span><span>C#</span></figcaption>
+                            <pre><code class="code_lines"><span class="code_line">[<span class="tok_type">Serializable</span>]</span>
+<span class="code_line"><span class="tok_kw">public</span> <span class="tok_kw">abstract</span> <span class="tok_kw">class</span> <span class="tok_type">SessionStateInterface</span></span>
+<span class="code_line">{</span>
+<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">OnStateInitialise</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
+<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">OnStateEnter</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
+<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">OnStateExit</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
+<span class="code_line"></span>
+<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">Update</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
+<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">FixedUpdate</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
+<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">LateUpdate</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
+<span class="code_line"></span>
+<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">OnDrawGizmos</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
+<span class="code_line">}</span></code></pre>
+                        </figure>
+
+                        <p>
+                            On Awake, each state sets itself up with its own <code>OnStateInitialise()</code>, reading its starting values from
+                            the experiment's ScriptableObject, and the state machine then enters the <code>SessionStart</code> state. From there,
+                            the active state runs its logic until its exit condition is met, then hands over to the next state: the state machine
+                            calls the old state's <code>OnStateExit()</code> to clean up, then the new state's <code>OnStateEnter()</code>.
+                        </p>
+
+                    </section>
+
+                    <!-- Data and networking -->
+                    <section class="page_section" id="section_data">
+                        <h2>Data and Networking</h2>
+                        <p>
+                            The experiment runs across four devices: a host PC running the experiment, a Meta Quest 2 for the participant,
+                            an ANT Neuro kit for portable EEG recording, and a data PC that records the streams from both the headset and the EEG kit.
+                        </p>
+                        <p>
+                            Everything is connected with <strong>LSL (Lab Streaming Layer)</strong>. ANT Neuro's eego software on the data PC
+                            records any LSL streams on the local network, including the EEG kit's sensor data. To know what the participant was
+                            experiencing at each moment, I integrated LSL into the Unity experiment so it sends markers as events happen. After
+                            measuring the delays, by comparing markers against strong stimuli such as a sudden bright light, the recordings could
+                            be matched to the participant's experience with high accuracy.
+                        </p>
+
+                    </section>
+
+                    <!-- Animation -->
+                    <section class="page_section" id="section_animation">
+                        <h2>Animation</h2>
+                        <p>
+                            For the human avatars to register as real faces, they needed to behave like people as well as look like them. The goal
+                            was not fully lifelike interaction, but enough for the brain to process the face as belonging to a person rather than as
+                            something with face-like features. The statues, with cracked skin and no animation, are the non-human comparison.
+                        </p>
+                        <p>
+                            The characters come from Microsoft's Rocketbox Avatar Library, whose pre-rigged bodies and facial blendshapes allow
+                            high-quality animation. I recorded the facial animations with the Unity Face Capture app and applied them in Unity through scripts.
+                        </p>
+
+                        <div class="page_gallery">
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Birds Eye View - EmBodied_N170.webp" alt="Bird's-eye view of the VR scene layout" loading="lazy" width="820" height="445"></div>
+                                <figcaption>The scene from above</figcaption>
+                            </figure>
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/VR_ScenarioView.webp" alt="The participant's view inside the VR scenario" loading="lazy" width="1022" height="947"></div>
+                                <figcaption>The participant's view</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <!-- More -->
+                    <section class="page_section">
+                        <h2>More From the MINE Research Cluster</h2>
+                        <div class="page_links">
+                            <a class="page_button" href="/MineCluster">MINE Research Cluster overview</a>
+                            <a class="page_button" href="/FootballVR">Re-enacting Football Matches in VR</a>
+                        </div>
+                    </section>
+
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

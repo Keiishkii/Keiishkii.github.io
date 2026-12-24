@@ -1,0 +1,270 @@
+---
+layout: default
+title: Dissertation
+permalink: /Dissertation
+description: "Charlie Lloyd-Buckingham's BSc dissertation: controlling player avatars and game worlds in Unity with EEG, EMG and VR, streamed over Lab Streaming Layer and classified by neural networks."
+image: /Assets/Images/Page%20Images/Dissertation%20Screen%20Shot.png
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+        <article id="content_container">
+            <!-- Title -->
+            <header class="page_title">
+                <h1>Dissertation | Multi-Modal Game Input</h1>
+            </header>
+
+            <!-- Content -->
+            <section class="content">
+                <article class="page_content page_roomy page_dim_images">
+
+                    <!-- Overview -->
+                    <section class="page_section" id="section_overview">
+                        <h2>Controlling Player Avatars and Game Worlds using Multi-Modal Input Systems</h2>
+                        <p class="page_meta">BSc (Hons) Game Software Engineering | Bournemouth University | June 2022</p>
+                        <p>
+                            Game controls have changed as new technology has become affordable: motion controls with the Wii, Kinect and
+                            PlayStation Move, and now consumer VR headsets. At the same time, <strong>EEG</strong> (brain activity) and
+                            <strong>EMG</strong> (muscle activity) have been paired with game engines for years in research, yet no
+                            consumer-ready product has come from it.
+                        </p>
+                        <p>
+                            My dissertation asked why not. I built a single system in <strong>Unity</strong> that takes live EEG, EMG and VR
+                            data, streams it across the network with the <strong>Lab Streaming Layer (LSL)</strong>, and runs it through
+                            <strong>feed-forward neural networks</strong> inside the game. I then built two mini-games on top of it to test two
+                            ways of using it: direct avatar control through <strong>motor imagery</strong>, and <strong>adaptive difficulty</strong>
+                            driven by the player's focus.
+                        </p>
+
+                        <div class="page_video">
+                            <iframe src="https://www.youtube-nocookie.com/embed/79deKa6WMHg" title="Dissertation demonstration video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                        </div>
+
+                        <ul class="page_stats">
+                            <li><strong>3 Input Devices</strong><span>EEG headset, EMG sensors and a VR headset</span></li>
+                            <li><strong>3 Neural Networks</strong><span>Motor imagery, focus and blink detection</span></li>
+                            <li><strong>2 Mini-Games</strong><span>Memory Sequence and Breakout</span></li>
+                            <li><strong>Real-Time</strong><span>Live data streamed into Unity over LSL</span></li>
+                        </ul>
+
+                        <ul class="page_tags">
+                            <li>Unity</li>
+                            <li>C#</li>
+                            <li>Python</li>
+                            <li>Keras</li>
+                            <li>Barracuda</li>
+                            <li>Lab Streaming Layer</li>
+                            <li>EEG</li>
+                            <li>EMG</li>
+                            <li>VR</li>
+                        </ul>
+                    </section>
+
+                    <!-- System -->
+                    <section class="page_section" id="section_system">
+                        <h2>The System</h2>
+                        <p>
+                            The system pulls data from three devices: an <strong>eego sports</strong> amplifier for EEG, an
+                            <strong>Emteq Pro</strong> for facial EMG, and a VR headset (built for the HTC Vive Pro Eye) for the player's
+                            position and orientation. Neural networks trained offline in Python turn the raw signals into something the game
+                            can act on.
+                        </p>
+
+                        <figure class="page_figure">
+                            <div class="page_image"><img src="/Assets/Images/Project Images/Dissertation/System Diagram.webp" alt="System diagram: EMG, VR and EEG inputs pass over LSL and through trained networks into the Unity game, which renders back to the headset" loading="lazy" width="1480" height="907"></div>
+                            <figcaption>How data from each device reaches the game.</figcaption>
+                        </figure>
+
+                        <div class="page_cards">
+                            <article class="page_card">
+                                <h3>EEG</h3>
+                                <p class="page_meta">Brain activity</p>
+                                <p>Voltages sampled across the scalp, used to classify motor imagery (imagined left or right movement) and whether the player is relaxed or concentrating.</p>
+                            </article>
+                            <article class="page_card">
+                                <h3>EMG</h3>
+                                <p class="page_meta">Muscle activity</p>
+                                <p>Sensors around the eye detect blinks, so EEG samples corrupted by facial movement can be ignored rather than misread as input.</p>
+                            </article>
+                            <article class="page_card">
+                                <h3>VR</h3>
+                                <p class="page_meta">Head and hand tracking</p>
+                                <p>Bound through the XR Interaction Toolkit's action system, so almost any headset works, with a mouse and keyboard fallback for faster testing.</p>
+                            </article>
+                        </div>
+                    </section>
+
+                    <!-- LSL -->
+                    <section class="page_section" id="section_lsl">
+                        <h2>Streaming Data with Lab Streaming Layer</h2>
+                        <p>
+                            To keep EEG recordings free of interference, the amplifier runs on a separate machine from the game. That meant
+                            getting its data across the local network in as close to real time as possible. I used the
+                            <strong>Lab Streaming Layer</strong> protocol, which the eego software already supports, and brought it into
+                            Unity with <code>liblsl-Csharp</code>.
+                        </p>
+                        <p>
+                            On top of it I wrote two generic base classes, <code>LSLInput&lt;T&gt;</code> and <code>LSLOutput&lt;T&gt;</code>.
+                            Inputs search the network for a stream by name or type and pull samples at the stream's own rate, independent of
+                            the game's frame rate. Outputs create and write their own streams. To test them, I streamed a moving object's
+                            position out of Unity and read it back in BrainVision's LSL Viewer.
+                        </p>
+
+                        <figure class="page_figure">
+                            <div class="page_image"><img src="/Assets/Images/Project Images/Dissertation/LSL Position Stream.webp" alt="A game object moving in Unity alongside BrainVision LSL Viewer plotting its X, Y and Z position" loading="lazy" width="1383" height="663"></div>
+                            <figcaption>A game object's position streamed out of Unity and plotted live in BrainVision LSL Viewer.</figcaption>
+                        </figure>
+
+                        <h3>Spoofing Live Data</h3>
+                        <p>
+                            Running a participant through a full EEG, EMG and VR set-up for every test wasn't practical. So I wrote an output
+                            stream that reads a CSV of pre-recorded EEG or EMG data from open-access datasets and replays it over the network
+                            at the original sample rate. To the rest of the system it looks exactly like a live device, so the whole pipeline
+                            could be built and tested without anyone wearing the hardware.
+                        </p>
+                    </section>
+
+                    <!-- Machine Learning -->
+                    <section class="page_section" id="section_ml">
+                        <h2>Machine Learning</h2>
+                        <p>
+                            A single EEG or EMG sample is just an array of floats, one per channel, and the values look random on their own.
+                            To find patterns across the whole sample I trained three <strong>feed-forward neural networks</strong> in
+                            <strong>Keras</strong>:
+                        </p>
+                        <ul class="page_stats">
+                            <li><strong>Motor Imagery</strong><span>EEG: imagined left, right or neutral</span></li>
+                            <li><strong>Focus</strong><span>EEG: relaxed or concentrating</span></li>
+                            <li><strong>Blink Detection</strong><span>EMG: eyes open or closed</span></li>
+                        </ul>
+                        <p>
+                            My first hand-designed networks stuck at 50% accuracy no matter how long they trained. Larger networks, with two
+                            or more hidden layers and 200+ nodes, reached around 90% on their training data but fell back to chance on unseen
+                            data. To search more widely, I used <strong>Keras Tuner</strong>, comparing Random Search, Hyperband and Bayesian
+                            Optimisation, and chose <strong>Bayesian Optimisation</strong> because it found high validation accuracy networks
+                            most consistently.
+                        </p>
+                        <p>
+                            The tuned blink detection network was highly accurate. The two EEG networks still struggled with unseen data, but
+                            because they were reliable on their training data, replaying that data let me build and prototype the full system.
+                        </p>
+
+                        <h3>Running the Networks in Unity</h3>
+                        <p>
+                            I converted the trained models from <code>.h5</code> to <code>.onnx</code> and ran them in Unity with
+                            <strong>Barracuda</strong>. A <code>BarracudaModel</code> class wraps loading the model and creating its worker,
+                            and a <code>Prediction</code> class reads the output tensor and finds the most likely result. As a first test,
+                            a cube driven by the motor imagery network moved left and right through its rigidbody.
+                        </p>
+
+                        <figure class="page_figure">
+                            <div class="page_image"><img src="/Assets/Images/Project Images/Dissertation/Motor Imagery Cube Test.webp" alt="A cube in Unity moved by motor imagery predictions, beside the EEG stream in BrainVision LSL Viewer" loading="lazy" width="1600" height="622"></div>
+                            <figcaption>The first motor imagery test: EEG data moving a cube left and right.</figcaption>
+                        </figure>
+                    </section>
+
+                    <!-- The Game -->
+                    <section class="page_section" id="section_game">
+                        <h2>The Game</h2>
+                        <p>
+                            The player stands on a small island in the middle of the ocean, with no ground to walk on, which tells them they
+                            aren't expected to move. Two stone tablets start the two mini-games, each loaded as an additive scene so the
+                            player and LSL listeners keep running and everything can be cleaned up by unloading the scene. Every interactable
+                            object implements a shared <code>Activate</code> function, so the player never needs a reference to what they're
+                            interacting with.
+                        </p>
+                        <p>
+                            The <code>Player</code> class gathers all inputs, drives the avatar's arms with <strong>Animation Rigging</strong> IK,
+                            and runs a state machine with a <strong>Basic</strong>, <strong>Crystal Sequence</strong> and <strong>Breakout</strong>
+                            state. The blink detection network runs every frame before any state logic, so EEG input is ignored while the
+                            player blinks.
+                        </p>
+
+                        <div class="page_gallery">
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/Dissertation/Memory Sequence.webp" alt="Memory Sequence: a floating stone tablet showing a sequence of coloured crystals, with the avatar's hand raised" loading="lazy" width="1600" height="900"></div>
+                                <figcaption>Memory Sequence: motor imagery avatar control.</figcaption>
+                            </figure>
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/Dissertation/Breakout.webp" alt="Breakout: bricks floating above the ocean between two stone pillars, with a paddle and a focus meter below" loading="lazy" width="1600" height="900"></div>
+                                <figcaption>Breakout: focus-driven adaptive difficulty.</figcaption>
+                            </figure>
+                        </div>
+
+                        <div class="page_cards">
+                            <article class="page_card">
+                                <h3>Memory Sequence</h3>
+                                <p class="page_meta">Motor imagery avatar control</p>
+                                <p>
+                                    The game shows a random sequence of colours, and the player repeats it by raising an arm towards the
+                                    matching crystals around them. The mouse is locked: the only way to move an arm is to imagine moving
+                                    left or right. Two networks run side by side, one per arm, so both can be raised at once.
+                                </p>
+                                <p>
+                                    Raw predictions flickered and caused constant false activations, so each arm has an activation value
+                                    that rises by 0.05 per frame on a positive prediction and falls by half that otherwise. An arm triggers
+                                    at 80% and can't trigger again until it drops to 30%, which removed accidental activations entirely.
+                                </p>
+                            </article>
+                            <article class="page_card">
+                                <h3>Breakout</h3>
+                                <p class="page_meta">Adaptive difficulty</p>
+                                <p>
+                                    A take on the arcade classic. The paddle uses normal keyboard controls, but the ball's speed is set by the
+                                    player's state of mind. Instead of picking a single class, the focus network's output weight is used
+                                    directly, and the speed is interpolated between a minimum and maximum, so difficulty scales smoothly.
+                                </p>
+                                <p>
+                                    A meter in the world shows the player's current focus, driven by the same value as the ball's speed.
+                                </p>
+                            </article>
+                        </div>
+
+                        <figure class="page_figure">
+                            <div class="page_image"><img src="/Assets/Images/Project Images/Dissertation/Focus Meter.webp" alt="Breakout from the player's view, with the focus meter filling as concentration rises" loading="lazy" width="1600" height="900"></div>
+                            <figcaption>The focus meter, rising and falling with the player's concentration.</figcaption>
+                        </figure>
+                    </section>
+
+                    <!-- Results -->
+                    <section class="page_section" id="section_results">
+                        <h2>Results and What I Learned</h2>
+                        <p>
+                            The project delivered a working multi-modal system combining EEG, EMG and keyboard and mouse input, ready to be
+                            moved back onto a VR headset. But it was never tested with live recordings or participants, and the two EEG
+                            networks only gave useful output on data they had been trained on. They had most likely <strong>overfit</strong>,
+                            either because of the small training sets or because the problem needs a more complex model than a feed-forward
+                            network.
+                        </p>
+                        <p>
+                            The mini-games also had design flaws. Because Breakout shows the player's focus, players could learn to control the
+                            ball's speed on purpose, which defeats the aim of adapting to their unconscious state. In Memory Sequence, the
+                            player always looks straight at the crystal they want, so a player whose inputs are misread could learn to rely on
+                            one arm, treating the system as on and off rather than left and right.
+                        </p>
+
+                        <h3>Future Work</h3>
+                        <ul>
+                            <li>Develop more complex EEG and EMG networks with better validation accuracy, possibly a single network combining both, trained on new data recorded against the same stimuli.</li>
+                            <li>Make difficulty changes less noticeable, using more data over time, more networks for factors tied to enjoyment, or a player performance profile.</li>
+                            <li>Use eye tracking and IK so players can reach for objects that aren't directly in front of them.</li>
+                            <li>Explore spatial motor imagery, so the IK can move limbs to specific points around the avatar.</li>
+                            <li>Make some objects respond to only one hand, so players have to learn to use both arms.</li>
+                        </ul>
+                    </section>
+
+                    <!-- More -->
+                    <section class="page_section">
+                        <h2>More About Me</h2>
+                        <div class="page_links">
+                            <a class="page_button" href="/MyEducation">Back to my education</a>
+                            <a class="page_button" href="/MineCluster">MINE Research Cluster</a>
+                            <a class="page_button" href="/MyProfile">My profile</a>
+                        </div>
+                    </section>
+
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

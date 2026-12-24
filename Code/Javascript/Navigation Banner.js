@@ -6,6 +6,7 @@
  *   - Tabs report their menu as open or closed to screen readers (aria-expanded).
  *   - Opening from the keyboard (Enter / Space) moves focus to the menu's first entry.
  *   - Entries with children open and close their sub-menu.
+ *   - Following a link in a menu closes it (needed for links to a section of the current page).
  */
 (function () {
     'use strict';
@@ -47,6 +48,11 @@
 
         document.addEventListener('click', function (event) {
             if (openTab && !dropdown.contains(event.target)) { close(); }
+        });
+
+        // A link to a section of the current page doesn't load a new page, so close the menu ourselves
+        dropdown.addEventListener('click', function (event) {
+            if (openTab && event.target.closest('a.dropdown_item')) { close(); }
         });
 
         document.addEventListener('keydown', function (event) {

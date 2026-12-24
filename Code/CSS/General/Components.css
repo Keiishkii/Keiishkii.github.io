@@ -154,6 +154,12 @@
     margin: 55px 0 0 0;
 }
 
+/* Section targets (e.g. /INCISIV#section_movir from the navigation) sit below the fixed banner when jumped to */
+.page_section[id]
+{
+    scroll-margin-top: calc(var(--header_clearance) - 20px);
+}
+
 #content_container .page_content .page_section:first-child
 {
     margin-top: 0;
@@ -886,6 +892,77 @@
 #content_container .page_content .page_gallery .page_figure
 {
     margin: 0;
+}
+
+/* ----- Spotlight: a name tag over one person in a group photo ----- */
+/* <div class="page_image page_spotlight_frame"><img ...>
+       <span class="page_spotlight" style="--left: 18.5%; --top: 26%" aria-hidden="true"><span>Me</span></span></div>
+   --left and --top are percentages of the image: the point just above the person's head that the tag points
+   down to, so it stays on them at any size. */
+
+#content_container .page_content .page_spotlight_frame
+{
+    position: relative;
+}
+
+#content_container .page_content .page_spotlight
+{
+    position: absolute;
+    left: var(--left);
+    top: var(--top);
+    pointer-events: none;
+}
+
+#content_container .page_content .page_spotlight > span
+{
+    position: absolute;
+    bottom: 8px;
+    left: 0;
+    transform: translateX(-50%);
+    padding: 5px 14px;
+
+    background: var(--UI_chrome_accent_colour);
+    border-radius: 4px;
+    box-shadow: 0 2px 10px #000000;
+    color: #000000;
+    font-family: var(--font_mono);
+    font-size: var(--font_size_sm);
+    font-weight: 500;
+    letter-spacing: 1px;
+    line-height: 1.4;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+/* The pointer under the tag */
+#content_container .page_content .page_spotlight > span::after
+{
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    border: 7px solid transparent;
+    border-top-color: var(--UI_chrome_accent_colour);
+}
+
+/* ----- Dimmed figures: <article class="page_content page_dim_images"> ----- */
+/* Figure images are muted like card images until hovered, for pages with bright screenshots.
+   Touch screens (no hover) keep full colour. */
+
+@media (hover: hover)
+{
+    #content_container .page_content.page_dim_images .page_figure img
+    {
+        filter: saturate(0.55) brightness(0.8);
+        transition: filter 0.4s ease;
+    }
+
+    #content_container .page_content.page_dim_images .page_figure:hover img
+    {
+        filter: none;
+    }
 }
 
 /* ----- Video: a 16:9 embed ----- */

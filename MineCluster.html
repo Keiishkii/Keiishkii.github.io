@@ -2,13 +2,11 @@
 layout: default
 title: MINE Research Cluster
 permalink: /MineCluster
-description: "Charlie Lloyd-Buckingham at Bournemouth University's MINE Research Cluster: VR and multimodal research software, EEG studies and published papers."
-image: /Assets/Images/Page%20Images/MINE%20Cluster%20Page%20Image.png
+description: "Charlie Lloyd-Buckingham at Bournemouth University's MINE Research Cluster, which combines VR with EEG and physiological sensing: research software, studies and published papers."
+image: /Assets/Images/Page%20Images/MINE%20Team.jpg
 redirect_from:
   - /Code/HTML/Pages/MineCluster.html
   - /Code/HTML/Pages/BournemouthUniversity.html
-styles:
-  - /Code/CSS/General/Code%20Window.css
 scripts:
   - /Code/Javascript/Page%20Cards.js
 ---
@@ -42,8 +40,12 @@ scripts:
                             including the Dorchester Science Festival.
                         </p>
 
-                        <figure class="page_figure page_banner">
-                            <div class="page_image"><img src="/Assets/Images/Page Images/MINE Cluster Page Image.webp" alt="Research software built at the MINE Research Cluster" loading="lazy" width="1000" height="667"></div>
+                        <figure class="page_figure">
+                            <div class="page_image page_spotlight_frame">
+                                <img src="/Assets/Images/Page Images/MINE Team.webp" alt="The MINE Research Cluster team, six people standing on the grass outside a university building. I am on the far left." loading="lazy" width="800" height="533">
+                                <span class="page_spotlight" style="--left: 20.5%; --top: 28%" aria-hidden="true"><span>Me</span></span>
+                            </div>
+                            <figcaption>The MINE team at Bournemouth University, with me on the far left.</figcaption>
                         </figure>
 
                         <ul class="page_stats">
@@ -55,8 +57,53 @@ scripts:
 
                         <div class="page_links">
                             <span class="page_links_label">Cluster</span>
-                            <a class="page_button" href="https://www.bournemouth.ac.uk/research/projects/mine-multimodal-immersive-neuro-sensing-natural-neuro-behavioural-measurement" target="_blank" rel="noopener noreferrer">MINE Cluster webpage</a>
+                            <a class="page_button" href="https://www.bournemouth.ac.uk/MINE" target="_blank" rel="noopener noreferrer">MINE Cluster webpage</a>
+                            <a class="page_button" href="https://www.bournemouth.ac.uk/research/projects/mine-multimodal-immersive-neuro-sensing-natural-neuro-behavioural-measurement" target="_blank" rel="noopener noreferrer">Research project</a>
                         </div>
+                    </section>
+
+                    <!-- About the cluster -->
+                    <section class="page_section" id="section_cluster">
+                        <h2>About the Cluster</h2>
+                        <p class="page_meta">Faculty of Science and Technology | Interdisciplinary Neuroscience Research Centre</p>
+                        <p>
+                            MINE grew out of a Bournemouth University Strategic Investment Area proposal, <em>Multimodal Immersive NEuro-sensing
+                            for natural neuro-behavioural measurement</em>. Its aim is to measure human behaviour and brain activity in
+                            <strong>realistic environments</strong>, to better understand and change how people behave.
+                        </p>
+                        <p>
+                            Traditional lab studies give researchers tight control, but the tasks rarely feel like real life. Virtual reality
+                            offers both: experiments can be <strong>tightly controlled</strong> while still feeling <strong>natural</strong>
+                            to the people taking part. With mobile EEG, participants carry all the equipment in a backpack and can walk around
+                            the virtual space freely while their responses are recorded.
+                        </p>
+
+                        <div class="page_cards">
+                            <article class="page_card">
+                                <h3>What We Measure</h3>
+                                <p class="page_meta">Multimodal sensing</p>
+                                <p>EEG brain activity, alongside eye tracking, facial muscle activity, head and body motion, heart rate and skin conductance, recorded together while people act in VR.</p>
+                                <ul class="page_tags"><li>EEG</li><li>Eye tracking</li><li>Facial EMG</li><li>Motion</li><li>Heart rate</li><li>Skin conductance</li></ul>
+                            </article>
+                            <article class="page_card">
+                                <h3>Where It's Used</h3>
+                                <p class="page_meta">Applications</p>
+                                <p>Mental health training and treatment, resilience training and education, as well as measuring how people react to games, films, videos and advertisements.</p>
+                                <ul class="page_tags"><li>Mental health</li><li>Education</li><li>Media and games</li></ul>
+                            </article>
+                            <article class="page_card">
+                                <h3>Who It Works With</h3>
+                                <p class="page_meta">Partners</p>
+                                <p>Industry partner <strong>Emteq Labs</strong>, whose VR headsets with integrated physiological sensors detect users' emotional states, along with projects for charities such as TheHorseCourse.</p>
+                                <ul class="page_tags"><li>Emteq Labs</li><li>Charities</li><li>Industry</li></ul>
+                            </article>
+                        </div>
+
+                        <p>
+                            The cluster is led by Dr Xun He (Head of the cluster), Prof Fred Charles, Dr Ellen Seiss and Dr Emili
+                            Balaguer-Ballester. It officially opened on <strong>16 November 2022</strong>, with nearly 50 guests from the NHS,
+                            charities, industry and higher education.
+                        </p>
                     </section>
 
                     <!-- Projects -->
@@ -67,8 +114,12 @@ scripts:
                                 <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Embodied N170.webp" alt="Embodied N170: a humanoid avatar seated at a desk in the VR study" loading="lazy" width="450" height="450"></div>
                                 <h3>Embodied N170</h3>
                                 <p class="page_meta">VR EEG study | IEEE ISMAR 2025 poster</p>
-                                <p>How the brain responds to human and human-like faces in VR. I built the study software; it is covered in detail below.</p>
+                                <p>
+                                    How the brain responds to human and human-like faces in VR. I built the study software: the VR scene, animated
+                                    avatars, the experiment's state machine and LSL markers synchronised with the EEG recordings.
+                                </p>
                                 <ul class="page_tags"><li>Unity</li><li>C#</li><li>LSL</li><li>EEG</li></ul>
+                                <div class="page_links"><a class="page_button" href="/EmbodiedN170">View project</a></div>
                             </article>
                             <article class="page_card">
                                 <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Football Avatar.webp" alt="A virtual football player re-enacting match play" loading="lazy" width="723" height="507"></div>
@@ -79,6 +130,7 @@ scripts:
                                     neural network</strong> so player behaviour looks realistic.
                                 </p>
                                 <ul class="page_tags"><li>Unity</li><li>C#</li><li>Motion matching</li><li>Neural networks</li></ul>
+                                <div class="page_links"><a class="page_button" href="/FootballVR">View project</a></div>
                             </article>
                             <article class="page_card">
                                 <h3>OCD 360</h3>
@@ -98,130 +150,6 @@ scripts:
                                 </p>
                                 <ul class="page_tags"><li>Experiment design</li><li>Python</li><li>Behavioural data</li></ul>
                             </article>
-                        </div>
-                    </section>
-
-                    <!-- Embodied N170 in depth -->
-                    <section class="page_section" id="section_n170">
-                        <h2>Embodied N170 in Depth</h2>
-                        <p>
-                            The Embodied N170 project explored the brain's response to human and human-like faces in VR. Participants walk
-                            through a scene and get a sudden, direct view of an avatar's face, then deliver an envelope to the avatar's desk.
-                            Each avatar is either a human or a human-like statue. Statues are still, with cracked skin, while human avatars react:
-                            they blink, look at the participant as they enter the room, and thank them for the letter, both aloud and with
-                            facial motion capture animation.
-                        </p>
-
-                        <div class="page_gallery">
-                            <figure class="page_figure">
-                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Desk View - Real Avatar.webp" alt="A human avatar seated at a desk" loading="lazy" width="835" height="519"></div>
-                                <figcaption>Human avatar</figcaption>
-                            </figure>
-                            <figure class="page_figure">
-                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Desk View - Statue Avatar.webp" alt="A human-like statue avatar with cracked skin, seated at a desk" loading="lazy" width="835" height="519"></div>
-                                <figcaption>Human-like statue</figcaption>
-                            </figure>
-                        </div>
-
-                        <h3>Session Flow</h3>
-                        <p>
-                            The experiment is split into blocks and trials, run by a state machine so that each state's logic finishes before
-                            the next begins: loading and removing entities as trials start and end, setting up each new block, and waiting for
-                            the participant's actions within a trial.
-                        </p>
-
-                        <figure class="page_figure">
-                            <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Flowchart.webp" alt="Flow diagram of the experiment's state machine" loading="lazy" width="1262" height="363"></div>
-                            <figcaption>The state machine's flow through the experiment.</figcaption>
-                        </figure>
-
-                        <p>
-                            The state machine is a MonoBehaviour component, <code>SessionStateMachine</code>. Each state inherits from
-                            <code>SessionStateInterface</code> and is stored as a public property of the state machine.
-                        </p>
-
-                        <figure class="page_code page_code_sample" aria-label="The interface class for the state machine's states">
-                            <figcaption class="page_code_title"><span>SessionStateInterface.cs</span><span>C#</span></figcaption>
-                            <pre><code class="code_lines"><span class="code_line">[<span class="tok_type">Serializable</span>]</span>
-<span class="code_line"><span class="tok_kw">public</span> <span class="tok_kw">abstract</span> <span class="tok_kw">class</span> <span class="tok_type">SessionStateInterface</span></span>
-<span class="code_line">{</span>
-<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">OnStateInitialise</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
-<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">OnStateEnter</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
-<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">OnStateExit</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
-<span class="code_line"></span>
-<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">Update</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
-<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">FixedUpdate</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
-<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">LateUpdate</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
-<span class="code_line"></span>
-<span class="code_line">    <span class="tok_kw">public</span> <span class="tok_kw">virtual</span> <span class="tok_kw">void</span> <span class="tok_fn">OnDrawGizmos</span>(<span class="tok_kw">in</span> <span class="tok_type">SessionStateMachine</span> sessionStateMachine) { }</span>
-<span class="code_line">}</span></code></pre>
-                        </figure>
-
-                        <p>
-                            On Awake, each state sets itself up with its own <code>OnStateInitialise()</code>, reading its starting values from
-                            the experiment's ScriptableObject, and the state machine then enters the <code>SessionStart</code> state. From there,
-                            the active state runs its logic until its exit condition is met, then hands over to the next state: the state machine
-                            calls the old state's <code>OnStateExit()</code> to clean up, then the new state's <code>OnStateEnter()</code>.
-                        </p>
-
-                        <h3>Data and Networking</h3>
-                        <p>
-                            The experiment runs across four devices: a host PC running the experiment, a Meta Quest 2 for the participant,
-                            an ANT Neuro kit for portable EEG recording, and a data PC that records the streams from both the headset and the EEG kit.
-                        </p>
-                        <p>
-                            Everything is connected with <strong>LSL (Lab Streaming Layer)</strong>. ANT Neuro's eego software on the data PC
-                            records any LSL streams on the local network, including the EEG kit's sensor data. To know what the participant was
-                            experiencing at each moment, I integrated LSL into the Unity experiment so it sends markers as events happen. After
-                            measuring the delays, by comparing markers against strong stimuli such as a sudden bright light, the recordings could
-                            be matched to the participant's experience with high accuracy.
-                        </p>
-
-                        <h3>Animation</h3>
-                        <p>
-                            For the human avatars to register as real faces, they needed to behave like people as well as look like them. The goal
-                            was not fully lifelike interaction, but enough for the brain to process the face as belonging to a person rather than as
-                            something with face-like features. The statues, with cracked skin and no animation, are the non-human comparison.
-                        </p>
-                        <p>
-                            The characters come from Microsoft's Rocketbox Avatar Library, whose pre-rigged bodies and facial blendshapes allow
-                            high-quality animation. I recorded the facial animations with the Unity Face Capture app and applied them in Unity through scripts.
-                        </p>
-
-                        <div class="page_gallery">
-                            <figure class="page_figure">
-                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/Birds Eye View - EmBodied_N170.webp" alt="Bird's-eye view of the VR scene layout" loading="lazy" width="820" height="445"></div>
-                                <figcaption>The scene from above</figcaption>
-                            </figure>
-                            <figure class="page_figure">
-                                <div class="page_image"><img src="/Assets/Images/Project Images/Embodied/VR_ScenarioView.webp" alt="The participant's view inside the VR scenario" loading="lazy" width="1022" height="947"></div>
-                                <figcaption>The participant's view</figcaption>
-                            </figure>
-                        </div>
-
-                        <div class="page_links">
-                            <span class="page_links_label">Project links</span>
-                            <a class="page_button" href="https://github.com/Keiishkii/EmBodied_N170" target="_blank" rel="noopener noreferrer">GitHub repository</a>
-                            <a class="page_button" href="https://doi.org/10.1109/ISMAR-Adjunct68609.2025.00143" target="_blank" rel="noopener noreferrer">ISMAR 2025 poster</a>
-                        </div>
-                    </section>
-
-                    <!-- Football -->
-                    <section class="page_section" id="section_football">
-                        <h2>Re-enacting Football Matches in VR</h2>
-                        <p>
-                            This project trained and integrated an existing motion-matching neural network (a phase-functioned neural network, PFNN)
-                            to re-enact football matches from the tracking files recorded during games. Using the tracking data, plus extra events
-                            tagged by hand from match recordings, we generated the trajectories the motion matching needs. Each player's bone data
-                            was then saved, so the match could be replayed and scrubbed through in a virtual environment.
-                        </p>
-                        <p>
-                            The project was a commercial collaboration with a third party, so its source code can't be shared.
-                        </p>
-                        <div class="page_links">
-                            <span class="page_links_label">Project links</span>
-                            <a class="page_button" href="https://doi.org/10.1109/AIVR56993.2022.00024" target="_blank" rel="noopener noreferrer">AIVR 2022 paper</a>
-                            <a class="page_button" href="https://www.researchgate.net/publication/367564952_Re-enacting_Football_Matches_in_VR_using_Virtual_Agents'_Realistic_Behaviours" target="_blank" rel="noopener noreferrer">ResearchGate</a>
                         </div>
                     </section>
 

@@ -56,105 +56,32 @@ scripts:
                         </div>
                     </section>
 
-                    <!-- Cleansheet VR -->
-                    <section class="page_section" id="section_cleansheet">
-                        <h2>Cleansheet VR</h2>
-                        <p class="page_meta">VR football goalkeeping | Meta Quest, PlayStation VR and Pico</p>
-
-                        <div class="page_video">
-                            <iframe src="https://www.youtube-nocookie.com/embed/qTPPjXdeBdE" title="Cleansheet VR | Trailer | Meta Quest 2 + 3" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                        </div>
-
-                        <p>
-                            Cleansheet VR is a VR football simulator and training tool that puts players in the gloves of a goalkeeper.
-                            It shipped in time for the <strong>Meta Quest 3</strong> launch, on the Quest Store on launch day, and has since
-                            <strong>passed 200,000 players</strong>. It has four ways to play:
-                        </p>
-
+                    <!-- Projects -->
+                    <section class="page_section" id="section_projects">
+                        <h2>Projects</h2>
                         <div class="page_cards">
                             <article class="page_card">
-                                <h3>Quickfire</h3>
-                                <p class="page_meta">Reaction mode</p>
-                                <p>React to and block fast-moving balls fired from portals around the goal.</p>
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Cleansheet VR.webp" alt="Cleansheet VR: a goalkeeper's gloved hand reaching for a football" loading="lazy" width="1280" height="720"></div>
+                                <h3>Cleansheet VR</h3>
+                                <p class="page_meta">VR football goalkeeping | Meta Quest, PlayStation VR and Pico</p>
+                                <p>
+                                    A VR goalkeeping game with over 200,000 players, released for the Meta Quest 3 launch. I led its development,
+                                    building the Set Piece and Goalie Wars modes and its in-app purchases. It began as <strong>Cleansheet Pro</strong>,
+                                    a training tool for professional goalkeepers on HTC Vive.
+                                </p>
+                                <ul class="page_tags"><li>Unity</li><li>C#</li><li>VR</li><li>Multiplayer</li><li>In-App Purchases</li></ul>
+                                <div class="page_links"><a class="page_button" href="/Cleansheet">View project</a></div>
                             </article>
                             <article class="page_card">
-                                <h3>Set Piece</h3>
-                                <p class="page_meta">Match scenarios</p>
-                                <p>Motion-captured players build up a realistic passage of play, ending in a final shot to save.</p>
+                                <h3>MOViR</h3>
+                                <p class="page_meta">VR rehabilitation and concussion analytics</p>
+                                <p>
+                                    A set of VR mini-games testing dexterity, memory and cognitive motor skills, for patients in rehabilitation and
+                                    for spotting concussions in professional rugby. I developed the mini-games.
+                                </p>
+                                <ul class="page_tags"><li>Unity</li><li>C#</li><li>VR</li><li>Healthcare</li><li>Data capture</li></ul>
+                                <div class="page_links"><a class="page_button" href="/MOViR">View project</a></div>
                             </article>
-                            <article class="page_card">
-                                <h3>Distribution</h3>
-                                <p class="page_meta">Online multiplayer</p>
-                                <p>Players from around the world score points by throwing balls into target regions around them.</p>
-                            </article>
-                            <article class="page_card">
-                                <h3>Goalie Wars</h3>
-                                <p class="page_meta">Online versus</p>
-                                <p>Take turns attacking and defending a goal, launching balls at your opponent with catapults.</p>
-                            </article>
-                        </div>
-
-                        <h3>My Work</h3>
-                        <p>
-                            I worked on every game mode, but Set Piece and Goalie Wars are where my work had the most influence.
-                        </p>
-                        <ul>
-                            <li>
-                                <strong>Set Piece:</strong> every routine is designed in advance, in a separate tool I originally built for
-                                Cleansheet Pro and extended for Cleansheet VR. It includes a state-based animation and physics system that drives
-                                the NPC players and keeps their animations and positions in sync for player and ball interactions. I then ported
-                                and updated the system for playback in the released game, adapting to the player's input and playing new routines continuously.
-                            </li>
-                            <li>
-                                <strong>Goalie Wars:</strong> the networking between players, and the interaction and physics of each player's
-                                catapult, along with the code side of its animation and visual effects, including the real-time procedural mesh
-                                that shows its trajectory.
-                            </li>
-                            <li>
-                                <strong>In-app purchases and anti-piracy:</strong> integrating Meta's SKUs so individual items and bundles could be
-                                sold in an in-game store, with a cosmetics system that is easy to expand through ScriptableObjects and prefabs.
-                            </li>
-                        </ul>
-                        <ul class="page_tags"><li>Unity</li><li>C#</li><li>VR</li><li>Multiplayer</li><li>In-App Purchases</li><li>Procedural meshes</li><li>Editor tooling</li></ul>
-
-                        <div class="page_links">
-                            <span class="page_links_label">Product links</span>
-                            <a class="page_button" href="https://www.incisiv.tech/cleansheet" target="_blank" rel="noopener noreferrer">INCISIV</a>
-                            <a class="page_button" href="https://www.meta.com/en-gb/experiences/5005632286166834/" target="_blank" rel="noopener noreferrer">Meta Quest Store</a>
-                            <a class="page_button" href="https://sidequestvr.com/app/6132/cleansheet" target="_blank" rel="noopener noreferrer">SideQuest</a>
-                        </div>
-                    </section>
-
-                    <!-- Cleansheet Pro -->
-                    <section class="page_section" id="section_cleansheet_pro">
-                        <h2>Cleansheet Pro</h2>
-                        <p class="page_meta">Goalkeeper training tool | HTC Vive</p>
-                        <p>
-                            Cleansheet began as Cleansheet Pro, a training tool for professional football goalkeepers on <strong>HTC Vive</strong>.
-                            I developed its timeline-based set system for passing sequences and shooting drills, and a full-body IK tracking
-                            system using the Vive's additional trackers. The set system later became the foundation of Cleansheet VR's Set Piece mode.
-                        </p>
-                        <!-- TODO: screenshot or video of Cleansheet Pro -->
-                        <ul class="page_tags"><li>Unity</li><li>C#</li><li>HTC Vive</li><li>Full-body IK</li><li>Timeline tooling</li></ul>
-                    </section>
-
-                    <!-- MOViR -->
-                    <section class="page_section" id="section_movir">
-                        <h2>MOViR</h2>
-                        <p class="page_meta">VR rehabilitation and concussion analytics</p>
-                        <p>
-                            MOViR is a VR analytics tool for profiling and testing users' health. It focused on two groups: people in clinical
-                            rehabilitation, and professional rugby players, where the aim was to help understand and spot concussions.
-                        </p>
-                        <p>
-                            The program is a set of mini-games that test manual dexterity, memory and cognitive motor skills. Each user's input
-                            is recorded in real time and analysed for a front-end dashboard. I developed these mini-games.
-                            <!-- TODO: finish this sentence from the old page: "...designing them in a way that the end users or could be altered through" -->
-                        </p>
-                        <ul class="page_tags"><li>Unity</li><li>C#</li><li>VR</li><li>Healthcare</li><li>Data capture</li></ul>
-                        <div class="page_links">
-                            <span class="page_links_label">Product links</span>
-                            <a class="page_button" href="https://www.incisiv.tech/movir-options" target="_blank" rel="noopener noreferrer">INCISIV</a>
                         </div>
                     </section>
 

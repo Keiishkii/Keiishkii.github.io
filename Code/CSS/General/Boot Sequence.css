@@ -43,12 +43,6 @@ html.boot_js
     to   { opacity: 1; transform: none; }
 }
 
-/* Section targets sit below the fixed banner when jumped to */
-.page_section[id]
-{
-    scroll-margin-top: calc(var(--header_clearance) - 20px);
-}
-
 /* The "Scroll" hint only appears once the sequence has finished */
 .page_stage_hint
 {

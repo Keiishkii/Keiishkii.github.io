@@ -1,6 +1,7 @@
 # The navigation menus (rendered by _includes/navigation.html).
 # Each group is a tab; "items" are its dropdown entries. An entry has a url, or "children" for a sub-menu.
-# Addresses have no ".html": GitHub Pages finds the file.
+# Addresses have no ".html": GitHub Pages finds the file. Each entry is its own page: a role's "Overview"
+# is the page for the role as a whole, and each of its projects has a page of its own.
 
 - key: AboutMe
   label: About
@@ -8,7 +9,11 @@
     - label: My Profile
       url: /MyProfile
     - label: My Education
-      url: /404
+      children:
+        - label: Qualifications
+          url: /MyEducation
+        - label: Dissertation
+          url: /Dissertation
 
 - key: Work
   label: Work
@@ -16,9 +21,21 @@
     - label: Brighton Met College
       url: /BrightonMet
     - label: INCISIV Ltd
-      url: /INCISIV
+      children:
+        - label: Overview
+          url: /INCISIV
+        - label: Cleansheet VR
+          url: /Cleansheet
+        - label: MOViR
+          url: /MOViR
     - label: MINE Research Cluster
-      url: /MineCluster
+      children:
+        - label: Overview
+          url: /MineCluster
+        - label: Embodied N170
+          url: /EmbodiedN170
+        - label: Football in VR
+          url: /FootballVR
 
 - key: Galleries
   label: Galleries
