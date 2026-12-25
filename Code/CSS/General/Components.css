@@ -896,9 +896,16 @@
 
 /* ----- Spotlight: a name tag over one person in a group photo ----- */
 /* <div class="page_image page_spotlight_frame"><img ...>
-       <span class="page_spotlight" style="--left: 18.5%; --top: 26%" aria-hidden="true"><span>Me</span></span></div>
+       <span class="page_spotlight page_spotlight_mine_team" aria-hidden="true"><span>Me</span></span></div>
    --left and --top are percentages of the image: the point just above the person's head that the tag points
-   down to, so it stays on them at any size. */
+   down to, so it stays on them at any size. Set them in a rule for each photo, as below, not in a style=""
+   attribute: the site's Content Security Policy blocks inline styles. */
+
+#content_container .page_content .page_spotlight_mine_team
+{
+    --left: 20.5%;
+    --top: 28%;
+}
 
 #content_container .page_content .page_spotlight_frame
 {

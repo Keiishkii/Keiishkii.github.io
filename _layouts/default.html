@@ -30,6 +30,12 @@
     <!--#region [ Page Meta ]  -->
     <meta charset="UTF-8">
     <meta name = "viewport" content = "width=device-width, initial-scale=1">
+    {%- if jekyll.environment == "production" %}
+    <!-- Security policy. GitHub Pages can't send custom headers, so this is the meta-tag form. It is left out of
+         local builds ("jekyll serve"), where it would block the live-reload script. If a page needs something
+         from another site (a new embed, font or script), add that site to the matching list here. -->
+    <meta http-equiv = "Content-Security-Policy" content = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    {%- endif %}
     <title>{{ full_title | escape }}</title>
     <link rel = "icon" type = "image/png" href = "/Assets/Images/Icons/Favicon.png">
     <link rel = "apple-touch-icon" href = "/Assets/Images/Icons/Apple%20Touch%20Icon.png">
@@ -73,6 +79,7 @@
     <!--#endregion [ Stylesheets ] -->
 
     <!--#region [ Scripts ]  -->
+    <script src = "/Code/Javascript/Frame%20Guard.js"></script>
     <script src = "/Code/Javascript/Background.js"></script>
     <script src = "/Code/Javascript/Navigation%20Banner.js"></script>
     <script src = "/Code/Javascript/Smooth%20Scroll.js"></script>
