@@ -1,9 +1,7 @@
 /* View Reveal.js  (styles: Viewing Modes.css)
  *
- * Animates content in as it is scrolled to, on pages with "view_modes: true". What moves depends on the mode:
- *   Simple:   each section fades in
- *   Complex:  tiles, cards, timeline entries and panels arrive one after another
- * Switching modes plays the new mode's entrance for whatever is on screen.
+ * Animates content in gently as it is scrolled to in the Simple view, on pages with "view_modes: true".
+ * Complex is left to its own scripts (Deck.js).
  *
  * This only adds .is_shown to things that have been reached (and --reveal_i, their place in the queue);
  * the hidden states and animations are in the stylesheet. Not used for visitors who prefer reduced motion.
@@ -12,11 +10,8 @@
     'use strict';
 
     // Keep these in step with the "Entrances" selectors in Viewing Modes.css
-    var TARGETS = {
-        simple: '.page_section',
-        complex: '.page_stats > li, .page_cards:not(.page_scroll) > .page_card, .page_cards.page_scroll, ' +
-                 '.page_timeline > li, .profile_skills > div'
-    };
+    var TARGETS = '.page_section > p, .page_stats > li, .page_cards:not(.page_scroll) > .page_card, ' +
+        '.page_cards.page_scroll, .page_timeline > li, .profile_skills > div';
 
     var root = document.documentElement;
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -45,7 +40,8 @@
     function start() {
         observer.disconnect();
         document.querySelectorAll('.is_shown').forEach(function (node) { node.classList.remove('is_shown'); });
-        document.querySelectorAll(TARGETS[root.getAttribute('data-view')]).forEach(function (node) {
+        if (root.getAttribute('data-view') !== 'simple') { return; }
+        document.querySelectorAll(TARGETS).forEach(function (node) {
             observer.observe(node);
         });
     }

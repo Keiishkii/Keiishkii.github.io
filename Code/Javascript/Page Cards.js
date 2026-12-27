@@ -27,8 +27,8 @@
  *
  *    Visitors who prefer reduced motion get no auto-scroll, no easing and no momentum.
  *
- * In the Simple view (Viewing Mode Banner.js) cards are a plain stacked list: "Read more" still opens them,
- * but the page isn't scrolled to them, and rows don't drag, scroll or loop.
+ * A row that also has data-steps becomes slides in the Complex view (Deck.js). While it does, everything here
+ * leaves it alone: its cards go back to their original order and don't open, drag, scroll or loop.
  */
 (function () {
     'use strict';
@@ -52,7 +52,9 @@
 
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-    function isSimple() { return document.documentElement.getAttribute('data-view') === 'simple'; }
+    function inDeck(node) {
+        return document.documentElement.getAttribute('data-view') === 'complex' && !!node.closest('[data-steps]');
+    }
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
@@ -96,7 +98,7 @@
 
     function onDocumentClick(event) {
         // Switching the viewing mode leaves an open card open, so the page keeps its place.
-        if (event.target.closest('#viewing_mode_toggle')) { return; }
+        if (event.target.closest('#viewing_mode_toggle') || inDeck(event.target)) { return; }
 
         var card = event.target.closest('.page_card');
 
@@ -156,14 +158,13 @@
             }
         }
 
-        if (isSimple()) { return; }
         centreInRow(card);
         steer(card, 'centre');
     }
 
     function deactivate(card) {
         changeCards(null, card, function () { markInactive(card, true); });
-        if (!isSimple()) { steer(card, 'hold'); }
+        steer(card, 'hold');
     }
 
     // Ask a scrolling row to slide so the card is in the middle of it.
@@ -470,19 +471,22 @@
             }).observe(row);
         }
 
-        /* ----- viewing mode: Simple shows the original cards in their original order ----- */
+        /* ----- viewing mode: the deck gets the original cards, closed, in their original order ----- */
 
         var tabindex = row.getAttribute('tabindex');
 
         function applyView() {
-            var simple = isSimple();
+            var deck = inDeck(row);
 
-            if (simple) {
+            if (deck) {
+                if (active && row.contains(active)) {
+                    freeze(detailsOf(active));
+                    freezeWidth(active);
+                    detailsOf(active).open = false;
+                    markInactive(active, true);
+                }
                 Array.prototype.slice.call(row.children).forEach(function (card) {
-                    if (originals.indexOf(card) === -1) {
-                        if (card === active) { markInactive(card, true); }
-                        row.removeChild(card);
-                    }
+                    if (originals.indexOf(card) === -1) { row.removeChild(card); }
                 });
                 originals.forEach(function (card) { row.appendChild(card); });
                 copies = 0;
@@ -493,15 +497,9 @@
 
             row.scrollLeft = pos = assigned = velocity = 0;
 
-            // A card left open in Simple is brought to the middle of the row
-            if (!simple && active && row.contains(active)) {
-                centreCard = active;
-                centreUntil = performance.now() + 2500;
-            }
-
             // Only a row that scrolls needs to be reachable by keyboard
             if (tabindex !== null) {
-                if (simple) { row.removeAttribute('tabindex'); } else { row.setAttribute('tabindex', tabindex); }
+                if (deck) { row.removeAttribute('tabindex'); } else { row.setAttribute('tabindex', tabindex); }
             }
         }
 
@@ -533,7 +531,7 @@
         /* ----- mouse drag ----- */
 
         row.addEventListener('pointerdown', function (event) {
-            if (event.pointerType !== 'mouse' || event.button !== 0 || isSimple()) { return; }
+            if (event.pointerType !== 'mouse' || event.button !== 0 || inDeck(row)) { return; }
             // Let people select the revealed text instead of dragging it.
             if (event.target.closest('.page_more > :not(summary)')) { return; }
 
@@ -616,7 +614,7 @@
             last = now;
 
             // Skip while off screen, in a background tab, or while the row is hidden (e.g. before the intro runs)
-            if (isSimple() || !visible || document.hidden || row.clientWidth < 200) { return; }
+            if (inDeck(row) || !visible || document.hidden || row.clientWidth < 200) { return; }
 
             var first = row.firstElementChild;
             var second = first ? first.nextElementSibling : null;

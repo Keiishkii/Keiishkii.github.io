@@ -6,6 +6,7 @@
  *   - scripts read the same attribute, and listen for "viewmodechange" on the document:
  *       event.detail.mode    the new mode
  *       event.detail.atTop   true if the visitor was at the top of the page when they switched
+ *       event.detail.section the .page_section they were reading, or null at the top
  *
  * The layout writes data-view="simple", so pages start in Simple. The visitor's own choice is remembered
  * and restored here, in the <head>, before the page is painted.
@@ -62,7 +63,7 @@
             root.classList.add('view_switching');   // the browser must not correct the scroll position as well
             root.setAttribute('data-view', mode);
             updateToggle();
-            document.dispatchEvent(new CustomEvent('viewmodechange', { detail: { mode: mode, atTop: atTop } }));
+            document.dispatchEvent(new CustomEvent('viewmodechange', { detail: { mode: mode, atTop: atTop, section: section } }));
 
             if (section) {
                 window.scrollBy({ top: section.getBoundingClientRect().top - before, left: 0, behavior: 'instant' });

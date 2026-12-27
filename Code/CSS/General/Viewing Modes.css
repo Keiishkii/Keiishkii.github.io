@@ -3,10 +3,10 @@
    front matter; Viewing Mode Banner.js keeps the current mode in <html data-view="...">.
 
    Most content is shared, and written once. To make something belong to one view, give it a class:
-     complex_only    shown only in Complex (e.g. the code window)
+     complex_only    shown only in Complex (e.g. an opening slide)
      simple_only     shown only in Simple
    To restyle shared content, start the rule with [data-view="simple"] or [data-view="complex"].
-   The normal component styles are the Complex look, so most rules here are for Simple. */
+   Complex can be turned into a presentation by adding Deck.css and Deck.js to the page. */
 
 /* !important: these must win over any component's own display */
 [data-view="simple"] .complex_only,
@@ -19,45 +19,29 @@
    being read in place */
 .view_switching { overflow-anchor: none; }
 
-/* A block for one view at the very start doesn't push the first section down */
-#content_container_center #content_container .page_content.page_roomy > :is(.simple_only, .complex_only):first-child + .page_section
-{
-    margin-top: 0;
-}
-
 
 /* ==========================================================================
-   Simple: one readable column of text, without boxes, images or hover movement.
+   Simple: a calmer version of the normal page. Cards, pictures and scrolling rows stay; the lists of
+   highlights and skills lose their boxes, and the page is a little narrower.
    #content_container_center is in these selectors so they outrank the component styles.
    ========================================================================== */
 
-/* The code window's extras, which Boot Sequence.js adds to the page */
-[data-view="simple"] .page_nav,
-[data-view="simple"] .page_minimap,
-[data-view="simple"] .page_scroll_cue,
-[data-view="simple"] .page_scroll_flash
-{
-    display: none;
-}
-
 [data-view="simple"] #content_container_center #content_container
 {
-    max-width: 940px;
-    margin-top: var(--header_clearance);    /* needed again, now the code window above is gone */
+    max-width: 1180px;
     margin-left: auto;
     margin-right: auto;
 }
 
-[data-view="simple"] #content_container_center .page_title h1
-{
-    font-size: clamp(20px, 2.4vw, 30px);
-    box-shadow: none;
-    text-shadow: none;
-}
-
 [data-view="simple"] #content_container_center #content_container .page_content.page_roomy .page_section
 {
-    margin-top: 48px;
+    margin-top: 60px;
+}
+
+/* A block for one view at the very start doesn't push the first section down */
+[data-view="simple"] #content_container_center #content_container .page_content.page_roomy > :is(.simple_only, .complex_only) + .page_section
+{
+    margin-top: 0;
 }
 
 /* ----- Links to the sections, at the top (simple_only) ----- */
@@ -73,94 +57,54 @@
     letter-spacing: 1px;
 }
 
-/* ----- Highlights: a plain list ----- */
+/* ----- Highlights: columns of text beside a thin line ----- */
 
 [data-view="simple"] #content_container_center #content_container .page_content .page_section .page_stats
 {
-    display: block;
-    margin-top: 24px;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 24px 32px;
+    margin-top: 32px;
 }
 
 [data-view="simple"] #content_container_center #content_container .page_content .page_section .page_stats li
 {
-    margin-top: 10px;
-    padding: 0;
+    padding: 0 0 0 16px;
     background: none;
     border: 0;
+    border-left: 2px solid var(--UI_chrome_line_colour);
+    border-radius: 0;
     box-shadow: none;
     transform: none;
 }
 
 [data-view="simple"] #content_container_center #content_container .page_content .page_section .page_stats strong
 {
-    margin: 0;
-    font-size: var(--font_size_md);
+    margin-bottom: 2px;
+    font-size: var(--font_size_lg);
 }
 
-/* ----- Cards: stacked entries, divided by a thin line ----- */
+/* ----- Skills: columns of plain text (profile page) ----- */
 
-[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_cards
+[data-view="simple"] #content_container_center #content_container .page_content .profile_skills
 {
-    display: block;
-    container-type: normal;
-    margin: 0;
+    gap: 28px 36px;
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content .profile_skills > div
+{
     padding: 0;
-    overflow: visible;
-    cursor: auto;
-}
-
-[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_cards > .page_card
-{
-    display: block;
-    width: auto;
-    padding: 20px 0;
-
     background: none;
-    border: 0;
-    border-radius: 0;
     box-shadow: none;
-
-    opacity: 1;
-    filter: none;
     transform: none;
 }
 
-[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_cards > .page_card:first-child
-{
-    padding-top: 0;
-}
-
-[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_cards > .page_card + .page_card
-{
-    border-top: 1px solid var(--UI_chrome_line_colour);
-}
-
-[data-view="simple"] #content_container_center #content_container .page_content .page_card h3
-{
-    margin-top: 0;
-}
-
-[data-view="simple"] #content_container_center #content_container .page_content .page_card .page_image
-{
-    display: none;
-}
-
-[data-view="simple"] #content_container_center #content_container .page_content .page_card .page_more
-{
-    margin-top: 4px;
-    border-top: 0;
-}
-
-/* ----- Tags: words separated by commas ----- */
-
-[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_tags
+[data-view="simple"] #content_container_center #content_container .page_content .profile_skills .page_tags
 {
     display: block;
     margin: 6px 0 0 0;
-    padding: 0;
 }
 
-[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_tags li
+[data-view="simple"] #content_container_center #content_container .page_content .profile_skills .page_tags li
 {
     display: inline;
     padding: 0;
@@ -169,84 +113,32 @@
     color: var(--content_list_colour);
 }
 
-[data-view="simple"] .page_tags li:not(:last-child)::after
+[data-view="simple"] .profile_skills .page_tags li:not(:last-child)::after
 {
     content: ", ";
 }
 
-/* ----- Timeline: no rail ----- */
-
-[data-view="simple"] #content_container_center #content_container .page_content .page_timeline
-{
-    padding: 0;
-    border: 0;
-}
-
-[data-view="simple"] #content_container_center #content_container .page_content .page_timeline > li::before
-{
-    display: none;
-}
-
-/* ----- Skills: no panels (profile page) ----- */
-
-[data-view="simple"] #content_container_center #content_container .page_content .profile_skills
-{
-    display: block;
-    margin-top: 0;
-}
-
-[data-view="simple"] #content_container_center #content_container .page_content .profile_skills > div
-{
-    padding: 0 0 18px 0;
-    background: none;
-    box-shadow: none;
-    transform: none;
-}
-
 
 /* ==========================================================================
-   Entrances (View Reveal.js): .is_shown is added as each piece is scrolled to.
+   Entrances in Simple (View Reveal.js): .is_shown is added as each piece is scrolled to.
    Keep the selectors in step with TARGETS in the script.
    ========================================================================== */
 
 @media screen and (prefers-reduced-motion: no-preference)
 {
-    /* Simple: a quiet fade, one section at a time */
-    .view_reveal[data-view="simple"] .page_section:not(.is_shown) { opacity: 0; }
-    .view_reveal[data-view="simple"] .page_section.is_shown { animation: view_fade 0.5s ease backwards; }
-
-    /* Complex: each piece arrives in turn */
-    .view_reveal[data-view="complex"] :is(.page_stats > li, .page_cards:not(.page_scroll) > .page_card, .page_cards.page_scroll, .page_timeline > li, .profile_skills > div):not(.is_shown)
+    .view_reveal[data-view="simple"] :is(.page_section > p, .page_stats > li, .page_cards:not(.page_scroll) > .page_card, .page_cards.page_scroll, .page_timeline > li, .profile_skills > div):not(.is_shown)
     {
         opacity: 0;
     }
 
-    .view_reveal[data-view="complex"] :is(.page_stats > li, .page_cards:not(.page_scroll) > .page_card, .page_cards.page_scroll, .page_timeline > li, .profile_skills > div).is_shown
+    .view_reveal[data-view="simple"] :is(.page_section > p, .page_stats > li, .page_cards:not(.page_scroll) > .page_card, .page_cards.page_scroll, .page_timeline > li, .profile_skills > div).is_shown
     {
-        animation: view_rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-        animation-delay: calc(var(--reveal_i, 0) * 90ms);
+        animation: view_rise 0.55s ease-out backwards;
+        animation-delay: calc(var(--reveal_i, 0) * 50ms);
     }
-
-    .view_reveal[data-view="complex"] .page_timeline > li.is_shown { animation-name: view_from_left; }
-    .view_reveal[data-view="complex"] .page_cards.page_scroll.is_shown { animation-name: view_from_right; }
-}
-
-@keyframes view_fade
-{
-    from { opacity: 0; }
 }
 
 @keyframes view_rise
 {
-    from { opacity: 0; transform: translateY(44px) scale(0.94); }
-}
-
-@keyframes view_from_left
-{
-    from { opacity: 0; transform: translateX(-60px); }
-}
-
-@keyframes view_from_right
-{
-    from { opacity: 0; transform: translateX(120px); }
+    from { opacity: 0; transform: translateY(18px); }
 }

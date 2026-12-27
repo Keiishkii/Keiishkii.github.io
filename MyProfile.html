@@ -10,71 +10,19 @@ view_modes: true
 redirect_from:
   - /Code/HTML/Pages/MyProfile.html
 styles:
-  - /Code/CSS/General/Code%20Window.css
-  - /Code/CSS/General/Boot%20Sequence.css
+  - /Code/CSS/General/Deck.css
   - /Code/CSS/Pages/Profile%20Page.css
 scripts:
-  - /Code/Javascript/Boot%20Sequence.js
   - /Code/Javascript/Page%20Cards.js
+  - /Code/Javascript/Deck.js
 ---
 <!-- Page Content -->
 <main id="content_container_root">
     <section id="content_container_center">
 
-        <!-- Complex view only: the code window that loads the page -->
-        <div class="page_stage complex_only">
-            <div class="page_code_block">
-            <p class="page_run_prompt">To learn more about me, click <strong>Run</strong> to load my profile</p>
-
-            <figure class="page_code page_code_ide" aria-label="Profile summarised as a code snippet">
-                <div class="page_code_toolbar">
-                    <span class="page_code_project">Keiishkii<span class="page_code_branch">master</span></span>
-                    <div class="page_code_controls" data-state="ready">
-                        <span class="page_run_config" aria-hidden="true">Main</span>
-                        <button type="button" class="page_run" data-boot-run><span class="page_run_icon" aria-hidden="true"></span><span class="page_run_text">Run</span></button>
-                        <button type="button" class="page_skip" data-boot-skip>Skip</button>
-                    </div>
-                </div>
-                <div class="page_code_tabs" aria-hidden="true">
-                    <span class="page_code_tab">Main.cs</span>
-                    <span class="page_code_tab">Developer.cs</span>
-                </div>
-                <pre><code class="code_lines"><span class="code_line"><span class="tok_com">// Main function to create and initialise a Developer</span></span>
-<span class="code_line"><span class="tok_kw">public static void</span> Main()</span>
-<span class="code_line">{</span>
-<span class="code_line">    <span class="tok_type">Developer</span> developer = <span class="tok_kw">new</span> <span class="tok_type">Developer</span>(<span class="tok_str">"Charlie Lloyd-Buckingham"</span>)</span>
-<span class="code_line">    {</span>
-<span class="code_line">        Role = <span class="tok_str">"Games Course Lead &amp; Developer"</span>,</span>
-<span class="code_line">        Focus = <span class="tok_kw">new</span> <span class="tok_type">List</span>&lt;<span class="tok_type">string</span>&gt; { <span class="tok_str">"GPU simulation"</span>, <span class="tok_str">"VR"</span>, <span class="tok_str">"Editor tooling"</span>, <span class="tok_str">"EEG / EMG ML"</span> },</span>
-<span class="code_line">        Languages = <span class="tok_kw">new</span> <span class="tok_type">List</span>&lt;<span class="tok_type">Language</span>&gt; { <span class="tok_type">Language</span>.CSharp, <span class="tok_type">Language</span>.HLSL, <span class="tok_type">Language</span>.CPlusPlus, <span class="tok_type">Language</span>.Python },</span>
-<span class="code_line">        Shipped = <span class="tok_kw">new</span> <span class="tok_type">List</span>&lt;<span class="tok_type">string</span>&gt; { <span class="tok_str">"Cleansheet VR"</span>, <span class="tok_str">"Cleansheet Pro"</span>, <span class="tok_str">"Movir"</span> },</span>
-<span class="code_line">        Papers = <span class="tok_num">2</span>,</span>
-<span class="code_line">        Studio = <span class="tok_str">"Grimoire Mathematica"</span></span>
-<span class="code_line">    };</span>
-<span class="code_line"></span>
-<span class="code_line" data-init="profile">    developer.<span class="tok_fn">LoadProfile</span>();</span>
-<span class="code_line" data-init="projects">    developer.<span class="tok_fn">LoadProjects</span>();</span>
-<span class="code_line" data-init="experience">    developer.<span class="tok_fn">LoadExperience</span>();</span>
-<span class="code_line" data-init="skills">    developer.<span class="tok_fn">LoadTechnicalSkills</span>();</span>
-<span class="code_line" data-init="publications">    developer.<span class="tok_fn">LoadPublications</span>();</span>
-<span class="code_line"></span>
-<span class="code_line" data-init="contact">    developer.Availability = <a class="code_link" href="#section_contact"><span class="tok_type">Availability</span>.OpenToOpportunities</a>;</span>
-<span class="code_line">}</span></code></pre>
-                <div class="page_code_status" aria-hidden="true">
-                    <span class="page_code_state"></span>
-                    <span>UTF-8</span>
-                    <span>C#</span>
-                </div>
-            </figure>
-            </div>
-
-            <a class="page_stage_hint" href="#content_container">Scroll</a>
-        </div>
-
-
         <article id="content_container">
             <!-- Title -->
-            <header class="page_title">
+            <header class="page_title simple_only">
                 <h1>Game Developer | Software Engineer | Course Lead</h1>
             </header>
 
@@ -82,7 +30,7 @@ scripts:
             <section class="content">
                 <article class="page_content page_roomy">
 
-                    <!-- Simple view only: links to the sections, in place of the minimap -->
+                    <!-- Simple view only: links to the sections, in place of the slide controls -->
                     <nav class="page_jump simple_only" aria-label="Page sections">
                         <a href="#section_projects">Projects</a>
                         <a href="#section_experience">Experience</a>
@@ -91,8 +39,16 @@ scripts:
                         <a href="#section_contact">Contact</a>
                     </nav>
 
+                    <!-- Complex view only: the opening slide. In Complex each page_section is a slide; see Deck.js for
+                         data-transition, data-code and data-steps -->
+                    <section class="page_section deck_title complex_only" id="section_title" data-slide-label="Start" data-code='new Developer("Charlie Lloyd-Buckingham");'>
+                        <h1>Charlie Lloyd&#8209;Buckingham</h1>
+                        <p>Game developer, software engineer and course lead</p>
+                        <p class="deck_hint">Scroll, swipe or use the arrow keys</p>
+                    </section>
+
                     <!-- Profile -->
-                    <section class="page_section" id="section_profile" data-boot="profile" data-boot-label="Profile" data-wire="media">
+                    <section class="page_section" id="section_profile" data-transition="zoom" data-code="developer.LoadProfile();">
                         <h2>Profile</h2>
                         <p>
                             I am the Course Lead for the 'L2 Games and Animation' course at Brighton Met College.
@@ -115,7 +71,7 @@ scripts:
                     </section>
 
                     <!-- Current roles -->
-                    <section class="page_section" data-boot="profile">
+                    <section class="page_section" id="section_roles" data-transition="cube" data-code="developer.LoadRoles();">
                         <h2>Current Roles</h2>
                         <div class="page_cards">
                             <article class="page_card">
@@ -138,7 +94,7 @@ scripts:
                     </section>
 
                     <!-- Philosophy -->
-                    <section class="page_section" data-boot="profile">
+                    <section class="page_section deck_statement" id="section_philosophy" data-slide-label="Philosophy" data-transition="stack" data-code="developer.LoadPhilosophy();">
                         <h2>My Development Philosophy</h2>
                         <p>
                             Development begins with research: understanding the problem deeply before writing code.
@@ -148,9 +104,9 @@ scripts:
                     </section>
 
                     <!-- Projects -->
-                    <section class="page_section" id="section_projects" data-boot="projects" data-boot-label="Projects" data-wire="cards">
+                    <section class="page_section" id="section_projects" data-slide-label="Projects" data-transition="wipe" data-code="developer.LoadProjects();">
                         <h2>Notable Projects</h2>
-                        <div class="page_cards page_cards_wide page_cards_aligned page_scroll" tabindex="0" aria-label="Notable projects" data-autoscroll="24">
+                        <div class="page_cards page_cards_wide page_cards_aligned page_scroll" tabindex="0" aria-label="Notable projects" data-autoscroll="24" data-steps>
                             <article class="page_card">
                                 <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Cleansheet VR.webp" alt="Cleansheet VR: a goalkeeper's gloved hand reaching for a football" loading="lazy" width="1280" height="720"></div>
                                 <h3>INCISIV: Cleansheet VR</h3>
@@ -215,9 +171,9 @@ scripts:
                     </section>
 
                     <!-- Experience -->
-                    <section class="page_section" id="section_experience" data-boot="experience" data-boot-label="Experience" data-wire="timeline">
+                    <section class="page_section" id="section_experience" data-transition="cube" data-code="developer.LoadExperience();">
                         <h2>Experience</h2>
-                        <ol class="page_timeline">
+                        <ol class="page_timeline" data-steps>
                             <li>
                                 <h3>Course Lead and Lecturer in Games and Animation</h3>
                                 <p class="page_meta">Brighton Met College | Nov 2025 – Present</p>
@@ -262,7 +218,7 @@ scripts:
                     </section>
 
                     <!-- Skills -->
-                    <section class="page_section" id="section_skills" data-boot="skills" data-boot-label="Skills" data-wire="tiles">
+                    <section class="page_section" id="section_skills" data-slide-label="Skills" data-transition="zoom" data-code="developer.LoadTechnicalSkills();">
                         <h2>Technical Skills</h2>
                         <div class="profile_skills">
                             <div>
@@ -293,7 +249,7 @@ scripts:
                     </section>
 
                     <!-- Publications -->
-                    <section class="page_section" id="section_publications" data-boot="publications" data-boot-label="Publications" data-wire="list">
+                    <section class="page_section" id="section_publications" data-transition="push" data-code="developer.LoadPublications();">
                         <h2>Publications</h2>
                         <ul>
                             <li>
@@ -310,7 +266,7 @@ scripts:
                     </section>
 
                     <!-- Education -->
-                    <section class="page_section" data-boot="publications">
+                    <section class="page_section" id="section_education" data-slide-label="Education" data-transition="stack" data-code="developer.LoadEducation();">
                         <h2>Education and Awards</h2>
                         <ul>
                             <li><strong>BSc (Hons) Game Software Engineering, First Class</strong>, Bournemouth University, 2018–2022</li>
@@ -320,7 +276,7 @@ scripts:
                     </section>
 
                     <!-- Contact -->
-                    <section class="page_section" id="section_contact" data-boot="contact" data-boot-label="Contact" data-wire="text">
+                    <section class="page_section deck_statement" id="section_contact" data-transition="wipe" data-code="developer.Availability = OpenToOpportunities;">
                         <h2>Contact</h2>
                         <p>
                             I am currently open to new opportunities and job offers, so please feel free to get in touch. You can contact me through one of the links in the page footer, or email me at <a href="mailto:keiishkii@gmail.com">keiishkii@gmail.com</a>.
