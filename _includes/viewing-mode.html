@@ -1,0 +1,16 @@
+{%- comment -%}
+    The secondary banner below the navigation: one button that switches between the "Simple" and "Complex"
+    viewing modes. Simple is the starting state. Only on pages with "view_modes: true". See Viewing Mode Banner.js.
+{%- endcomment -%}
+<div id = "viewing_mode_banner_container">
+<div id = "viewing_mode_banner">
+  <button type = "button" id = "viewing_mode_toggle" role = "switch" aria-checked = "true" aria-label = "Simple viewing mode">
+    <span class = "viewing_mode_label">View</span>
+    <span class = "viewing_mode_options">
+      <span class = "viewing_mode_highlight"></span>
+      <span class = "viewing_mode_option viewing_mode_simple">Simple</span>
+      <span class = "viewing_mode_option viewing_mode_complex">Complex</span>
+    </span>
+  </button>
+</div>
+</div>

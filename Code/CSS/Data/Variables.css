@@ -22,7 +22,7 @@
     /*#region [ Layout ]*/
     --title_banner_height: 56px;
     --navigation_banner_height: 34px;
-    --header_clearance: 140px;              /* space the fixed title bar and navigation take at the top */
+    --header_clearance: 152px;              /* space the fixed title bar, navigation and viewing mode banner take at the top */
     /*endregion*/
 
     /*#region [ Font Families ]*/

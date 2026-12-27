@@ -1,0 +1,252 @@
+/* Viewing Modes.css
+   How a page differs between the Simple and Complex views. Loaded on pages with "view_modes: true" in their
+   front matter; Viewing Mode Banner.js keeps the current mode in <html data-view="...">.
+
+   Most content is shared, and written once. To make something belong to one view, give it a class:
+     complex_only    shown only in Complex (e.g. the code window)
+     simple_only     shown only in Simple
+   To restyle shared content, start the rule with [data-view="simple"] or [data-view="complex"].
+   The normal component styles are the Complex look, so most rules here are for Simple. */
+
+/* !important: these must win over any component's own display */
+[data-view="simple"] .complex_only,
+[data-view="complex"] .simple_only
+{
+    display: none !important;
+}
+
+/* For the moment of switching, the browser leaves the scroll position alone: the script keeps the section
+   being read in place */
+.view_switching { overflow-anchor: none; }
+
+/* A block for one view at the very start doesn't push the first section down */
+#content_container_center #content_container .page_content.page_roomy > :is(.simple_only, .complex_only):first-child + .page_section
+{
+    margin-top: 0;
+}
+
+
+/* ==========================================================================
+   Simple: one readable column of text, without boxes, images or hover movement.
+   #content_container_center is in these selectors so they outrank the component styles.
+   ========================================================================== */
+
+/* The code window's extras, which Boot Sequence.js adds to the page */
+[data-view="simple"] .page_nav,
+[data-view="simple"] .page_minimap,
+[data-view="simple"] .page_scroll_cue,
+[data-view="simple"] .page_scroll_flash
+{
+    display: none;
+}
+
+[data-view="simple"] #content_container_center #content_container
+{
+    max-width: 940px;
+    margin-top: var(--header_clearance);    /* needed again, now the code window above is gone */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+[data-view="simple"] #content_container_center .page_title h1
+{
+    font-size: clamp(20px, 2.4vw, 30px);
+    box-shadow: none;
+    text-shadow: none;
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content.page_roomy .page_section
+{
+    margin-top: 48px;
+}
+
+/* ----- Links to the sections, at the top (simple_only) ----- */
+
+.page_jump
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 24px;
+    margin-bottom: 36px;
+
+    font-family: var(--font_display);
+    letter-spacing: 1px;
+}
+
+/* ----- Highlights: a plain list ----- */
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_stats
+{
+    display: block;
+    margin-top: 24px;
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_stats li
+{
+    margin-top: 10px;
+    padding: 0;
+    background: none;
+    border: 0;
+    box-shadow: none;
+    transform: none;
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_stats strong
+{
+    margin: 0;
+    font-size: var(--font_size_md);
+}
+
+/* ----- Cards: stacked entries, divided by a thin line ----- */
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_cards
+{
+    display: block;
+    container-type: normal;
+    margin: 0;
+    padding: 0;
+    overflow: visible;
+    cursor: auto;
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_cards > .page_card
+{
+    display: block;
+    width: auto;
+    padding: 20px 0;
+
+    background: none;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+
+    opacity: 1;
+    filter: none;
+    transform: none;
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_cards > .page_card:first-child
+{
+    padding-top: 0;
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_cards > .page_card + .page_card
+{
+    border-top: 1px solid var(--UI_chrome_line_colour);
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_card h3
+{
+    margin-top: 0;
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_card .page_image
+{
+    display: none;
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_card .page_more
+{
+    margin-top: 4px;
+    border-top: 0;
+}
+
+/* ----- Tags: words separated by commas ----- */
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_tags
+{
+    display: block;
+    margin: 6px 0 0 0;
+    padding: 0;
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_section .page_tags li
+{
+    display: inline;
+    padding: 0;
+    background: none;
+    border: 0;
+    color: var(--content_list_colour);
+}
+
+[data-view="simple"] .page_tags li:not(:last-child)::after
+{
+    content: ", ";
+}
+
+/* ----- Timeline: no rail ----- */
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_timeline
+{
+    padding: 0;
+    border: 0;
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content .page_timeline > li::before
+{
+    display: none;
+}
+
+/* ----- Skills: no panels (profile page) ----- */
+
+[data-view="simple"] #content_container_center #content_container .page_content .profile_skills
+{
+    display: block;
+    margin-top: 0;
+}
+
+[data-view="simple"] #content_container_center #content_container .page_content .profile_skills > div
+{
+    padding: 0 0 18px 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+}
+
+
+/* ==========================================================================
+   Entrances (View Reveal.js): .is_shown is added as each piece is scrolled to.
+   Keep the selectors in step with TARGETS in the script.
+   ========================================================================== */
+
+@media screen and (prefers-reduced-motion: no-preference)
+{
+    /* Simple: a quiet fade, one section at a time */
+    .view_reveal[data-view="simple"] .page_section:not(.is_shown) { opacity: 0; }
+    .view_reveal[data-view="simple"] .page_section.is_shown { animation: view_fade 0.5s ease backwards; }
+
+    /* Complex: each piece arrives in turn */
+    .view_reveal[data-view="complex"] :is(.page_stats > li, .page_cards:not(.page_scroll) > .page_card, .page_cards.page_scroll, .page_timeline > li, .profile_skills > div):not(.is_shown)
+    {
+        opacity: 0;
+    }
+
+    .view_reveal[data-view="complex"] :is(.page_stats > li, .page_cards:not(.page_scroll) > .page_card, .page_cards.page_scroll, .page_timeline > li, .profile_skills > div).is_shown
+    {
+        animation: view_rise 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+        animation-delay: calc(var(--reveal_i, 0) * 90ms);
+    }
+
+    .view_reveal[data-view="complex"] .page_timeline > li.is_shown { animation-name: view_from_left; }
+    .view_reveal[data-view="complex"] .page_cards.page_scroll.is_shown { animation-name: view_from_right; }
+}
+
+@keyframes view_fade
+{
+    from { opacity: 0; }
+}
+
+@keyframes view_rise
+{
+    from { opacity: 0; transform: translateY(44px) scale(0.94); }
+}
+
+@keyframes view_from_left
+{
+    from { opacity: 0; transform: translateX(-60px); }
+}
+
+@keyframes view_from_right
+{
+    from { opacity: 0; transform: translateX(120px); }
+}

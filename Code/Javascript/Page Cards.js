@@ -26,6 +26,9 @@
  *    and can't be tabbed to. Add data-loop to make a draggable row loop without auto-scrolling.
  *
  *    Visitors who prefer reduced motion get no auto-scroll, no easing and no momentum.
+ *
+ * In the Simple view (Viewing Mode Banner.js) cards are a plain stacked list: "Read more" still opens them,
+ * but the page isn't scrolled to them, and rows don't drag, scroll or loop.
  */
 (function () {
     'use strict';
@@ -48,6 +51,8 @@
     var SUBGRID = !!(window.CSS && CSS.supports && CSS.supports('grid-template-rows', 'subgrid'));
 
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    function isSimple() { return document.documentElement.getAttribute('data-view') === 'simple'; }
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
@@ -90,6 +95,9 @@
     }
 
     function onDocumentClick(event) {
+        // Switching the viewing mode leaves an open card open, so the page keeps its place.
+        if (event.target.closest('#viewing_mode_toggle')) { return; }
+
         var card = event.target.closest('.page_card');
 
         // Not an expandable card: a click elsewhere puts the active card away.
@@ -148,13 +156,14 @@
             }
         }
 
+        if (isSimple()) { return; }
         centreInRow(card);
         steer(card, 'centre');
     }
 
     function deactivate(card) {
         changeCards(null, card, function () { markInactive(card, true); });
-        steer(card, 'hold');
+        if (!isSimple()) { steer(card, 'hold'); }
     }
 
     // Ask a scrolling row to slide so the card is in the middle of it.
@@ -461,6 +470,44 @@
             }).observe(row);
         }
 
+        /* ----- viewing mode: Simple shows the original cards in their original order ----- */
+
+        var tabindex = row.getAttribute('tabindex');
+
+        function applyView() {
+            var simple = isSimple();
+
+            if (simple) {
+                Array.prototype.slice.call(row.children).forEach(function (card) {
+                    if (originals.indexOf(card) === -1) {
+                        if (card === active) { markInactive(card, true); }
+                        row.removeChild(card);
+                    }
+                });
+                originals.forEach(function (card) { row.appendChild(card); });
+                copies = 0;
+                pressed = dragging = false;
+                row.classList.remove('is_dragging');
+                centreCard = null;
+            }
+
+            row.scrollLeft = pos = assigned = velocity = 0;
+
+            // A card left open in Simple is brought to the middle of the row
+            if (!simple && active && row.contains(active)) {
+                centreCard = active;
+                centreUntil = performance.now() + 2500;
+            }
+
+            // Only a row that scrolls needs to be reachable by keyboard
+            if (tabindex !== null) {
+                if (simple) { row.removeAttribute('tabindex'); } else { row.setAttribute('tabindex', tabindex); }
+            }
+        }
+
+        applyView();
+        document.addEventListener('viewmodechange', applyView);
+
         /* ----- touch: pause while a finger is on the row ----- */
 
         row.addEventListener('touchstart', function () {
@@ -486,7 +533,7 @@
         /* ----- mouse drag ----- */
 
         row.addEventListener('pointerdown', function (event) {
-            if (event.pointerType !== 'mouse' || event.button !== 0) { return; }
+            if (event.pointerType !== 'mouse' || event.button !== 0 || isSimple()) { return; }
             // Let people select the revealed text instead of dragging it.
             if (event.target.closest('.page_more > :not(summary)')) { return; }
 
@@ -569,7 +616,7 @@
             last = now;
 
             // Skip while off screen, in a background tab, or while the row is hidden (e.g. before the intro runs)
-            if (!visible || document.hidden || row.clientWidth < 200) { return; }
+            if (isSimple() || !visible || document.hidden || row.clientWidth < 200) { return; }
 
             var first = row.firstElementChild;
             var second = first ? first.nextElementSibling : null;

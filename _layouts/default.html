@@ -13,6 +13,7 @@
       styles:         page-specific stylesheets, as a list of addresses
       scripts:        page-specific scripts, as a list of addresses
       no_content:     true on pages with no content (the home page): leaves out "Skip to content"
+      view_modes:     true on pages with both a Simple and a Complex view: adds the switch (see Viewing Modes.css)
       permalink:      the page's address, without ".html", e.g. /MyProfile
 {%- endcomment -%}
 {%- if page.title -%}
@@ -25,7 +26,7 @@
 {%- assign description = page.description | default: site.default_description -%}
 {%- assign image = page.image | default: site.default_image -%}
 {%- assign canonical = page.url | absolute_url -%}
-<html lang = "en">
+<html lang = "en"{% if page.view_modes %} data-view = "simple"{% endif %}>
 <head>
     <!--#region [ Page Meta ]  -->
     <meta charset="UTF-8">
@@ -76,12 +77,20 @@
     {%- for style in page.styles %}
     <link rel = "stylesheet" href = "{{ style }}">
     {%- endfor %}
+    {%- if page.view_modes %}
+    <link rel = "stylesheet" href = "/Code/CSS/General/Viewing%20Mode%20Banner.css">
+    <link rel = "stylesheet" href = "/Code/CSS/General/Viewing%20Modes.css">
+    {%- endif %}
     <!--#endregion [ Stylesheets ] -->
 
     <!--#region [ Scripts ]  -->
     <script src = "/Code/Javascript/Frame%20Guard.js"></script>
     <script src = "/Code/Javascript/Background.js"></script>
     <script src = "/Code/Javascript/Navigation%20Banner.js"></script>
+    {%- if page.view_modes %}
+    <script src = "/Code/Javascript/Viewing%20Mode%20Banner.js"></script>
+    <script src = "/Code/Javascript/View%20Reveal.js"></script>
+    {%- endif %}
     <script src = "/Code/Javascript/Smooth%20Scroll.js"></script>
     {%- for script in page.scripts %}
     <script src = "{{ script }}"></script>
@@ -92,6 +101,7 @@
 <!--#region [ Default Layout ]  -->
 <header>{% include title-banner.html %}</header>
 <nav aria-label = "Site">{% include navigation.html %}</nav>
+{% if page.view_modes %}{% include viewing-mode.html %}{% endif %}
 {% include background.html %}
 <footer>{% include footer.html %}</footer>
 <!--#endregion [ Default Layout ] -->

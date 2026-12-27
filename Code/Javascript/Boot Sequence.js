@@ -35,6 +35,9 @@
  *   - the visitor prefers reduced motion
  *   - the URL has a #hash (a direct link to a section)
  *   - keyboard focus moves into the content, or the page is printed
+ *
+ * On pages with a Simple view (Viewing Mode Banner.js) the intro belongs to Complex: in Simple nothing is
+ * hidden, and switching to Simple part-way through a run finishes it.
  */
 (function () {
     'use strict';
@@ -61,8 +64,10 @@
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var gated = !(reducedMotion || location.hash.length > 1);
 
+    function isSimple() { return root.getAttribute('data-view') === 'simple'; }
+
     // Set before the page paints, so hidden sections never flash on screen.
-    if (gated) {
+    if (gated && !isSimple()) {
         root.classList.add('boot_pending');
     }
 
@@ -127,13 +132,27 @@
             if (target) { target.scrollIntoView({ block: 'start' }); }
         });
 
+        document.addEventListener('viewmodechange', onViewChange);
+
         if (gated) {
             setState('ready');
         } else {
-            revealEverything(false);
-            stage.classList.add('is_split');
-            lines.forEach(function (line) { line.classList.add('is_done'); });
-            setState('done');
+            skip();
+        }
+
+        function onViewChange(event) {
+            if (event.detail.mode === 'simple') {
+                if (state === 'running') { skip(); }
+                root.classList.remove('boot_pending');
+            } else if (state === 'ready') {
+                // Offer the intro at the top of the page; further down, don't hide what is being read.
+                if (event.detail.atTop) {
+                    root.classList.add('boot_pending');
+                } else {
+                    skip();
+                }
+            }
+            updateCue();
         }
 
         /* ---------- sequence ---------- */

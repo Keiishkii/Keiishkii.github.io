@@ -6,6 +6,7 @@ description: "Charlie Lloyd-Buckingham: games course lead and developer. Shipped
 image: /Assets/Images/Previews/Site%20Preview.jpg
 image_alt: "The site background: a glowing blue abstract shape"
 og_type: profile
+view_modes: true
 redirect_from:
   - /Code/HTML/Pages/MyProfile.html
 styles:
@@ -20,7 +21,8 @@ scripts:
 <main id="content_container_root">
     <section id="content_container_center">
 
-        <div class="page_stage">
+        <!-- Complex view only: the code window that loads the page -->
+        <div class="page_stage complex_only">
             <div class="page_code_block">
             <p class="page_run_prompt">To learn more about me, click <strong>Run</strong> to load my profile</p>
 
@@ -79,6 +81,15 @@ scripts:
             <!-- Content -->
             <section class="content">
                 <article class="page_content page_roomy">
+
+                    <!-- Simple view only: links to the sections, in place of the minimap -->
+                    <nav class="page_jump simple_only" aria-label="Page sections">
+                        <a href="#section_projects">Projects</a>
+                        <a href="#section_experience">Experience</a>
+                        <a href="#section_skills">Skills</a>
+                        <a href="#section_publications">Publications</a>
+                        <a href="#section_contact">Contact</a>
+                    </nav>
 
                     <!-- Profile -->
                     <section class="page_section" id="section_profile" data-boot="profile" data-boot-label="Profile" data-wire="media">

@@ -1,0 +1,112 @@
+/* Viewing mode: a smaller, secondary banner hanging below the navigation, holding the Simple / Complex switch.
+   The highlight slides to the chosen option. It sits under the navigation's dropdown menus, which open over it. */
+
+:root
+{
+    --viewing_mode_banner_height: 32px;
+    --viewing_mode_banner_z-index: 110;     /* over the page and footer, under the dropdown menus (120) */
+}
+
+#viewing_mode_banner_container
+{
+    position: fixed;
+    top: calc(var(--title_banner_height) + var(--navigation_banner_height) + 12px);     /* 12px: the navigation's own padding */
+    left: 0;
+    z-index: var(--viewing_mode_banner_z-index);
+
+    /* 1px outline along the bottom and slanted edge, then a soft shadow, as on the navigation */
+    filter: drop-shadow(0 1px 0 var(--UI_chrome_line_colour)) drop-shadow(0 0 10px #000000);
+}
+
+#viewing_mode_banner
+{
+    width: fit-content;
+    padding: 1px 6px 4px 0;
+
+    background-color: var(--UI_chrome_back_colour);
+    /* same angle as the navigation's slant */
+    clip-path: polygon(0% 0%, 100% 0%, calc(100% - (var(--viewing_mode_banner_height) + 5px) * 16 / 34) 100%, 0% 100%);
+}
+
+#viewing_mode_toggle
+{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    height: var(--viewing_mode_banner_height);
+    margin: 0;
+    padding: 0 16px 0 18px;
+    border: 0;
+
+    color: var(--UI_chrome_text_colour);
+    background-color: var(--UI_chrome_front_colour);
+    clip-path: polygon(0% 0%, 100% 0%, calc(100% - var(--viewing_mode_banner_height) * 16 / 34) 100%, 0% 100%);
+
+    font-family: var(--navigation_banner_font);
+    font-size: 14px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+/* Two equal columns, so the highlight moves by exactly its own width */
+.viewing_mode_options
+{
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    height: 100%;
+}
+
+.viewing_mode_option
+{
+    position: relative;     /* above the highlight */
+    padding: 0 13px;
+    text-align: center;
+    opacity: 0.6;
+    transition: color 0.35s ease, opacity 0.35s ease;
+}
+
+.viewing_mode_highlight
+{
+    position: absolute;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: 50%;
+
+    background-color: var(--UI_chrome_line_colour);
+    clip-path: polygon(11px 0%, 100% 0%, calc(100% - 11px) 100%, 0% 100%);
+
+    transform: translateX(100%);        /* Complex */
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.2s ease;
+}
+
+[data-view="simple"] .viewing_mode_highlight { transform: translateX(0); }    /* Simple */
+
+[data-view="simple"] .viewing_mode_simple,
+[data-view="complex"] .viewing_mode_complex
+{
+    color: whitesmoke;
+    opacity: 1;
+}
+
+#viewing_mode_toggle:hover,
+#viewing_mode_toggle:focus-visible
+{
+    background-color: #16201b;
+    outline: none;
+}
+
+#viewing_mode_toggle:focus-visible { box-shadow: inset 0 -2px 0 var(--UI_chrome_accent_colour); }
+
+@media (prefers-reduced-motion: reduce)
+{
+    .viewing_mode_option,
+    .viewing_mode_highlight { transition: none; }
+}

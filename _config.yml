@@ -5,6 +5,10 @@ url: "https://www.keiishkii.com"
 default_description: "Portfolio of Charlie Lloyd-Buckingham: games course lead, game developer and software engineer working on VR, GPU simulation and research software."
 default_image: /Assets/Images/Icons/Page%20Logo.png
 
+# Security & SEO settings (server headers are more important, but these help)
+meta_security_headers: true
+enable_no_cache_control: true  # Helps with CDN caching consistency
+
 # Both are supported by GitHub Pages
 plugins:
   - jekyll-redirect-from    # "redirect_from:" in a page's front matter: old addresses forward to it
