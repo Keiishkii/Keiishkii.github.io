@@ -24,8 +24,10 @@ body
     z-index: var(--background_z-index);
 }
 
+/* The images are set here, not in a style attribute: the live site's security policy blocks those */
 #background_image
 {
+    background-image: url('/Assets/Images/Backgrounds/Background.webp');
     position: relative;
     display: block;
     background-position: center;
@@ -42,6 +44,7 @@ body
 
 #shadow_image
 {
+    background-image: url('/Assets/Images/Backgrounds/Shadow.webp');
     position: relative;
     display: block;
     background-position: center;
