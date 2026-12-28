@@ -12,7 +12,8 @@
       robots:         optional, e.g. "noindex"
       styles:         page-specific stylesheets, as a list of addresses
       scripts:        page-specific scripts, as a list of addresses
-      view_modes:     true on pages with both a Simple and a Complex view: adds the switch (see Viewing Modes.css)
+      view_modes:     adds the switch between views: true for Simple / Complex, or a list of the page's own views
+                      in the form of _data/view_modes.yml (see Viewing Modes.css)
       permalink:      the page's address, without ".html", e.g. /INCISIV
 {%- endcomment -%}
 {%- if page.title -%}
@@ -25,7 +26,10 @@
 {%- assign description = page.description | default: site.default_description -%}
 {%- assign image = page.image | default: site.default_image -%}
 {%- assign canonical = page.url | absolute_url -%}
-<html lang = "en"{% if page.view_modes %} data-view = "simple"{% endif %}>
+{%- if page.view_modes -%}
+    {%- if page.view_modes.first -%}{%- assign views = page.view_modes -%}{%- else -%}{%- assign views = site.data.view_modes -%}{%- endif -%}
+{%- endif %}
+<html lang = "en"{% if page.view_modes %} data-view = "{{ views.first.key }}" data-views = "{{ views | map: 'key' | join: ' ' }}"{% endif %}>
 <head>
     <!--#region [ Page Meta ]  -->
     <meta charset="UTF-8">

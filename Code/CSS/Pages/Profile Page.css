@@ -55,7 +55,7 @@
 
         transform: translateY(-4px) scale(1.015);
         background-color: #181818AA;
-        box-shadow: 0 8px 25px black, 0 0 12px #8cab9944;
+        box-shadow: 0 8px 25px black;
     }
 }
 

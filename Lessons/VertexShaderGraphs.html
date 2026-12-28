@@ -1,0 +1,439 @@
+---
+layout: default
+title: Creating Vertex Shader Graphs
+permalink: /Lessons/VertexShaderGraphs
+description: "A Unity lesson on vertex shaders in Shader Graph: moving a mesh in object space, sampling noise, and making a floating crystal and ocean waves."
+image: /Assets/Images/Lessons/Wave%20Shader%20Graph.webp
+image_alt: "A Unity shader graph that moves vertices with noise"
+# The first view is the one the page opens in. A Simple view (the lesson as notes) can be added here later:
+#   - { key: simple, label: Notes }
+view_modes:
+  - { key: complex, label: Slides }
+  - { key: exercise_1, label: Exercise 1 }
+  - { key: exercise_2, label: Exercise 2 }
+styles:
+  - /Code/CSS/General/Deck.css
+  - /Code/CSS/Pages/Lesson.css
+scripts:
+  - /Code/Javascript/Shader%20Demos.js
+  - /Code/Javascript/Exercises.js
+  - /Code/Javascript/Deck Panel.js
+  - /Code/Javascript/Deck.js
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+
+        <article id="content_container">
+            <header class="page_title exercise_1_only">
+                <h1>Exercise 1: Floating Crystal</h1>
+            </header>
+            <header class="page_title exercise_2_only">
+                <h1>Exercise 2: Ocean Waves</h1>
+            </header>
+
+            <section class="content">
+                <article class="page_content page_roomy">
+
+                    <!-- ==================== Slides ==================== -->
+
+                    <section class="page_section deck_title complex_only" id="slide_title" data-slide-label="Start" data-code='lesson.Load("Vertex Shader Graphs");'>
+                        <h1>Creating Vertex Shader&nbsp;Graphs</h1>
+                        <p>Unity materials and shaders, lesson 4</p>
+                        <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
+                        <button type="button" class="deck_arrow" aria-label="Next slide"></button>
+                    </section>
+
+                    <!-- Starter: the riddle, which can be left on the board, then the answer -->
+                    <section class="page_section complex_only" id="slide_riddle" data-slide-label="Riddle" data-transition="zoom" data-code="riddle.WhatAmI();">
+                        <h2>Riddle: what am I?</h2>
+                        <div data-steps>
+                            <div>
+                                <p class="lesson_big">I have cities, but no houses.</p>
+                                <p class="lesson_big">I have forests, but no trees.</p>
+                                <p class="lesson_big">I have rivers, but no water.</p>
+                            </div>
+                            <div><p class="lesson_big lesson_answer">A map!</p></div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_recap" data-slide-label="Last week" data-transition="push" data-code="lesson.Recap();">
+                        <h2>Last week we looked at</h2>
+                        <p class="lesson_lead">How the vertex shader can be used to make:</p>
+                        <ul class="lesson_tiles deck_piece">
+                            <li>Ocean waves</li>
+                            <li>Moving trees</li>
+                            <li>Grass</li>
+                            <li>Simple biological animations</li>
+                            <li>Cloth animations</li>
+                            <li>Geometry and face manipulation</li>
+                        </ul>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
+                        <h2>Learning objectives</h2>
+                        <ol class="lesson_numbers deck_piece">
+                            <li>Remind ourselves of shader terminology and how it is used</li>
+                            <li>Create our own vertex shaders and apply them to materials</li>
+                            <li>Create a vertex shader for a simple floating crystal</li>
+                            <li>Create a vertex shader for ocean waves</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_shader_graph" data-slide-label="Shader Graph" data-transition="cube" data-code="Open(ShaderGraph);">
+                        <h2>The Shader Graph</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Unity’s own <strong>visual</strong> tool for writing shaders.</p>
+                                <p>It lets developers and technical artists create shaders for their materials by joining nodes together, without having to program them by hand.</p>
+                            </div>
+                            <img class="lesson_picture deck_piece" src="/Assets/Images/Lessons/Wave Shader Graph.webp" alt="A shader graph: time and UV feed a noise node, which is added to the vertex position" width="850" height="440">
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_properties" data-slide-label="Properties" data-transition="push" data-code="material.SetFloat(&quot;_Height&quot;, height);">
+                        <h2>Shader Graph properties</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Properties are <strong>inputs</strong> for our materials to use.</p>
+                                <p>They are what can be changed in the Inspector. This crystal has two: try them.</p>
+                                <p>Let’s have a go at adding some.</p>
+                            </div>
+                            <div class="lesson_demo deck_piece" data-demo="crystal">
+                                <canvas width="640" height="520" role="img" aria-label="A crystal floating up and down, with sliders for its height and speed"></canvas>
+                                <div class="lesson_sliders"><label>Height <input type="range" data-demo-input="height" min="0" max="0.8" step="0.05" value="0.4"></label><label>Speed <input type="range" data-demo-input="speed" min="0" max="6" step="0.1" value="2"></label></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Part 1: hovering objects -->
+                    <section class="page_section complex_only" id="slide_spaces" data-slide-label="Spaces" data-transition="wipe" data-code='lesson.Begin("Hovering Objects");'>
+                        <h2>Spaces</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split">
+                                    <div>
+                                        <h3>Object Space</h3>
+                                        <p class="page_meta">Also called local space</p>
+                                        <p class="lesson_lead">The position of vertices relative to the <strong>object’s own origin</strong> (its pivot).</p>
+                                    </div>
+                                    <svg class="lesson_space" viewBox="0 0 320 220" aria-hidden="true"><path class="obj" d="M112 88h72v72h-72z M112 88l30 -30h72l-30 30 M214 58v72l-30 30"/><path class="axis" d="M163 109v-80 M163 109h80 M163 109l-48 36"/><circle class="origin" cx="163" cy="109" r="5"/></svg>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split">
+                                    <div>
+                                        <h3>World Space</h3>
+                                        <p class="lesson_lead">The position of vertices relative to the <strong>game world’s</strong> coordinate system.</p>
+                                    </div>
+                                    <svg class="lesson_space" viewBox="0 0 320 220" aria-hidden="true"><path class="grid" d="M20 190h280 M50 160h240 M80 130h200 M20 190l70 -70 M110 190l40 -70 M200 190l10 -70 M290 190l-20 -70"/><path class="obj" d="M196 86h42v42h-42z M196 86l18 -18h42l-18 18 M256 68v42l-18 18"/><path class="axis" d="M70 172v-64 M70 172h64 M70 172l-38 29"/><circle class="origin" cx="70" cy="172" r="5"/><path class="link" d="M70 172L226 98"/></svg>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split">
+                                    <div>
+                                        <h3>View Space</h3>
+                                        <p class="page_meta">Also called camera space or eye space</p>
+                                        <p class="lesson_lead">The position of vertices relative to the <strong>camera</strong>, where the camera is treated as the origin.</p>
+                                    </div>
+                                    <svg class="lesson_space" viewBox="0 0 320 220" aria-hidden="true"><path class="cam" d="M34 96h44v30h-44z M78 104l20 -10v34l-20 -10z"/><path class="obj" d="M212 96h44v44h-44z M212 96l18 -18h44l-18 18 M274 78v44l-18 18"/><path class="link" d="M56 111L242 109"/><circle class="origin" cx="56" cy="111" r="5"/></svg>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split">
+                                    <div>
+                                        <h3>Clip Space</h3>
+                                        <p class="lesson_lead">The position of vertices after <strong>projection</strong> has been applied, used to work out what is inside the camera’s viewing volume.</p>
+                                    </div>
+                                    <svg class="lesson_space" viewBox="0 0 320 220" aria-hidden="true"><path class="cam" d="M34 96h44v30h-44z M78 104l20 -10v34l-20 -10z"/><path class="axis" d="M98 111L286 30V192z M178 76v70"/><path class="obj" d="M200 98h30v30h-30z M200 98l13 -13h30l-13 13 M243 85v30l-13 13"/><path class="out" d="M262 10h26v26h-26z M262 10l11 -11h26l-11 11 M299 -1v26l-11 11"/></svg>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split">
+                                    <div>
+                                        <h3>Normalized Device Coordinates</h3>
+                                        <p class="page_meta">NDC</p>
+                                        <p class="lesson_lead">The position of vertices after <strong>perspective division</strong>, mapped into a normalized range (typically -1 to 1).</p>
+                                    </div>
+                                    <svg class="lesson_space" viewBox="0 0 320 220" aria-hidden="true"><path class="axis" d="M90 30h140v140h-140z M160 30v140 M90 100h140"/><path class="obj" d="M140 84h30v30h-30z M140 84l13 -13h30l-13 13 M183 71v30l-13 13"/><circle class="origin" cx="160" cy="100" r="4"/><text x="62" y="192">-1, -1</text><text x="214" y="22">1, 1</text></svg>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split">
+                                    <div>
+                                        <h3>Screen Space</h3>
+                                        <p class="lesson_lead">The position of vertices or pixels relative to the <strong>screen</strong> or render target, in pixel coordinates.</p>
+                                    </div>
+                                    <svg class="lesson_space" viewBox="0 0 320 220" aria-hidden="true"><path class="axis" d="M40 26h240v136h-240z M130 162l-8 28h76l-8 -28"/><path class="obj" d="M140 80h40v40h-40z M140 80l17 -17h40l-17 17 M197 63v40l-17 17"/><text x="48" y="156">0, 0</text><text x="186" y="44">1920, 1080</text></svg>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split">
+                                    <div>
+                                        <h3>Fragment Space</h3>
+                                        <p class="page_meta">Also called pixel space</p>
+                                        <p class="lesson_lead">The coordinates of the <strong>individual pixels</strong> made during rasterization, used for per-pixel shading and rendering.</p>
+                                    </div>
+                                    <svg class="lesson_space" viewBox="0 0 320 220" aria-hidden="true"><rect class="cell" x="70" y="20" width="17" height="17"/><rect class="cell" x="88" y="20" width="17" height="17"/><rect class="cell" x="106" y="20" width="17" height="17"/><rect class="cell" x="124" y="20" width="17" height="17"/><rect class="cell" x="142" y="20" width="17" height="17"/><rect class="cell" x="160" y="20" width="17" height="17"/><rect class="cell" x="178" y="20" width="17" height="17"/><rect class="cell" x="196" y="20" width="17" height="17"/><rect class="cell" x="214" y="20" width="17" height="17"/><rect class="cell" x="232" y="20" width="17" height="17"/><rect class="cell" x="70" y="38" width="17" height="17"/><rect class="cell" x="88" y="38" width="17" height="17"/><rect class="cell" x="106" y="38" width="17" height="17"/><rect class="cell" x="124" y="38" width="17" height="17"/><rect class="px" x="142" y="38" width="17" height="17"/><rect class="px" x="160" y="38" width="17" height="17"/><rect class="cell" x="178" y="38" width="17" height="17"/><rect class="cell" x="196" y="38" width="17" height="17"/><rect class="cell" x="214" y="38" width="17" height="17"/><rect class="cell" x="232" y="38" width="17" height="17"/><rect class="cell" x="70" y="56" width="17" height="17"/><rect class="cell" x="88" y="56" width="17" height="17"/><rect class="cell" x="106" y="56" width="17" height="17"/><rect class="cell" x="124" y="56" width="17" height="17"/><rect class="px" x="142" y="56" width="17" height="17"/><rect class="px" x="160" y="56" width="17" height="17"/><rect class="cell" x="178" y="56" width="17" height="17"/><rect class="cell" x="196" y="56" width="17" height="17"/><rect class="cell" x="214" y="56" width="17" height="17"/><rect class="cell" x="232" y="56" width="17" height="17"/><rect class="cell" x="70" y="74" width="17" height="17"/><rect class="cell" x="88" y="74" width="17" height="17"/><rect class="cell" x="106" y="74" width="17" height="17"/><rect class="px" x="124" y="74" width="17" height="17"/><rect class="px" x="142" y="74" width="17" height="17"/><rect class="px" x="160" y="74" width="17" height="17"/><rect class="px" x="178" y="74" width="17" height="17"/><rect class="cell" x="196" y="74" width="17" height="17"/><rect class="cell" x="214" y="74" width="17" height="17"/><rect class="cell" x="232" y="74" width="17" height="17"/><rect class="cell" x="70" y="92" width="17" height="17"/><rect class="cell" x="88" y="92" width="17" height="17"/><rect class="cell" x="106" y="92" width="17" height="17"/><rect class="px" x="124" y="92" width="17" height="17"/><rect class="px" x="142" y="92" width="17" height="17"/><rect class="px" x="160" y="92" width="17" height="17"/><rect class="px" x="178" y="92" width="17" height="17"/><rect class="cell" x="196" y="92" width="17" height="17"/><rect class="cell" x="214" y="92" width="17" height="17"/><rect class="cell" x="232" y="92" width="17" height="17"/><rect class="cell" x="70" y="110" width="17" height="17"/><rect class="cell" x="88" y="110" width="17" height="17"/><rect class="px" x="106" y="110" width="17" height="17"/><rect class="px" x="124" y="110" width="17" height="17"/><rect class="px" x="142" y="110" width="17" height="17"/><rect class="px" x="160" y="110" width="17" height="17"/><rect class="px" x="178" y="110" width="17" height="17"/><rect class="px" x="196" y="110" width="17" height="17"/><rect class="cell" x="214" y="110" width="17" height="17"/><rect class="cell" x="232" y="110" width="17" height="17"/><rect class="cell" x="70" y="128" width="17" height="17"/><rect class="cell" x="88" y="128" width="17" height="17"/><rect class="px" x="106" y="128" width="17" height="17"/><rect class="px" x="124" y="128" width="17" height="17"/><rect class="px" x="142" y="128" width="17" height="17"/><rect class="px" x="160" y="128" width="17" height="17"/><rect class="px" x="178" y="128" width="17" height="17"/><rect class="px" x="196" y="128" width="17" height="17"/><rect class="cell" x="214" y="128" width="17" height="17"/><rect class="cell" x="232" y="128" width="17" height="17"/><rect class="cell" x="70" y="146" width="17" height="17"/><rect class="px" x="88" y="146" width="17" height="17"/><rect class="px" x="106" y="146" width="17" height="17"/><rect class="px" x="124" y="146" width="17" height="17"/><rect class="px" x="142" y="146" width="17" height="17"/><rect class="px" x="160" y="146" width="17" height="17"/><rect class="px" x="178" y="146" width="17" height="17"/><rect class="px" x="196" y="146" width="17" height="17"/><rect class="px" x="214" y="146" width="17" height="17"/><rect class="cell" x="232" y="146" width="17" height="17"/><rect class="cell" x="70" y="164" width="17" height="17"/><rect class="px" x="88" y="164" width="17" height="17"/><rect class="px" x="106" y="164" width="17" height="17"/><rect class="px" x="124" y="164" width="17" height="17"/><rect class="px" x="142" y="164" width="17" height="17"/><rect class="px" x="160" y="164" width="17" height="17"/><rect class="px" x="178" y="164" width="17" height="17"/><rect class="px" x="196" y="164" width="17" height="17"/><rect class="px" x="214" y="164" width="17" height="17"/><rect class="cell" x="232" y="164" width="17" height="17"/><rect class="cell" x="70" y="182" width="17" height="17"/><rect class="cell" x="88" y="182" width="17" height="17"/><rect class="cell" x="106" y="182" width="17" height="17"/><rect class="cell" x="124" y="182" width="17" height="17"/><rect class="cell" x="142" y="182" width="17" height="17"/><rect class="cell" x="160" y="182" width="17" height="17"/><rect class="cell" x="178" y="182" width="17" height="17"/><rect class="cell" x="196" y="182" width="17" height="17"/><rect class="cell" x="214" y="182" width="17" height="17"/><rect class="cell" x="232" y="182" width="17" height="17"/><path class="axis" d="M160 32L250 188H70z"/></svg>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_object_space" data-slide-label="Object space" data-transition="zoom" data-code="float3 position = IN.positionOS;">
+                        <h2>Object space</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">The position of vertices relative to the object’s own <strong>origin</strong>, or pivot.</p>
+                                <p>Here, the white point is the pivot. Every vertex is measured from it, wherever the object is in the world.</p>
+                            </div>
+                            <div class="lesson_demo lesson_demo_plain deck_piece" data-demo="crystal">
+                                <canvas width="640" height="520" role="img" aria-label="A crystal with its pivot and axes marked at the centre"></canvas>
+                                <div class="lesson_sliders"><input type="hidden" data-demo-input="offset" value="0"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_modify" data-slide-label="Modifying it" data-transition="cube" data-code="position.y += offset;">
+                        <h2>Modifying the object space</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">We can change where an object is drawn by doing <strong>maths on its position</strong> before it is rendered.</p>
+                                <p>For example, adding or subtracting. The pivot stays put: only the vertices move.</p>
+                                <div class="lesson_nodes" role="img" aria-label="Position in object space, plus an offset, goes to the vertex position">
+                                    <span>Position<small>Object space</small></span><b>+</b><span>Offset<small>X 0, Y ?, Z 0</small></span><b>→</b><span class="is_output">Vertex<small>Position</small></span>
+                                </div>
+                            </div>
+                            <div class="lesson_demo deck_piece" data-demo="crystal">
+                                <canvas width="640" height="520" role="img" aria-label="A crystal whose vertices move up or down with the slider, while its pivot stays still"></canvas>
+                                <div class="lesson_sliders"><label>Add to Y <input type="range" data-demo-input="offset" min="-0.8" max="1" step="0.05" value="0.5"></label></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_task_crystal" data-slide-label="Task 1" data-transition="wipe" data-code='task.Start("Create A Floating Crystal");'>
+                        <h2>Task 1: Create a floating crystal</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <ol class="lesson_numbers lesson_numbers_small">
+                                    <li>Use the Unity Shader Graph to create a floating crystal</li>
+                                    <li>Use the provided crystal mesh, and make it float up and down using <strong>only the vertex shader</strong></li>
+                                    <li>Do this by adding the <strong>time</strong> input to the vertex position in object space</li>
+                                </ol>
+                                <a class="page_button" href="?view=exercise_1#exercise_crystal" data-view-link="exercise_1">Open exercise 1</a>
+                            </div>
+                            <div class="lesson_demo lesson_demo_plain deck_piece" data-demo="crystal">
+                                <canvas width="640" height="520" role="img" aria-label="A crystal floating up and down"></canvas>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Part 2: noise -->
+                    <section class="page_section complex_only" id="slide_noise" data-slide-label="Noise" data-transition="wipe" data-code='lesson.Begin("Sampling Noise");'>
+                        <h2>What is noise?</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Texture maps, made <strong>by hand</strong> or <strong>procedurally</strong>, that can offset or modify values in different ways.</p>
+                                <p>Black is 0 and white is 1. The values are random, but neighbours are similar, so it looks natural rather than like static.</p>
+                            </div>
+                            <div class="lesson_demo lesson_demo_square deck_piece" data-demo="noise">
+                                <canvas width="520" height="520" role="img" aria-label="A cloudy black and white noise texture, with a slider for its scale"></canvas>
+                                <div class="lesson_sliders"><label>Scale <input type="range" data-demo-input="scale" min="2" max="16" step="1" value="6"></label></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_sampling" data-slide-label="Sampling" data-transition="push" data-code="float value = SampleNoise(uv);">
+                        <h2>Sampling noise</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <ol class="lesson_numbers lesson_numbers_small">
+                                    <li>Sample our own texture with a <strong>Sample Texture</strong> node, or use one of the <strong>noise</strong> nodes</li>
+                                    <li>Give it a <strong>coordinate</strong>, like the UV coordinate for a texture</li>
+                                    <li>It gives back the value of the noise at that point</li>
+                                </ol>
+                                <p>Move over the noise to sample it.</p>
+                            </div>
+                            <div class="lesson_demo lesson_demo_square deck_piece" data-demo="noise">
+                                <canvas width="520" height="520" role="img" aria-label="A noise texture with a point moving over it, showing its UV coordinate and the value there"></canvas>
+                                <p class="lesson_readout" data-demo-output></p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_using_noise" data-slide-label="Using noise" data-transition="stack" data-code="position.y += SampleNoise(uv) * height;">
+                        <h2>Using noise to affect things</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">We can add the output of our noise to other values, or subtract it from them.</p>
+                                <p>Later, we will use this for colours. For now, what happens if we add it to the <strong>Y</strong> of our position?</p>
+                                <div class="lesson_nodes" role="img" aria-label="Position in object space, plus noise in Y, goes to the vertex position">
+                                    <span>Position<small>Object space</small></span><b>+</b><span>Noise<small>In Y</small></span><b>→</b><span class="is_output">Vertex<small>Position</small></span>
+                                </div>
+                            </div>
+                            <div class="lesson_demo deck_piece" data-demo="waves">
+                                <canvas width="640" height="520" role="img" aria-label="A flat grid that turns into hills as the noise is added"></canvas>
+                                <div class="lesson_sliders"><label>Noise added <input type="range" data-demo-input="height" min="0" max="1.2" step="0.05" value="0"></label><input type="hidden" data-demo-input="speed" value="0"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_task_waves" data-slide-label="Task 2" data-transition="wipe" data-code='task.Start("Create Some Waves");'>
+                        <h2>Task 2: Create some waves</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <ol class="lesson_numbers lesson_numbers_small">
+                                    <li>Start from your floating crystal shader</li>
+                                    <li>Change it so that different parts of the model move by <strong>different amounts</strong></li>
+                                    <li>Do this by sampling a <strong>noise texture</strong></li>
+                                </ol>
+                                <a class="page_button" href="?view=exercise_2#exercise_waves" data-view-link="exercise_2">Open exercise 2</a>
+                            </div>
+                            <div class="lesson_demo deck_piece" data-demo="waves">
+                                <canvas width="640" height="520" role="img" aria-label="A plane moving like the surface of the sea"></canvas>
+                                <div class="lesson_sliders"><label>Height <input type="range" data-demo-input="height" min="0" max="1.2" step="0.05" value="0.6"></label><label>Scale <input type="range" data-demo-input="scale" min="1" max="8" step="0.5" value="4"></label><label>Speed <input type="range" data-demo-input="speed" min="0" max="2" step="0.1" value="0.6"></label></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- ==================== Exercise 1 ==================== -->
+
+                    <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
+                        <p>
+                            Do the warm-up first, then the crystal. Tick the steps off as you go, and your place is kept on this device.
+                            If you get stuck, open one hint at a time before asking.
+                        </p>
+                        <nav class="page_jump" aria-label="Exercise 1">
+                            <a href="#exercise_properties">Warm-up</a>
+                            <a href="#exercise_crystal">Task 1: Floating crystal</a>
+                            <a href="#exercise_check_1">Check yourself</a>
+                        </nav>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_properties" data-partner="slide_properties">
+                        <h2>Warm-up: Add some properties</h2>
+                        <p class="exercise_goal"><strong>Goal:</strong> make a material you can change from the Inspector. <span data-exercise-count></span></p>
+                        <ol class="exercise_steps">
+                            <li><label><input type="checkbox"> <span>Create a new <strong>Lit Shader Graph</strong> and open it</span></label></li>
+                            <li><label><input type="checkbox"> <span>In the Blackboard, add a <strong>Color</strong> property and a <strong>Float</strong> property</span></label></li>
+                            <li><label><input type="checkbox"> <span>Connect the colour to <strong>Base Color</strong>, and the float to <strong>Smoothness</strong></span></label></li>
+                            <li><label><input type="checkbox"> <span>Press <strong>Save Asset</strong></span></label></li>
+                            <li><label><input type="checkbox"> <span>Make a material that uses your shader, and put it on an object</span></label></li>
+                            <li><label><input type="checkbox"> <span>Change both properties in the Inspector, and watch the object update</span></label></li>
+                        </ol>
+                        <details class="lesson_hint">
+                            <summary>My properties aren’t in the Inspector</summary>
+                            <p>Check that you pressed Save Asset, and that the property is set to show in the Inspector in its settings.</p>
+                        </details>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_crystal" data-partner="slide_task_crystal">
+                        <h2>Task 1: Create a floating crystal</h2>
+                        <p class="exercise_goal"><strong>Goal:</strong> make the crystal float up and down using only the vertex shader. No scripts, and no animation clips. <span data-exercise-count></span></p>
+                        <div class="exercise_body">
+                            <div>
+                                <ol class="exercise_steps">
+                            <li><label><input type="checkbox"> <span>Put the provided crystal mesh in your scene, with a material made from a new shader graph</span></label></li>
+                            <li><label><input type="checkbox"> <span>Add a <strong>Position</strong> node, set to <strong>Object</strong> space</span></label></li>
+                            <li><label><input type="checkbox"> <span>Add a <strong>Time</strong> node</span></label></li>
+                            <li><label><input type="checkbox"> <span>Turn time into an offset that goes up and down</span></label></li>
+                            <li><label><input type="checkbox"> <span>Add the offset to the <strong>Y</strong> of the position only</span></label></li>
+                            <li><label><input type="checkbox"> <span>Connect the result to <strong>Position</strong> in the Vertex block, then save</span></label></li>
+                            <li><label><input type="checkbox"> <span>Add <strong>Height</strong> and <strong>Speed</strong> properties, so each crystal can be different</span></label></li>
+                                </ol>
+                        <details class="lesson_hint">
+                            <summary>It flies away and never comes back</summary>
+                            <p>Time only ever gets bigger. Which output of the Time node goes up and down instead?</p>
+                        </details>
+                        <details class="lesson_hint">
+                            <summary>It moves diagonally</summary>
+                            <p>Adding a single number to a position adds it to X, Y and Z. Use a Combine node to put your offset in Y (the G input) and leave the others at 0.</p>
+                        </details>
+                        <details class="lesson_hint">
+                            <summary>It moves too far, or too fast</summary>
+                            <p>Multiply the offset after the sine to change the height. To change the speed, multiply Time before it goes into a Sine node of your own.</p>
+                        </details>
+                            </div>
+                            <figure class="exercise_target">
+                                <div class="lesson_demo lesson_demo_plain" data-demo="crystal">
+                                <canvas width="640" height="520" role="img" aria-label="The finished crystal, floating up and down"></canvas>
+                            </div>
+                                <figcaption>What you are aiming for</figcaption>
+                            </figure>
+                        </div>
+                        <p class="exercise_extend"><strong>Extend it:</strong> place three crystals together. Can you make each one float at a different time?</p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_check_1">
+                        <h2>Check yourself</h2>
+                        <p>Can you answer these without looking at the slides?</p>
+                        <ol class="lesson_numbers lesson_numbers_small">
+                            <li>What is the origin in object space? What about in view space?</li>
+                            <li>Your crystal floats up, but its pivot and collider stay where they are. Why?</li>
+                        </ol>
+                        <a class="page_button" href="?view=complex#slide_task_crystal" data-view-link="complex">Back to the slides</a>
+                    </section>
+
+                    <!-- ==================== Exercise 2 ==================== -->
+
+                    <section class="page_section exercise_intro exercise_2_only" id="exercise_intro_2">
+                        <p>
+                            This builds on your crystal shader from exercise 1. Tick the steps off as you go, and your place is kept on this device.
+                            If you get stuck, open one hint at a time before asking.
+                        </p>
+                    </section>
+
+                    <section class="page_section exercise exercise_2_only" id="exercise_waves" data-partner="slide_task_waves">
+                        <h2>Task 2: Create some waves</h2>
+                        <p class="exercise_goal"><strong>Goal:</strong> turn a flat plane into a moving sea by sampling noise. <span data-exercise-count></span></p>
+                        <div class="exercise_body">
+                            <div>
+                                <ol class="exercise_steps">
+                            <li><label><input type="checkbox"> <span>Duplicate your crystal shader, and put it on a <strong>Plane</strong></span></label></li>
+                            <li><label><input type="checkbox"> <span>Replace the sine with a noise node, such as <strong>Simple Noise</strong></span></label></li>
+                            <li><label><input type="checkbox"> <span>Give the noise the plane’s <strong>UV</strong>, so each vertex samples a different place</span></label></li>
+                            <li><label><input type="checkbox"> <span>Add the noise to the <strong>Y</strong> of the position, as before</span></label></li>
+                            <li><label><input type="checkbox"> <span>Add <strong>Time</strong> to the UV before sampling, so that the waves travel</span></label></li>
+                            <li><label><input type="checkbox"> <span>Add properties for the wave <strong>Height</strong>, <strong>Scale</strong> and <strong>Speed</strong></span></label></li>
+                                </ol>
+                        <details class="lesson_hint">
+                            <summary>The whole plane moves up and down together</summary>
+                            <p>Every vertex is getting the same value. Check that the UV is connected to the noise node.</p>
+                        </details>
+                        <details class="lesson_hint">
+                            <summary>The waves look blocky</summary>
+                            <p>A shader can only move vertices that exist. Unity’s Plane has 11 by 11 of them, so try a mesh with more.</p>
+                        </details>
+                        <details class="lesson_hint">
+                            <summary>The waves don’t move</summary>
+                            <p>The noise is always sampled in the same place. Add Time to one part of the UV: Split it, Add to one channel, then Combine it again.</p>
+                        </details>
+                        <details class="lesson_hint">
+                            <summary>I want to use my own noise texture</summary>
+                            <p>In the vertex shader, use the Sample Texture 2D LOD node. The normal Sample Texture 2D node only works for pixels.</p>
+                        </details>
+                            </div>
+                            <figure class="exercise_target">
+                                <div class="lesson_demo" data-demo="waves">
+                                <canvas width="640" height="520" role="img" aria-label="The finished waves, moving across a plane"></canvas>
+                            </div>
+                                <figcaption>What you are aiming for</figcaption>
+                            </figure>
+                        </div>
+                        <p class="exercise_extend"><strong>Extend it:</strong> add a second layer of noise, with a different scale, moving in another direction.</p>
+                    </section>
+
+                    <section class="page_section exercise exercise_2_only" id="exercise_check_2">
+                        <h2>Check yourself</h2>
+                        <p>Can you answer these without looking at the slides?</p>
+                        <ol class="lesson_numbers lesson_numbers_small">
+                            <li>What do you need to give a noise node, and what does it give back?</li>
+                            <li>Why did the crystal move as one piece, while the plane made waves?</li>
+                        </ol>
+                        <a class="page_button" href="?view=complex#slide_task_waves" data-view-link="complex">Back to the slides</a>
+                    </section>
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

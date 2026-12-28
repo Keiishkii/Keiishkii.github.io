@@ -8,13 +8,14 @@
     #viewing_mode_banner_container,
     .deck_bar,
     .deck_rail,
+    .deck_progress,
     .deck_wipe,
     .deck_backdrop
     {
         transition: opacity 0.45s ease;
     }
 
-    .content_hidden :is(#content_container_root, #viewing_mode_banner_container, .deck_bar, .deck_rail, .deck_wipe, .deck_backdrop)
+    .content_hidden :is(#content_container_root, #viewing_mode_banner_container, .deck_bar, .deck_rail, .deck_progress, .deck_wipe, .deck_backdrop)
     {
         opacity: 0;
     }
@@ -28,6 +29,7 @@
     #viewing_mode_banner_container,
     .deck_bar,
     .deck_rail,
+    .deck_progress,
     .deck_wipe,
     .deck_backdrop
     {

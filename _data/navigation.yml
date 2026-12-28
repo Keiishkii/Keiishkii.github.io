@@ -56,6 +56,8 @@
       children:
         - label: Basics
           url: /404
+        - label: Vertex Shader Graphs
+          url: /Lessons/VertexShaderGraphs
     - label: Blender
       children:
         - label: Rigging

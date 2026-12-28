@@ -1,16 +1,22 @@
 {%- comment -%}
-    The secondary banner below the navigation: one button that switches between the "Simple" and "Complex"
-    viewing modes. Simple is the starting state. Only on pages with "view_modes: true". See Viewing Mode Banner.js.
+    The secondary banner below the navigation: one button for each of the page's views. The first is the starting
+    state. Only on pages with "view_modes" in their front matter. See Viewing Mode Banner.js.
 {%- endcomment -%}
+{%- if page.view_modes.first -%}
+    {%- assign views = page.view_modes -%}
+{%- else -%}
+    {%- assign views = site.data.view_modes -%}
+{%- endif -%}
 <div id = "viewing_mode_banner_container">
 <div id = "viewing_mode_banner">
-  <button type = "button" id = "viewing_mode_toggle" role = "switch" aria-checked = "true" aria-label = "Simple viewing mode">
-    <span class = "viewing_mode_label">View</span>
+  <div id = "viewing_mode_toggle" role = "group" aria-label = "View">
+    <span class = "viewing_mode_label" aria-hidden = "true">View</span>
     <span class = "viewing_mode_options">
       <span class = "viewing_mode_highlight"></span>
-      <span class = "viewing_mode_option viewing_mode_simple">Simple</span>
-      <span class = "viewing_mode_option viewing_mode_complex">Complex</span>
+      {%- for view in views %}
+      <button type = "button" class = "viewing_mode_option" data-view-option = "{{ view.key }}" aria-pressed = "{% if forloop.first %}true{% else %}false{% endif %}">{{ view.label }}</button>
+      {%- endfor %}
     </span>
-  </button>
+  </div>
 </div>
 </div>

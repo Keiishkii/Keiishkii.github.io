@@ -3,7 +3,7 @@
    Everything applies only while the script has put .deck_on on <html>, and never in print.
    Slide-only classes: deck_title (the opening slide) and deck_statement (a short text, set large). */
 
-.deck_backdrop, .deck_wipe, .deck_bar, .deck_rail, .deck_pips { display: none; }
+.deck_backdrop, .deck_panel, .deck_wipe, .deck_bar, .deck_rail, .deck_progress, .deck_pips { display: none; }
 
 @media screen
 {
@@ -11,6 +11,36 @@
     {
         overflow: hidden;
         overscroll-behavior: none;
+    }
+
+    html.deck_on
+    {
+        --deck_side: clamp(10px, 6vw, 120px);       /* the space around a slide */
+        --deck_bottom: 72px;
+    }
+
+    /* ----- The dark panel that keeps text readable over the bright middle of the background (Deck Panel.js) ----- */
+
+    .deck_on .deck_panel
+    {
+        --deck_panel_space: 76px;                   /* room around the slide for the dots */
+        --deck_panel_colour: #000000;
+        --deck_panel_line: #4b6b5b;                 /* the thin outline; must be written as #rrggbb */
+        --deck_panel_opacity: 0.82;
+
+        display: block;
+        position: fixed;
+        top: calc(var(--header_clearance) - var(--deck_panel_space));
+        left: calc(var(--deck_side) - var(--deck_panel_space));
+        width: calc(100vw - 2 * var(--deck_side) + 2 * var(--deck_panel_space));
+        height: calc(100vh - var(--header_clearance) - var(--deck_bottom) + 2 * var(--deck_panel_space));
+        z-index: 1;
+        backface-visibility: hidden;
+        visibility: hidden;
+        pointer-events: none;
+
+        &.is_shown { visibility: visible; }
+        &.is_current { z-index: 3; }
     }
 
     /* #content_container_center is included so these outrank the component styles */
@@ -24,13 +54,8 @@
         .page_section
         {
             position: fixed;
-            inset: var(--header_clearance) clamp(10px, 6vw, 120px) 72px;    /* leaves room for the controls around it */
-            z-index: 1;
-
-            /* the dark backdrop that keeps text readable over the bright middle of the background */
-            background-color: #000000CC;
-            border-radius: 20px;
-            box-shadow: 0 0 24px #000000AA;
+            inset: var(--header_clearance) var(--deck_side) var(--deck_bottom);     /* leaves room for the controls around it */
+            z-index: 2;             /* leaving panel 1, leaving slide 2, arriving panel 3, arriving slide 4 */
 
             display: grid;
             grid-template-columns: minmax(0, 1400px);
@@ -45,8 +70,8 @@
             backface-visibility: hidden;
             visibility: hidden;
 
-            &.is_current { visibility: visible; z-index: 2; }
-            &.is_leaving { visibility: visible; z-index: 1; }
+            &.is_current { visibility: visible; z-index: 4; }
+            &.is_leaving { visibility: visible; z-index: 2; }
 
             > p, > ul { max-width: none; }
             p, li { font-size: clamp(16px, min(1.15vw, 2vh), 20px); line-height: 1.6; }
@@ -91,6 +116,45 @@
                 color: var(--UI_chrome_text_colour);
                 font-family: var(--font_body);
                 font-size: var(--font_size_md);
+            }
+
+            .deck_arrow
+            {
+                justify-self: start;
+                width: 44px;
+                height: 44px;
+                margin: 12px 0 0 -10px;     /* lines the arrow itself up with the text */
+                padding: 0;
+                border: 0;
+                background: none;
+                cursor: pointer;
+
+                &::before
+                {
+                    content: "";
+                    display: block;
+                    box-sizing: border-box;
+                    width: 16px;
+                    height: 16px;
+                    margin: auto;
+                    border: solid var(--UI_hightlight_secondary_colour);
+                    border-width: 0 3px 3px 0;
+                    transform: translateY(-3px) rotate(45deg);
+                    animation: deck_arrow_pulse 1.8s ease-in-out infinite;
+                    @media (prefers-reduced-motion: reduce) { animation: none; }
+                }
+
+                &:hover::before, &:focus-visible::before { border-color: whitesmoke; }
+                &:focus-visible { outline: 1px solid var(--UI_chrome_accent_colour); }
+            }
+
+            /* Short windows: keep the arrow on screen */
+            @media (max-height: 720px)
+            {
+                h1 { font-size: clamp(34px, min(9vw, 12.5vh), 168px); }
+                p { margin-top: 14px; }
+                .deck_hint { margin-top: 6px; }
+                .deck_arrow { margin-top: 0; }
             }
         }
 
@@ -385,6 +449,28 @@
 
     .deck_bar .deck_code { font-size: var(--font_size_sm); }
 
+    /* ----- Progress through the deck, along the bottom of the window ----- */
+
+    .deck_on .deck_progress
+    {
+        display: block;
+        position: fixed;
+        inset: auto 0 0;
+        z-index: calc(var(--footer_z-index) + 1);       /* over the footer's thin strip, and the wipe */
+        height: 4px;
+        background-color: var(--UI_chrome_line_colour);
+        pointer-events: none;
+    }
+
+    .deck_progress_fill
+    {
+        height: 100%;
+        background-color: var(--UI_hightlight_secondary_colour);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.85s cubic-bezier(0.7, 0, 0.2, 1);       /* in time with the slides */
+    }
+
     /* ----- The rail of slides, on the right ----- */
 
     .deck_on .deck_rail
@@ -448,6 +534,12 @@
 
     @media (prefers-reduced-motion: reduce)
     {
-        .deck_on .deck_backdrop span { transition: none; }
+        .deck_on .deck_backdrop span, .deck_progress_fill { transition: none; }
+    }
+
+    @keyframes deck_arrow_pulse
+    {
+        0%, 100% { opacity: 0.45; transform: translateY(-5px) rotate(45deg); }
+        50% { opacity: 1; transform: translateY(3px) rotate(45deg); }
     }
 }

@@ -15,7 +15,7 @@
 
     // Everything that belongs to the page's content, including what Deck.js adds
     var CONTENT = '#content_container_root, #viewing_mode_banner_container, ' +
-        '.deck_bar, .deck_rail, .deck_wipe, .deck_backdrop';
+        '.deck_bar, .deck_rail, .deck_progress, .deck_wipe, .deck_backdrop';
 
     var root = document.documentElement;
 

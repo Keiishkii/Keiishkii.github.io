@@ -1,4 +1,4 @@
-/* Deck.js  (styles: Deck.css)
+/* Deck.js  (styles: Deck.css, needs Deck Panel.js loaded first)
  *
  * The Complex view as a presentation: each .page_section fills the window as a slide, and moving between
  * them plays a transition. In the Simple view the same sections are a normal page, and this does nothing.
@@ -6,13 +6,20 @@
  * Moving around: mouse wheel or trackpad, arrow keys, Page Up / Down, Space, Home / End, swiping, the buttons
  * in the bottom left, or the rail on the right. A slide taller than the window scrolls first, then moves on.
  *
+ * The line along the bottom of the window fills as you go, counting every step as well as every slide.
+ *
  * Markup, all optional, on a .page_section:
  *   data-slide-label="<text>"        its name in the rail and counter (otherwise its heading)
  *   data-transition="<name>"         how it arrives: push (the default), cube, zoom, stack or wipe.
  *                                    Going back plays the same transition in reverse.
+ *   data-partner="<id>"              on a section of another view, such as an exercise: the slide it belongs with, so
+ *                                    that switching views goes from one to the other
  *   data-code="<code>"               a line typed in the bottom left as it arrives (and across the wipe)
  * On an element inside it:
+ *   class="deck_piece"               it arrives as one piece, after the heading
  *   data-steps                       its children are shown one at a time, before moving to the next slide
+ *
+ * A button with the class deck_arrow, anywhere on a slide, is a pulsing arrow that moves on to the next one.
  *
  * The slide's id is kept in the address, so a link such as /#section_projects opens on it.
  * Visitors who prefer reduced motion get the slides without the transitions.
@@ -28,17 +35,23 @@
     var WIPE_READ_CHAR = 16;
     var WHEEL_REPEAT = 1500;        // ms before a wheel that keeps turning moves on again
     var STEP_DURATION = 600;        // moving between steps in a slide
+    // When the deck opens, and after a wipe, the panel behind the text grows into place. Never while it is moving:
+    // that would mean redrawing it on every frame of the move.
+    var PANEL_GROW = 900;           // ms
+    var PANEL_START = 0.45;         // where it grows from: 0 is nothing, 1 is the whole panel
     var EASING = 'cubic-bezier(0.7, 0, 0.2, 1)';
     var EASING_IN = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
     var GESTURE_GAP = 160;          // ms without wheel events that ends a scroll gesture
     var SWIPE = 50;                 // pixels a swipe must cover
 
-    // What the leaving slide (out) and the arriving slide (in) do. Reversed when going back.
+    // What the leaving slide (out) and the arriving slide (in) do, along with the panels behind them. Reversed when
+    // going back. One panel must stay solid until the other covers it: two half faded ones let the bright background
+    // flash through.
     var P = 'perspective(1600px) ';
     var TRANSITIONS = {
         push: {
-            out: [{ transform: P + 'none' }, { transform: P + 'translateX(-105vw) rotateY(35deg)', opacity: 0.2 }],
-            in:  [{ transform: P + 'translateX(105vw) rotateY(-35deg)', opacity: 0.2 }, { transform: P + 'none' }]
+            out: [{ transform: P + 'none' }, { transform: P + 'translateX(-105vw) rotateY(35deg)' }],
+            in:  [{ transform: P + 'translateX(105vw) rotateY(-35deg)' }, { transform: P + 'none' }]
         },
         cube: {
             out: [{ transform: P + 'translateZ(-50vw) rotateY(0deg) translateZ(50vw)' },
@@ -49,11 +62,12 @@
                   { transform: P + 'translateZ(-50vw) rotateY(0deg) translateZ(50vw)' }]
         },
         zoom: {
-            out: [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(3.2)', opacity: 0, offset: 0.75 }, { transform: 'scale(4)', opacity: 0 }],
-            in:  [{ transform: 'scale(0.3)', opacity: 0 }, { transform: 'scale(0.45)', opacity: 0, offset: 0.25 }, { transform: 'scale(1)', opacity: 1 }]
+            out: [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(2.2)', opacity: 1, offset: 0.4 }, { transform: 'scale(3.4)', opacity: 0, offset: 0.8 }, { transform: 'scale(4)', opacity: 0 }],
+            in:  [{ transform: 'scale(0.3)', opacity: 0 }, { transform: 'scale(0.58)', opacity: 1, offset: 0.4 }, { transform: 'scale(1)', opacity: 1 }]
         },
         stack: {
-            out: [{ transform: P + 'none', opacity: 1 }, { transform: P + 'translateY(-12%) scale(0.7) rotateX(18deg)', opacity: 0 }],
+            out: [{ transform: P + 'none', opacity: 1 }, { transform: P + 'translateY(-5vh) scale(0.83) rotateX(10deg)', opacity: 1, offset: 0.55 },
+                  { transform: P + 'translateY(-9vh) scale(0.7) rotateX(18deg)', opacity: 0 }],
             in:  [{ transform: P + 'translateY(100vh)' }, { transform: P + 'none' }]
         },
         wipe: {     // the slides swap while the panels cover the window
@@ -105,7 +119,7 @@
     }
 
     function init() {
-        var slides = Array.prototype.map.call(document.querySelectorAll('#content_container .page_section'), function (section) {
+        var slides = Array.prototype.map.call(document.querySelectorAll('#content_container .page_section:is(.complex_only, :not([class*="_only"]))'), function (section) {
             var heading = section.querySelector('h1, h2');
             return {
                 section: section,
@@ -122,9 +136,17 @@
         var on = false;
         var current = 0;
         var running = [];           // animations being played
+        var entrances = [];         // the pieces of a slide arriving: { animation, delay }
         var finishMove = null;      // tidies up the transition being played
         var hud = buildHud();
+        // The dark panels behind the text: one for the slide on show, one for the slide leaving
+        var container = document.getElementById('content_container');
+        var panel = window.createDeckPanel(container);
+        var sparePanel = window.createDeckPanel(container);
         slides.forEach(buildSteps);
+        Array.prototype.forEach.call(container.querySelectorAll('.deck_arrow'), function (arrow) {
+            arrow.addEventListener('click', next);
+        });
 
         document.addEventListener('viewmodechange', function (event) {
             if (event.detail.mode === 'complex') {
@@ -147,6 +169,8 @@
         /* ---------- turning the deck on and off ---------- */
 
         function indexOf(section) {
+            var partner = section && section.getAttribute('data-partner');
+            if (partner) { section = document.getElementById(partner); }
             for (var i = 0; i < slides.length; i++) {
                 if (section && slides[i].section === section) { return i; }
             }
@@ -175,6 +199,9 @@
             slides[current].section.classList.add('is_current');
             slides[current].section.scrollTop = 0;
             updateHud();
+            panel.node.classList.add('is_current');
+            panel.show(reducedMotion ? 1 : PANEL_START);
+            if (!reducedMotion) { panel.animate([{ to: 1, duration: PANEL_GROW }]); }
             enterContent(slides[current].section, 0);
         }
 
@@ -182,6 +209,7 @@
             settle();
             on = false;
             root.classList.remove('deck_on');
+            panel.hide();
 
             slides.forEach(function (slide) {
                 slide.section.inert = false;
@@ -194,9 +222,15 @@
                 });
             });
 
-            // Carry on reading from the same section
-            if (current > 0) {
-                slides[current].section.scrollIntoView({ behavior: 'instant', block: 'start' });
+            // Carry on reading from the same section, or its partner in the new view
+            var section = slides[current].section;
+            if (!section.getClientRects().length) {
+                section = Array.prototype.filter.call(document.querySelectorAll('[data-partner="' + section.id + '"]'), function (partner) {
+                    return partner.getClientRects().length;
+                })[0];
+            }
+            if (current > 0 && section) {
+                section.scrollIntoView({ behavior: 'instant', block: 'start' });
             } else {
                 window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
             }
@@ -242,18 +276,35 @@
             history.replaceState(history.state, '', to.section.id && index > 0 ? '#' + to.section.id : location.pathname + location.search);
             updateHud();
 
+            var oldPanel = panel;
+            panel = sparePanel;
+            sparePanel = oldPanel;
+            oldPanel.node.classList.remove('is_current');
+            oldPanel.show(1);       // in case it was still growing
+            panel.node.classList.add('is_current');
+            panel.show(reducedMotion || name !== 'wipe' ? 1 : PANEL_START);
+
             from.section.classList.add('is_leaving');
             finishMove = function () {
                 from.section.classList.remove('is_current', 'is_leaving');
                 hud.wipe.classList.remove('is_running');
+                oldPanel.hide();
             };
             if (reducedMotion) { settle(); return; }
 
             var options = { duration: duration, easing: name === 'wipe' ? 'linear' : EASING, fill: 'both' };
-            var lead = play(from.section, forward ? motion.out : reversed(motion.in), options);
-            play(to.section, forward ? motion.in : reversed(motion.out), options);
-            if (name === 'wipe') { playWipe(wipeCode, forward, duration); }
-            enterContent(to.section, name === 'wipe' ? duration - WIPE_SWEEP * 0.7 : duration * 0.55);
+            var wiped = name === 'wipe';
+            var leaving = forward ? motion.out : reversed(motion.in);
+            var arriving = forward ? motion.in : reversed(motion.out);
+            var lead = play(from.section, leaving, options);
+            play(oldPanel.node, leaving, options);
+            play(to.section, arriving, options);
+            play(panel.node, arriving, options);
+            if (wiped) { playWipe(wipeCode, forward, duration); }
+
+            // Behind a wipe, the new panel waits until it can be seen before growing
+            if (wiped) { panel.animate([{ to: 1, duration: PANEL_GROW, delay: duration - WIPE_SWEEP * 0.8 }]); }
+            enterContent(to.section, wiped ? duration - WIPE_SWEEP * 0.7 : duration * 0.55);
 
             lead.onfinish = settle;
         }
@@ -312,18 +363,27 @@
             running.forEach(function (animation) { animation.cancel(); });
             running = [];
             if (finish) { finish(); }
+
+            // Anything timed to follow the move starts now, rather than waiting for when it would have ended
+            panel.hurry();
+            entrances.forEach(function (entrance) {
+                var animation = entrance.animation;
+                if (animation.playState === 'running' && animation.currentTime < entrance.delay) { animation.currentTime = entrance.delay; }
+            });
+            entrances = [];
         }
 
         // The pieces of a slide arrive one after another. Not tracked in "running": they outlast the transition.
         function enterContent(section, delay) {
             if (reducedMotion) { return; }
-            var pieces = section.querySelectorAll('h1, h2, .page_section > p, .deck_pips, .page_stats > li, ' +
-                '.page_cards:not([data-steps]) > .page_card, .profile_skills > div, .page_section > ul:not(.page_stats) > li, [data-steps] > .is_current > *');
-            Array.prototype.forEach.call(pieces, function (piece, i) {
-                piece.animate(
+            var pieces = section.querySelectorAll('h1, h2, .page_section > p, .deck_arrow, .deck_piece, .deck_pips, .page_stats > li, ' +
+                '.page_cards:not([data-steps]) > .page_card, .profile_skills > div, .page_section > ul:not(.page_stats):not([data-steps]) > li, [data-steps] > .is_current > *');
+            entrances = Array.prototype.map.call(pieces, function (piece, i) {
+                var animation = piece.animate(
                     [{ opacity: 0, transform: 'translateY(50px)' }, { opacity: 1, transform: 'none' }],
                     { duration: 650, delay: delay + i * 65, easing: EASING_IN, fill: 'backwards' }
                 );
+                return { animation: animation, delay: delay };
             });
         }
 
@@ -406,6 +466,13 @@
             [back, forward, count, code].forEach(function (node) { bar.appendChild(node); });
             document.body.appendChild(bar);
 
+            // Decorative: the counter already says where you are
+            var progress = element('div', 'deck_progress');
+            progress.setAttribute('aria-hidden', 'true');
+            var progressFill = element('div', 'deck_progress_fill');
+            progress.appendChild(progressFill);
+            document.body.appendChild(progress);
+
             var rail = element('nav', 'deck_rail');
             rail.setAttribute('aria-label', 'Slides');
             slides.forEach(function (slide, i) {
@@ -415,7 +482,20 @@
             });
             document.body.appendChild(rail);
 
-            return { backdrop: backdrop, wipe: wipe, wipeCode: wipeCode, back: back, forward: forward, countLabel: countLabel, countNumber: countNumber, code: code, rail: rail };
+            return { backdrop: backdrop, wipe: wipe, wipeCode: wipeCode, back: back, forward: forward, countLabel: countLabel, countNumber: countNumber, code: code, progressFill: progressFill, rail: rail };
+        }
+
+        // How much of the deck has been shown, from just above 0 to 1. A slide with steps counts once for each.
+        function progress() {
+            var seen = 0;
+            var total = 0;
+            slides.forEach(function (slide, i) {
+                var stops = Math.max(1, slide.steps.length);
+                total += stops;
+                if (i < current) { seen += stops; }
+                else if (i === current) { seen += slide.step + 1; }
+            });
+            return seen / total;
         }
 
         function updateHud() {
@@ -427,6 +507,7 @@
             hud.back.disabled = current === 0 && slide.step === 0;
             hud.forward.disabled = current === last && slide.step >= slide.steps.length - 1;
             hud.backdrop.style.setProperty('--deck_progress', last ? current / last : 0);
+            hud.progressFill.style.transform = 'scaleX(' + progress() + ')';
             if (hud.code.textContent !== slide.code) {
                 hud.code.textContent = slide.code;
                 type(hud.code, slide.code, 200, 600);
@@ -498,7 +579,7 @@
 
         function onTouchStart(event) {
             touch = null;
-            if (!on || contentHidden() || event.touches.length !== 1 || !event.target.closest('.page_section')) { return; }
+            if (!on || contentHidden() || event.touches.length !== 1 || !event.target.closest('.page_section') || event.target.closest('input')) { return; }
             touch = { x: event.touches[0].clientX, y: event.touches[0].clientY, down: canScroll(1), up: canScroll(-1) };
         }
 

@@ -1,0 +1,370 @@
+/* Lesson.css
+   Parts used by the lessons (e.g. Lessons/VertexShaderGraphs.html): slide layouts, live demos and exercises.
+   Colours are the site's own. Load after Deck.css: #content_container_center is included so these outrank it. */
+
+/* ----- Layouts ----- */
+
+/* Words beside a picture or demo */
+#content_container .page_content .lesson_split
+{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 20px clamp(28px, 4vw, 72px);
+    align-items: center;
+}
+
+#content_container .page_content .lesson_split_wide { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+
+#content_container_center #content_container .page_content .page_section p.lesson_lead
+{
+    max-width: 34em;
+    margin: 0 0 0.7em;
+    color: whitesmoke;
+    font-size: clamp(19px, min(1.9vw, 3.4vh), 34px);
+    line-height: 1.4;
+    letter-spacing: 0;
+}
+
+#content_container .page_content p.lesson_lead strong { color: var(--UI_hightlight_secondary_colour); }
+
+#content_container_center #content_container .page_content .page_section p.lesson_big
+{
+    margin: 0 0 clamp(12px, 3.5vh, 40px);
+    color: whitesmoke;
+    font-family: var(--font_display);
+    font-size: clamp(30px, min(4.8vw, 9vh), 88px);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+
+#content_container_center #content_container .page_content .page_section p.lesson_answer { color: var(--UI_hightlight_secondary_colour); }
+
+#content_container .page_content .lesson_picture
+{
+    display: block;
+    width: 100%;
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+}
+
+/* ----- Lists ----- */
+
+#content_container_center #content_container .page_content .page_section .lesson_tiles
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 16px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+#content_container_center #content_container .page_content .page_section > ul.lesson_tiles:not(.page_stats) > li:nth-child(n)     /* outranks the plain lists in Deck.css */
+{
+    margin: 0;
+    padding: clamp(14px, 3vh, 32px) 24px;
+    background-color: #181818AA;
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+    color: whitesmoke;
+    font-family: var(--font_display);
+    font-size: clamp(17px, min(1.6vw, 2.8vh), 26px);
+}
+
+#content_container_center #content_container .page_content .page_section .lesson_numbers
+{
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: lesson_number;
+
+    li
+    {
+        position: relative;
+        margin: 0;
+        padding: clamp(8px, 1.9vh, 20px) 0 clamp(8px, 1.9vh, 20px) 2.2em;
+        border-top: 1px solid var(--UI_chrome_line_colour);
+        color: whitesmoke;
+        font-size: clamp(18px, min(2vw, 3.4vh), 34px);
+        line-height: 1.35;
+        letter-spacing: 0;
+        counter-increment: lesson_number;
+
+        &:first-child { border-top: 0; }
+
+        &::before
+        {
+            content: counter(lesson_number);
+            position: absolute;
+            left: 0;
+            color: var(--UI_hightlight_secondary_colour);
+            font-family: var(--font_display);
+            font-weight: 600;
+        }
+    }
+
+    &.lesson_numbers_small li { font-size: clamp(17px, min(1.45vw, 2.6vh), 24px); }
+}
+
+/* ----- Nodes: a shader graph in one line ----- */
+
+#content_container .page_content .lesson_nodes
+{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 12px;
+    margin-top: 24px;
+    font-family: var(--font_display);
+
+    span
+    {
+        padding: 8px 16px;
+        background-color: #181818;
+        border: 1px solid #4b6b5b;
+        border-radius: 5px;
+        color: whitesmoke;
+        font-size: var(--font_size_md);
+    }
+
+    small
+    {
+        display: block;
+        color: var(--UI_chrome_text_colour);
+        font-family: var(--font_mono);
+        font-size: var(--font_size_xs);
+    }
+
+    b { color: var(--UI_hightlight_secondary_colour); font-size: var(--font_size_xl); }
+    .is_output { border-color: var(--UI_hightlight_secondary_colour); }
+}
+
+/* ----- Live demos (Shader Demos.js) ----- */
+
+#content_container .page_content .lesson_demo
+{
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    background-color: #050706CC;
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+
+    canvas
+    {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 46vh;
+        margin: 0 auto;
+    }
+}
+
+#content_container .page_content .lesson_demo_square canvas { cursor: crosshair; }
+
+#content_container .page_content .lesson_sliders
+{
+    display: grid;
+    gap: 6px;
+    padding: 12px 18px;
+    background-color: var(--UI_chrome_front_colour);
+    border-top: 1px solid var(--UI_chrome_line_colour);
+
+    label
+    {
+        display: grid;
+        grid-template-columns: 7em 1fr;
+        align-items: center;
+        gap: 12px;
+        color: var(--UI_chrome_text_colour);
+        font-family: var(--font_display);
+        font-size: var(--font_size_md);
+    }
+
+    input
+    {
+        width: 100%;
+        min-width: 0;
+        height: 24px;
+        margin: 0;
+        color-scheme: dark;
+        accent-color: var(--UI_hightlight_secondary_colour);
+        cursor: pointer;
+    }
+
+    &:not(:has(label)) { display: none; }       /* only fixed settings */
+}
+
+#content_container_center #content_container .page_content .page_section p.lesson_readout
+{
+    margin: 0;
+    padding: 10px 18px;
+    background-color: var(--UI_chrome_front_colour);
+    border-top: 1px solid var(--UI_chrome_line_colour);
+    color: whitesmoke;
+    font-family: var(--font_mono);
+    font-size: clamp(15px, 1.2vw, 20px);
+    letter-spacing: 0;
+    text-align: center;
+    white-space: pre;
+}
+
+/* ----- Diagrams of the spaces ----- */
+
+#content_container .page_content .lesson_space
+{
+    display: block;
+    width: 100%;
+    max-height: 46vh;
+
+    path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+    .obj { stroke: var(--UI_hightlight_secondary_colour); fill: #41c09022; }
+    .out { stroke: #4b6b5b; stroke-dasharray: 4 5; }
+    .axis { stroke: whitesmoke; stroke-width: 1.5; }
+    .grid { stroke: var(--UI_chrome_line_colour); stroke-width: 1.5; }
+    .link { stroke: var(--UI_chrome_accent_colour); stroke-dasharray: 5 6; }
+    .cam { stroke: var(--UI_chrome_text_colour); fill: #a2c0b522; }
+    .origin { fill: whitesmoke; }
+    .cell { fill: #14201a; }
+    .px { fill: var(--UI_hightlight_secondary_colour); }
+    text { fill: var(--UI_chrome_text_colour); font: 13px var(--font_mono); }
+}
+
+/* ==========================================================================
+   Exercises: a page to work through. Each has a goal, steps to tick off, hints and an extension.
+   ========================================================================== */
+
+[data-view^="exercise_"] #content_container_center #content_container
+{
+    max-width: 1180px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+#content_container .page_content .exercise { scroll-margin-top: var(--header_clearance); }
+#content_container .page_content .page_section.exercise_intro { margin-top: 0; }
+
+#content_container .page_content .exercise_goal
+{
+    padding: 14px 20px;
+    background-color: #181818AA;
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+}
+
+#content_container .page_content [data-exercise-count]
+{
+    display: block;
+    margin-top: 4px;
+    color: var(--UI_hightlight_secondary_colour);
+    font-family: var(--font_display);
+}
+
+#content_container .page_content .exercise_body
+{
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    gap: 24px 48px;
+    align-items: start;
+}
+
+#content_container .page_content .exercise_target
+{
+    position: sticky;
+    top: calc(var(--header_clearance) + 16px);
+    margin: 28px 0 0;
+
+    figcaption
+    {
+        margin-top: 10px;
+        color: var(--UI_chrome_text_colour);
+        font-family: var(--font_body);
+        font-size: var(--font_size_sm);
+        text-align: center;
+    }
+}
+
+#content_container .page_content .exercise_steps
+{
+    margin: 24px 0;
+    padding: 0;
+    list-style: none;
+
+    li { margin: 0; border-top: 1px solid var(--UI_chrome_line_colour); }
+    li:first-child { border-top: 0; }
+    li::before { content: none; }
+
+    label
+    {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 16px;
+        padding: 12px 4px;
+        cursor: pointer;
+    }
+
+    input
+    {
+        color-scheme: dark;
+        width: 20px;
+        height: 20px;
+        margin: 3px 0 0;
+        accent-color: var(--UI_hightlight_secondary_colour);
+        cursor: pointer;
+    }
+
+    input:checked + span { opacity: 0.55; }
+}
+
+#content_container .page_content .lesson_hint
+{
+    margin-top: 8px;
+    background-color: #181818AA;
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+
+    summary
+    {
+        padding: 10px 18px;
+        color: whitesmoke;
+        font-family: var(--font_display);
+        cursor: pointer;
+
+        &::marker { color: var(--UI_hightlight_secondary_colour); }
+        &:focus-visible { outline: 1px solid var(--UI_chrome_accent_colour); }
+    }
+
+    p { margin: 0; padding: 0 18px 14px; }
+}
+
+#content_container .page_content .exercise_extend { margin-top: 28px; }
+
+@media (max-width: 800px)
+{
+    #content_container .page_content .lesson_split,
+    #content_container .page_content .lesson_split_wide,
+    #content_container .page_content .exercise_body { grid-template-columns: minmax(0, 1fr); }
+
+    #content_container .page_content .exercise_target { position: static; order: -1; }
+    .deck_on #content_container .page_content .lesson_demo canvas,
+    .deck_on #content_container .page_content .lesson_space { max-height: 30vh; }
+}
+
+/* Short windows (small laptops): smaller pictures, so that a slide fits without scrolling */
+@media (max-height: 760px) and (min-width: 801px)
+{
+    .deck_on #content_container .page_content .lesson_demo canvas { max-height: 32vh; }
+    .deck_on #content_container .page_content .lesson_space { max-height: 34vh; }
+    .deck_on #content_container .page_content .lesson_picture { width: auto; max-height: 42vh; }
+    .deck_on #content_container .page_content .lesson_sliders { gap: 0; padding: 6px 18px; }
+    .deck_on #content_container .page_content .lesson_nodes { margin-top: 10px; }
+    .deck_on #content_container .page_content .page_button { margin: 8px 0 0; }
+
+    .deck_on #content_container_center #content_container .page_content .page_section > ul.lesson_tiles:not(.page_stats) > li:nth-child(n)
+    {
+        padding: 10px 18px;
+        font-size: 17px;
+    }
+}
