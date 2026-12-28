@@ -13,7 +13,7 @@
         overscroll-behavior: none;
     }
 
-    html.deck_on
+    html.deck_on, html[data-view="riddle"]
     {
         --deck_side: clamp(10px, 6vw, 120px);       /* the space around a slide */
         --deck_bottom: 72px;
@@ -21,7 +21,7 @@
 
     /* ----- The dark panel that keeps text readable over the bright middle of the background (Deck Panel.js) ----- */
 
-    .deck_on .deck_panel
+    :is(.deck_on, [data-view="riddle"]) .deck_panel
     {
         --deck_panel_space: 76px;                   /* room around the slide for the dots */
         --deck_panel_colour: #000000;

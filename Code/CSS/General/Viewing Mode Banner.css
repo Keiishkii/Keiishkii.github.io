@@ -108,6 +108,15 @@
 
 .viewing_mode_option:focus-visible { box-shadow: inset 0 -2px 0 var(--UI_chrome_accent_colour); }
 
+/* A view's shorter label, for phones */
+.viewing_mode_short { display: none; }
+
+@media (max-width: 480px)
+{
+    .viewing_mode_long { display: none; }
+    .viewing_mode_short { display: inline; }
+}
+
 @media (prefers-reduced-motion: reduce)
 {
     .viewing_mode_option,

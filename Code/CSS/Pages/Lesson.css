@@ -233,6 +233,158 @@
 }
 
 /* ==========================================================================
+   Riddle (Riddle.js): a starter for the board, laid out like a slide. The words are beside a picture made of dots.
+   ========================================================================== */
+
+html[data-view="riddle"] { overflow: hidden; }
+
+[data-view="riddle"] #content_container_center #content_container
+{
+    position: static;
+    margin: 0;
+    background: none;
+    box-shadow: none;
+
+    .lesson_riddle
+    {
+        position: fixed;
+        inset: var(--header_clearance) var(--deck_side) var(--deck_bottom);
+        z-index: 2;
+
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 16px clamp(24px, 4vw, 80px);
+        align-items: center;
+        align-content: safe center;
+
+        box-sizing: border-box;
+        margin: 0;
+        padding: 16px clamp(20px, 4vw, 90px);
+        overflow: hidden auto;
+        scrollbar-width: none;
+    }
+
+    .lesson_riddle canvas      /* not the panel's canvas, which is in here too */
+    {
+        display: block;
+        justify-self: center;
+        width: min(100%, 62vh);
+        height: auto;
+        aspect-ratio: 1;
+    }
+
+    .riddle_code
+    {
+        margin: 0 0 6px;
+        color: var(--UI_chrome_accent_colour);
+        font-family: var(--font_mono);
+        font-size: clamp(14px, 1.2vw, 20px);
+        letter-spacing: 0;
+    }
+
+    h1
+    {
+        margin: 0 0 clamp(12px, 3.4vh, 44px);
+        color: whitesmoke;
+        font-size: clamp(40px, min(6.6vw, 11.5vh), 124px);
+        line-height: 1;
+        letter-spacing: -0.04em;
+    }
+
+    .riddle_lines
+    {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+
+        li
+        {
+            margin: 0;
+            padding: clamp(8px, 1.6vh, 20px) 0;
+            border-top: 1px solid var(--UI_chrome_line_colour);
+            color: #c5d3cc;
+            font-family: var(--font_display);
+            font-size: clamp(21px, min(2.6vw, 4.6vh), 46px);
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+        }
+
+        li::before { content: none; }
+
+        strong { color: whitesmoke; font-weight: 600; transition: color 0.6s ease 0.6s; }
+    }
+
+    .is_revealed .riddle_lines strong { color: var(--UI_hightlight_secondary_colour); }
+
+    /* The answer and the button share a row, so revealing it doesn't move the riddle */
+    .riddle_answer
+    {
+        display: flex;
+        align-items: center;
+        gap: 12px 32px;
+        min-height: clamp(52px, 10vh, 96px);
+        margin-top: clamp(10px, 2.4vh, 28px);
+
+        p
+        {
+            margin: 0;
+            color: var(--UI_hightlight_secondary_colour);
+            font-family: var(--font_display);
+            font-size: clamp(36px, min(4.6vw, 8.4vh), 84px);
+            font-weight: 700;
+            line-height: 1;
+            letter-spacing: -0.03em;
+            white-space: nowrap;
+        }
+    }
+
+    button
+    {
+        padding: 12px 34px;
+        border: 0;
+        background-color: var(--UI_hightlight_secondary_colour);
+        clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%);     /* the slant of the slide buttons */
+        color: #050706;
+        font-family: var(--font_display);
+        font-size: clamp(16px, 1.3vw, 22px);
+        font-weight: 600;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:hover, &:focus-visible { background-color: whitesmoke; outline: none; }
+    }
+
+    .is_revealed button
+    {
+        padding: 8px 26px;
+        background-color: var(--UI_chrome_line_colour);
+        color: whitesmoke;
+        font-size: var(--font_size_md);
+
+        &:hover, &:focus-visible { background-color: #4b6b5b; }
+    }
+
+    @media (max-width: 800px)
+    {
+        .lesson_riddle { grid-template-columns: minmax(0, 1fr); }
+        .lesson_riddle canvas { order: -1; width: clamp(90px, 34vh - 110px, 100%); }
+        .riddle_code { display: none; }
+        .riddle_answer { gap: 12px 20px; }
+    }
+
+    @media (prefers-reduced-motion: no-preference)
+    {
+        .riddle_code, h1, .riddle_lines li, .riddle_answer { animation: view_rise 0.65s cubic-bezier(0.2, 0.8, 0.2, 1) 0.15s backwards; }
+        h1 { animation-delay: 0.22s; }
+        .riddle_lines li:nth-child(1) { animation-delay: 0.45s; }
+        .riddle_lines li:nth-child(2) { animation-delay: 0.65s; }
+        .riddle_lines li:nth-child(3) { animation-delay: 0.85s; }
+        .riddle_answer { animation-delay: 1.15s; }
+        .riddle_answer p { animation: view_rise 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) 0.5s backwards; }
+    }
+}
+
+/* ==========================================================================
    Exercises: a page to work through. Each has a goal, steps to tick off, hints and an extension.
    ========================================================================== */
 

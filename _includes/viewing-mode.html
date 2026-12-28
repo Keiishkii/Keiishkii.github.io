@@ -14,7 +14,7 @@
     <span class = "viewing_mode_options">
       <span class = "viewing_mode_highlight"></span>
       {%- for view in views %}
-      <button type = "button" class = "viewing_mode_option" data-view-option = "{{ view.key }}" aria-pressed = "{% if forloop.first %}true{% else %}false{% endif %}">{{ view.label }}</button>
+      <button type = "button" class = "viewing_mode_option" data-view-option = "{{ view.key }}" aria-pressed = "{% if forloop.first %}true{% else %}false{% endif %}">{% if view.short %}<span class = "viewing_mode_long">{{ view.label }}</span><span class = "viewing_mode_short">{{ view.short }}</span>{% else %}{{ view.label }}{% endif %}</button>
       {%- endfor %}
     </span>
   </div>

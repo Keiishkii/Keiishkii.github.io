@@ -9,8 +9,9 @@ image_alt: "A Unity shader graph that moves vertices with noise"
 #   - { key: simple, label: Notes }
 view_modes:
   - { key: complex, label: Slides }
-  - { key: exercise_1, label: Exercise 1 }
-  - { key: exercise_2, label: Exercise 2 }
+  - { key: riddle, label: Riddle }
+  - { key: exercise_1, label: Exercise 1, short: Ex 1 }
+  - { key: exercise_2, label: Exercise 2, short: Ex 2 }
 styles:
   - /Code/CSS/General/Deck.css
   - /Code/CSS/Pages/Lesson.css
@@ -18,6 +19,7 @@ scripts:
   - /Code/Javascript/Shader%20Demos.js
   - /Code/Javascript/Exercises.js
   - /Code/Javascript/Deck Panel.js
+  - /Code/Javascript/Riddle.js
   - /Code/Javascript/Deck.js
 ---
 <!-- Page Content -->
@@ -44,21 +46,8 @@ scripts:
                         <button type="button" class="deck_arrow" aria-label="Next slide"></button>
                     </section>
 
-                    <!-- Starter: the riddle, which can be left on the board, then the answer -->
-                    <section class="page_section complex_only" id="slide_riddle" data-slide-label="Riddle" data-transition="zoom" data-code="riddle.WhatAmI();">
-                        <h2>Riddle: what am I?</h2>
-                        <div data-steps>
-                            <div>
-                                <p class="lesson_big">I have cities, but no houses.</p>
-                                <p class="lesson_big">I have forests, but no trees.</p>
-                                <p class="lesson_big">I have rivers, but no water.</p>
-                            </div>
-                            <div><p class="lesson_big lesson_answer">A map!</p></div>
-                        </div>
-                    </section>
-
                     <section class="page_section complex_only" id="slide_recap" data-slide-label="Last week" data-transition="push" data-code="lesson.Recap();">
-                        <h2>Last week we looked at</h2>
+                        <h2>Last lesson we looked at</h2>
                         <p class="lesson_lead">How the vertex shader can be used to make:</p>
                         <ul class="lesson_tiles deck_piece">
                             <li>Ocean waves</li>
@@ -294,6 +283,26 @@ scripts:
                                 <div class="lesson_sliders"><label>Height <input type="range" data-demo-input="height" min="0" max="1.2" step="0.05" value="0.6"></label><label>Scale <input type="range" data-demo-input="scale" min="1" max="8" step="0.5" value="4"></label><label>Speed <input type="range" data-demo-input="speed" min="0" max="2" step="0.1" value="0.6"></label></div>
                             </div>
                         </div>
+                    </section>
+
+                    <!-- ==================== Riddle ==================== -->
+
+                    <!-- A starter that fills the screen, to be left up on the board (Riddle.js) -->
+                    <section class="page_section riddle_only lesson_riddle" id="riddle" data-riddle="map">
+                        <div>
+                            <p class="riddle_code" aria-hidden="true">riddle.WhatAmI();</p>
+                            <h1>What am I?</h1>
+                            <ul class="riddle_lines">
+                                <li>I have <strong>cities</strong>, but no houses.</li>
+                                <li>I have <strong>forests</strong>, but no trees.</li>
+                                <li>I have <strong>rivers</strong>, but no water.</li>
+                            </ul>
+                            <div class="riddle_answer" aria-live="polite">
+                                <p data-riddle-answer hidden>A map!</p>
+                                <button type="button" data-riddle-reveal>Reveal the answer</button>
+                            </div>
+                        </div>
+                        <canvas aria-hidden="true"></canvas>
                     </section>
 
                     <!-- ==================== Exercise 1 ==================== -->
