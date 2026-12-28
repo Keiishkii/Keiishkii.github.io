@@ -1,0 +1,36 @@
+/* Content Toggle.css
+   Hiding the page's content to show just the background (Content Toggle.js, which also makes it inert).
+   Opacity rather than visibility: parts of the content set their own visibility, which would show through. */
+
+@media screen
+{
+    #content_container_root,
+    #viewing_mode_banner_container,
+    .deck_bar,
+    .deck_rail,
+    .deck_wipe,
+    .deck_backdrop
+    {
+        transition: opacity 0.45s ease;
+    }
+
+    .content_hidden :is(#content_container_root, #viewing_mode_banner_container, .deck_bar, .deck_rail, .deck_wipe, .deck_backdrop)
+    {
+        opacity: 0;
+    }
+
+    html.content_hidden { overflow: hidden; }
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    #content_container_root,
+    #viewing_mode_banner_container,
+    .deck_bar,
+    .deck_rail,
+    .deck_wipe,
+    .deck_backdrop
+    {
+        transition: none;
+    }
+}

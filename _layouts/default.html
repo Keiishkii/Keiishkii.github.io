@@ -12,9 +12,8 @@
       robots:         optional, e.g. "noindex"
       styles:         page-specific stylesheets, as a list of addresses
       scripts:        page-specific scripts, as a list of addresses
-      no_content:     true on pages with no content (the home page): leaves out "Skip to content"
       view_modes:     true on pages with both a Simple and a Complex view: adds the switch (see Viewing Modes.css)
-      permalink:      the page's address, without ".html", e.g. /MyProfile
+      permalink:      the page's address, without ".html", e.g. /INCISIV
 {%- endcomment -%}
 {%- if page.title -%}
     {%- assign full_title = page.title | append: " - " | append: site.title -%}
@@ -71,6 +70,7 @@
     <link rel = "stylesheet" href = "/Code/CSS/General/Background.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Title%20Banner.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Navigation%20Banner.css">
+    <link rel = "stylesheet" href = "/Code/CSS/General/Content%20Toggle.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Link%20Banner.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Content%20Base.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Components.css">
@@ -86,6 +86,7 @@
     <!--#region [ Scripts ]  -->
     <script src = "/Code/Javascript/Frame%20Guard.js"></script>
     <script src = "/Code/Javascript/Background.js"></script>
+    <script src = "/Code/Javascript/Content%20Toggle.js"></script>
     <script src = "/Code/Javascript/Navigation%20Banner.js"></script>
     {%- if page.view_modes %}
     <script src = "/Code/Javascript/Viewing%20Mode%20Banner.js"></script>

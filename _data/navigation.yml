@@ -7,7 +7,7 @@
   label: About
   items:
     - label: My Profile
-      url: /MyProfile
+      url: /
     - label: My Education
       children:
         - label: Qualifications

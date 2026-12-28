@@ -80,7 +80,7 @@
         document.addEventListener('click', onDocumentClick);
 
         document.addEventListener('keydown', function (event) {
-            if (event.key === 'Escape' && active) { deactivate(active); }
+            if (event.key === 'Escape' && active && !event.defaultPrevented) { deactivate(active); }
         });
 
         // Taking over the wheel or touch ends any automatic page movement.
@@ -97,8 +97,11 @@
     }
 
     function onDocumentClick(event) {
-        // Switching the viewing mode leaves an open card open, so the page keeps its place.
-        if (event.target.closest('#viewing_mode_toggle') || inDeck(event.target)) { return; }
+        // The page is hidden, or this click just brought it back (Content Toggle.js)
+        if (event.defaultPrevented || document.documentElement.classList.contains('content_hidden')) { return; }
+
+        // Switching the viewing mode, or hiding the page, leaves an open card open, so the page keeps its place.
+        if (event.target.closest('#viewing_mode_toggle, #content_toggle') || inDeck(event.target)) { return; }
 
         var card = event.target.closest('.page_card');
 

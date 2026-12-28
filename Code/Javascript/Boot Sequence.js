@@ -2,7 +2,7 @@
  *
  * A page's code window "runs" line by line. Each line marked data-init="<group>" reveals the
  * sections tagged data-boot="<group>" and adds a matching item to the page navigation.
- * Any page can use it: everything it needs is in the markup (see MyProfile.html for an example).
+ * Any page can use it: everything it needs is in the markup (the profile used it until it became a slide deck).
  *
  * Markup it relies on:
  *   .page_stage > .page_code        the code window, with one span.code_line per line; it may be

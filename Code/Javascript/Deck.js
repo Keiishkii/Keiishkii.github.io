@@ -14,7 +14,7 @@
  * On an element inside it:
  *   data-steps                       its children are shown one at a time, before moving to the next slide
  *
- * The slide's id is kept in the address, so a link such as /MyProfile#section_projects opens on it.
+ * The slide's id is kept in the address, so a link such as /#section_projects opens on it.
  * Visitors who prefer reduced motion get the slides without the transitions.
  */
 (function () {
@@ -65,6 +65,9 @@
     var root = document.documentElement;
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
         typeof Element.prototype.animate !== 'function';
+
+    // The sigil in the navigation has hidden the page (Content Toggle.js)
+    function contentHidden() { return root.classList.contains('content_hidden'); }
 
     function isComplex() { return root.getAttribute('data-view') === 'complex'; }
 
@@ -447,7 +450,7 @@
         var lastMove = 0;
 
         function onWheel(event) {
-            if (!on || event.ctrlKey || event.target.closest('header, nav[aria-label="Site"]')) { return; }
+            if (!on || contentHidden() || event.ctrlKey || event.target.closest('header, nav[aria-label="Site"]')) { return; }
 
             var vertical = Math.abs(event.deltaY) >= Math.abs(event.deltaX);
             var delta = vertical ? event.deltaY : event.deltaX;
@@ -472,7 +475,7 @@
         }
 
         function onKey(event) {
-            if (!on || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) { return; }
+            if (!on || contentHidden() || event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) { return; }
             if (event.target.closest('input, textarea, select, header, nav[aria-label="Site"]')) { return; }
 
             var key = event.key;
@@ -495,7 +498,7 @@
 
         function onTouchStart(event) {
             touch = null;
-            if (!on || event.touches.length !== 1 || !event.target.closest('.page_section')) { return; }
+            if (!on || contentHidden() || event.touches.length !== 1 || !event.target.closest('.page_section')) { return; }
             touch = { x: event.touches[0].clientX, y: event.touches[0].clientY, down: canScroll(1), up: canScroll(-1) };
         }
 

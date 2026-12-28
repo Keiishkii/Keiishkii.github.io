@@ -7,12 +7,13 @@
 <div id = "navigation_banner">
 <div class = "navigation_banner_content_background">
   <ul>
-    <li{% if page.url == "/" %} class = "is_current"{% endif %}>
-      <a class = "navigation_home" href = "/" aria-label = "Home"{% if page.url == "/" %} aria-current = "page"{% endif %}>
+    <!-- The sigil hides the page's content to show just the background, and brings it back (Content Toggle.js) -->
+    <li>
+      <button type = "button" id = "content_toggle" aria-label = "Show only the background" aria-pressed = "false" title = "Show only the background">
         <div class = "navigation_banner_content">
-          <svg class = "navigation_home_icon" viewBox = "0 0 24 24" aria-hidden = "true"><path d = "M3 11.5 12 4l9 7.5M5.5 9.5V20h5v-5.5h3V20h5V9.5" fill = "none" stroke = "currentColor" stroke-width = "1.8" stroke-linejoin = "round" stroke-linecap = "round"/></svg>
+          <svg class = "navigation_sigil" viewBox = "0 0 512 512" aria-hidden = "true"><g fill="none" stroke="currentColor" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"> <path d="M256 28C253 118 242 172 214 218L256 262L298 218C270 172 259 118 256 28Z"/> <path d="M256 292L278 316L256 340L234 316Z"/> <path d="M256 376V484"/> <g> <path d="M 328.2 100.5 C 329.8 155.6 339.6 195.5 364.2 231.6 L 326.5 275.3 C 316.7 262.0 316.7 237.3 320.8 208.8 C 324.9 180.3 327.3 146.1 328.2 100.5Z"/> <path d="M 303.6 309.5 C 323.2 347.5 318.3 412.1 293.7 472.9 C 275.7 421.6 272.4 351.3 303.6 309.5Z"/> <path d="M 347.8 303.8 L 388.8 260.1 C 416.7 298.1 403.6 357.0 372.4 414.0 C 370.8 368.4 365.9 334.2 347.8 303.8Z"/> <path d="M370 128C372 172 384 202 412 226C444 250 484 268 494 302C500 334 466 344 444 312"/> <path d="M414 164C418 186 430 202 452 216"/> <path d="M446 354C448 388 438 420 418 452"/> <path d="M352 428C352 448 348 464 340 482"/> </g> <g transform="matrix(-1 0 0 1 512 0)"> <path d="M 328.2 100.5 C 329.8 155.6 339.6 195.5 364.2 231.6 L 326.5 275.3 C 316.7 262.0 316.7 237.3 320.8 208.8 C 324.9 180.3 327.3 146.1 328.2 100.5Z"/> <path d="M 303.6 309.5 C 323.2 347.5 318.3 412.1 293.7 472.9 C 275.7 421.6 272.4 351.3 303.6 309.5Z"/> <path d="M 347.8 303.8 L 388.8 260.1 C 416.7 298.1 403.6 357.0 372.4 414.0 C 370.8 368.4 365.9 334.2 347.8 303.8Z"/> <path d="M370 128C372 172 384 202 412 226C444 250 484 268 494 302C500 334 466 344 444 312"/> <path d="M414 164C418 186 430 202 452 216"/> <path d="M446 354C448 388 438 420 418 452"/> <path d="M352 428C352 448 348 464 340 482"/> </g> </g></svg>
         </div>
-      </a>
+      </button>
     </li>
     <!-- Phones: one "Menu" tab holding every group -->
     <li class = "navigation_menu_item">

@@ -81,17 +81,18 @@ li:last-child .navigation_banner_content
     pointer-events: none;
 }
 
-.navigation_home_icon
+.navigation_sigil
 {
-    width: 18px;
-    height: 18px;
+    width: 26px;
+    height: 26px;
 }
 
-/* Hover, keyboard focus, the group whose menu is open, and the section of the current page:
+/* Hover, keyboard focus, the group whose menu is open, the sigil while the content is hidden, and the section of the current page:
    brighter text and an accent underline */
 #navigation_banner :is(button, a):hover .navigation_banner_content,
 #navigation_banner :is(button, a):focus-visible .navigation_banner_content,
 #navigation_banner button[aria-expanded="true"] .navigation_banner_content,
+#navigation_banner button[aria-pressed="true"] .navigation_banner_content,
 #navigation_banner .is_current .navigation_banner_content
 {
     color: whitesmoke;
@@ -101,7 +102,7 @@ li:last-child .navigation_banner_content
 
 #navigation_banner :is(button, a):focus-visible { outline: none; }
 
-/* Phones: Home and a single "Menu" tab, which opens every group in one dropdown */
+/* Phones: the sigil and a single "Menu" tab, which opens every group in one dropdown */
 @media (max-width: 600px)
 {
     li .navigation_banner_content { padding: 0 14px; }
