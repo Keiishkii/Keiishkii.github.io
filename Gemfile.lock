@@ -18,6 +18,7 @@ GEM
     ffi (1.17.4-arm-linux-gnu)
     ffi (1.17.4-arm-linux-musl)
     ffi (1.17.4-arm64-darwin)
+    ffi (1.17.4-x64-mingw-ucrt)
     ffi (1.17.4-x86-linux-gnu)
     ffi (1.17.4-x86-linux-musl)
     ffi (1.17.4-x86_64-darwin)
@@ -31,6 +32,8 @@ GEM
     google-protobuf (4.37.0-aarch64-linux-musl)
       rake (~> 13.3)
     google-protobuf (4.37.0-arm64-darwin)
+      rake (~> 13.3)
+    google-protobuf (4.37.0-x64-mingw-ucrt)
       rake (~> 13.3)
     google-protobuf (4.37.0-x86-linux-gnu)
       rake (~> 13.3)
@@ -117,6 +120,8 @@ GEM
       google-protobuf (~> 4.31)
     sass-embedded (1.109.0-riscv64-linux-musl)
       google-protobuf (~> 4.31)
+    sass-embedded (1.109.0-x64-mingw-ucrt)
+      google-protobuf (~> 4.31)
     sass-embedded (1.109.0-x86_64-darwin)
       google-protobuf (~> 4.31)
     sass-embedded (1.109.0-x86_64-linux-android)
@@ -144,6 +149,7 @@ PLATFORMS
   riscv64-linux-gnu
   riscv64-linux-musl
   ruby
+  x64-mingw-ucrt
   x86-linux-gnu
   x86-linux-musl
   x86_64-darwin
@@ -173,6 +179,7 @@ CHECKSUMS
   ffi (1.17.4-arm-linux-gnu) sha256=d6dbddf7cb77bf955411af5f187a65b8cd378cb003c15c05697f5feee1cb1564
   ffi (1.17.4-arm-linux-musl) sha256=9d4838ded0465bef6e2426935f6bcc93134b6616785a84ffd2a3d82bc3cf6f95
   ffi (1.17.4-arm64-darwin) sha256=19071aaf1419251b0a46852abf960e77330a3b334d13a4ab51d58b31a937001b
+  ffi (1.17.4-x64-mingw-ucrt) sha256=f6ff9618cfccc494138bddade27aa06c74c6c7bc367a1ea1103d80c2fcb9ed35
   ffi (1.17.4-x86-linux-gnu) sha256=38e150df5f4ca555e25beca4090823ae09657bceded154e3c52f8631c1ed72cf
   ffi (1.17.4-x86-linux-musl) sha256=fbeec0fc7c795bcf86f623bb18d31ea1820f7bd580e1703a3d3740d527437809
   ffi (1.17.4-x86_64-darwin) sha256=aa70390523cf3235096cf64962b709b4cfbd5c082a2cb2ae714eb0fe2ccda496
@@ -183,6 +190,7 @@ CHECKSUMS
   google-protobuf (4.37.0-aarch64-linux-gnu) sha256=0fc9705adb08d90784c202c4d85c7cdba196342d62634012f1515a83e4449689
   google-protobuf (4.37.0-aarch64-linux-musl) sha256=cb42c50f6e0637ac76e3d31a37eb138c8dc9a11a29476b3ab40fbefb5b6c6952
   google-protobuf (4.37.0-arm64-darwin) sha256=3bc38a326e9cf10aaf9dec6088cda6bfd5e59d9b8a1b5c4c2999965752710a46
+  google-protobuf (4.37.0-x64-mingw-ucrt) sha256=5f1839b9e0030c0e6487282ff43e958aee9d6cd708e45c73b1b70b46ac96cfad
   google-protobuf (4.37.0-x86-linux-gnu) sha256=962074af8bfce67e56259e1c9dece1b0760018b7b1f72afad95686c868e0e8fc
   google-protobuf (4.37.0-x86-linux-musl) sha256=b0e3d88c2bd566e997920d95009c183230af2e6a17c2831142f011ca80a980a9
   google-protobuf (4.37.0-x86_64-darwin) sha256=f28f393da0c042b397964989308e231f34df7e4a0247b7ebce37256fe85fa71a
@@ -221,6 +229,7 @@ CHECKSUMS
   sass-embedded (1.109.0-riscv64-linux-android) sha256=249e1789f705acb1d631d421bdaba88e6621f57bcccd502ebf62c780dbe7bf01
   sass-embedded (1.109.0-riscv64-linux-gnu) sha256=e4ba32631ec4343d787ddeda18a8c77481ab4980838eb8a8fcd1c4d5b50e9b0c
   sass-embedded (1.109.0-riscv64-linux-musl) sha256=e1efb0c60446be7e96fea2e1bc0bcd31400273b06c4c73f99338e1a820e713c3
+  sass-embedded (1.109.0-x64-mingw-ucrt) sha256=d3da560042439802e94d00c2a3fd17a69b28f41a4db9b9557b5d22ba2f4f21ec
   sass-embedded (1.109.0-x86_64-darwin) sha256=0499bef41ba97df4b1ea60aa0612eacc104405669220d0941733e50438caf1d9
   sass-embedded (1.109.0-x86_64-linux-android) sha256=89fa5fd84aae66ab7f6a1d23c568ca96495f90aba482d207d30524218f2f6170
   sass-embedded (1.109.0-x86_64-linux-gnu) sha256=df1ce21d3791a616456c31b29c63379b679eed65fe0f7b65c3e4906f0be387f7
