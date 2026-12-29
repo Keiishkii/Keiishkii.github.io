@@ -125,6 +125,7 @@
 }
 
 /* On a slide with steps, or with the stages, there is less room */
+#content_container_center #content_container .page_content .page_section:has(.lesson_pipeline) h3 { margin: 0 0 10px; }
 .deck_on #content_container .page_content [data-steps] .lesson_figure :is(img, video) { max-height: 42vh; }
 .deck_on #content_container_center #content_container .page_content .page_section:has(.lesson_pipeline) .lesson_numbers li { padding-block: clamp(4px, 1.2vh, 14px); }
 
@@ -214,19 +215,82 @@
         }
     }
 
-    /* Two columns, for a longer list */
-    &.lesson_numbers_columns
-    {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        grid-auto-flow: column;
-        grid-template-rows: repeat(6, auto);
-        column-gap: clamp(28px, 4vw, 72px);
-        li:nth-child(7) { border-top: 0; }
-    }
-
     &.lesson_numbers_small li { font-size: clamp(17px, min(1.45vw, 2.6vh), 24px); }
 }
+
+/* Questions that show their answer when clicked (Lesson Questions.js). The rows are all as high as the tallest, and
+   room is kept for the answers, so nothing moves when one is shown */
+#content_container_center #content_container .page_content .page_section .lesson_questions
+{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(5, 1fr);
+    grid-auto-flow: column;
+    column-gap: clamp(28px, 3vw, 56px);
+
+    li
+    {
+        padding: clamp(5px, 1.1vh, 14px) 1.6em clamp(5px, 1.1vh, 14px) 2em;
+        font-size: clamp(15px, min(1.2vw, 2.3vh), 23px);
+        transition: background-color 0.2s ease;
+
+        &:nth-child(6) { border-top: 0; }
+        &:hover { background-color: #41c09014; }
+    }
+
+    button
+    {
+        display: block;
+        width: 100%;
+        margin: 0;
+        padding: 0;
+        background: none;
+        border: 0;
+        color: inherit;
+        font: inherit;
+        letter-spacing: inherit;
+        text-align: left;
+        cursor: pointer;
+
+        &::before { content: ""; position: absolute; inset: 0; }        /* the whole row can be clicked */
+        &::after        /* a plus, then a minus */
+        {
+            content: "+";
+            position: absolute;
+            top: clamp(5px, 1.1vh, 14px);
+            right: 0.5em;
+            color: var(--UI_chrome_accent_colour);
+            font-family: var(--font_mono);
+        }
+        &[aria-expanded="true"]::after { content: "−"; }
+        &:focus-visible { outline: none; }
+        &:focus-visible::before { outline: 2px solid var(--UI_hightlight_secondary_colour); outline-offset: -2px; }
+    }
+
+    p
+    {
+        margin: 0;
+        color: var(--UI_hightlight_secondary_colour);
+        font-size: 1em;
+        line-height: 1.35;
+        letter-spacing: 0;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-4px);
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s linear 0.25s;
+        strong { color: inherit; }
+    }
+
+    button[aria-expanded="true"] + p
+    {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 0.25s ease, transform 0.25s ease, visibility 0s;
+    }
+}
+
+#content_container_center #content_container .page_content .page_section:has(.lesson_questions) > p { margin: 0 0 8px; }
 
 /* ----- Nodes: a shader graph in one line ----- */
 
@@ -284,7 +348,7 @@
     }
 }
 
-#content_container .page_content .lesson_demo_square canvas { cursor: crosshair; }
+#content_container .page_content :is(.lesson_demo_square, [data-demo="sample"]) canvas { cursor: crosshair; }
 
 /* A tick box in the corner of the picture. Its name shows while the pointer is over the picture */
 #content_container .page_content .lesson_demo:has(.lesson_tick) { position: relative; }
@@ -352,7 +416,7 @@
     background-color: var(--UI_chrome_front_colour);
     border-top: 1px solid var(--UI_chrome_line_colour);
 
-    label
+    label, div
     {
         display: grid;
         grid-template-columns: 7em 1fr;
@@ -374,7 +438,23 @@
         cursor: pointer;
     }
 
-    &:not(:has(label)) { display: none; }       /* only fixed settings */
+    button          /* plays the slider beside it */
+    {
+        min-height: 34px;
+        padding: 4px 12px;
+        background-color: #41c09026;
+        border: 1px solid var(--UI_hightlight_secondary_colour);
+        border-radius: 5px;
+        color: whitesmoke;
+        font: inherit;
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+
+        &:hover { background-color: #41c0904D; }
+        &:focus-visible { outline: 2px solid var(--UI_hightlight_secondary_colour); outline-offset: 2px; }
+    }
+
+    &:not(:has(label, div)) { display: none; }       /* only fixed settings */
 }
 
 #content_container_center #content_container .page_content .page_section p.lesson_readout
@@ -610,17 +690,73 @@ html[data-view="riddle"] { overflow: hidden; }
 }
 
 #content_container .page_content .exercise { scroll-margin-top: var(--header_clearance); }
-#content_container .page_content .page_section.exercise_intro { margin-top: 0; }
+#content_container .page_content .page_section:is(.exercise_materials, .exercise_intro) { margin-top: 0; }
+#content_container .page_content .page_section.exercise_materials + .exercise_intro { margin-top: 28px; }
 
-/* The files for the exercise, at the top of the sheet */
-#content_container .page_content .exercise_intro .page_button
+/* The files and links for the exercise: a dark tray at the top of the sheet. Files to download are filled in, with a solid
+   green icon; links to other websites are only outlined, with a plain one */
+#content_container .page_content .page_section.exercise_materials
 {
-    margin: 20px 0 0;
-    padding: 8px 18px;
-    border-color: var(--UI_hightlight_secondary_colour);
-    font-size: var(--font_size_md);
+    padding: 20px 24px 24px;
+    background-color: #030504D9;
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+    box-shadow: inset 0 2px 16px #000000;
 
-    &:hover, &:focus-visible { background-color: #1d3a2f; }
+    h2 { margin-top: 0; }
+    > div { display: flex; flex-wrap: wrap; gap: 14px; }
+}
+
+#content_container .page_content .exercise_material
+{
+    display: grid;
+    grid-template-columns: 44px auto;
+    column-gap: 14px;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 58px;
+    padding-right: 20px;
+    overflow: hidden;
+    border: 1px dashed #4b6b5b;
+    border-radius: 5px;
+    color: whitesmoke;
+    font-family: var(--font_display);
+    text-decoration: none;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    &::before       /* the tile behind the icon */
+    {
+        content: "";
+        grid-area: 1 / 1 / 3 / 2;
+        align-self: stretch;
+        background-color: transparent;
+    }
+
+    &::after        /* the icon */
+    {
+        content: "";
+        grid-area: 1 / 1 / 3 / 2;
+        justify-self: center;
+        width: 22px;
+        height: 22px;
+        background-color: var(--UI_chrome_text_colour);
+        mask: url("/Assets/Images/Icons/External%20Link.svg") center / contain no-repeat;
+    }
+
+    span { grid-area: 1 / 2; align-self: end; font-size: var(--font_size_md); font-weight: 500; line-height: 1.3; }
+    small { grid-area: 2 / 2; align-self: start; color: var(--UI_chrome_text_colour); font-family: var(--font_mono); font-size: var(--font_size_xs); line-height: 1.4; }
+
+    &[download]
+    {
+        background-color: #12251d;
+        border: 1px solid var(--UI_hightlight_secondary_colour);
+        &::before { background-color: var(--UI_hightlight_secondary_colour); }
+        &::after { background-color: #050706; mask-image: url("/Assets/Images/Icons/Download.svg"); }
+    }
+
+    &:hover, &:focus-visible { background-color: #16201b; border-color: var(--UI_chrome_text_colour); }
+    &[download]:is(:hover, :focus-visible) { background-color: #1d3a2f; border-color: var(--UI_hightlight_secondary_colour); }
+    &:focus-visible { outline: 2px solid var(--UI_hightlight_secondary_colour); outline-offset: 3px; }
 }
 
 #content_container .page_content .exercise_goal
@@ -725,6 +861,7 @@ html[data-view="riddle"] { overflow: hidden; }
     #content_container .page_content .exercise_body { grid-template-columns: minmax(0, 1fr); }
 
     #content_container .page_content .exercise_target { position: static; order: -1; }
+    #content_container .page_content .page_section.exercise_materials { padding: 16px 16px 18px; }
     #content_container .page_content .lesson_figure :is(img, video) { max-height: 32vh; }
     #content_container .page_content .lesson_pair { gap: 14px; }
     #content_container_center #content_container .page_content .page_section .lesson_terms
@@ -733,7 +870,7 @@ html[data-view="riddle"] { overflow: hidden; }
         dt { padding-bottom: 0; }
         dd { padding-top: 2px; border-top: 0; }
     }
-    #content_container_center #content_container .page_content .page_section .lesson_numbers.lesson_numbers_columns { display: block; }
+    #content_container_center #content_container .page_content .page_section .lesson_questions { grid-template: none / minmax(0, 1fr); grid-auto-flow: row; li:nth-child(6) { border-top: 1px solid var(--UI_chrome_line_colour); } }
     .deck_on #content_container .page_content .lesson_demo canvas,
     .deck_on #content_container .page_content .lesson_space { max-height: 30vh; }
 }
@@ -742,6 +879,7 @@ html[data-view="riddle"] { overflow: hidden; }
 @media (max-height: 760px) and (min-width: 801px)
 {
     .deck_on #content_container .page_content .lesson_demo canvas { max-height: 27vh; }
+    .deck_on #content_container .page_content .lesson_demo[data-demo="sample"] canvas { max-height: 42vh; }        /* wide, so it has the height to spare */
     .deck_on #content_container .page_content .lesson_space { max-height: 34vh; }
     .deck_on #content_container .page_content .lesson_picture { width: auto; max-height: 42vh; }
     .deck_on #content_container .page_content .lesson_figure :is(img, video) { max-height: 34vh; }

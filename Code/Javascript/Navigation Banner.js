@@ -5,7 +5,8 @@
  *   - Clicking a tab opens its menu below it; clicking it again, clicking elsewhere, or Esc closes it.
  *   - Tabs report their menu as open or closed to screen readers (aria-expanded).
  *   - Opening from the keyboard (Enter / Space) moves focus to the menu's first entry.
- *   - Entries with children open and close their sub-menu.
+ *   - Entries with children open and close their sub-menu, at any depth. Only one is open at a time beside its neighbours,
+ *     so that the menu stays short, and a menu opens with the sub-menus around the current page already open.
  *   - Following a link in a menu closes it (needed for links to a section of the current page).
  */
 (function () {
@@ -39,15 +40,21 @@
         Array.prototype.forEach.call(dropdown.querySelectorAll('.has-children'), function (button) {
             button.addEventListener('click', function (event) {
                 event.stopPropagation();
-                var submenu = button.nextElementSibling;
-                var isOpen = submenu.classList.toggle('open');
-                button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-                setHeight();
+                var opening = button.getAttribute('aria-expanded') !== 'true';
+                Array.prototype.forEach.call(button.parentNode.children, function (other) {
+                    if (other.classList.contains('has-children')) { expand(other, other === button && opening); }
+                });
+                place();
             });
         });
 
         document.addEventListener('click', function (event) {
             if (openTab && !dropdown.contains(event.target)) { close(); }
+        });
+
+        // Moving on with the keyboard, such as to the search, closes it too
+        document.addEventListener('focusin', function (event) {
+            if (openTab && !dropdown.contains(event.target) && !event.target.closest('.navigation_group')) { close(); }
         });
 
         // A link to a section of the current page doesn't load a new page, so close the menu ourselves
@@ -70,16 +77,15 @@
             if (!menu) { return; }
             Array.prototype.forEach.call(dropdown.children, function (child) { child.hidden = (child !== menu); });
 
-            // Below the tab, level with the bottom of the navigation, and kept on screen
-            var tabRect = tab.getBoundingClientRect();
-            var left = Math.min(tabRect.left, window.innerWidth - dropdown.offsetWidth - 8);
-            dropdown.style.left = Math.max(0, left) + 'px';
-            dropdown.style.top = bar.getBoundingClientRect().bottom + 'px';
-            setHeight();
+            Array.prototype.forEach.call(menu.querySelectorAll('.has-children'), function (button) {
+                expand(button, !!button.nextElementSibling.querySelector('[aria-current]'));
+            });
+            openTab = tab;
+            place();
 
+            dropdown.scrollTop = 0;
             dropdown.classList.add('open');
             tab.setAttribute('aria-expanded', 'true');
-            openTab = tab;
 
             if (focusFirst) {
                 var first = menu.querySelector('.dropdown_item');
@@ -93,9 +99,22 @@
             openTab = null;
         }
 
+        function expand(button, isOpen) {
+            button.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            button.nextElementSibling.classList.toggle('open', isOpen);
+        }
+
+        // Below the tab, level with the bottom of the navigation, and kept on screen
+        function place() {
+            var left = Math.min(openTab.getBoundingClientRect().left, window.innerWidth - dropdown.offsetWidth - 8);
+            dropdown.style.left = Math.max(0, left) + 'px';
+            dropdown.style.top = bar.getBoundingClientRect().bottom + 'px';
+            setHeight();
+        }
+
         // The closed menu slides up behind the navigation by its own height
         function setHeight() {
-            document.documentElement.style.setProperty('--navigation_dropdown_height', dropdown.scrollHeight + 'px');
+            document.documentElement.style.setProperty('--navigation_dropdown_height', dropdown.offsetHeight + 'px');
         }
     }
 })();

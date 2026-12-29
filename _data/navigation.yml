@@ -1,5 +1,6 @@
 # The navigation menus (rendered by _includes/navigation.html).
-# Each group is a tab; "items" are its dropdown entries. An entry has a url, or "children" for a sub-menu.
+# Each group is a tab; "items" are its dropdown entries. An entry has a url, or "children" for a sub-menu,
+# whose entries can have children of their own.
 # Addresses have no ".html": GitHub Pages finds the file. Each entry is its own page: a role's "Overview"
 # is the page for the role as a whole, and each of its projects has a page of its own.
 
@@ -56,12 +57,14 @@
       children:
         - label: Basics
           url: /404
-        - label: Introduction to Shaders
-          url: /Lessons/IntroductionToShaders
-        - label: Vertex Shader Graphs
-          url: /Lessons/VertexShaderGraphs
-        - label: Fragment Shader Graphs
-          url: /Lessons/FragmentShaderGraphs
+        - label: Shaders
+          children:
+            - label: Introduction to Shaders
+              url: /Lessons/IntroductionToShaders
+            - label: Vertex Shader Graphs
+              url: /Lessons/VertexShaderGraphs
+            - label: Fragment Shader Graphs
+              url: /Lessons/FragmentShaderGraphs
     - label: Blender
       children:
         - label: UV Mapping

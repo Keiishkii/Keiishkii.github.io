@@ -1,0 +1,41 @@
+---
+layout: null
+permalink: /search.json
+sitemap: false
+---
+{%- comment -%}
+    What the search in the navigation looks through (Search.js), written by Jekyll each time the site is built, so new
+    pages and lessons are added by themselves. Each page has its title, description and views, and each of its sections
+    with an id: that id, the view it belongs to, and its heading and words.
+    Left out: pages with "sitemap: false", riddles (it would give away the answer), and the introductions to
+    lessons and exercises.
+{%- endcomment -%}
+{%- assign first_page = true -%}
+[
+{%- for entry in site.html_pages -%}
+{%- if entry.layout == "default" and entry.sitemap != false -%}
+{%- unless first_page %},{% endunless -%}{%- assign first_page = false %}
+{"url":{{ entry.url | jsonify }},"title":{{ entry.title | default: "My Profile" | jsonify }},"description":{{ entry.description | jsonify }},"views":{% if entry.view_modes.first %}{{ entry.view_modes | jsonify }}{% else %}[]{% endif %},"sections":[
+{%- assign first_section = true -%}
+{%- assign parts = entry.content | split: '<section class="page_section' -%}
+{%- for part in parts offset: 1 -%}
+{%- assign tag = part | split: ">" | first -%}
+{%- assign skip = false -%}
+{%- if tag contains "riddle_only" or tag contains "deck_title" or tag contains "exercise_intro" -%}{%- assign skip = true -%}{%- endif -%}
+{%- unless tag contains ' id="' -%}{%- assign skip = true -%}{%- endunless -%}
+{%- unless skip -%}
+{%- assign view = "" -%}
+{%- assign classes = tag | split: '"' | first | split: " " -%}
+{%- for class in classes -%}{%- if class contains "_only" -%}{%- assign view = class | remove: "_only" -%}{%- endif -%}{%- endfor -%}
+{%- assign body = part | split: "</section>" | first -%}
+{%- assign words = body | replace: "</", " </" | replace: "<br", " <br" | prepend: "<" | strip_html | normalize_whitespace -%}
+{%- assign heading = "" -%}
+{%- if body contains "<h2" -%}{%- assign heading = body | split: "<h2" | slice: 1 | first | split: "</h2>" | first | prepend: "<h2" | strip_html | normalize_whitespace -%}{%- endif -%}
+{%- unless first_section %},{% endunless -%}{%- assign first_section = false %}
+{"id":{{ tag | split: ' id="' | last | split: '"' | first | jsonify }},"view":{{ view | jsonify }},"title":{{ heading | jsonify }},"text":{{ words | jsonify }}}
+{%- endunless -%}
+{%- endfor -%}
+]}
+{%- endif -%}
+{%- endfor %}
+]

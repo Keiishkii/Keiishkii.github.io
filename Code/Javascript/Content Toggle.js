@@ -54,7 +54,7 @@
 
         // Smooth Scroll.js would otherwise still move the page
         window.addEventListener('wheel', function (event) {
-            if (isHidden() && !event.target.closest('#dropdown')) { event.preventDefault(); }
+            if (isHidden() && !event.target.closest('#dropdown, #search_panel')) { event.preventDefault(); }
         }, { passive: false, capture: true });
 
         function isHidden() { return root.classList.contains('content_hidden'); }

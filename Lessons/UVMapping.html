@@ -15,7 +15,7 @@ styles:
   - /Code/CSS/Pages/Lesson.css
 scripts:
   - /Code/Javascript/Shader%20Demos.js
-  - /Code/Javascript/Lesson%20Video.js
+  - /Code/Javascript/Lesson%20Questions.js
   - /Code/Javascript/Exercises.js
   - /Code/Javascript/Deck%20Panel.js
   - /Code/Javascript/Deck.js
@@ -52,47 +52,33 @@ scripts:
                             <li>Know what kinds of maps are used in 3D modelling</li>
                             <li>Learn how to use smart UV projection and how to manually unwrap a model in Blender</li>
                             <li>Cleanly unwrap geometry into 2D islands for texture painting</li>
-                            <li>Create texture assets and apply them to geometry</li>
                         </ol>
                     </section>
 
                     <section class="page_section complex_only" id="slide_plan" data-slide-label="The plan" data-transition="push" data-code="lesson.Plan();">
                         <h2>The plan</h2>
                         <ol class="lesson_numbers deck_piece">
-                            <li><strong>This lesson: UV unwrapping.</strong> The difficulties of unwrapping models with bad topology, ways to fix them, and the different ways to unwrap a model to create clean texture maps</li>
-                            <li><strong>Next lesson: texture maps.</strong> How textures change the look of our models and how we can create them, and then you will create your own</li>
+                            <li>To explore the difficulties of unwrapping models with <strong>bad topology</strong></li>
+                            <li>To look at ways to <strong>fix</strong> them</li>
+                            <li>To compare the different ways to unwrap a model, and create <strong>clean texture maps</strong></li>
                         </ol>
                     </section>
 
                     <section class="page_section complex_only" id="slide_recap" data-slide-label="Before that" data-transition="cube" data-code="foreach (var question in recap)">
                         <h2>But before that…</h2>
-                        <ol class="lesson_numbers lesson_numbers_small lesson_numbers_columns deck_piece">
-                            <li>What is a vertex?</li>
-                            <li>What is a face?</li>
-                            <li>How many axes make up 3D space, and what are their labels?</li>
-                            <li>What is <strong>Object</strong> mode in Blender?</li>
-                            <li>What is <strong>Edit</strong> mode in Blender?</li>
-                            <li>What is <strong>Sculpt</strong> mode in Blender?</li>
-                            <li>What is the key to scale an object?</li>
-                            <li>What is the key to rotate an object?</li>
-                            <li>What is the key to move an object?</li>
-                            <li>What is the key to extrude?</li>
-                            <li>What is gimbal lock?</li>
+                        <p class="deck_piece">Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_questions deck_piece">
+                            <li><button type="button" aria-expanded="false">What is a vertex?</button><p>A single point in 3D space, where edges meet</p></li>
+                            <li><button type="button" aria-expanded="false">What is a face?</button><p>A flat surface, closed in by three or more edges</p></li>
+                            <li><button type="button" aria-expanded="false">How many axes make up 3D space, and what are their labels?</button><p>Three: <strong>X</strong>, <strong>Y</strong> and <strong>Z</strong></p></li>
+                            <li><button type="button" aria-expanded="false">What is <strong>Object</strong> mode in Blender?</button><p>For moving, rotating and scaling whole objects</p></li>
+                            <li><button type="button" aria-expanded="false">What is <strong>Edit</strong> mode in Blender?</button><p>For editing a mesh’s vertices, edges and faces</p></li>
+                            <li><button type="button" aria-expanded="false">What is <strong>Sculpt</strong> mode in Blender?</button><p>For shaping a mesh with brushes, like clay</p></li>
+                            <li><button type="button" aria-expanded="false">What is the key to scale an object?</button><p><strong>S</strong></p></li>
+                            <li><button type="button" aria-expanded="false">What is the key to rotate an object?</button><p><strong>R</strong></p></li>
+                            <li><button type="button" aria-expanded="false">What is the key to move an object?</button><p><strong>G</strong>, for grab</p></li>
+                            <li><button type="button" aria-expanded="false">What is the key to extrude?</button><p><strong>E</strong>, in Edit mode</p></li>
                         </ol>
-                    </section>
-
-                    <section class="page_section complex_only" id="slide_gimbal_lock" data-slide-label="Gimbal lock" data-transition="zoom" data-code="rotation.y = 90;">
-                        <h2>Gimbal lock</h2>
-                        <div class="lesson_split">
-                            <div class="deck_piece">
-                                <p class="lesson_lead">When two of the three rotation axes <strong>line up</strong>, they turn the object the same way, and one direction of rotation is lost.</p>
-                                <p>Watch the rings: once two of them are level with each other, there is no ring left to turn it the third way.</p>
-                            </div>
-                            <figure class="lesson_figure is_square deck_piece">
-                                <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Gimbal%20Lock.webp" src="/Assets/Videos/Lessons/Gimbal%20Lock.mp4" width="200" height="200" aria-label="Three rings around a plane, each turning it on one axis, until two of the rings line up"></video>
-                                <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Gimbal_lock">Wikipedia, Gimbal lock</a></figcaption>
-                            </figure>
-                        </div>
                     </section>
 
                     <!-- Part 1: UV coordinates -->
@@ -110,6 +96,21 @@ scripts:
                         </div>
                     </section>
 
+                    <section class="page_section complex_only" id="slide_using_uvs" data-slide-label="Using UVs" data-transition="stack" data-code="model.colour = texture.Sample(uv);">
+                        <h2>How do we use UVs?</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">UVs can be used for many things, such as baked lighting, dirt masks and scrolling water. But their main use is <strong>sampling colours</strong> for our geometry.</p>
+                                <p>When a model is given a texture, the UV coordinate of each point on its surface decides where on the texture that point gets its colour from.</p>
+                                <p>Move over either picture to see how they match up.</p>
+                            </div>
+                            <div class="lesson_demo deck_piece" data-demo="sample">
+                                <canvas width="960" height="480" role="img" aria-label="Left: a flat texture of numbered, coloured squares, with a point moving across it. Right: a sphere wearing that texture, with the same point marked on it"></canvas>
+                                <p class="lesson_readout" data-demo-output></p>
+                            </div>
+                        </div>
+                    </section>
+
                     <section class="page_section complex_only" id="slide_unwrapping" data-slide-label="UV unwrapping" data-transition="push" data-code="model.Unfold();">
                         <h2>UV unwrapping</h2>
                         <div class="lesson_split">
@@ -118,8 +119,8 @@ scripts:
                                 <p>A cube unfolds perfectly: try it. Most shapes don’t, so there will most likely be some distortion, but that is fine.</p>
                             </div>
                             <div class="lesson_demo deck_piece" data-demo="unfold">
-                                <canvas width="640" height="520" role="img" aria-label="A cube with numbered sides, which unfolds into a flat cross as the slider moves"></canvas>
-                                <div class="lesson_sliders"><label>Unfold <input type="range" data-demo-input="unfold" min="0" max="1" step="0.01" value="0"></label></div>
+                                <canvas width="640" height="520" role="img" aria-label="A cube with numbered sides, which unfolds into a flat cross when the button is pressed or the slider is moved"></canvas>
+                                <div class="lesson_sliders"><div><button type="button" data-demo-play="unfold" data-demo-back="Fold">Unfold</button> <input type="range" data-demo-input="unfold" min="0" max="1" step="0.01" value="0" aria-label="How far the cube is unfolded"></div></div>
                             </div>
                         </div>
                     </section>
@@ -219,7 +220,8 @@ scripts:
                     <section class="page_section complex_only" id="slide_pipeline" data-slide-label="How it works" data-transition="cube" data-code="Rasterize(triangles);">
                         <h2>But how does it actually work?</h2>
                         <div class="deck_piece">
-                            {% include lesson-pipeline.html %}
+                            <h3>The Rasterisation Pipeline</h3>
+                            {% include lesson-pipeline.html rasterization="Rasterisation" %}
                         </div>
                         <ol class="lesson_numbers lesson_numbers_small deck_piece">
                             <li>The 3D model is flattened into 2D, based on where the camera is facing</li>
@@ -250,7 +252,7 @@ scripts:
                                 <a class="page_button" href="?view=exercise_1#exercise_smart_uv" data-view-link="exercise_1">Open exercise 1</a>
                             </div>
                             <figure class="lesson_figure deck_piece">
-                                <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Unwrapped.webp" alt="A monkey head in Blender, beside its UV islands" width="1400" height="572" loading="lazy">
+                                <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Smart%20UV.webp" alt="Many small UV islands packed over a gradient texture, beside the monkey head in Blender that they came from" width="1400" height="626" loading="lazy">
                             </figure>
                         </div>
                     </section>
@@ -287,6 +289,14 @@ scripts:
 
                     <!-- ==================== Exercise 1 ==================== -->
 
+                    <section class="page_section exercise_materials exercise_1_only" id="exercise_materials_1">
+                        <h2>Exercise materials</h2>
+                        <div>
+                            <a class="exercise_material" href="/Assets/Textures/Lessons/Gradient.png" download><span>Gradient texture</span> <small>Download PNG file</small></a>
+                            <a class="exercise_material" href="/Assets/Models/Lessons/UV%20Unwrapped%20Monkey.blend" download><span>Unwrapped monkey</span> <small>Download BLEND file</small></a>
+                        </div>
+                    </section>
+
                     <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
                         <p>
                             This is the quick way to unwrap a model. Tick the steps off as you go, and your place is kept on this device.
@@ -304,7 +314,7 @@ scripts:
                                     <li><label><input type="checkbox"> <span>Switch to the <strong>UV Editing</strong> workspace</span></label></li>
                                     <li><label><input type="checkbox"> <span>In <strong>Edit</strong> mode, press <strong>A</strong> to select everything</span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <strong>U</strong>, and choose <strong>Smart UV Project</strong>. Keep the settings as they are the first time</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Give it a material with an image texture, so you can see where each part of the image ends up</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Give it a material that uses the <strong>gradient texture</strong> from the exercise materials, so you can see where each part of the image ends up</span></label></li>
                                     <li><label><input type="checkbox"> <span>Unwrap it again with a different <strong>Angle Limit</strong>. What happens to the number of islands?</span></label></li>
                                     <li><label><input type="checkbox"> <span>Unwrap it again with a different <strong>Island Margin</strong>. What does it change?</span></label></li>
                                 </ol>
@@ -313,8 +323,8 @@ scripts:
                                     <p>The UV editor only shows what is selected. Press A over the 3D view, in Edit mode.</p>
                                 </details>
                                 <details class="lesson_hint">
-                                    <summary>I don’t have a texture to test with</summary>
-                                    <p>Create a new image in Blender, and set its Generated Type to Color Grid. Its numbered squares also show stretching.</p>
+                                    <summary>It is hard to see any stretching</summary>
+                                    <p>The gradient shows where the colours come from, but not stretching. For that, create a new image in Blender and set its Generated Type to Color Grid: its squares should stay square.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>My texture doesn’t show on the model</summary>
@@ -323,9 +333,9 @@ scripts:
                             </div>
                             <figure class="exercise_target">
                                 <figure class="lesson_figure">
-                                    <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Unwrapped.webp" alt="A monkey head beside its UV islands" width="1400" height="572" loading="lazy">
+                                    <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Smart%20UV.webp" alt="The many small UV islands made by Smart UV Project, beside the monkey head they came from" width="1400" height="626" loading="lazy">
                                 </figure>
-                                <figcaption>A model on the left, and its islands on the right</figcaption>
+                                <figcaption>The islands on the left, and their model on the right</figcaption>
                             </figure>
                         </div>
                         <p class="exercise_extend"><strong>Extend it:</strong> try it on a cube, a cylinder and a sphere. Which unwraps best, and why?</p>
@@ -344,6 +354,13 @@ scripts:
 
                     <!-- ==================== Exercise 2 ==================== -->
 
+                    <section class="page_section exercise_materials exercise_2_only" id="exercise_materials_2">
+                        <h2>Exercise materials</h2>
+                        <div>
+                            <a class="exercise_material" href="/Assets/Textures/Lessons/Gradient.png" download><span>Gradient texture</span> <small>Download PNG file</small></a>
+                        </div>
+                    </section>
+
                     <section class="page_section exercise_intro exercise_2_only" id="exercise_intro_2">
                         <p>
                             This is the better way, when you need control. Tick the steps off as you go, and your place is kept on this device.
@@ -357,7 +374,7 @@ scripts:
                         <div class="exercise_body">
                             <div>
                                 <ol class="exercise_steps">
-                                    <li><label><input type="checkbox"> <span>Start from the same model as exercise 1</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Start from the same model as exercise 1, with the <strong>gradient texture</strong> on it</span></label></li>
                                     <li><label><input type="checkbox"> <span>In <strong>Edit</strong> mode, switch to selecting <strong>edges</strong></span></label></li>
                                     <li><label><input type="checkbox"> <span>Select a loop of edges where a cut would be hard to notice, such as around the neck or behind an ear</span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <strong>U</strong>, and choose <strong>Mark Seam</strong>. The edges are now highlighted</span></label></li>

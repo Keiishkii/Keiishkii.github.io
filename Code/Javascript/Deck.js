@@ -11,7 +11,8 @@
  * Markup, all optional, on a .page_section:
  *   data-slide-label="<text>"        its name in the rail and counter (otherwise its heading)
  *   data-transition="<name>"         how it arrives: push (the default), cube, zoom, stack or wipe.
- *                                    Going back plays the same transition in reverse.
+ *                                    Going back plays the same transition in reverse,
+ *                                    except for the wipe, which only plays going forward: going back is a push.
  *   data-partner="<id>"              on a section of another view, such as an exercise: the slide it belongs with, so
  *                                    that switching views goes from one to the other
  *   data-code="<code>"               a line typed in the bottom left as it arrives (and across the wipe)
@@ -265,8 +266,9 @@
 
             var forward = index > current;
             var name = (forward ? to : from).transition;
+            if (!forward && name === 'wipe') { name = 'push'; }     // its line of code introduces a slide, so it isn't for going back
             var motion = TRANSITIONS[name];
-            var wipeCode = (forward ? to : from).code;
+            var wipeCode = to.code;
             var duration = name === 'wipe' ? wipeLength(wipeCode) : DURATION;
 
             current = index;
@@ -303,7 +305,7 @@
             play(oldPanel.node, leaving, options);
             play(to.section, arriving, options);
             play(panel.node, arriving, options);
-            if (wiped) { playWipe(wipeCode, forward, duration); }
+            if (wiped) { playWipe(wipeCode, duration); }
 
             // Behind a wipe, the new panel waits until it can be seen before growing
             if (wiped) { panel.animate([{ to: 1, duration: PANEL_GROW, delay: duration - WIPE_SWEEP * 0.8 }]); }
@@ -395,22 +397,21 @@
         }
 
         // Slanted panels sweep across the window, the front one carrying the slide's line of code.
-        function playWipe(code, forward, duration) {
+        function playWipe(code, duration) {
             hud.wipe.classList.add('is_running');
             hud.wipeCode.textContent = code;
             type(hud.wipeCode, code, WIPE_SWEEP, code.length * WIPE_TYPE);
 
-            var side = forward ? 1 : -1;
             var sweep = WIPE_SWEEP / duration;      // as a share of the whole wipe
             Array.prototype.forEach.call(hud.wipe.children, function (panel, i) {
                 var lag = i * sweep * 0.15;     // the later panels arrive later and leave sooner, so the first frames them
                 play(panel, [
-                    { transform: 'translateX(' + (125 * side) + '%)', offset: 0 },
-                    { transform: 'translateX(' + (125 * side) + '%)', offset: lag, easing: 'cubic-bezier(0.3, 0, 0.1, 1)' },
+                    { transform: 'translateX(125%)', offset: 0 },
+                    { transform: 'translateX(125%)', offset: lag, easing: 'cubic-bezier(0.3, 0, 0.1, 1)' },
                     { transform: 'none', offset: sweep * 0.7 + lag },
                     { transform: 'none', offset: 1 - sweep * 0.7 - lag, easing: 'cubic-bezier(0.8, 0, 0.6, 1)' },
-                    { transform: 'translateX(' + (-125 * side) + '%)', offset: 1 - lag },
-                    { transform: 'translateX(' + (-125 * side) + '%)', offset: 1 }
+                    { transform: 'translateX(-125%)', offset: 1 - lag },
+                    { transform: 'translateX(-125%)', offset: 1 }
                 ], { duration: duration, fill: 'both' });
             });
         }

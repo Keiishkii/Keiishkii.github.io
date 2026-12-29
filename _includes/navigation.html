@@ -22,20 +22,32 @@
       </button>
     </li>
     {%- for group in site.data.navigation %}
-    {%- assign group_current = false %}
-    {%- for item in group.items %}
-      {%- if item.url == page.url %}{% assign group_current = true %}{% endif %}
-      {%- for child in item.children %}{% if child.url == page.url %}{% assign group_current = true %}{% endif %}{% endfor %}
-    {%- endfor %}
-    <li class = "navigation_group_item{% if group_current %} is_current{% endif %}">
+    {%- comment -%} The menu itself marks the link to this page, however deep it is {%- endcomment -%}
+    {%- capture menu %}{% include navigation-items.html items=group.items %}{% endcapture %}
+    <li class = "navigation_group_item{% if menu contains 'aria-current' %} is_current{% endif %}">
       <button type = "button" class = "navigation_group" data-menu = "menu_{{ group.key }}" aria-haspopup = "true" aria-expanded = "false" aria-controls = "menu_{{ group.key }}">
         <div class = "navigation_banner_content"><span class = "navigation_banner_label">{{ group.label }}</span></div>
       </button>
     </li>
     {%- endfor %}
+    <!-- Search (Search.js): the results open below it -->
+    <li class = "navigation_search_item">
+      <form id = "navigation_search" role = "search">
+        <div class = "navigation_banner_content">
+          <svg viewBox = "0 0 24 24" aria-hidden = "true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></g></svg>
+          <input type = "text" id = "navigation_search_input" placeholder = "Search" aria-label = "Search the site" autocomplete = "off" autocapitalize = "none" spellcheck = "false" enterkeyhint = "search" maxlength = "80"
+                 role = "combobox" aria-expanded = "false" aria-controls = "search_results" aria-autocomplete = "list">
+        </div>
+      </form>
+    </li>
   </ul>
 </div>
 </div>
+</div>
+
+<div id = "search_panel" hidden>
+    <div id = "search_results" role = "listbox" aria-label = "Search results"></div>
+    <p id = "search_message" role = "status"></p>
 </div>
 
 <div id = "dropdown" class = "dropdown">

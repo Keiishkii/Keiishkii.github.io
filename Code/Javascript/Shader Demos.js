@@ -8,12 +8,15 @@
  *       <input type="range" data-demo-input="<setting>" ...>       optional sliders, which change a setting
  *       <input type="checkbox" data-demo-input="<setting>">       optional tick boxes: 1 when ticked, 0 when not
  *       <button type="button" data-demo-choice="<setting>" value="..." aria-pressed="true">    optional choices
+ *       <button type="button" data-demo-play="<setting>" data-demo-back="...">    optional: plays the slider of that setting
+ *                                                                  to its end, then back. data-demo-back is its text for going back
  *       <span data-demo-output></span>                             optional readout
  *   </div>
  *
  *   crystal    height, speed: floats up and down.  offset: moved by hand instead
  *   waves      height, scale, speed: a flat plane moved by noise
  *   noise      the noise itself, seen from above; with a readout, a point that samples it
+ *   sample     a texture beside a sphere that wears it, with the same UV marked on both. The pointer moves it, on either; with a readout
  *   unfold     unfold: a cube opened out flat, from 0 to 1
  *   lit        model: sphere, crystal or cube, once lit and once unlit. The light follows the pointer, which is a light bulb (see Lesson.css)
  *   scroll     x, y: a texture that scrolls at that speed.  offsetX, offsetY: moved by hand instead
@@ -27,7 +30,8 @@
     var LIGHT = normalise([-0.45, 0.8, 0.5]);
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var root = document.documentElement;
-    var DEMOS = { crystal: crystal, waves: waves, noise: noisePicture, unfold: unfold, lit: lit, scroll: scroll, lerp: lerpGraph, blend: blend, fire: fire };
+    var PLAY = 2.4;             // seconds for a play button to move its slider all the way
+    var DEMOS = { crystal: crystal, waves: waves, noise: noisePicture, sample: sample, unfold: unfold, lit: lit, scroll: scroll, lerp: lerpGraph, blend: blend, fire: fire };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
@@ -71,6 +75,8 @@
                     });
                 });
             });
+            var play = node.querySelector('[data-demo-play]');
+            if (play) { addPlay(demo, play, node.querySelector('[data-demo-input="' + play.getAttribute('data-demo-play') + '"]')); }
             canvas.addEventListener('pointermove', function (event) {
                 var box = canvas.getBoundingClientRect();
                 demo.pointer = [(event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height];
@@ -90,12 +96,47 @@
             demos.forEach(function (demo) {
                 if (!demo.stale && (moving || reducedMotion)) { return; }
                 if (!isShown(demo)) { return; }
+                if (demo.playing && !moving) { demo.playing(passed); }
                 if (!reducedMotion && !moving) { demo.time += passed; }
                 demo.stale = false;
                 demo.pen.clearRect(0, 0, demo.canvas.width, demo.canvas.height);
                 demo.draw(demo.pen, demo.canvas.width, demo.canvas.height, demo);
             });
             requestAnimationFrame(step);
+        });
+    }
+
+    // A button that moves a slider by itself, to its end or back to its start. Moving the slider by hand takes over
+    function addPlay(demo, button, input) {
+        var name = input.getAttribute('data-demo-input');
+        var there = button.textContent;
+        var back = button.getAttribute('data-demo-back');
+        var target = 0;
+
+        function set(value) {
+            input.value = value;
+            demo.settings[name] = value;
+            demo.stale = true;
+        }
+        function label() { button.textContent = target ? back : there; }
+
+        input.addEventListener('input', function () {
+            demo.playing = null;
+            target = Number(input.value) > 0.5 ? 1 : 0;
+            label();
+        });
+        button.addEventListener('click', function () {
+            var from = demo.settings[name];
+            var passed = 0;
+            target = 1 - target;
+            label();
+            if (reducedMotion) { set(target); return; }
+            var length = Math.max(0.3, PLAY * Math.abs(target - from));
+            demo.playing = function (seconds) {
+                passed = Math.min(length, passed + seconds);
+                set(lerp(from, target, ease(passed / length)));
+                if (passed === length) { demo.playing = null; }
+            };
         });
     }
 
@@ -279,6 +320,171 @@
         pen.putImageData(image, 0, 0);
         pictures[scale] = canvas;
         return canvas;
+    }
+
+    /* ---------- sampling a texture ---------- */
+
+    // Where things are on the 960 x 480 canvas
+    var SHEET = { x: 30, y: 96, width: 520, height: 260 };
+    var BALL = { x: 760, y: 226, radius: 166 };
+    var TILT = 0.3;             // how far the ball leans towards us
+    var TURN = Math.PI * 2;
+    var worn = null;            // the texture, and what each pixel of the ball needs to look it up
+
+    function sample(pen, width, height, demo) {
+        worn = worn || wear();
+        var at = demo.at = demo.at || { u: 0.4, v: 0.6, facing: 0.42 };
+        var passed = demo.time - (demo.before || 0);
+        demo.before = demo.time;
+        var follow = reducedMotion ? 1 : 1 - Math.exp(-5 * passed);
+
+        // The pointer picks a point on the texture, or on the ball. Otherwise it wanders
+        var x = demo.pointer ? demo.pointer[0] * width : -1;
+        var y = demo.pointer ? demo.pointer[1] * height : -1;
+        var across = (x - BALL.x) / BALL.radius;
+        var up = (BALL.y - y) / BALL.radius;
+        var onBall = across * across + up * up < 1;
+        if (onBall) {
+            var place = onSphere(across, up);
+            at.u = wrap(place[0] + at.facing);
+            at.v = place[1];
+        } else if (x >= SHEET.x && x <= SHEET.x + SHEET.width && y >= SHEET.y && y <= SHEET.y + SHEET.height) {
+            at.u = (x - SHEET.x) / SHEET.width;
+            at.v = 1 - (y - SHEET.y) / SHEET.height;
+        } else {
+            at.u = lerp(at.u, 0.5 + 0.4 * Math.sin(demo.time * 0.45), follow);
+            at.v = lerp(at.v, 0.5 + 0.28 * Math.sin(demo.time * 0.62 + 1), follow);
+        }
+        // The ball turns to keep the point in sight, but holds still under the pointer
+        if (!onBall) { at.facing = lerp(at.facing, 0.5 + (at.u - 0.5) * 0.84, follow); }
+
+        pen.drawImage(worn.canvas, SHEET.x, SHEET.y, SHEET.width, SHEET.height);
+        pen.strokeStyle = '#4b6b5b';
+        pen.lineWidth = 1.5;
+        pen.strokeRect(SHEET.x, SHEET.y, SHEET.width, SHEET.height);
+        drawBall(pen, at.facing);
+
+        // The same UV, found on both
+        var colour = worn.colour(at.u, at.v);
+        var flat = [SHEET.x + at.u * SHEET.width, SHEET.y + (1 - at.v) * SHEET.height];
+        var turn = (at.u - at.facing) * TURN;
+        var lift = (at.v - 0.5) * Math.PI;
+        var point = [Math.cos(lift) * Math.sin(turn), Math.sin(lift), Math.cos(lift) * Math.cos(turn)];
+        var round = [BALL.x + point[0] * BALL.radius, BALL.y - (point[1] * Math.cos(TILT) - point[2] * Math.sin(TILT)) * BALL.radius];
+
+        pen.strokeStyle = 'rgba(245,245,245,0.55)';
+        line(pen, [flat[0], SHEET.y], [flat[0], SHEET.y + SHEET.height]);
+        line(pen, [SHEET.x, flat[1]], [SHEET.x + SHEET.width, flat[1]]);
+        pen.setLineDash([5, 7]);
+        pen.strokeStyle = '#f5f5f5';
+        line(pen, flat, round);
+        pen.setLineDash([]);
+        [flat, round].forEach(function (spot) {
+            dot(pen, spot, 15, '#050706');
+            dot(pen, spot, 13, '#f5f5f5');
+            dot(pen, spot, 10, 'rgb(' + colour.join() + ')');
+        });
+
+        pen.fillStyle = '#a2c0b5';
+        pen.font = '20px "IBM Plex Mono", monospace';
+        pen.textBaseline = 'alphabetic';
+        pen.textAlign = 'left';
+        pen.fillText('0, 0', SHEET.x, SHEET.y + SHEET.height + 28);
+        pen.fillText('V', SHEET.x, SHEET.y - 12);
+        pen.textAlign = 'right';
+        pen.fillText('1, 1', SHEET.x + SHEET.width, SHEET.y - 12);
+        pen.fillText('U', SHEET.x + SHEET.width, SHEET.y + SHEET.height + 28);
+        pen.textAlign = 'center';
+        pen.fillStyle = '#f5f5f5';
+        pen.font = '600 24px "Space Grotesk", sans-serif';
+        pen.fillText('Texture', SHEET.x + SHEET.width / 2, 446);
+        pen.fillText('Model', BALL.x, 446);
+
+        if (demo.output) {
+            demo.output.textContent = 'UV (' + at.u.toFixed(2) + ', ' + at.v.toFixed(2) + ')  →  #' + colour.map(function (part) {
+                return ('0' + part.toString(16)).slice(-2);
+            }).join('');
+        }
+    }
+
+    // From a place on the front of the ball, -1 to 1 each way, to its UV when the ball isn't turned
+    function onSphere(x, y) {
+        var z = Math.sqrt(Math.max(0, 1 - x * x - y * y));
+        var high = y * Math.cos(TILT) + z * Math.sin(TILT);
+        var near = z * Math.cos(TILT) - y * Math.sin(TILT);
+        return [Math.atan2(x, near) / TURN, Math.asin(clamp((high + 1) / 2) * 2 - 1) / Math.PI + 0.5];
+    }
+
+    // Draws the texture once, and works out the UV and light of each pixel of the ball once: only its turn changes
+    function wear() {
+        var columns = 8, rows = 4, cell = 128;
+        var canvas = document.createElement('canvas');
+        canvas.width = columns * cell;
+        canvas.height = rows * cell;
+        var pen = canvas.getContext('2d', { willReadFrequently: true });
+        pen.textAlign = 'center';
+        pen.textBaseline = 'middle';
+        pen.font = '600 52px "Space Grotesk", sans-serif';
+        for (var row = 0; row < rows; row++) {
+            for (var column = 0; column < columns; column++) {
+                // Muted blue to mint across, lighter towards the top, and every other square darker
+                var colour = lerpColour([52, 96, 142], [84, 214, 150], column / (columns - 1));
+                var light = (1.08 - row * 0.17) * ((row + column) % 2 ? 0.62 : 1);
+                pen.fillStyle = 'rgb(' + colour.map(function (part) { return Math.round(Math.min(255, part * light)); }).join() + ')';
+                pen.fillRect(column * cell, row * cell, cell, cell);
+                pen.fillStyle = 'rgba(245,245,245,0.85)';
+                pen.fillText('ABCDEFGH'[column] + (rows - row), (column + 0.5) * cell, (row + 0.5) * cell + 4);
+            }
+        }
+        var pixels = pen.getImageData(0, 0, canvas.width, canvas.height);
+
+        var size = 440;
+        var ball = document.createElement('canvas');
+        ball.width = ball.height = size;
+        var count = size * size;
+        var us = new Float32Array(count), vs = new Int32Array(count), lights = new Float32Array(count);
+        for (var i = 0; i < count; i++) {
+            var x = (i % size + 0.5) / size * 2 - 1;
+            var y = 1 - (Math.floor(i / size) + 0.5) / size * 2;
+            var out = x * x + y * y;
+            if (out >= 1) { continue; }
+            var uv = onSphere(x, y);
+            us[i] = uv[0] + 1;
+            vs[i] = Math.min(canvas.height - 1, Math.floor((1 - uv[1]) * canvas.height)) * canvas.width;
+            lights[i] = 0.42 + 0.68 * Math.max(0, x * LIGHT[0] + y * LIGHT[1] + Math.sqrt(1 - out) * LIGHT[2]);
+        }
+        return {
+            canvas: canvas, ball: ball, image: ball.getContext('2d').createImageData(size, size), us: us, vs: vs, lights: lights,
+            bytes: pixels.data,
+            colour: function (u, v) {
+                var x = Math.min(canvas.width - 1, Math.floor(u * canvas.width));
+                var y = Math.min(canvas.height - 1, Math.floor((1 - v) * canvas.height));
+                return Array.prototype.slice.call(pixels.data, (y * canvas.width + x) * 4, (y * canvas.width + x) * 4 + 3);
+            }
+        };
+    }
+
+    function drawBall(pen, facing) {
+        var data = worn.image.data, bytes = worn.bytes, wide = worn.canvas.width;
+        for (var i = 0, at = 0; i < worn.lights.length; i++, at += 4) {
+            var light = worn.lights[i];
+            if (!light) { continue; }
+            var u = worn.us[i] + facing;
+            var from = (worn.vs[i] + Math.floor((u - Math.floor(u)) * wide)) * 4;
+            data[at] = bytes[from] * light;
+            data[at + 1] = bytes[from + 1] * light;
+            data[at + 2] = bytes[from + 2] * light;
+            data[at + 3] = 255;
+        }
+        worn.ball.getContext('2d').putImageData(worn.image, 0, 0);
+        pen.imageSmoothingEnabled = true;
+        pen.drawImage(worn.ball, BALL.x - BALL.radius, BALL.y - BALL.radius, BALL.radius * 2, BALL.radius * 2);
+        // A thin edge, which also hides the jagged pixels
+        pen.beginPath();
+        pen.arc(BALL.x, BALL.y, BALL.radius, 0, TURN);
+        pen.strokeStyle = '#4b6b5b';
+        pen.lineWidth = 2.5;
+        pen.stroke();
     }
 
     /* ---------- unfolding a cube ---------- */

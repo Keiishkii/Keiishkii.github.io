@@ -60,7 +60,7 @@ li .navigation_banner_content
     transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-/* The last visible tab has a slanted right end: the last group on wide screens, "Menu" on phones */
+/* The last tab, the search, has a slanted right end */
 li:last-child .navigation_banner_content
 {
     padding-right: 34px;
@@ -110,19 +110,13 @@ li:last-child .navigation_banner_content
 
 #navigation_banner :is(button, a):focus-visible { outline: none; }
 
-/* Phones: the sigil and a single "Menu" tab, which opens every group in one dropdown */
-@media (max-width: 600px)
+/* Phones and narrow windows: the sigil, a single "Menu" tab, which opens every group in one dropdown, and the search */
+@media (max-width: 860px)
 {
     li .navigation_banner_content { padding: 0 14px; }
 
     .navigation_group_item { display: none; }
     .navigation_menu_item { display: list-item; }
-
-    .navigation_menu_item .navigation_banner_content
-    {
-        padding-right: 30px;
-        clip-path: polygon(0% 0%, 100% 0%, calc(100% - 16px) 100%, 0% 100%);
-    }
 }
 
 /* ----- Dropdown: a panel like the code window, opening below a tab ----- */
@@ -132,6 +126,11 @@ li:last-child .navigation_banner_content
     position: fixed;
     z-index: var(--navigation_dropdown_z-index);
     min-width: 220px;
+    max-height: calc(100dvh - var(--title_banner_height) - var(--navigation_banner_height) - 20px);     /* long menus scroll */
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: var(--UI_chrome_line_colour) transparent;
 
     background-color: var(--UI_chrome_front_colour);
     border: 1px solid var(--UI_chrome_line_colour);
@@ -231,6 +230,8 @@ li:last-child .navigation_banner_content
     padding-left: 34px;
     font-size: var(--font_size_sm);
 }
+#dropdown .submenu .submenu .dropdown_item { padding-left: 50px; }
+#dropdown .submenu .submenu .submenu .dropdown_item { padding-left: 66px; }
 
 .dropdown_item.has-children .dropdown_label::after
 {
