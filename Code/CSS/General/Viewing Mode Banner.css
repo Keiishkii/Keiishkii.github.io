@@ -115,6 +115,14 @@
 {
     .viewing_mode_long { display: none; }
     .viewing_mode_short { display: inline; }
+
+    /* Five views only fit without the space around them */
+    #viewing_mode_toggle:has(.viewing_mode_option:nth-of-type(5))
+    {
+        padding: 0 14px 0 8px;
+        .viewing_mode_label { display: none; }
+        .viewing_mode_option { padding: 0 7px; }
+    }
 }
 
 @media (prefers-reduced-motion: reduce)

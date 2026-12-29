@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 80 80" width="80" height="80">
+<!-- The light bulb cursor of the Lit and Unlit demo, in the style of the sigil. The two PNGs are made from this -->
+<defs>
+<g id="shape">
+<path d="M40 20C43 26 58 29 57 41C56 49 48 51 47 60H33C32 51 24 49 23 41C22 29 37 26 40 20Z"/>
+<path d="M34 66H46L40 75Z"/>
+</g>
+<g id="rays">
+<path d="M40 2L42.500 9L40 14L37.500 9Z"/>
+<path d="M62 12L61.500 19L56.500 22.500L57.500 16.500Z"/>
+<path d="M18 12L18.500 19L23.500 22.500L22.500 16.500Z"/>
+<path d="M76 39L69 41.500L64 39L69 36.500Z"/>
+<path d="M4 39L11 41.500L16 39L11 36.500Z"/>
+</g>
+</defs>
+<g stroke="#050706" stroke-linejoin="round" fill="#050706">
+<use xlink:href="#shape" stroke-width="9"/>
+<use xlink:href="#rays" stroke-width="6"/>
+</g>
+<use xlink:href="#shape" fill="#0e2a20" stroke="#f5f5f5" stroke-width="4" stroke-linejoin="round"/>
+<use xlink:href="#rays" fill="#6fe3b4" stroke="#6fe3b4" stroke-width="1.600" stroke-linejoin="round"/>
+<path d="M40 32L46 40L40 48L34 40Z" fill="#6fe3b4"/>
+</svg>

@@ -35,9 +35,10 @@
     var WIPE_READ_CHAR = 16;
     var WHEEL_REPEAT = 1500;        // ms before a wheel that keeps turning moves on again
     var STEP_DURATION = 600;        // moving between steps in a slide
-    // When the deck opens, and after a wipe, the panel behind the text grows into place. Never while it is moving:
+    // When the page opens on the deck, and after a wipe, the panel behind the text grows into place. Never while it is moving:
     // that would mean redrawing it on every frame of the move.
     var PANEL_GROW = 900;           // ms
+    var FADE_WAIT = 200;            // ms the text waits when the page is fading in from another view
     var PANEL_START = 0.45;         // where it grows from: 0 is nothing, 1 is the whole panel
     var EASING = 'cubic-bezier(0.7, 0, 0.2, 1)';
     var EASING_IN = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
@@ -80,8 +81,8 @@
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ||
         typeof Element.prototype.animate !== 'function';
 
-    // The sigil in the navigation has hidden the page (Content Toggle.js)
-    function contentHidden() { return root.classList.contains('content_hidden'); }
+    // The sigil in the navigation has hidden the page (Content Toggle.js), or it is fading to another view
+    function contentHidden() { return root.classList.contains('content_hidden') || root.classList.contains('view_fading'); }
 
     function isComplex() { return root.getAttribute('data-view') === 'complex'; }
 
@@ -150,7 +151,7 @@
 
         document.addEventListener('viewmodechange', function (event) {
             if (event.detail.mode === 'complex') {
-                start(indexOf(event.detail.section));
+                start(indexOf(event.detail.section), event.detail.faded);
             } else {
                 stop();
             }
@@ -177,7 +178,7 @@
             return -1;
         }
 
-        function start(index) {
+        function start(index, faded) {
             on = true;
             root.classList.add('deck_on');
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -200,9 +201,11 @@
             slides[current].section.scrollTop = 0;
             updateHud();
             panel.node.classList.add('is_current');
-            panel.show(reducedMotion ? 1 : PANEL_START);
-            if (!reducedMotion) { panel.animate([{ to: 1, duration: PANEL_GROW }]); }
-            enterContent(slides[current].section, 0);
+            // The panel fades in with the page, or grows if there is no fade: not both
+            var grow = !reducedMotion && !faded;
+            panel.show(grow ? PANEL_START : 1);
+            if (grow) { panel.animate([{ to: 1, duration: PANEL_GROW }]); }
+            enterContent(slides[current].section, faded ? FADE_WAIT : 0);
         }
 
         function stop() {

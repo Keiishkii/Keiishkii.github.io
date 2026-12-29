@@ -9,7 +9,8 @@
  *       <p data-riddle-answer hidden>...</p>
  *   </section>
  *
- * A new riddle needs its own picture: a function that says what each dot becomes, and one that draws over the top.
+ * A new riddle needs its own picture: a function that says what each dot becomes, and maybe one that draws over the
+ * top. With moves, the dots are worked out again every frame, from the time in seconds.
  * Visitors who prefer reduced motion get the picture straight away.
  */
 (function () {
@@ -23,7 +24,7 @@
 
     var root = document.documentElement;
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var PICTURES = { map: { dot: mapDot, over: mapOver } };
+    var PICTURES = { map: { dot: mapDot, over: mapOver }, fire: { dot: fireDot, moves: true } };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
@@ -73,17 +74,19 @@
         }
 
         // Turns on and off with the view
-        function check() {
+        function check(event) {
             var now = root.getAttribute('data-view') === 'riddle';
             if (now === showing) { return; }
             showing = now;
             cancelAnimationFrame(frame);
             if (!now) { panel.hide(); return; }
 
-            panel.show(reducedMotion ? 1 : 0.45);
+            // The panel fades in with the page, or grows if there is no fade: not both
+            var grow = !reducedMotion && !(event && event.detail.faded);
+            panel.show(grow ? 0.45 : 1);
             draw();
             if (reducedMotion) { return; }
-            panel.animate([{ to: 1, duration: OPEN }]);
+            if (grow) { panel.animate([{ to: 1, duration: OPEN }]); }
             last = performance.now();
             frame = requestAnimationFrame(step);
         }
@@ -102,7 +105,7 @@
             for (var row = 0, y = GAP / 2; y < SIZE; y += GAP / 2, row++) {
                 for (var x = row % 2 ? GAP : GAP / 2; x < SIZE; x += GAP) {
                     var far = Math.sqrt(Math.pow(x - SIZE / 2, 2) + Math.pow(y - SIZE / 2, 2)) / (SIZE / 2);
-                    dots.push({ x: x, y: y, far: far, before: mark(x, y), after: picture.dot(x / SIZE, y / SIZE) });
+                    dots.push({ x: x, y: y, far: far, before: mark(x, y), after: picture.dot(x / SIZE, y / SIZE, 0) });
                 }
             }
         }
@@ -111,6 +114,7 @@
             time = time || 0;
             pen.clearRect(0, 0, SIZE, SIZE);
             dots.forEach(function (dot) {
+                if (picture.moves && turned) { dot.after = picture.dot(dot.x / SIZE, dot.y / SIZE, time); }
                 // The change spreads out from the middle
                 var t = smooth(turned * 1.9 - dot.far * 0.64);
                 var swell = reducedMotion ? 1 : 1 + 0.1 * Math.sin(time * 1.3 + dot.x / 90 + dot.y / 70);
@@ -123,7 +127,7 @@
                 pen.arc(dot.x, dot.y, radius, 0, 6.2832);
                 pen.fill();
             });
-            picture.over(pen, turned);
+            if (picture.over) { picture.over(pen, turned); }
         }
     }
 
@@ -210,6 +214,32 @@
             pen.fillText(label[0], x + 11, y + 1);
         });
         pen.globalAlpha = 1;
+    }
+
+    /* ---------- the fire ---------- */
+
+    // Made as in the lesson's last task: a still flame, sampled at a point that rising noise has pushed around
+    function fireDot(x, y, time) {
+        var up = 1 - y;
+        var push = Math.min(1, up * 1.6) * 0.27;            // the bottom holds still
+        x += (noise(x * 4 + 3, y * 4 + time * 1.5) - 0.5) * push;
+        up += (noise(x * 4 + 31, y * 4 + time * 1.5) - 0.5) * push * 0.8;
+
+        var v = (up - 0.06) / 0.86;
+        if (v <= 0 || v >= 1) { return { size: 1.1, colour: [39, 58, 49] }; }
+        var reach = 0.47 * Math.pow(v, 0.35) * Math.pow(1 - v, 0.8);
+        var heat = (1 - Math.abs(x - 0.5) / reach) * (1.2 - v * 0.55);
+        if (heat <= 0) { return { size: 1.1, colour: [39, 58, 49] }; }
+        return { size: 2.6 + clamp(heat * 3) * 3.1, colour: heatColour(clamp(heat * 1.15)) };
+    }
+
+    // Deep red at the edge, through orange, to pale yellow in the middle
+    var HEAT = [[150, 38, 24], [232, 92, 36], [255, 170, 60], [255, 236, 170]];
+
+    function heatColour(heat) {
+        var at = Math.min(HEAT.length - 1.001, heat * (HEAT.length - 1));
+        var low = Math.floor(at);
+        return HEAT[low].map(function (part, i) { return part + (HEAT[low + 1][i] - part) * (at - low); });
     }
 
     // A smooth line through a few points

@@ -47,7 +47,118 @@
     border-radius: 5px;
 }
 
+/* Four tiles sit two by two */
+#content_container_center #content_container .page_content .page_section .lesson_tiles:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+/* A name under each half of a demo */
+#content_container .page_content .lesson_demo .lesson_halves
+{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+/* A picture or clip, with where it came from underneath */
+#content_container .page_content .lesson_figure
+{
+    width: fit-content;
+    max-width: 100%;
+    margin: 0 auto;
+
+    img, video
+    {
+        display: block;
+        width: auto;
+        height: auto;
+        max-width: 100%;
+        max-height: 50vh;
+        margin: 0 auto;
+        border: 1px solid var(--UI_chrome_line_colour);
+        border-radius: 5px;
+    }
+
+    /* Small files that are worth enlarging: wide ones, and ones that are about square */
+    &.is_large :is(img, video) { width: 100vh; border: 0; object-fit: contain; }
+    &.is_square :is(img, video) { height: 50vh; border: 0; }
+    &.is_light img { background-color: white; }
+
+    figcaption
+    {
+        margin-top: 8px;
+        color: var(--UI_chrome_text_colour);
+        font-family: var(--font_body);
+        font-size: var(--font_size_sm);
+        text-align: right;
+        a { color: inherit; }
+    }
+}
+
+/* Two pictures side by side */
+#content_container .page_content .lesson_pair
+{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px clamp(20px, 3vw, 48px);
+    align-items: end;
+    h3 { margin: 0 0 10px; }
+    :is(img, video) { max-height: 44vh; }
+}
+
+/* The stages of rendering (_includes/lesson-pipeline.html) */
+#content_container .page_content .lesson_pipeline
+{
+    display: block;
+    width: 100%;
+    max-height: 30vh;
+
+    path, circle, rect { stroke-linejoin: round; stroke-linecap: round; }
+    .box { fill: #050706CC; stroke: var(--UI_chrome_line_colour); stroke-width: 1.5; }
+    .shader { stroke: var(--UI_hightlight_secondary_colour); }
+    .edge { fill: #41c09022; stroke: var(--UI_hightlight_secondary_colour); stroke-width: 2; }
+    .grid { fill: none; stroke: #33473d; stroke-width: 1; }
+    .px { fill: #8cab99; }
+    .hot { fill: var(--UI_hightlight_secondary_colour); }
+    .screen { fill: #0e2a2e; }
+    .point { fill: whitesmoke; }
+    .arrow { fill: none; stroke: var(--UI_chrome_accent_colour); stroke-width: 2; }
+    text { fill: whitesmoke; font: 600 14px var(--font_display); text-anchor: middle; }
+    .note { fill: var(--UI_chrome_text_colour); font: 12px var(--font_mono); }
+}
+
+/* On a slide with steps, or with the stages, there is less room */
+.deck_on #content_container .page_content [data-steps] .lesson_figure :is(img, video) { max-height: 42vh; }
+.deck_on #content_container_center #content_container .page_content .page_section:has(.lesson_pipeline) .lesson_numbers li { padding-block: clamp(4px, 1.2vh, 14px); }
+
 /* ----- Lists ----- */
+
+/* A term, and what it means */
+#content_container_center #content_container .page_content .page_section .lesson_terms
+{
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    margin: 0;
+
+    dt, dd
+    {
+        margin: 0;
+        padding: clamp(7px, 1.5vh, 16px) 0;
+        border-top: 1px solid var(--UI_chrome_line_colour);
+        font-size: clamp(16px, min(1.4vw, 2.5vh), 23px);
+        line-height: 1.4;
+    }
+    dt { padding-right: 2em; color: var(--UI_hightlight_secondary_colour); font-family: var(--font_display); font-weight: 600; }
+    dt a { color: inherit; }
+    dd { color: whitesmoke; font-family: var(--font_body); }
+    dt:first-of-type, dd:first-of-type { border-top: 0; }
+}
+
+#content_container .page_content .lesson_quote
+{
+    max-width: 1100px;
+    margin: 0;
+    padding: 0 0 0 clamp(18px, 2.4vw, 40px);
+    border-left: 3px solid var(--UI_hightlight_secondary_colour);
+}
+
 
 #content_container_center #content_container .page_content .page_section .lesson_tiles
 {
@@ -101,6 +212,17 @@
             font-family: var(--font_display);
             font-weight: 600;
         }
+    }
+
+    /* Two columns, for a longer list */
+    &.lesson_numbers_columns
+    {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-auto-flow: column;
+        grid-template-rows: repeat(6, auto);
+        column-gap: clamp(28px, 4vw, 72px);
+        li:nth-child(7) { border-top: 0; }
     }
 
     &.lesson_numbers_small li { font-size: clamp(17px, min(1.45vw, 2.6vh), 24px); }
@@ -157,12 +279,70 @@
         width: auto;
         height: auto;
         max-width: 100%;
-        max-height: 46vh;
+        max-height: 43vh;
         margin: 0 auto;
     }
 }
 
 #content_container .page_content .lesson_demo_square canvas { cursor: crosshair; }
+
+/* A tick box in the corner of the picture. Its name shows while the pointer is over the picture */
+#content_container .page_content .lesson_demo:has(.lesson_tick) { position: relative; }
+#content_container .page_content .lesson_tick
+{
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px 6px 8px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: var(--UI_chrome_text_colour);
+    font-family: var(--font_display);
+    font-size: var(--font_size_md);
+    line-height: 1.2;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+
+    span { opacity: 0; transition: opacity 0.2s ease; }
+
+    input
+    {
+        width: 18px;
+        height: 18px;
+        margin: 0;
+        color-scheme: dark;
+        accent-color: var(--UI_hightlight_secondary_colour);
+        cursor: pointer;
+    }
+}
+#content_container .page_content .lesson_demo :is(canvas:hover ~ .lesson_tick, .lesson_tick:hover, .lesson_tick:has(:focus-visible))
+{
+    background-color: #050706CC;
+    border-color: var(--UI_chrome_line_colour);
+    span { opacity: 1; }
+}
+@media (hover: none)        /* touchscreens can't hover */
+{
+    #content_container .page_content .lesson_demo .lesson_tick
+    {
+        background-color: #050706CC;
+        border-color: var(--UI_chrome_line_colour);
+        span { opacity: 1; }
+    }
+}
+
+/* See-through, so the page shows behind the picture. The controls under it keep their own background */
+#content_container .page_content .lesson_demo:has([data-demo-input="transparent"]:checked) { background-color: transparent; }
+
+/* The pointer is the light, so it looks like one. The second line is sharper, on screens and browsers that can use it */
+#content_container .page_content .lesson_demo[data-demo="lit"] canvas
+{
+    cursor: url("/Assets/Images/Cursors/Light.png") 20 19, crosshair;
+    cursor: image-set(url("/Assets/Images/Cursors/Light.png") 1x, url("/Assets/Images/Cursors/Light%202x.png") 2x) 20 19, crosshair;
+}
 
 #content_container .page_content .lesson_sliders
 {
@@ -209,6 +389,39 @@
     letter-spacing: 0;
     text-align: center;
     white-space: pre;
+}
+
+/* Buttons that swap what a demo shows, e.g. its model */
+#content_container .page_content .lesson_choices
+{
+    display: flex;
+    background-color: var(--UI_chrome_front_colour);
+    border-top: 1px solid var(--UI_chrome_line_colour);
+
+    &[hidden] { display: none; }
+
+    button
+    {
+        flex: 1;
+        min-height: 40px;
+        padding: 6px 10px;
+        background: none;
+        border: 0;
+        color: var(--UI_chrome_text_colour);
+        font-family: var(--font_display);
+        font-size: var(--font_size_md);
+        cursor: pointer;
+
+        & + button { border-left: 1px solid var(--UI_chrome_line_colour); }
+        &:hover { color: whitesmoke; }
+        &:focus-visible { outline: 2px solid var(--UI_hightlight_secondary_colour); outline-offset: -3px; }
+        &[aria-pressed="true"]
+        {
+            background-color: #41c09026;
+            box-shadow: inset 0 -2px var(--UI_hightlight_secondary_colour);
+            color: whitesmoke;
+        }
+    }
 }
 
 /* ----- Diagrams of the spaces ----- */
@@ -304,7 +517,8 @@ html[data-view="riddle"] { overflow: hidden; }
             border-top: 1px solid var(--UI_chrome_line_colour);
             color: #c5d3cc;
             font-family: var(--font_display);
-            font-size: clamp(21px, min(2.6vw, 4.6vh), 46px);
+            font-size: clamp(21px, min(2.45vw, 4.6vh), 46px);
+            text-wrap: balance;
             line-height: 1.25;
             letter-spacing: -0.01em;
         }
@@ -397,6 +611,17 @@ html[data-view="riddle"] { overflow: hidden; }
 
 #content_container .page_content .exercise { scroll-margin-top: var(--header_clearance); }
 #content_container .page_content .page_section.exercise_intro { margin-top: 0; }
+
+/* The files for the exercise, at the top of the sheet */
+#content_container .page_content .exercise_intro .page_button
+{
+    margin: 20px 0 0;
+    padding: 8px 18px;
+    border-color: var(--UI_hightlight_secondary_colour);
+    font-size: var(--font_size_md);
+
+    &:hover, &:focus-visible { background-color: #1d3a2f; }
+}
 
 #content_container .page_content .exercise_goal
 {
@@ -500,6 +725,15 @@ html[data-view="riddle"] { overflow: hidden; }
     #content_container .page_content .exercise_body { grid-template-columns: minmax(0, 1fr); }
 
     #content_container .page_content .exercise_target { position: static; order: -1; }
+    #content_container .page_content .lesson_figure :is(img, video) { max-height: 32vh; }
+    #content_container .page_content .lesson_pair { gap: 14px; }
+    #content_container_center #content_container .page_content .page_section .lesson_terms
+    {
+        grid-template-columns: minmax(0, 1fr);
+        dt { padding-bottom: 0; }
+        dd { padding-top: 2px; border-top: 0; }
+    }
+    #content_container_center #content_container .page_content .page_section .lesson_numbers.lesson_numbers_columns { display: block; }
     .deck_on #content_container .page_content .lesson_demo canvas,
     .deck_on #content_container .page_content .lesson_space { max-height: 30vh; }
 }
@@ -507,9 +741,15 @@ html[data-view="riddle"] { overflow: hidden; }
 /* Short windows (small laptops): smaller pictures, so that a slide fits without scrolling */
 @media (max-height: 760px) and (min-width: 801px)
 {
-    .deck_on #content_container .page_content .lesson_demo canvas { max-height: 32vh; }
+    .deck_on #content_container .page_content .lesson_demo canvas { max-height: 27vh; }
     .deck_on #content_container .page_content .lesson_space { max-height: 34vh; }
     .deck_on #content_container .page_content .lesson_picture { width: auto; max-height: 42vh; }
+    .deck_on #content_container .page_content .lesson_figure :is(img, video) { max-height: 34vh; }
+    .deck_on #content_container .page_content [data-steps] .lesson_figure :is(img, video) { max-height: 20vh; }
+    .deck_on #content_container .page_content .lesson_pipeline { max-height: 19vh; }
+    .deck_on #content_container_center #content_container .page_content .page_section .lesson_numbers li { padding-block: 1.1vh; }
+    .deck_on #content_container_center #content_container .page_content .page_section .lesson_terms :is(dt, dd) { padding-block: 0.8vh; }
+    .deck_on #content_container .page_content .lesson_pair :is(img, video) { max-height: 32vh; }
     .deck_on #content_container .page_content .lesson_sliders { gap: 0; padding: 6px 18px; }
     .deck_on #content_container .page_content .lesson_nodes { margin-top: 10px; }
     .deck_on #content_container .page_content .page_button { margin: 8px 0 0; }

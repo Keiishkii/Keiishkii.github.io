@@ -56,9 +56,17 @@
       children:
         - label: Basics
           url: /404
+        - label: Introduction to Shaders
+          url: /Lessons/IntroductionToShaders
         - label: Vertex Shader Graphs
           url: /Lessons/VertexShaderGraphs
+        - label: Fragment Shader Graphs
+          url: /Lessons/FragmentShaderGraphs
     - label: Blender
       children:
+        - label: UV Mapping
+          url: /Lessons/UVMapping
+        - label: Texture Painting
+          url: /Lessons/TexturePainting
         - label: Rigging
           url: /404

@@ -1,17 +1,25 @@
 /* Shader Demos.js  (styles: Lesson.css)
  *
- * Small live pictures for the shader lessons, drawn on a 2D canvas: they show what a vertex shader does to a mesh,
+ * Small live pictures for the shader lessons, drawn on a 2D canvas (lit uses WebGL as well): they show what a vertex shader does to a mesh,
  * without needing Unity. Each only draws while it can be seen, and holds still for visitors who prefer reduced motion.
  *
  *   <div data-demo="<name>">
  *       <canvas width="640" height="480" role="img" aria-label="..."></canvas>
  *       <input type="range" data-demo-input="<setting>" ...>       optional sliders, which change a setting
+ *       <input type="checkbox" data-demo-input="<setting>">       optional tick boxes: 1 when ticked, 0 when not
+ *       <button type="button" data-demo-choice="<setting>" value="..." aria-pressed="true">    optional choices
  *       <span data-demo-output></span>                             optional readout
  *   </div>
  *
  *   crystal    height, speed: floats up and down.  offset: moved by hand instead
  *   waves      height, scale, speed: a flat plane moved by noise
  *   noise      the noise itself, seen from above; with a readout, a point that samples it
+ *   unfold     unfold: a cube opened out flat, from 0 to 1
+ *   lit        model: sphere, crystal or cube, once lit and once unlit. The light follows the pointer, which is a light bulb (see Lesson.css)
+ *   scroll     x, y: a texture that scrolls at that speed.  offsetX, offsetY: moved by hand instead
+ *   lerp       t: a line between two values; with a readout
+ *   blend      t: one texture turning into another
+ *   fire       strength, speed: a flame texture whose UVs are pushed around by noise.  transparent: hides the black
  */
 (function () {
     'use strict';
@@ -19,7 +27,7 @@
     var LIGHT = normalise([-0.45, 0.8, 0.5]);
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var root = document.documentElement;
-    var DEMOS = { crystal: crystal, waves: waves, noise: noisePicture };
+    var DEMOS = { crystal: crystal, waves: waves, noise: noisePicture, unfold: unfold, lit: lit, scroll: scroll, lerp: lerpGraph, blend: blend, fire: fire };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
@@ -37,19 +45,31 @@
                 draw: DEMOS[node.getAttribute('data-demo')],
                 settings: {},
                 output: node.querySelector('[data-demo-output]'),
+                choices: Array.prototype.slice.call(node.querySelectorAll('[data-demo-choice]')),
                 pointer: null,
                 time: 0.8,          // a good-looking moment, for when it holds still
                 stale: true
             };
             Array.prototype.forEach.call(node.querySelectorAll('[data-demo-input]'), function (input) {
                 function read() {
-                    demo.settings[input.getAttribute('data-demo-input')] = Number(input.value);
+                    demo.settings[input.getAttribute('data-demo-input')] = input.type === 'checkbox' ? Number(input.checked) : Number(input.value);
                     demo.stale = true;
                 }
                 input.addEventListener('input', read);
                 // Hand the arrow keys back to the slides once a slider is let go
                 input.addEventListener('pointerup', function () { input.blur(); });
                 read();
+            });
+            demo.choices.forEach(function (button) {
+                var name = button.getAttribute('data-demo-choice');
+                if (button.getAttribute('aria-pressed') === 'true') { demo.settings[name] = button.value; }
+                button.addEventListener('click', function () {
+                    demo.settings[name] = button.value;
+                    demo.stale = true;
+                    demo.choices.forEach(function (other) {
+                        if (other.getAttribute('data-demo-choice') === name) { other.setAttribute('aria-pressed', other === button); }
+                    });
+                });
             });
             canvas.addEventListener('pointermove', function (event) {
                 var box = canvas.getBoundingClientRect();
@@ -259,6 +279,394 @@
         pen.putImageData(image, 0, 0);
         pictures[scale] = canvas;
         return canvas;
+    }
+
+    /* ---------- unfolding a cube ---------- */
+
+    function unfold(pen, width, height, demo) {
+        var open = setting(demo, 'unfold', 0);
+        var fold = (1 - open) * Math.PI / 2;
+        var view = camera(width, height * 0.56, height * (0.36 - 0.13 * open), 0.6, 0.55 + 0.45 * open);
+        var c = Math.cos(fold), s = Math.sin(fold), c2 = Math.cos(fold * 2), s2 = Math.sin(fold * 2);
+        var middle = [-0.5 * open, -0.5 * (1 - open)];      // keeps the shape in the middle of the picture
+
+        // Each side: how far a point is from the bottom's edge, to where it ends up. The lid hangs off one of the sides.
+        var sides = [
+            function (a, b) { return [a - 0.5, 0, b - 0.5]; },
+            function (a, b) { return [0.5 + a * c, a * s, b - 0.5]; },
+            function (a, b) { return [-0.5 - a * c, a * s, b - 0.5]; },
+            function (a, b) { return [b - 0.5, a * s, 0.5 + a * c]; },
+            function (a, b) { return [b - 0.5, a * s, -0.5 - a * c]; },
+            function (a, b) { return [0.5 + c + a * c2, s + a * s2, b - 0.5]; }
+        ];
+        function place(side, a, b) {
+            var at = side(a, b);
+            return [at[0] + middle[0], at[1] + middle[1], at[2]];
+        }
+
+        sides.map(function (side, i) {
+            return { side: side, name: i + 1, depth: view.depth(place(side, 0.5, 0.5)) };
+        }).sort(function (a, b) { return b.depth - a.depth; }).forEach(function (item) {
+            // Coloured by its place in the texture, so the same colours can be found on the cube
+            var level = 0.25 + item.name / 10;
+            polygon(pen, [[0, 0], [1, 0], [1, 1], [0, 1]].map(function (at) { return view(place(item.side, at[0], at[1])); }));
+            pen.fillStyle = 'rgb(' + mix(level).join() + ')';
+            pen.fill();
+            pen.strokeStyle = 'rgba(245,245,245,0.25)';
+            pen.lineWidth = 1;
+            for (var i = 1; i < 4; i++) {
+                line(pen, view(place(item.side, i / 4, 0)), view(place(item.side, i / 4, 1)));
+                line(pen, view(place(item.side, 0, i / 4)), view(place(item.side, 1, i / 4)));
+            }
+            polygon(pen, [[0, 0], [1, 0], [1, 1], [0, 1]].map(function (at) { return view(place(item.side, at[0], at[1])); }));
+            pen.strokeStyle = '#f5f5f5';
+            pen.lineWidth = 2;
+            pen.stroke();
+            var label = view(place(item.side, 0.5, 0.5));
+            pen.fillStyle = '#f5f5f5';
+            pen.font = '600 30px "Space Grotesk", sans-serif';
+            pen.textAlign = 'center';
+            pen.textBaseline = 'middle';
+            pen.fillText(item.name, label[0], label[1]);
+        });
+    }
+
+    /* ---------- fragment shaders ---------- */
+
+    // Runs a function for every pixel, as a fragment shader would. It is given the UV, with 0, 0 in the bottom left,
+    // and its number, and gives back [red, green, blue], from 0 to 1, and maybe an alpha. Worked out small, then enlarged.
+    function shade(pen, width, height, demo, across, shader) {
+        var down = Math.round(across * height / width);
+        if (!demo.small) {
+            demo.small = document.createElement('canvas');
+            demo.small.width = across;
+            demo.small.height = down;
+            demo.image = demo.small.getContext('2d').createImageData(across, down);
+        }
+        var data = demo.image.data;
+        for (var y = 0, i = 0; y < down; y++) {
+            for (var x = 0; x < across; x++, i += 4) {
+                var colour = shader((x + 0.5) / across, 1 - (y + 0.5) / down, i);
+                data[i] = colour[0] * 255;
+                data[i + 1] = colour[1] * 255;
+                data[i + 2] = colour[2] * 255;
+                data[i + 3] = colour.length > 3 ? colour[3] * 255 : 255;
+            }
+        }
+        demo.small.getContext('2d').putImageData(demo.image, 0, 0);
+        pen.imageSmoothingEnabled = true;
+        pen.drawImage(demo.small, 0, 0, width, height);
+    }
+
+    function lerp(a, b, t) { return a + (b - a) * t; }
+    function lerpColour(a, b, t) { return [lerp(a[0], b[0], t), lerp(a[1], b[1], t), lerp(a[2], b[2], t)]; }
+    function clamp(value) { return Math.max(0, Math.min(1, value)); }
+    function wrap(value) { return value - Math.floor(value); }
+
+    var UNLIT = [0.25, 0.75, 0.56];
+
+    // The same model twice, with a lit and an unlit shader. These are real meshes and shaders, drawn with WebGL on a
+    // canvas of their own, then copied over
+    function lit(pen, width, height, demo) {
+        // The light is where the pointer is, measured from the middle of the lit model, or circles on its own.
+        // Over a ball it sits above the surface, so the brightest point is under the pointer, or close to it at the edge
+        var light = [Math.cos(demo.time * 0.8) * 0.9, 0.5 + 0.3 * Math.sin(demo.time * 0.5), 0.55];
+        if (demo.pointer) {
+            var across = (demo.pointer[0] * 4 - 1) / MODEL_SIZE;
+            var up = (1 - demo.pointer[1] * 2) * (height / width) * 2 / MODEL_SIZE;
+            light = [across, up, Math.sqrt(Math.max(0.4, 1 - across * across - up * up))];
+        }
+        var far = Math.max(3, Math.sqrt(light[0] * light[0] + light[1] * light[1] + light[2] * light[2]));
+        light = normalise(light).map(function (part) { return part * far; });
+
+        if (demo.models === undefined) {
+            demo.models = modelRenderer(width, height);
+            // Without WebGL there is only the ball, so there is nothing to choose
+            if (!demo.models) { demo.choices.forEach(function (button) { button.parentNode.hidden = true; }); }
+        }
+        if (demo.models) {
+            demo.models.draw(setting(demo, 'model', 'sphere'), demo.time * 0.35, light);
+            pen.drawImage(demo.models.canvas, 0, 0);
+        } else {
+            litBalls(pen, width, height, demo, normalise(light));
+        }
+    }
+
+    var MODEL_SIZE = 0.78;      // a model with a radius of 1, as a share of its half of the picture
+
+    var MODEL_VERTEX = [
+        'attribute vec3 position;',
+        'attribute vec3 normal;',
+        'uniform mat3 turn;',
+        'uniform vec2 scale;',
+        'uniform float side;',
+        'varying vec3 worldPosition;',
+        'varying vec3 worldNormal;',
+        'void main() {',
+        '    worldPosition = turn * position;',
+        '    worldNormal = turn * normal;',
+        '    gl_Position = vec4(worldPosition.x * scale.x + side, worldPosition.y * scale.y, worldPosition.z * -0.4, 1.0);',
+        '}'
+    ].join('\n');
+
+    // Unlit: the colour it is given, and nothing else
+    var UNLIT_FRAGMENT = [
+        'precision mediump float;',
+        'uniform vec3 colour;',
+        'void main() {',
+        '    gl_FragColor = vec4(colour, 1.0);',
+        '}'
+    ].join('\n');
+
+    // Lit: darker the further the surface faces away from the light
+    var LIT_FRAGMENT = [
+        'precision mediump float;',
+        'uniform vec3 colour;',
+        'uniform vec3 light;',
+        'varying vec3 worldPosition;',
+        'varying vec3 worldNormal;',
+        'void main() {',
+        '    float facing = max(0.0, dot(normalize(worldNormal), normalize(light - worldPosition)));',
+        '    gl_FragColor = vec4(colour * (0.16 + 0.89 * facing), 1.0);',
+        '}'
+    ].join('\n');
+
+    // Gives nothing back if the browser can't use WebGL
+    function modelRenderer(width, height) {
+        var canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+        var gl = canvas.getContext('webgl', { antialias: true });
+        if (!gl) { return null; }
+        var shaders = [program(LIT_FRAGMENT), program(UNLIT_FRAGMENT)];
+        if (!shaders[0] || !shaders[1]) { return null; }
+        var meshes = {};
+        gl.enable(gl.DEPTH_TEST);
+
+        function program(fragment) {
+            var made = gl.createProgram();
+            [[gl.VERTEX_SHADER, MODEL_VERTEX], [gl.FRAGMENT_SHADER, fragment]].forEach(function (part) {
+                var shader = gl.createShader(part[0]);
+                gl.shaderSource(shader, part[1]);
+                gl.compileShader(shader);
+                gl.attachShader(made, shader);
+            });
+            gl.bindAttribLocation(made, 0, 'position');
+            gl.bindAttribLocation(made, 1, 'normal');
+            gl.linkProgram(made);
+            return gl.getProgramParameter(made, gl.LINK_STATUS) ? made : null;
+        }
+
+        function mesh(name) {
+            if (!meshes[name]) {
+                var data = MODELS[name]();
+                meshes[name] = { buffer: gl.createBuffer(), count: data.length / 6 };
+                gl.bindBuffer(gl.ARRAY_BUFFER, meshes[name].buffer);
+                gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
+            }
+            return meshes[name];
+        }
+
+        return {
+            canvas: canvas,
+            draw: function (name, angle, light) {
+                var model = mesh(name);
+                var c = Math.cos(angle), s = Math.sin(angle);
+                var tc = Math.cos(0.42), ts = Math.sin(0.42);       // tipped towards us, to see the top
+                gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+                gl.bindBuffer(gl.ARRAY_BUFFER, model.buffer);
+                gl.enableVertexAttribArray(0);
+                gl.enableVertexAttribArray(1);
+                gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 24, 0);
+                gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 24, 12);
+                shaders.forEach(function (shader, i) {
+                    gl.useProgram(shader);
+                    gl.uniformMatrix3fv(gl.getUniformLocation(shader, 'turn'), false, [c, s * ts, -s * tc, 0, tc, ts, s, -c * ts, c * tc]);
+                    gl.uniform2f(gl.getUniformLocation(shader, 'scale'), MODEL_SIZE / 2, MODEL_SIZE / 2 * width / height);
+                    gl.uniform1f(gl.getUniformLocation(shader, 'side'), i - 0.5);
+                    gl.uniform3fv(gl.getUniformLocation(shader, 'colour'), UNLIT);
+                    gl.uniform3fv(gl.getUniformLocation(shader, 'light'), light);
+                    gl.drawArrays(gl.TRIANGLES, 0, model.count);
+                });
+            }
+        };
+    }
+
+    // Each gives the corners of its triangles: a position, then a normal
+    var MODELS = {
+        sphere: function () {
+            var data = [], around = 72, down = 36;
+            function corner(i, j) {
+                var a = i / around * Math.PI * 2, b = j / down * Math.PI;
+                var at = [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)];
+                data.push.apply(data, at.concat(at));       // smooth: each vertex has its own normal
+            }
+            for (var j = 0; j < down; j++) {
+                for (var i = 0; i < around; i++) {
+                    [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]].forEach(function (at) { corner(i + at[0], j + at[1]); });
+                }
+            }
+            return data;
+        },
+        crystal: function () {      // the one from the vertex shader lesson
+            var faces = [];
+            for (var side = 0; side < RING; side++) {
+                var a = CRYSTAL[2 + side], b = CRYSTAL[2 + (side + 1) % RING];
+                faces.push([CRYSTAL[0], b, a], [CRYSTAL[1], a, b]);
+            }
+            return flatShaded(faces, 0.92);
+        },
+        cube: function () {
+            var faces = [];
+            [0, 1, 2].forEach(function (axis) {
+                [-1, 1].forEach(function (end) {
+                    var corners = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(function (at) {
+                        var corner = [];
+                        corner[axis] = end;
+                        corner[(axis + 1) % 3] = at[0] * end;       // keeps every side facing outwards
+                        corner[(axis + 2) % 3] = at[1];
+                        return corner;
+                    });
+                    faces.push([corners[0], corners[1], corners[2]], [corners[0], corners[2], corners[3]]);
+                });
+            });
+            return flatShaded(faces, 0.68);
+        }
+    };
+
+    // Flat: the corners of a face all share its normal
+    function flatShaded(faces, size) {
+        var data = [];
+        faces.forEach(function (corners) {
+            var normal = normalise(cross(minus(corners[1], corners[0]), minus(corners[2], corners[0])));
+            corners.forEach(function (at) {
+                data.push(at[0] * size, at[1] * size, at[2] * size, normal[0], normal[1], normal[2]);
+            });
+        });
+        return data;
+    }
+
+    // The two balls without WebGL: each pixel works out where it would be on a ball
+    function litBalls(pen, width, height, demo, toLight) {
+        shade(pen, width, height, demo, 260, function (u, v) {
+            var right = u > 0.5;
+            var x = ((right ? u - 0.5 : u) * 4 - 1) / MODEL_SIZE;
+            var y = (v * 2 - 1) * (height / width) * 2 / MODEL_SIZE;
+            var far = x * x + y * y;
+            if (far > 1) { return [0.02, 0.028, 0.024]; }
+            if (right) { return UNLIT; }
+            var bright = 0.16 + 0.89 * Math.max(0, x * toLight[0] + y * toLight[1] + Math.sqrt(1 - far) * toLight[2]);
+            return [clamp(UNLIT[0] * bright), clamp(UNLIT[1] * bright), clamp(UNLIT[2] * bright)];
+        });
+    }
+
+    // A boost panel: arrows pointing up. It repeats, as a texture set to Repeat does
+    function arrows(u, v) {
+        u = wrap(u);
+        v = wrap(v);
+        if (Math.abs(u - 0.5) > 0.44) { return [0.10, 0.16, 0.14]; }
+        var stripe = wrap((v + Math.abs(u - 0.5) * 0.8) * 3);
+        var glow = clamp(Math.min(stripe, 0.5 - stripe) * 14);
+        return lerpColour([0.03, 0.09, 0.07], [0.35, 0.95, 0.68], glow);
+    }
+
+    function scroll(pen, width, height, demo) {
+        var byHand = demo.settings.offsetX !== undefined || demo.settings.offsetY !== undefined;
+        var passed = demo.time - (demo.before === undefined ? demo.time : demo.before);
+        demo.before = demo.time;
+        demo.offset = demo.offset || [0, 0];
+        if (byHand) {
+            demo.offset = [setting(demo, 'offsetX', 0), setting(demo, 'offsetY', 0)];
+        } else {        // built up, so that changing the speed doesn't make it jump
+            demo.offset = [demo.offset[0] + setting(demo, 'x', 0) * passed, demo.offset[1] + setting(demo, 'y', -0.5) * passed];
+        }
+        shade(pen, width, height, demo, 200, function (u, v) { return arrows(u + demo.offset[0], v + demo.offset[1]); });
+    }
+
+    function blend(pen, width, height, demo) {
+        var t = setting(demo, 't', 0.5);
+        demo.pairs = demo.pairs || [];       // the two textures don't change, so they are only worked out once
+        shade(pen, width, height, demo, 180, function (u, v, pixel) {
+            var pair = demo.pairs[pixel];
+            if (!pair) {
+                var blades = noise(u * 34, v * 9);
+                var ground = noise(u * 5 + 30, v * 5);
+                var cracks = clamp(Math.abs(noise(u * 6 + 8, v * 6 + 3) - 0.5) * 14);
+                pair = demo.pairs[pixel] = [
+                    lerpColour([0.04, 0.20, 0.12], [0.36, 0.78, 0.42], blades * 0.8 + ground * 0.3),
+                    lerpColour([0.10, 0.11, 0.12], lerpColour([0.36, 0.38, 0.40], [0.66, 0.68, 0.68], ground), 0.3 + 0.7 * cracks)
+                ];
+            }
+            return lerpColour(pair[0], pair[1], t);
+        });
+        if (demo.output) { demo.output.textContent = 'lerp(grass, stone, ' + t.toFixed(2) + ')'; }
+    }
+
+    function lerpGraph(pen, width, height, demo) {
+        var t = setting(demo, 't', 0.5);
+        var left = width * 0.14, right = width * 0.9, bottom = height * 0.86, top = height * 0.1;
+        var a = 10, b = 30;
+        function at(share) { return [lerp(left, right, share), lerp(bottom - height * 0.14, top + height * 0.08, share)]; }
+        var here = at(t);
+
+        pen.strokeStyle = '#273a31';
+        pen.lineWidth = 1;
+        for (var i = 0; i <= 10; i++) {
+            line(pen, [lerp(left, right, i / 10), top], [lerp(left, right, i / 10), bottom]);
+            line(pen, [left, lerp(bottom, top, i / 10)], [right, lerp(bottom, top, i / 10)]);
+        }
+        pen.strokeStyle = '#a2c0b5';
+        pen.lineWidth = 2;
+        line(pen, [left, top], [left, bottom]);
+        line(pen, [left, bottom], [right, bottom]);
+
+        pen.strokeStyle = '#41c090';
+        pen.lineWidth = 5;
+        line(pen, at(0), at(1));
+        pen.setLineDash([6, 7]);
+        pen.strokeStyle = '#f5f5f5';
+        pen.lineWidth = 2;
+        line(pen, here, [here[0], bottom]);
+        line(pen, here, [left, here[1]]);
+        pen.setLineDash([]);
+        dot(pen, at(0), 8, '#41c090');
+        dot(pen, at(1), 8, '#41c090');
+        dot(pen, here, 11, '#f5f5f5');
+
+        pen.fillStyle = '#d7e0db';
+        pen.font = '500 22px "IBM Plex Mono", monospace';
+        pen.textBaseline = 'middle';
+        pen.textAlign = 'right';
+        pen.fillText(a, left - 12, at(0)[1]);
+        pen.fillText(b, left - 12, at(1)[1]);
+        pen.textAlign = 'center';
+        pen.fillText('0%', left, bottom + 24);
+        pen.fillText('50%', (left + right) / 2, bottom + 24);
+        pen.fillText('100%', right - 8, bottom + 24);
+        if (demo.output) { demo.output.textContent = 'lerp(' + a + ', ' + b + ', ' + t.toFixed(2) + ')  →  ' + lerp(a, b, t).toFixed(1); }
+    }
+
+    // A still picture of a flame, as a texture would be
+    function flame(u, v) {
+        if (v < 0.02 || v > 1) { return [0, 0, 0]; }
+        var reach = 0.36 * Math.pow(v, 0.3) * Math.pow(1 - v, 0.85);
+        var heat = clamp((1 - Math.abs(u - 0.5) / Math.max(reach, 0.001)) * 1.5) * clamp((v - 0.02) * 14) * (1.15 - v * 0.6);
+        return [clamp(heat * 2.2), clamp(heat * 1.7 - 0.45), clamp(heat * 1.6 - 1.05)];
+    }
+
+    function fire(pen, width, height, demo) {
+        var strength = setting(demo, 'strength', 0.35);
+        var rise = demo.time * setting(demo, 'speed', 1.2);
+        var transparent = setting(demo, 'transparent', 0);
+        // The fragment shader: noise that moves upwards is added to the UV, then the flame is sampled there
+        shade(pen, width, height, demo, 130, function (u, v) {
+            var push = (noise(u * 5, v * 5 - rise) - 0.5) * strength * Math.min(1, v * 2);     // the bottom holds still
+            var colour = flame(u + push, v + push);
+            if (!transparent) { return colour; }
+            // The red channel makes a good alpha: black has none, so it disappears. Dividing by it keeps the edges bright
+            var alpha = colour[0];
+            return alpha ? [1, colour[1] / alpha, colour[2] / alpha, alpha] : [0, 0, 0, 0];
+        });
     }
 
     // Value noise, like the Simple Noise node: random values on a grid, blended smoothly, in three layers. 0 to 1.

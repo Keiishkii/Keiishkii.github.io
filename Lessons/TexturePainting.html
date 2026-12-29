@@ -1,0 +1,227 @@
+---
+layout: default
+title: Texture Painting
+permalink: /Lessons/TexturePainting
+description: "A Blender lesson on materials and textures: the common kinds of texture map, creating materials, and painting textures onto a model."
+image: /Assets/Images/Lessons/Texture%20Painting/Texture%20Painter.webp
+image_alt: "A smiley face painted on a texture in Blender, and on the cube that uses it"
+# The first view is the one the page opens in. With only one, there is no switch
+view_modes:
+  - { key: complex, label: Slides }
+styles:
+  - /Code/CSS/General/Deck.css
+  - /Code/CSS/Pages/Lesson.css
+scripts:
+  - /Code/Javascript/Deck%20Panel.js
+  - /Code/Javascript/Deck.js
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+
+        <article id="content_container">
+            <section class="content">
+                <article class="page_content page_roomy">
+
+                    <!-- ==================== Slides ==================== -->
+
+                    <section class="page_section deck_title complex_only" id="slide_title" data-slide-label="Start" data-code="lesson.Load(&quot;Texture Painting&quot;);">
+                        <h1>Texture Painting</h1>
+                        <p>Blender materials and textures, lesson 2</p>
+                        <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
+                        <button type="button" class="deck_arrow" aria-label="Next slide"></button>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_colour" data-slide-label="Colouring models" data-transition="push" data-code="new Material();">
+                        <h2>How do we colour our models?</h2>
+                        <ol class="lesson_numbers deck_piece">
+                            <li>Now that the vertices have <strong>UV coordinates</strong>, we can start colouring them</li>
+                            <li>To do this we create a <strong>material</strong>: a set of data with the properties needed to render a piece of geometry, such as textures</li>
+                            <li>It also contains a <strong>shader</strong>, which is the instructions for how the GPU should use those properties</li>
+                        </ol>
+                    </section>
+
+                    <!-- Part 1: kinds of texture map -->
+                    <section class="page_section complex_only" id="slide_maps" data-slide-label="Texture maps" data-transition="wipe" data-code="lesson.Begin(&quot;Common Texture Maps&quot;);">
+                        <h2>Common texture maps</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Albedo maps</h3>
+                                        <p class="page_meta">Also called base colour. They used to be called diffuse maps</p>
+                                        <p class="lesson_lead">The plain <strong>colour</strong> of the surface, without any lighting or shadows.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Texture%20Painting/Albedo%20Map.webp" alt="A smiley face on a texture, and on the side of a cube" width="1400" height="737" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Emission maps</h3>
+                                        <p class="page_meta">Emissive lighting</p>
+                                        <p class="lesson_lead">The parts that <strong>glow</strong>, and in what colour. Black doesn’t glow.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Texture%20Painting/Emission%20Map.webp" alt="A cube with glowing lines, and the black texture with only those lines on it" width="1280" height="584" loading="lazy">
+                                        <figcaption>Source: <a href="https://www.youtube.com/watch?v=7qXwd2M3wzA">YouTube</a></figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Normal maps</h3>
+                                        <p class="lesson_lead">Change the <strong>direction</strong> the surface seems to face, so that light picks out small details. The shape itself stays the same.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Texture%20Painting/Normal%20Map.webp" alt="Three pieces of rock: detailed, simple, and coloured blue and purple by its normal map" width="866" height="230" loading="lazy">
+                                        <figcaption>Image found through Google Images</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Displacement maps</h3>
+                                        <p class="lesson_lead">Really <strong>move</strong> the surface: white pushes it out, and black pulls it in. The model needs enough vertices to move.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Texture%20Painting/Displacement%20Map.webp" alt="A flat plane, a black and white texture, and the mountains they make together" width="1200" height="600" loading="lazy">
+                                        <figcaption>Source: <a href="https://all3dp.com">All3DP</a></figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Metallic maps</h3>
+                                        <p class="lesson_lead">Which parts are bare <strong>metal</strong>. White is metal and black isn’t, such as paint or rust.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Texture%20Painting/Metallic%20Map.webp" alt="A black and white map on a ball, beside the worn, rusty metal that it makes" width="565" height="243" loading="lazy">
+                                        <figcaption>Source: The PBR Guide, part 2</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Roughness maps</h3>
+                                        <p class="lesson_lead">How <strong>blurry</strong> reflections are. 0 is a smooth shine, and 1 is completely matte.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Texture%20Painting/Roughness%20Map.webp" alt="Three blue balls: shiny with a roughness of 0, softer at 0.5, and matte at 1" width="1400" height="536" loading="lazy">
+                                        <figcaption>Source: <a href="https://a23d.co">A23D</a></figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Alpha maps</h3>
+                                        <p class="lesson_lead">Which parts can be <strong>seen through</strong>. White is solid and black is invisible, so a leaf can be painted on a simple flat plane.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Texture%20Painting/Alpha%20Map.webp" alt="White silhouettes of a branch and a leaf, on black" width="868" height="480" loading="lazy">
+                                        <figcaption>Sources: Vanda Engine documentation, and Richard Leck</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_uvs" data-slide-label="UVs for textures" data-transition="zoom" data-code="material.uv2 = lightmap;">
+                        <h2>UVs for textures</h2>
+                        <p class="lesson_lead">Depending on how you are implementing your material, you can use <strong>different UVs</strong> for each different map.</p>
+                    </section>
+
+                    <!-- Part 2: making them -->
+                    <section class="page_section complex_only" id="slide_where" data-slide-label="Which program?" data-transition="wipe" data-code="lesson.Begin(&quot;Creating A Texture Map&quot;);">
+                        <h2>Inside or outside Blender?</h2>
+                        <div class="lesson_pair">
+                            <div class="deck_piece">
+                                <h3>Substance Painter</h3>
+                                <figure class="lesson_figure">
+                                    <img src="/Assets/Images/Lessons/Texture%20Painting/Substance%20Painter.webp" alt="An axe being textured in Substance Painter, with its texture beside it" width="596" height="335" loading="lazy">
+                                    <figcaption>Source: A Beginner’s Guide to Substance Painter</figcaption>
+                                </figure>
+                            </div>
+                            <div class="deck_piece">
+                                <h3>Blender’s texture painting</h3>
+                                <figure class="lesson_figure">
+                                    <img src="/Assets/Images/Lessons/Texture%20Painting/Blender%20Texture%20Paint.webp" alt="Blue strokes painted on a shape in Blender, and on its texture" width="1280" height="694" loading="lazy">
+                                    <figcaption>Source: Blender 2.8 daily tips</figcaption>
+                                </figure>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_materials" data-slide-label="Materials" data-transition="push" data-code="materials.Add(material);">
+                        <h2>Creating materials</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">This is the <strong>Materials</strong> tab.</p>
+                                <p>Use the <strong>New</strong> button to create a material, or the <strong>+</strong> button to add a slot for another one. The drop-down beside New picks a material that already exists.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/Texture%20Painting/Materials%20Tab.webp" alt="Blender’s Materials tab for a cube, with an empty list and a New button" width="482" height="560" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_multiple" data-slide-label="Multiple materials" data-transition="cube" data-code="faces[2].material = blue;">
+                        <h2>Multiple materials</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">A mesh can have <strong>several</strong> materials. We just have to say which faces each one applies to.</p>
+                                <p>In Edit mode, select the faces, select the material, and click <strong>Assign</strong>.</p>
+                                <p>This example has a white material and a blue material.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/Texture%20Painting/Multiple%20Materials.webp" alt="A white cube in Blender with one blue side, and two materials in its list" width="1600" height="930" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_textures" data-slide-label="Adding textures" data-transition="push" data-code="new Texture2D(1024, 1024);">
+                        <h2>Adding textures</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Textures can be <strong>created</strong> inside Blender, or <strong>loaded</strong> from a file.</p>
+                                <p>Do this in the Texture Paint workspace, by clicking <strong>New</strong> or <strong>Open</strong>.</p>
+                                <figure class="lesson_figure">
+                                    <img src="/Assets/Images/Lessons/Texture%20Painting/New%20Texture.webp" alt="The New and Open buttons in the Texture Paint workspace" width="353" height="127" loading="lazy">
+                                </figure>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/Texture%20Painting/Create%20Image.webp" alt="The Create a New Image menu, with its name, width, height, colour and type" width="385" height="320" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_painter" data-slide-label="Texture Paint" data-transition="stack" data-code="brush.Paint(albedo);">
+                        <h2>The texture painter</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Used to create the texture maps for your models. Here, an <strong>albedo</strong> texture.</p>
+                                <p>You can draw directly onto the model, as if painting a sculpture, or onto the texture itself.</p>
+                                <p><strong>Remember to save your textures</strong> into an external file once you’re done.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/Texture%20Painting/Texture%20Painter.webp" alt="A smiley face on a texture, and on the side of a cube with a purple top" width="1400" height="776" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_separate" data-slide-label="Separate textures" data-transition="zoom" data-code="materials.Length &gt; 1">
+                        <h2>It doesn’t all have to be on one texture</h2>
+                        <p class="lesson_lead">You can create new materials, so each part of a model can have its own, with <strong>its own textures</strong>.</p>
+                    </section>
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

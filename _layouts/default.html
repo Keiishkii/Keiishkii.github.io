@@ -13,7 +13,7 @@
       styles:         page-specific stylesheets, as a list of addresses
       scripts:        page-specific scripts, as a list of addresses
       view_modes:     adds the switch between views: true for Simple / Complex, or a list of the page's own views
-                      in the form of _data/view_modes.yml (see Viewing Modes.css)
+                      in the form of _data/view_modes.yml (see Viewing Modes.css). With only one there is no switch
       permalink:      the page's address, without ".html", e.g. /INCISIV
 {%- endcomment -%}
 {%- if page.title -%}
@@ -106,7 +106,7 @@
 <!--#region [ Default Layout ]  -->
 <header>{% include title-banner.html %}</header>
 <nav aria-label = "Site">{% include navigation.html %}</nav>
-{% if page.view_modes %}{% include viewing-mode.html %}{% endif %}
+{% if page.view_modes and views.size > 1 or page.view_modes == true %}{% include viewing-mode.html %}{% endif %}
 {% include background.html %}
 <footer>{% include footer.html %}</footer>
 <!--#endregion [ Default Layout ] -->

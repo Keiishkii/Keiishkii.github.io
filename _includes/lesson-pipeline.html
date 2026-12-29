@@ -1,0 +1,49 @@
+{%- comment -%}
+    How a model gets to the screen, stage by stage: for the lessons about materials and shaders (styles: Lesson.css).
+    The two stages with a green outline are the ones a shader can program.
+{%- endcomment -%}
+<svg class="lesson_pipeline" viewBox="0 0 906 216" role="img" aria-label="Vertices go through the vertex shader, are joined into triangles, turned into pixels, coloured by the fragment shader, then drawn on the screen">
+    <rect class="box shader" x="10" y="10" width="150" height="150" rx="5"/>
+    <circle class="point" cx="85" cy="29" r="4"/>
+    <circle class="point" cx="38" cy="75" r="4"/>
+    <circle class="point" cx="132" cy="75" r="4"/>
+    <circle class="point" cx="85" cy="91" r="4"/>
+    <circle class="point" cx="38" cy="123" r="4"/>
+    <circle class="point" cx="85" cy="141" r="4"/>
+    <circle class="point" cx="132" cy="123" r="4"/>
+    <text x="85" y="186">Vertex shader</text><text class="note" x="85" y="206">moves each vertex</text>
+    <path class="arrow" d="M166 85h20m-7 -6l7 6l-7 6"/>
+    <rect class="box " x="194" y="10" width="150" height="150" rx="5"/>
+    <path class="edge" d="M269 29L222 75L269 91z"/>
+    <path class="edge" d="M269 29L269 91L316 75z"/>
+    <path class="edge" d="M222 75L222 123L269 91z"/>
+    <path class="edge" d="M269 91L269 141L222 123z"/>
+    <path class="edge" d="M269 91L316 123L269 141z"/>
+    <path class="edge" d="M316 75L316 123L269 91z"/>
+    <circle class="point" cx="269" cy="29" r="3"/>
+    <circle class="point" cx="222" cy="75" r="3"/>
+    <circle class="point" cx="316" cy="75" r="3"/>
+    <circle class="point" cx="269" cy="91" r="3"/>
+    <circle class="point" cx="222" cy="123" r="3"/>
+    <circle class="point" cx="269" cy="141" r="3"/>
+    <circle class="point" cx="316" cy="123" r="3"/>
+    <text x="269" y="186">Triangle assembly</text><text class="note" x="269" y="206">joins them up</text>
+    <path class="arrow" d="M350 85h20m-7 -6l7 6l-7 6"/>
+    <rect class="box " x="378" y="10" width="150" height="150" rx="5"/>
+    <path class="px" d="M440 33h13v13h-13zM453 33h13v13h-13zM427 46h13v13h-13zM440 46h13v13h-13zM453 46h13v13h-13zM466 46h13v13h-13zM414 59h13v13h-13zM427 59h13v13h-13zM440 59h13v13h-13zM453 59h13v13h-13zM466 59h13v13h-13zM479 59h13v13h-13zM401 72h13v13h-13zM414 72h13v13h-13zM427 72h13v13h-13zM440 72h13v13h-13zM453 72h13v13h-13zM466 72h13v13h-13zM479 72h13v13h-13zM492 72h13v13h-13zM401 85h13v13h-13zM414 85h13v13h-13zM427 85h13v13h-13zM440 85h13v13h-13zM453 85h13v13h-13zM466 85h13v13h-13zM479 85h13v13h-13zM492 85h13v13h-13zM401 98h13v13h-13zM414 98h13v13h-13zM427 98h13v13h-13zM440 98h13v13h-13zM453 98h13v13h-13zM466 98h13v13h-13zM479 98h13v13h-13zM492 98h13v13h-13zM401 111h13v13h-13zM414 111h13v13h-13zM427 111h13v13h-13zM440 111h13v13h-13zM453 111h13v13h-13zM466 111h13v13h-13zM479 111h13v13h-13zM492 111h13v13h-13zM427 124h13v13h-13zM440 124h13v13h-13zM453 124h13v13h-13zM466 124h13v13h-13z"/>
+    <path class="grid" d="M388 20v130M388 20h130M401 20v130M388 33h130M414 20v130M388 46h130M427 20v130M388 59h130M440 20v130M388 72h130M453 20v130M388 85h130M466 20v130M388 98h130M479 20v130M388 111h130M492 20v130M388 124h130M505 20v130M388 137h130M518 20v130M388 150h130"/>
+    <text x="453" y="186">Rasterization</text><text class="note" x="453" y="206">finds the pixels</text>
+    <path class="arrow" d="M534 85h20m-7 -6l7 6l-7 6"/>
+    <rect class="box shader" x="562" y="10" width="150" height="150" rx="5"/>
+    <path class="px" d="M637 33h13v13h-13zM637 46h13v13h-13zM650 46h13v13h-13zM637 59h13v13h-13zM650 59h13v13h-13zM663 59h13v13h-13zM637 72h13v13h-13zM650 72h13v13h-13zM663 72h13v13h-13zM676 72h13v13h-13zM637 85h13v13h-13zM650 85h13v13h-13zM663 85h13v13h-13zM676 85h13v13h-13zM637 98h13v13h-13zM650 98h13v13h-13zM663 98h13v13h-13zM676 98h13v13h-13zM637 111h13v13h-13zM650 111h13v13h-13zM663 111h13v13h-13zM676 111h13v13h-13zM637 124h13v13h-13zM650 124h13v13h-13z"/>
+    <path class="hot" d="M624 33h13v13h-13zM611 46h13v13h-13zM624 46h13v13h-13zM598 59h13v13h-13zM611 59h13v13h-13zM624 59h13v13h-13zM585 72h13v13h-13zM598 72h13v13h-13zM611 72h13v13h-13zM624 72h13v13h-13zM585 85h13v13h-13zM598 85h13v13h-13zM611 85h13v13h-13zM624 85h13v13h-13zM585 98h13v13h-13zM598 98h13v13h-13zM611 98h13v13h-13zM624 98h13v13h-13zM585 111h13v13h-13zM598 111h13v13h-13zM611 111h13v13h-13zM624 111h13v13h-13zM611 124h13v13h-13zM624 124h13v13h-13z"/>
+    <path class="grid" d="M572 20v130M572 20h130M585 20v130M572 33h130M598 20v130M572 46h130M611 20v130M572 59h130M624 20v130M572 72h130M637 20v130M572 85h130M650 20v130M572 98h130M663 20v130M572 111h130M676 20v130M572 124h130M689 20v130M572 137h130M702 20v130M572 150h130"/>
+    <text x="637" y="186">Fragment shader</text><text class="note" x="637" y="206">colours each one</text>
+    <path class="arrow" d="M718 85h20m-7 -6l7 6l-7 6"/>
+    <rect class="box " x="746" y="10" width="150" height="150" rx="5"/>
+    <path class="px" d="M821 33h13v13h-13zM821 46h13v13h-13zM834 46h13v13h-13zM821 59h13v13h-13zM834 59h13v13h-13zM847 59h13v13h-13zM821 72h13v13h-13zM834 72h13v13h-13zM847 72h13v13h-13zM860 72h13v13h-13zM821 85h13v13h-13zM834 85h13v13h-13zM847 85h13v13h-13zM860 85h13v13h-13zM821 98h13v13h-13zM834 98h13v13h-13zM847 98h13v13h-13zM860 98h13v13h-13zM821 111h13v13h-13zM834 111h13v13h-13zM847 111h13v13h-13zM860 111h13v13h-13zM821 124h13v13h-13zM834 124h13v13h-13z"/>
+    <path class="hot" d="M808 33h13v13h-13zM795 46h13v13h-13zM808 46h13v13h-13zM782 59h13v13h-13zM795 59h13v13h-13zM808 59h13v13h-13zM769 72h13v13h-13zM782 72h13v13h-13zM795 72h13v13h-13zM808 72h13v13h-13zM769 85h13v13h-13zM782 85h13v13h-13zM795 85h13v13h-13zM808 85h13v13h-13zM769 98h13v13h-13zM782 98h13v13h-13zM795 98h13v13h-13zM808 98h13v13h-13zM769 111h13v13h-13zM782 111h13v13h-13zM795 111h13v13h-13zM808 111h13v13h-13zM795 124h13v13h-13zM808 124h13v13h-13z"/>
+    <path class="screen" d="M756 20h13v13h-13zM769 20h13v13h-13zM782 20h13v13h-13zM795 20h13v13h-13zM808 20h13v13h-13zM821 20h13v13h-13zM834 20h13v13h-13zM847 20h13v13h-13zM860 20h13v13h-13zM873 20h13v13h-13zM756 33h13v13h-13zM769 33h13v13h-13zM782 33h13v13h-13zM795 33h13v13h-13zM834 33h13v13h-13zM847 33h13v13h-13zM860 33h13v13h-13zM873 33h13v13h-13zM756 46h13v13h-13zM769 46h13v13h-13zM782 46h13v13h-13zM847 46h13v13h-13zM860 46h13v13h-13zM873 46h13v13h-13zM756 59h13v13h-13zM769 59h13v13h-13zM860 59h13v13h-13zM873 59h13v13h-13zM756 72h13v13h-13zM873 72h13v13h-13zM756 85h13v13h-13zM873 85h13v13h-13zM756 98h13v13h-13zM873 98h13v13h-13zM756 111h13v13h-13zM873 111h13v13h-13zM756 124h13v13h-13zM769 124h13v13h-13zM782 124h13v13h-13zM847 124h13v13h-13zM860 124h13v13h-13zM873 124h13v13h-13zM756 137h13v13h-13zM769 137h13v13h-13zM782 137h13v13h-13zM795 137h13v13h-13zM808 137h13v13h-13zM821 137h13v13h-13zM834 137h13v13h-13zM847 137h13v13h-13zM860 137h13v13h-13zM873 137h13v13h-13z"/>
+    <path class="grid" d="M756 20v130M756 20h130M769 20v130M756 33h130M782 20v130M756 46h130M795 20v130M756 59h130M808 20v130M756 72h130M821 20v130M756 85h130M834 20v130M756 98h130M847 20v130M756 111h130M860 20v130M756 124h130M873 20v130M756 137h130M886 20v130M756 150h130"/>
+    <text x="821" y="186">Screen</text><text class="note" x="821" y="206">tested and blended</text>
+</svg>

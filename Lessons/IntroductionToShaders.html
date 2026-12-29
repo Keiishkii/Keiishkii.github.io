@@ -1,0 +1,449 @@
+---
+layout: default
+title: Introduction to Shaders
+permalink: /Lessons/IntroductionToShaders
+description: "A lesson on shaders and the role of a technical artist: what a GPU does, how rasterization works, and what fragment and vertex shaders can make."
+image: /Assets/Videos/Lessons/Fireball.webp
+image_alt: "A ball of fire made with a single quad and a fragment shader"
+# The first view is the one the page opens in. With only one, there is no switch
+view_modes:
+  - { key: complex, label: Slides }
+  - { key: exercise_1, label: Exercise }
+styles:
+  - /Code/CSS/General/Deck.css
+  - /Code/CSS/Pages/Lesson.css
+scripts:
+  - /Code/Javascript/Shader%20Demos.js
+  - /Code/Javascript/Lesson%20Video.js
+  - /Code/Javascript/Exercises.js
+  - /Code/Javascript/Deck%20Panel.js
+  - /Code/Javascript/Deck.js
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+
+        <article id="content_container">
+            <header class="page_title exercise_1_only">
+                <h1>Exercise: Explore Shaders</h1>
+            </header>
+
+            <section class="content">
+                <article class="page_content page_roomy">
+
+                    <!-- ==================== Slides ==================== -->
+
+                    <section class="page_section deck_title complex_only" id="slide_title" data-slide-label="Start" data-code="lesson.Load(&quot;Introduction To Shaders&quot;);">
+                        <h1>Introduction to&nbsp;Shaders</h1>
+                        <p>Materials and shaders, lesson 3: the role of a technical artist</p>
+                        <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
+                        <button type="button" class="deck_arrow" aria-label="Next slide"></button>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_what" data-slide-label="What is this?" data-transition="zoom" data-code="Guess();">
+                        <h2>What is this?</h2>
+                        <figure class="lesson_figure is_large deck_piece">
+                            <img src="/Assets/Images/Lessons/Shaders/Graphics%20Card.webp" alt="A large graphics card with three fans" width="632" height="316" loading="lazy">
+                            <figcaption>Source: FSP Technology</figcaption>
+                        </figure>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_gpu" data-slide-label="The GPU" data-transition="push" data-code="SystemInfo.graphicsDeviceName">
+                        <h2>The GPU</h2>
+                        <p class="lesson_lead">A <strong>Graphics Processing Unit</strong> is an electronic circuit designed to rapidly process and render images, video and 3D graphics.</p>
+                        <dl class="lesson_terms deck_piece">
+                            <dt>Discrete</dt><dd>Separate hardware, with its own chips and memory (VRAM)</dd>
+                            <dt>Integrated</dt><dd>Built in with the CPU, and shares the computer’s RAM</dd>
+                        </dl>
+                        <p>They are used for extremely fast maths, with a huge number of calculations running in parallel.</p>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_technical_artist" data-slide-label="Technical artist" data-transition="cube" data-code="class TechnicalArtist : Artist, IProgrammer">
+                        <h2>What is a technical artist?</h2>
+                        <p class="lesson_lead">A game development role that sits between <strong>art</strong>, <strong>design</strong> and <strong>programming</strong>. It typically involves:</p>
+                        <ul class="lesson_tiles deck_piece">
+                            <li>VFX</li>
+                            <li>Writing material shaders</li>
+                            <li>Making tools for creating assets</li>
+                            <li>Optimising assets and rendering</li>
+                        </ul>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_names" data-slide-label="Other names" data-transition="push" data-code="role.ToString();">
+                        <h2>Other names for this role</h2>
+                        <div class="lesson_pair">
+                            <div class="deck_piece">
+                                <h3>Games</h3>
+                                <p class="lesson_lead">Material Artist<br>Shader Artist</p>
+                            </div>
+                            <div class="deck_piece">
+                                <h3>Film and TV</h3>
+                                <p class="lesson_lead">Look Development Artist<br>Surfacing Artist</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Part 1: what a shader is -->
+                    <section class="page_section complex_only" id="slide_shader_then" data-slide-label="Historically" data-transition="wipe" data-code="today.Focus(&quot;Shader Development&quot;);">
+                        <h2>What is a shader? Historically</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">A program that works out how a surface is <strong>shaded</strong>, by calculating its appearance under lighting.</p>
+                                <p>This is the definition from when Pixar was making its first films, with early RenderMan, its rendering engine.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/Shaders/Hoppers.webp" alt="Two scientists and a beaver in a laboratory, from an animated film" width="1600" height="451" loading="lazy">
+                                <figcaption>© Disney/Pixar</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_renderman" data-slide-label="Shader types" data-transition="push" data-code="surface Matte();">
+                        <h2>RenderMan’s shader types</h2>
+                        <dl class="lesson_terms deck_piece">
+                            <dt>Surface</dt><dd>Describes the appearance of surfaces, and how they react to the lights that shine on them</dd>
+                            <dt>Displacement</dt><dd>Describes how surfaces wrinkle or bump</dd>
+                            <dt>Light</dt><dd>Describes the directions, amounts and colours of the light given out by a light source</dd>
+                            <dt>Volume</dt><dd>Describes how light is affected as it passes through something such as smoke or haze</dd>
+                            <dt>Imager</dt><dd>Describes changes to the colours of the final pixels, before they are output</dd>
+                        </dl>
+                        <p>Definitions from K-3D.</p>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_shader_now" data-slide-label="Modern definition" data-transition="cube" data-code="#pragma vertex vert">
+                        <h2>What is a shader? The modern definition</h2>
+                        <blockquote class="lesson_quote deck_piece">
+                            <p class="lesson_lead">“A <strong>Shader</strong> is a user-defined program designed to run on some stage of a graphics processor.</p>
+                            <p class="lesson_lead">Shaders provide the code for certain programmable stages of the <a href="https://wikis.khronos.org/opengl/Rendering_Pipeline_Overview">rendering pipeline</a>. They can also be used in a slightly more limited form for general, on-GPU computation.”</p>
+                            <p><a href="https://wikis.khronos.org/opengl/Shader">Khronos, OpenGL Wiki</a></p>
+                        </blockquote>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_broader" data-slide-label="Why broader?" data-transition="push" data-code="stages.Count == 6">
+                        <h2>Why the broader definition?</h2>
+                        <p class="lesson_lead">Because shaders now run at many different stages:</p>
+                        <dl class="lesson_terms deck_piece">
+                            <dt><a href="https://wikis.khronos.org/opengl/Vertex_Shader">Vertex</a></dt><dd>About once for each vertex</dd>
+                            <dt><a href="https://wikis.khronos.org/opengl/Tessellation_Control_Shader">Tessellation control</a></dt><dd>Once for each vertex of a patch, to decide how finely to divide it</dd>
+                            <dt><a href="https://wikis.khronos.org/opengl/Tessellation_Evaluation_Shader">Tessellation evaluation</a></dt><dd>About once for each new vertex that dividing it makes</dd>
+                            <dt><a href="https://wikis.khronos.org/opengl/Geometry_Shader">Geometry</a></dt><dd>Once for each primitive, such as a triangle</dd>
+                            <dt><a href="https://wikis.khronos.org/opengl/Fragment_Shader">Fragment</a></dt><dd>Once for each fragment made by rasterization</dd>
+                            <dt><a href="https://wikis.khronos.org/opengl/Compute_Shader">Compute</a></dt><dd>As many times as you ask, for any kind of work</dd>
+                        </dl>
+                    </section>
+
+                    <!-- Part 2: what it means for us -->
+                    <section class="page_section complex_only" id="slide_rasterization" data-slide-label="Rasterization" data-transition="wipe" data-code="what.DoesThisMean(forUs);">
+                        <h2>Rasterization</h2>
+                        <p class="lesson_lead">The rendering method most games use. It converts 3D models, images and text into a <strong>grid of pixels</strong>. For us, those go to the screen.</p>
+                        <div class="deck_piece">
+                            {% include lesson-pipeline.html %}
+                        </div>
+                        <p>Others include ray tracing, Gaussian splatting, NeRFs and signed distance fields (ray marching).</p>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_graphs" data-slide-label="Shader graphs" data-transition="push" data-code="shaderGraph.Compile();">
+                        <h2>Shader graphs for rendering</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Think of a shader graph as a <strong>blueprint</strong> for the program Blender is going to create under the hood.</p>
+                                <p>The graph with your BSDF node gets compiled and turned into a program called the <strong>fragment shader</strong>. This is the code that runs on the GPU, and renders the colours of the object to the screen.</p>
+                                <p>Unity has a very similar Shader Graph.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/Shaders/Principled%20BSDF.webp" alt="Blender’s Principled BSDF node, with inputs such as Base Color, Metallic and Roughness" width="244" height="470" loading="lazy">
+                                <figcaption>Source: Blender Manual</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_fragment" data-slide-label="Fragment shader" data-transition="zoom" data-code="float4 frag() : SV_Target">
+                        <h2>The fragment shader</h2>
+                        <p class="lesson_lead">A small program that runs in <strong>parallel</strong>, at the same time, for each fragment.</p>
+                        <p>For now, just think of this as each pixel on the screen, although that is technically wrong.</p>
+                        <p>It typically works out the lighting, colour and opacity of some geometry, often from a texture. However, you can do much, much more.</p>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_fragment_examples" data-slide-label="Examples" data-transition="wipe" data-code="fragment.ShowExamples();">
+                        <h2>Fragment shader examples</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Simple fire</h3>
+                                        <p class="lesson_lead">A flame texture, pushed around by <strong>noise</strong>.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_square deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Fire.webp" src="/Assets/Videos/Lessons/Fire.mp4" width="400" height="400" aria-label="A small flickering fire"></video>
+                                        <figcaption>Gabriel Sanches, Simple Fire Shader</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Liquid in a container</h3>
+                                        <p class="lesson_lead">Everything above the <strong>surface</strong> of the liquid isn’t drawn.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Liquid%20Bottle.webp" src="/Assets/Videos/Lessons/Liquid%20Bottle.mp4" width="720" height="430" aria-label="A round bottle with glowing blue liquid sloshing inside"></video>
+                                        <figcaption>Gregory Silva, Liquid bottle</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Mario Kart dash panels</h3>
+                                        <p class="lesson_lead">An arrow texture that <strong>scrolls</strong> over time.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Dash%20Panels.webp" src="/Assets/Videos/Lessons/Dash%20Panels.mp4" width="250" height="142" aria-label="A racing track with green and yellow arrows moving along it"></video>
+                                        <figcaption>© Nintendo. Source: Super Mario Wiki</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Flowing water</h3>
+                                        <p class="lesson_lead">Stretched <strong>noise</strong>, scrolling downwards.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_square deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Flowing%20Water.webp" src="/Assets/Videos/Lessons/Flowing%20Water.mp4" width="532" height="498" aria-label="A stylised waterfall flowing into a pool"></video>
+                                        <figcaption>Filo, Real Time VFX forum</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_vertex" data-slide-label="Vertex shader" data-transition="push" data-code="float4 vert() : SV_POSITION">
+                        <h2>The vertex shader</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">This runs on each <strong>vertex</strong> of your geometry instead. It lets you change the shape itself, directly from the material.</p>
+                                <p>It is most commonly seen on foliage in games.</p>
+                            </div>
+                            <div class="lesson_demo deck_piece" data-demo="waves">
+                                <canvas width="640" height="520" role="img" aria-label="A flat grid whose vertices move up and down like waves"></canvas>
+                                <div class="lesson_sliders"><label>Height <input type="range" data-demo-input="height" min="0" max="1.2" step="0.05" value="0.6"></label><label>Speed <input type="range" data-demo-input="speed" min="0" max="2" step="0.1" value="0.6"></label></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_vertex_examples" data-slide-label="Examples" data-transition="wipe" data-code="vertex.ShowExamples();">
+                        <h2>Vertex shader examples</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Ocean waves</h3>
+                                        <p class="lesson_lead">Each vertex moves with the <strong>height</strong> of the waves.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Ocean%20Waves.webp" src="/Assets/Videos/Lessons/Ocean%20Waves.mp4" width="660" height="372" aria-label="A rough sea around some rocks"></video>
+                                        <figcaption>Johan Svensson, dotcrossdot</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Fish</h3>
+                                        <p class="lesson_lead">A <strong>sine wave</strong> along the body makes it swim.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_square deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Fish.webp" src="/Assets/Videos/Lessons/Fish.mp4" width="436" height="436" aria-label="A low-poly fish swimming"></video>
+                                        <figcaption>Godot Engine documentation</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Vertex animations</h3>
+                                        <p class="lesson_lead">Points and faces can be moved in <strong>any</strong> way.</p>
+                                    </div>
+                                    <div class="lesson_pair">
+                                        <figure class="lesson_figure deck_piece">
+                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Moving%20Vertices.webp" src="/Assets/Videos/Lessons/Moving%20Vertices.mp4" width="714" height="540" aria-label="A shape whose vertices move in and out over time"></video>
+                                            <figcaption>three.js forum</figcaption>
+                                        </figure>
+                                        <figure class="lesson_figure deck_piece">
+                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Polygon%20Flip.webp" src="/Assets/Videos/Lessons/Polygon%20Flip.mp4" width="592" height="600" aria-label="Balls whose faces flip over one after another"></video>
+                                            <figcaption>Epic Developer Community</figcaption>
+                                        </figure>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Flags and cloth</h3>
+                                        <p class="lesson_lead">Waves that grow with the <strong>distance</strong> from the pole.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Flag.webp" src="/Assets/Videos/Lessons/Flag.mp4" width="600" height="340" aria-label="A chequered flag waving"></video>
+                                        <figcaption>codinBlack</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Animated grass</h3>
+                                        <p class="lesson_lead">Only the <strong>tips</strong> move: the roots stay in the ground.</p>
+                                    </div>
+                                    <div class="lesson_pair">
+                                        <figure class="lesson_figure deck_piece">
+                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Grass.webp" src="/Assets/Videos/Lessons/Grass.mp4" width="700" height="312" aria-label="A field of grass in the wind"></video>
+                                            <figcaption>GameIdea</figcaption>
+                                        </figure>
+                                        <figure class="lesson_figure deck_piece">
+                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Interactive%20Grass.webp" src="/Assets/Videos/Lessons/Interactive%20Grass.mp4" width="298" height="246" aria-label="Grass that is pushed away by explosions"></video>
+                                            <figcaption>Real Time VFX forum</figcaption>
+                                        </figure>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Trees in the wind</h3>
+                                        <p class="lesson_lead">It works in <strong>2D</strong> too.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_square deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Trees%20In%20The%20Wind.webp" src="/Assets/Videos/Lessons/Trees%20In%20The%20Wind.mp4" width="720" height="586" aria-label="A pixel art tree and bushes swaying"></video>
+                                        <figcaption>Godot Shaders</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Part 3: my own example -->
+                    <section class="page_section complex_only" id="slide_fireball" data-slide-label="My own example" data-transition="wipe" data-code="Instantiate(fireball);">
+                        <h2>My own example of a fragment shader</h2>
+                        <figure class="lesson_figure is_large deck_piece">
+                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Fireball.webp" src="/Assets/Videos/Lessons/Fireball.mp4" width="704" height="400" aria-label="A burning ball of fire held in a machine, which then shrinks away"></video>
+                        </figure>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_how" data-slide-label="How was it made?" data-transition="push" data-code="noise.Sample(hit.worldPosition);">
+                        <h2>How was that made?</h2>
+                        <p class="lesson_lead">Everything was driven by the <strong>material</strong>: a fragment shader, made in Unity’s Shader Graph. The 3D model was a single <strong>quad</strong> (a square).</p>
+                        <ol class="lesson_numbers lesson_numbers_small deck_piece">
+                            <li>For each pixel, work out where a ray from the camera, through the quad, would hit a <strong>sphere</strong>, if it hits at all</li>
+                            <li>This gives the rough shape of the ball</li>
+                            <li>Sample <strong>3D noise</strong> at that point on the sphere, in world space rather than with a UV, to make its “texture”</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_separation" data-slide-label="Paper" data-transition="cube" data-code="geometry != rendering">
+                        <h2>Geometry and rendering are separate</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">So far, your geometry has been the <strong>physical form</strong> of an object: the shape you see.</p>
+                                <p>Instead, think of geometry as a suggestion of where you want to render.</p>
+                                <p>It is like a piece of paper to a drawing. The paper itself isn’t the drawing: it just contains it.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/Shaders/Drawing.webp" alt="A pencil drawing of the character from Hollow Knight on white paper" width="415" height="619" loading="lazy">
+                                <figcaption>Source: How to Draw Hollow Knight. Character © Team Cherry</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_elemental" data-slide-label="Elemental effects" data-transition="wipe" data-code="lesson.Begin(&quot;Elemental Effects&quot;);">
+                        <h2>Elemental effects</h2>
+                        <p class="lesson_lead">Don’t just settle for a texture plugged into your character’s <strong>albedo</strong> slot. What interesting effects could you make?</p>
+                        <dl class="lesson_terms deck_piece">
+                            <dt>Fire</dt><dd>Flowing lava, animated fire coming off the body, fiery glows in a character’s eyes</dd>
+                            <dt>Water</dt><dd>Flowing water, waves across the body, liquid moving in fluid tanks or potion flasks</dd>
+                            <dt>Earth</dt><dd>Glowing crystals, grass and leaves moving across the body in the wind</dd>
+                            <dt>And more</dt><dd>You can do a lot with materials: see what you can find</dd>
+                        </dl>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_task" data-slide-label="Task" data-transition="wipe" data-code="task.Start(&quot;Explore Shaders&quot;);">
+                        <h2>Task: explore shaders</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Go to <a href="https://www.shadertoy.com/">shadertoy.com</a>, and look for words related to your theme.</p>
+                                <a class="page_button" href="?view=exercise_1#exercise_explore" data-view-link="exercise_1">Open the exercise</a>
+                            </div>
+                            <ol class="lesson_numbers lesson_numbers_small deck_piece">
+                                <li>Shadertoy is just for <strong>fragment</strong> shaders. Little or no geometry is used: everything is drawn as if on one quad</li>
+                                <li>Shadertoy uses GLSL. Unity uses ShaderLab, which uses HLSL. They are quite similar, with a few differences</li>
+                                <li>You won’t have to write either: the Shader Graph compiles into HLSL on its own</li>
+                            </ol>
+                        </div>
+                    </section>
+
+                    <!-- ==================== Exercise 1 ==================== -->
+
+                    <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
+                        <p>
+                            Look at what other people have made, and collect ideas for your own theme. Tick the steps off as you go, and your place is kept on this device.
+                            If you get stuck, open one hint at a time before asking.
+                        </p>
+                        <a class="page_button" href="https://www.shadertoy.com/">Open Shadertoy</a>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_explore" data-partner="slide_task">
+                        <h2>Explore shaders</h2>
+                        <p class="exercise_goal"><strong>Goal:</strong> find three shaders that suit your theme, and work out roughly how one of them works. <span data-exercise-count></span></p>
+                        <div class="exercise_body">
+                            <div>
+                                <ol class="exercise_steps">
+                                    <li><label><input type="checkbox"> <span>Choose your theme, such as fire, water or earth</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Write down five words to search for. For fire: flame, lava, ember, smoke, plasma</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Open Shadertoy, and search for them</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Pick three that you like. Write down the name of each, who made it, and what it does well</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Choose one, and look for <strong>numbers</strong> in its code. Change one, then press the play button under the code</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Write down what that number changed</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Decide where you could use something like it on your character</span></label></li>
+                                </ol>
+                                <details class="lesson_hint">
+                                    <summary>My search finds nothing useful</summary>
+                                    <p>Try a simpler word, or what it looks like rather than what it is: “glow” or “ripple” rather than “magic”.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>The page is very slow</summary>
+                                    <p>Some shaders are a lot of work for the GPU. Pause it, or make the preview smaller.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>I broke the shader</summary>
+                                    <p>Nothing is saved, so reload the page to get it back.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>I don’t understand any of the code</summary>
+                                    <p>That’s fine: you don’t need to. Look for iTime, which is the time in seconds. What happens if you multiply it by 2?</p>
+                                </details>
+                            </div>
+                            <figure class="exercise_target">
+                                <div class="lesson_demo" data-demo="fire">
+                                    <canvas width="640" height="520" role="img" aria-label="A flame that flickers"></canvas>
+                                </div>
+                                <figcaption>A fragment shader’s idea: noise pushing a flame around</figcaption>
+                            </figure>
+                        </div>
+                        <p class="exercise_extend"><strong>Extend it:</strong> find a shader made of only a few lines, and explain to someone else what each line does.</p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_check_1">
+                        <h2>Check yourself</h2>
+                        <p>Can you answer these without looking at the slides?</p>
+                        <ol class="lesson_numbers lesson_numbers_small">
+                            <li>What is the difference between a vertex shader and a fragment shader?</li>
+                            <li>Why are GPUs good at running shaders?</li>
+                            <li>How can a flat quad look like a ball of fire?</li>
+                        </ol>
+                        <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
+                    </section>
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

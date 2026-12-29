@@ -312,11 +312,7 @@ scripts:
                             Do the warm-up first, then the crystal. Tick the steps off as you go, and your place is kept on this device.
                             If you get stuck, open one hint at a time before asking.
                         </p>
-                        <nav class="page_jump" aria-label="Exercise 1">
-                            <a href="#exercise_properties">Warm-up</a>
-                            <a href="#exercise_crystal">Task 1: Floating crystal</a>
-                            <a href="#exercise_check_1">Check yourself</a>
-                        </nav>
+                        <a class="page_button" href="/Assets/Models/Lessons/Crystal.obj" download>Download crystal (.obj)</a>
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_properties" data-partner="slide_properties">
@@ -390,6 +386,7 @@ scripts:
                             This builds on your crystal shader from exercise 1. Tick the steps off as you go, and your place is kept on this device.
                             If you get stuck, open one hint at a time before asking.
                         </p>
+                        <a class="page_button" href="/Assets/Models/Lessons/Wave%20Plane.obj" download>Download wave plane (.obj)</a>
                     </section>
 
                     <section class="page_section exercise exercise_2_only" id="exercise_waves" data-partner="slide_task_waves">
@@ -398,7 +395,7 @@ scripts:
                         <div class="exercise_body">
                             <div>
                                 <ol class="exercise_steps">
-                            <li><label><input type="checkbox"> <span>Duplicate your crystal shader, and put it on a <strong>Plane</strong></span></label></li>
+                            <li><label><input type="checkbox"> <span>Duplicate your crystal shader, and put it on the <strong>wave plane</strong> mesh</span></label></li>
                             <li><label><input type="checkbox"> <span>Replace the sine with a noise node, such as <strong>Simple Noise</strong></span></label></li>
                             <li><label><input type="checkbox"> <span>Give the noise the plane’s <strong>UV</strong>, so each vertex samples a different place</span></label></li>
                             <li><label><input type="checkbox"> <span>Add the noise to the <strong>Y</strong> of the position, as before</span></label></li>
@@ -411,7 +408,7 @@ scripts:
                         </details>
                         <details class="lesson_hint">
                             <summary>The waves look blocky</summary>
-                            <p>A shader can only move vertices that exist. Unity’s Plane has 11 by 11 of them, so try a mesh with more.</p>
+                            <p>A shader can only move vertices that exist. Unity’s own Plane only has 11 by 11 of them. The wave plane has 27 by 27.</p>
                         </details>
                         <details class="lesson_hint">
                             <summary>The waves don’t move</summary>

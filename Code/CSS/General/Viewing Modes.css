@@ -27,6 +27,19 @@
    being read in place */
 .view_switching { overflow-anchor: none; }
 
+/* Between views the page fades out and back in, with what Deck.js and Boot Sequence.js add to it. The switch, title bar,
+   navigation, footer and background stay. These are the parts the sigil fades, and in the same way (Content Toggle.css,
+   whose timing is used to fade in), so one can take over from the other part-way. */
+@media screen
+{
+    .view_fading :is(#content_container_root, .deck_bar, .deck_rail, .deck_progress, .deck_wipe, .deck_backdrop, .page_nav, .page_minimap, .page_scroll_cue)
+    {
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;      /* FADE_OUT in Viewing Mode Banner.js */
+    }
+}
+
 
 /* ==========================================================================
    Simple: a calmer version of the normal page. Cards, pictures and scrolling rows stay; the lists of

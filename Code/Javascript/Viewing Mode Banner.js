@@ -7,7 +7,11 @@
  *   - scripts read the same attribute, and listen for "viewmodechange" on the document:
  *       event.detail.mode    the new view
  *       event.detail.atTop   true if the visitor was at the top of the page when they switched
- *       event.detail.section the .page_section they were reading, or null at the top
+ *       event.detail.section the .page_section to go to, or that they were reading, or null at the top
+ *       event.detail.faded   true if the page is about to fade in, so nothing else needs to make an entrance of it
+ *
+ * The page fades out, changes while it can't be seen, and fades back in: while it is out, <html> has the class
+ * view_fading (see Viewing Modes.css). Visitors who prefer reduced motion get the new view straight away.
  *
  * The layout writes the page's views in data-views, and starts it in the first. The visitor's own choice is
  * remembered and restored here, in the <head>, before the page is painted. Pages with different views remember
@@ -22,9 +26,11 @@
 
     var DEFAULT_VIEWS = 'simple complex';
     var TOP_DISTANCE = 60;          // pixels scrolled that still count as "at the top"
+    var FADE_OUT = 200;             // ms: keep in step with .view_fading in Viewing Modes.css
     var READING_LINE = 160;         // pixels from the top of the window, just below the fixed banners
 
     var root = document.documentElement;
+    var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     if (!root.hasAttribute('data-view')) { return; }     // this page has only one view
 
     var list = root.getAttribute('data-views') || DEFAULT_VIEWS;
@@ -44,7 +50,11 @@
 
     function setView(mode) {
         root.setAttribute('data-view', mode);
-        // Where the highlight in the switch goes
+        highlight(mode);
+    }
+
+    // Where the highlight in the switch goes
+    function highlight(mode) {
         root.style.setProperty('--view_index', views.indexOf(mode));
         root.style.setProperty('--view_count', views.length);
     }
@@ -60,7 +70,9 @@
 
     function init() {
         var options = document.querySelectorAll('[data-view-option]');
-        updateOptions();
+        var pending = null;         // the view being faded to: { mode, hash }
+        var timer = 0;
+        updateOptions(root.getAttribute('data-view'));
 
         document.addEventListener('click', function (event) {
             if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) { return; }
@@ -71,36 +83,66 @@
             var link = event.target.closest('a[data-view-link]');
             if (link && views.indexOf(link.getAttribute('data-view-link')) > -1) {
                 event.preventDefault();
-                choose(link.getAttribute('data-view-link'));
-                goTo(link.hash);
+                choose(link.getAttribute('data-view-link'), link.hash);
             }
         });
 
-        function choose(mode) {
-            if (mode === root.getAttribute('data-view')) { return; }
+        // The switch answers at once; the page follows when it has faded out
+        function choose(mode, hash) {
+            var now = root.getAttribute('data-view');
+            if (mode === (pending ? pending.mode : now)) { return; }
             save(mode);
-            change(mode);
+            highlight(mode);
+            updateOptions(mode);
+
+            if (mode === now) {         // changed their mind before it had gone: fade back in
+                clearTimeout(timer);
+                pending = null;
+                root.classList.remove('view_fading');
+                return;
+            }
+            if (reducedMotion) { change(mode, hash); return; }
+            if (!pending) {
+                root.classList.add('view_fading');
+                timer = setTimeout(finish, FADE_OUT);
+            }
+            pending = { mode: mode, hash: hash };
         }
 
-        function updateOptions() {
+        function finish() {
+            var next = pending;
+            pending = null;
+            change(next.mode, next.hash);
+            // The new view is laid out once while it is still invisible, so that there is something to fade in from
+            requestAnimationFrame(function () {
+                requestAnimationFrame(function () {
+                    if (!pending) { root.classList.remove('view_fading'); }
+                });
+            });
+        }
+
+        function updateOptions(mode) {
             Array.prototype.forEach.call(options, function (option) {
-                option.setAttribute('aria-pressed', option.getAttribute('data-view-option') === root.getAttribute('data-view') ? 'true' : 'false');
+                option.setAttribute('aria-pressed', option.getAttribute('data-view-option') === mode ? 'true' : 'false');
             });
         }
 
         // The views have different heights, so the section being read is kept where it is on screen.
-        function change(mode) {
-            var atTop = window.scrollY < TOP_DISTANCE;
-            var section = atTop ? null : sectionBeingRead();
+        // A link can name another section to go to instead.
+        function change(mode, hash) {
+            var target = hash ? document.getElementById(hash.slice(1)) : null;
+            var atTop = !target && window.scrollY < TOP_DISTANCE;
+            var section = target || (atTop ? null : sectionBeingRead());
             var before = section ? section.getBoundingClientRect().top : 0;
 
             root.classList.add('view_switching');   // the browser must not correct the scroll position as well
             setView(mode);
-            updateOptions();
             forgetAddress();
-            document.dispatchEvent(new CustomEvent('viewmodechange', { detail: { mode: mode, atTop: atTop, section: section } }));
+            document.dispatchEvent(new CustomEvent('viewmodechange', { detail: { mode: mode, atTop: atTop, section: section, faded: !reducedMotion } }));
 
-            if (section && section.getClientRects().length) {
+            if (target) {
+                if (target.getClientRects().length) { target.scrollIntoView({ behavior: 'instant', block: 'start' }); }
+            } else if (section && section.getClientRects().length) {
                 window.scrollBy({ top: section.getBoundingClientRect().top - before, left: 0, behavior: 'instant' });
             } else if (section) {       // it isn't in this view: start at the top
                 window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -117,11 +159,6 @@
             var hash = target && target.getClientRects().length ? location.hash : '';
             search.delete('view');
             history.replaceState(history.state, '', location.pathname + (search.toString() ? '?' + search : '') + hash);
-        }
-
-        function goTo(hash) {
-            var target = hash && document.getElementById(hash.slice(1));
-            if (target && target.getClientRects().length) { target.scrollIntoView({ behavior: 'instant', block: 'start' }); }
         }
     }
 

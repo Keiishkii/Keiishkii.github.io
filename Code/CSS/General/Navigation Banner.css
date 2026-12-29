@@ -81,6 +81,14 @@ li:last-child .navigation_banner_content
     pointer-events: none;
 }
 
+/* The sigil's tab is a little wider than it is high */
+#content_toggle .navigation_banner_content
+{
+    justify-content: center;
+    width: calc(var(--navigation_banner_height) + 14px);
+    padding: 0;
+}
+
 .navigation_sigil
 {
     width: 26px;

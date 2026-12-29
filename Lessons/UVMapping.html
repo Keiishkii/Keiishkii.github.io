@@ -1,0 +1,409 @@
+---
+layout: default
+title: UV Mapping
+permalink: /Lessons/UVMapping
+description: "A Blender lesson on UV mapping: what UV coordinates are, how a 3D model is unwrapped into 2D, Smart UV Project, and cutting a model with seams."
+image: /Assets/Images/Lessons/UV%20Mapping/Monkey%20Unwrapped.webp
+image_alt: "A monkey head in Blender, beside its unwrapped UV map"
+# The first view is the one the page opens in. With only one, there is no switch
+view_modes:
+  - { key: complex, label: Slides }
+  - { key: exercise_1, label: Exercise 1, short: Ex 1 }
+  - { key: exercise_2, label: Exercise 2, short: Ex 2 }
+styles:
+  - /Code/CSS/General/Deck.css
+  - /Code/CSS/Pages/Lesson.css
+scripts:
+  - /Code/Javascript/Shader%20Demos.js
+  - /Code/Javascript/Lesson%20Video.js
+  - /Code/Javascript/Exercises.js
+  - /Code/Javascript/Deck%20Panel.js
+  - /Code/Javascript/Deck.js
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+
+        <article id="content_container">
+            <header class="page_title exercise_1_only">
+                <h1>Exercise 1: Smart UV Project</h1>
+            </header>
+            <header class="page_title exercise_2_only">
+                <h1>Exercise 2: Seams</h1>
+            </header>
+
+            <section class="content">
+                <article class="page_content page_roomy">
+
+                    <!-- ==================== Slides ==================== -->
+
+                    <section class="page_section deck_title complex_only" id="slide_title" data-slide-label="Start" data-code="lesson.Load(&quot;UV Mapping&quot;);">
+                        <h1>UV Mapping</h1>
+                        <p>Blender materials and textures, lesson 1</p>
+                        <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
+                        <button type="button" class="deck_arrow" aria-label="Next slide"></button>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
+                        <h2>Learning objectives</h2>
+                        <ol class="lesson_numbers deck_piece">
+                            <li>Recap the terminology for 3D modelling basics</li>
+                            <li>Understand the terms UV unwrapping, texture maps and texture painting</li>
+                            <li>Know what kinds of maps are used in 3D modelling</li>
+                            <li>Learn how to use smart UV projection and how to manually unwrap a model in Blender</li>
+                            <li>Cleanly unwrap geometry into 2D islands for texture painting</li>
+                            <li>Create texture assets and apply them to geometry</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_plan" data-slide-label="The plan" data-transition="push" data-code="lesson.Plan();">
+                        <h2>The plan</h2>
+                        <ol class="lesson_numbers deck_piece">
+                            <li><strong>This lesson: UV unwrapping.</strong> The difficulties of unwrapping models with bad topology, ways to fix them, and the different ways to unwrap a model to create clean texture maps</li>
+                            <li><strong>Next lesson: texture maps.</strong> How textures change the look of our models and how we can create them, and then you will create your own</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_recap" data-slide-label="Before that" data-transition="cube" data-code="foreach (var question in recap)">
+                        <h2>But before that…</h2>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_numbers_columns deck_piece">
+                            <li>What is a vertex?</li>
+                            <li>What is a face?</li>
+                            <li>How many axes make up 3D space, and what are their labels?</li>
+                            <li>What is <strong>Object</strong> mode in Blender?</li>
+                            <li>What is <strong>Edit</strong> mode in Blender?</li>
+                            <li>What is <strong>Sculpt</strong> mode in Blender?</li>
+                            <li>What is the key to scale an object?</li>
+                            <li>What is the key to rotate an object?</li>
+                            <li>What is the key to move an object?</li>
+                            <li>What is the key to extrude?</li>
+                            <li>What is gimbal lock?</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_gimbal_lock" data-slide-label="Gimbal lock" data-transition="zoom" data-code="rotation.y = 90;">
+                        <h2>Gimbal lock</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">When two of the three rotation axes <strong>line up</strong>, they turn the object the same way, and one direction of rotation is lost.</p>
+                                <p>Watch the rings: once two of them are level with each other, there is no ring left to turn it the third way.</p>
+                            </div>
+                            <figure class="lesson_figure is_square deck_piece">
+                                <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Gimbal%20Lock.webp" src="/Assets/Videos/Lessons/Gimbal%20Lock.mp4" width="200" height="200" aria-label="Three rings around a plane, each turning it on one axis, until two of the rings line up"></video>
+                                <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Gimbal_lock">Wikipedia, Gimbal lock</a></figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <!-- Part 1: UV coordinates -->
+                    <section class="page_section complex_only" id="slide_uv" data-slide-label="What is UV?" data-transition="wipe" data-code="lesson.Begin(&quot;UV Coordinates&quot;);">
+                        <h2>What is UV?</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">UV coordinates are <strong>extra coordinates</strong> that each vertex can have, to map it onto a 2D plane.</p>
+                                <p>They let us read extra information from texture files when rendering 3D geometry, such as its colour.</p>
+                                <p>They are called U and V because X, Y and Z were already taken.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/UV%20Mapping/UV%20Triangle.webp" alt="Left: a triangle in 3D, coloured by a gradient. Right: the same triangle laid over the gradient texture" width="1400" height="462" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_unwrapping" data-slide-label="UV unwrapping" data-transition="push" data-code="model.Unfold();">
+                        <h2>UV unwrapping</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">The process of <strong>unfolding</strong>, or cutting up, geometry to create a 2D projection of the 3D shape.</p>
+                                <p>A cube unfolds perfectly: try it. Most shapes don’t, so there will most likely be some distortion, but that is fine.</p>
+                            </div>
+                            <div class="lesson_demo deck_piece" data-demo="unfold">
+                                <canvas width="640" height="520" role="img" aria-label="A cube with numbered sides, which unfolds into a flat cross as the slider moves"></canvas>
+                                <div class="lesson_sliders"><label>Unfold <input type="range" data-demo-input="unfold" min="0" max="1" step="0.01" value="0"></label></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_projections" data-slide-label="Projections" data-transition="wipe" data-code="Unwrap(planet);">
+                        <h2>How do you unwrap a planet?</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Mercator</h3>
+                                        <p class="lesson_lead">Keeps <strong>angles</strong> correct, but stretches everything near the poles. Greenland is not really that big.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_light deck_piece">
+                                        <img src="/Assets/Images/Lessons/UV%20Mapping/Mercator%20Projection.webp" alt="A map of the world in the Mercator projection" width="900" height="900" loading="lazy">
+                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Mercator_projection">Wikipedia, Mercator</a></figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Equal Earth</h3>
+                                        <p class="lesson_lead">Keeps every <strong>area</strong> the right size, by bending shapes instead.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_light deck_piece">
+                                        <img src="/Assets/Images/Lessons/UV%20Mapping/Equal%20Earth%20Projection.webp" alt="A map of the world in the Equal Earth projection" width="1200" height="587" loading="lazy">
+                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Equal_Earth_projection">Wikipedia, Equal Earth</a></figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Fuller Dymaxion</h3>
+                                        <p class="lesson_lead">Unfolds the globe as an <strong>icosahedron</strong>: 20 flat triangles, with little distortion but a lot of cuts.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_light deck_piece">
+                                        <img src="/Assets/Images/Lessons/UV%20Mapping/Dymaxion%20Projection.webp" alt="A map of the world in the Fuller Dymaxion projection" width="1200" height="567" loading="lazy">
+                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Dymaxion_map">Wikipedia, Fuller Dymaxion</a></figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Waterman Butterfly</h3>
+                                        <p class="lesson_lead">Cuts the globe into <strong>wings</strong>, unfolded from a truncated octahedron.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_light deck_piece">
+                                        <img src="/Assets/Images/Lessons/UV%20Mapping/Waterman%20Butterfly%20Projection.webp" alt="A map of the world in the Waterman Butterfly projection" width="1200" height="672" loading="lazy">
+                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Waterman_butterfly_projection">Wikipedia, Waterman Butterfly</a></figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Goode Homolosine</h3>
+                                        <p class="lesson_lead">Keeps areas correct, by cutting through the <strong>oceans</strong> where it matters least.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_light deck_piece">
+                                        <img src="/Assets/Images/Lessons/UV%20Mapping/Goode%20Homolosine%20Projection.webp" alt="A map of the world in the Goode Homolosine projection" width="1200" height="525" loading="lazy">
+                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Goode_homolosine_projection">Wikipedia, Goode Homolosine</a></figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_why" data-slide-label="Why?" data-transition="wipe" data-code="Why.AmIShowingYouThese();">
+                        <h2>They are examples of unwrapping geometry into 2D</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">A model is the same problem: a 3D surface that has to be <strong>laid flat</strong>.</p>
+                                <p>Every map has to choose between stretching and cutting. So does every UV map.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Unwrapped.webp" alt="A monkey head in Blender, and its surface laid out flat as UV islands on a gradient texture" width="1400" height="572" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_affects" data-slide-label="It matters how" data-transition="push" data-code="texture.Sample(uv);">
+                        <h2>How you unwrap affects the texture</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">The same model and the same texture, but a <strong>different unwrap</strong>.</p>
+                                <p>Compare the colours on the face with the last slide.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Messy%20Unwrap.webp" alt="The same monkey head with its surface cut into many small, crowded UV islands, so its colours are broken up" width="1400" height="616" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_pipeline" data-slide-label="How it works" data-transition="cube" data-code="Rasterize(triangles);">
+                        <h2>But how does it actually work?</h2>
+                        <div class="deck_piece">
+                            {% include lesson-pipeline.html %}
+                        </div>
+                        <ol class="lesson_numbers lesson_numbers_small deck_piece">
+                            <li>The 3D model is flattened into 2D, based on where the camera is facing</li>
+                            <li>For each pixel, find which triangle covers it. If there are several, the closest to the camera is used</li>
+                            <li>Work out where on that triangle the pixel is, as a <strong>weight</strong> for each of its three vertices</li>
+                            <li>Use those weights to find the same place on the <strong>UV map</strong>, and read the colour of the texture there</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_clean" data-slide-label="Clean UVs" data-transition="stack" data-code="uv.IsClean == true">
+                        <h2>Why clean UVs matter</h2>
+                        <p class="lesson_lead">It makes creating the textures <strong>easier</strong>.</p>
+                        <p class="lesson_lead">It also avoids colours accidentally <strong>bleeding</strong> from one part of the model into another.</p>
+                    </section>
+
+                    <!-- Part 2: unwrapping in Blender -->
+                    <section class="page_section complex_only" id="slide_smart_uv" data-slide-label="Smart UV" data-transition="wipe" data-code="lesson.Begin(&quot;Smart UV Project&quot;);">
+                        <h2>Smart UV Project</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">The quick and easy way of UV mapping.</p>
+                                <ol class="lesson_numbers lesson_numbers_small">
+                                    <li>In <strong>Edit</strong> mode, press <strong>A</strong> to select all of the geometry</li>
+                                    <li>Press <strong>U</strong> to open the UV mapping menu</li>
+                                    <li>Choose <strong>Smart UV Project</strong></li>
+                                    <li>A small menu opens: have a play with the settings. Can you figure out what the <strong>Island Margin</strong> does?</li>
+                                </ol>
+                                <a class="page_button" href="?view=exercise_1#exercise_smart_uv" data-view-link="exercise_1">Open exercise 1</a>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Unwrapped.webp" alt="A monkey head in Blender, beside its UV islands" width="1400" height="572" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_seams" data-slide-label="Seams" data-transition="wipe" data-code="lesson.Begin(&quot;Seams, A Better Way?&quot;);">
+                        <h2>Seams: cutting the geometry by hand</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Think of them like planning <strong>where you would cut</strong> a shape out of paper.</p>
+                                <ol class="lesson_numbers lesson_numbers_small">
+                                    <li>Select the edges you wish to cut along</li>
+                                    <li>Choose <strong>Mark Seam</strong> in the UV mapping menu</li>
+                                </ol>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Seams.webp" alt="A monkey head in Blender with its face as one large round UV island, and separate islands for the eyes and mouth" width="1400" height="655" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_task_seams" data-slide-label="Your turn" data-transition="wipe" data-code="task.Start(&quot;Unwrap By Hand&quot;);">
+                        <h2>Have a go at unwrapping the model by hand</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Where would you hide the cuts?</p>
+                                <p>Mark your seams, unwrap, and look at what happens to the colours.</p>
+                                <a class="page_button" href="?view=exercise_2#exercise_seams" data-view-link="exercise_2">Open exercise 2</a>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Manual%20Unwrap.webp" alt="A monkey head in Blender, with its ears, eyes, face and neck each unwrapped as separate, tidy islands" width="1400" height="673" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <!-- ==================== Exercise 1 ==================== -->
+
+                    <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
+                        <p>
+                            This is the quick way to unwrap a model. Tick the steps off as you go, and your place is kept on this device.
+                            If you get stuck, open one hint at a time before asking.
+                        </p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_smart_uv" data-partner="slide_smart_uv">
+                        <h2>Smart UV Project</h2>
+                        <p class="exercise_goal"><strong>Goal:</strong> unwrap a model with Smart UV Project, and find out what its settings do. <span data-exercise-count></span></p>
+                        <div class="exercise_body">
+                            <div>
+                                <ol class="exercise_steps">
+                                    <li><label><input type="checkbox"> <span>Open Blender, and add a <strong>Monkey</strong> mesh, or use a model of your own</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Switch to the <strong>UV Editing</strong> workspace</span></label></li>
+                                    <li><label><input type="checkbox"> <span>In <strong>Edit</strong> mode, press <strong>A</strong> to select everything</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <strong>U</strong>, and choose <strong>Smart UV Project</strong>. Keep the settings as they are the first time</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Give it a material with an image texture, so you can see where each part of the image ends up</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Unwrap it again with a different <strong>Angle Limit</strong>. What happens to the number of islands?</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Unwrap it again with a different <strong>Island Margin</strong>. What does it change?</span></label></li>
+                                </ol>
+                                <details class="lesson_hint">
+                                    <summary>I can’t see any islands</summary>
+                                    <p>The UV editor only shows what is selected. Press A over the 3D view, in Edit mode.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>I don’t have a texture to test with</summary>
+                                    <p>Create a new image in Blender, and set its Generated Type to Color Grid. Its numbered squares also show stretching.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>My texture doesn’t show on the model</summary>
+                                    <p>Check that the image is connected to the Base Color of the material, and that the 3D view is set to Material Preview.</p>
+                                </details>
+                            </div>
+                            <figure class="exercise_target">
+                                <figure class="lesson_figure">
+                                    <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Unwrapped.webp" alt="A monkey head beside its UV islands" width="1400" height="572" loading="lazy">
+                                </figure>
+                                <figcaption>A model on the left, and its islands on the right</figcaption>
+                            </figure>
+                        </div>
+                        <p class="exercise_extend"><strong>Extend it:</strong> try it on a cube, a cylinder and a sphere. Which unwraps best, and why?</p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_check_1">
+                        <h2>Check yourself</h2>
+                        <p>Can you answer these without looking at the slides?</p>
+                        <ol class="lesson_numbers lesson_numbers_small">
+                            <li>What do the letters U and V stand for a position on?</li>
+                            <li>What is a UV island?</li>
+                            <li>Why would you leave a gap between islands?</li>
+                        </ol>
+                        <a class="page_button" href="?view=complex#slide_smart_uv" data-view-link="complex">Back to the slides</a>
+                    </section>
+
+                    <!-- ==================== Exercise 2 ==================== -->
+
+                    <section class="page_section exercise_intro exercise_2_only" id="exercise_intro_2">
+                        <p>
+                            This is the better way, when you need control. Tick the steps off as you go, and your place is kept on this device.
+                            If you get stuck, open one hint at a time before asking.
+                        </p>
+                    </section>
+
+                    <section class="page_section exercise exercise_2_only" id="exercise_seams" data-partner="slide_task_seams">
+                        <h2>Unwrap a model by hand</h2>
+                        <p class="exercise_goal"><strong>Goal:</strong> unwrap the model with your own seams, so that it has a few tidy islands. <span data-exercise-count></span></p>
+                        <div class="exercise_body">
+                            <div>
+                                <ol class="exercise_steps">
+                                    <li><label><input type="checkbox"> <span>Start from the same model as exercise 1</span></label></li>
+                                    <li><label><input type="checkbox"> <span>In <strong>Edit</strong> mode, switch to selecting <strong>edges</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Select a loop of edges where a cut would be hard to notice, such as around the neck or behind an ear</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <strong>U</strong>, and choose <strong>Mark Seam</strong>. The edges are now highlighted</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <strong>A</strong> to select everything, then <strong>U</strong>, and choose <strong>Unwrap</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Look for stretching. Add another seam where it is worst, and unwrap again</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Compare it with your Smart UV Project from exercise 1</span></label></li>
+                                </ol>
+                                <details class="lesson_hint">
+                                    <summary>Selecting edges one at a time is slow</summary>
+                                    <p>Hold Alt and click an edge to select the whole loop. Hold Shift as well to add another.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>Part of my model is badly stretched</summary>
+                                    <p>It can’t lie flat yet. Imagine it in paper: where would you need to cut to flatten it?</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>I marked a seam in the wrong place</summary>
+                                    <p>Select it, press U, and choose Clear Seam.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>Nothing changed after I added a seam</summary>
+                                    <p>Seams only take effect the next time you unwrap.</p>
+                                </details>
+                            </div>
+                            <figure class="exercise_target">
+                                <figure class="lesson_figure">
+                                    <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Manual%20Unwrap.webp" alt="A monkey head with separate, tidy islands" width="1400" height="673" loading="lazy">
+                                </figure>
+                                <figcaption>What you are aiming for</figcaption>
+                            </figure>
+                        </div>
+                        <p class="exercise_extend"><strong>Extend it:</strong> unwrap one half of a symmetrical model, so that both halves can share the same part of the texture.</p>
+                    </section>
+
+                    <section class="page_section exercise exercise_2_only" id="exercise_check_2">
+                        <h2>Check yourself</h2>
+                        <p>Can you answer these without looking at the slides?</p>
+                        <ol class="lesson_numbers lesson_numbers_small">
+                            <li>Why does a sphere always stretch, or need cuts, while a cube doesn’t?</li>
+                            <li>Where are good places to hide a seam on a character?</li>
+                            <li>When would Smart UV Project be good enough?</li>
+                        </ol>
+                        <a class="page_button" href="?view=complex#slide_task_seams" data-view-link="complex">Back to the slides</a>
+                    </section>
+                </article>
+            </section>
+        </article>
+    </section>
+</main>
