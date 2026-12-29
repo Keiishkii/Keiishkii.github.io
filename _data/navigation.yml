@@ -55,8 +55,6 @@
           url: /404
     - label: Unity
       children:
-        - label: Basics
-          url: /404
         - label: Shaders
           children:
             - label: Introduction to Shaders
@@ -71,5 +69,3 @@
           url: /Lessons/UVMapping
         - label: Texture Painting
           url: /Lessons/TexturePainting
-        - label: Rigging
-          url: /404

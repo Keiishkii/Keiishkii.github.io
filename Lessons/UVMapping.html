@@ -8,6 +8,7 @@ image_alt: "A monkey head in Blender, beside its unwrapped UV map"
 # The first view is the one the page opens in. With only one, there is no switch
 view_modes:
   - { key: complex, label: Slides }
+  - { key: riddle, label: Riddle }
   - { key: exercise_1, label: Exercise 1, short: Ex 1 }
   - { key: exercise_2, label: Exercise 2, short: Ex 2 }
 styles:
@@ -18,6 +19,7 @@ scripts:
   - /Code/Javascript/Lesson%20Questions.js
   - /Code/Javascript/Exercises.js
   - /Code/Javascript/Deck%20Panel.js
+  - /Code/Javascript/Riddle.js
   - /Code/Javascript/Deck.js
 ---
 <!-- Page Content -->
@@ -39,7 +41,7 @@ scripts:
 
                     <section class="page_section deck_title complex_only" id="slide_title" data-slide-label="Start" data-code="lesson.Load(&quot;UV Mapping&quot;);">
                         <h1>UV Mapping</h1>
-                        <p>Blender materials and textures, lesson 1</p>
+                        <p>Blender materials and textures: UV mapping</p>
                         <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
                         <button type="button" class="deck_arrow" aria-label="Next slide"></button>
                     </section>
@@ -49,18 +51,8 @@ scripts:
                         <ol class="lesson_numbers deck_piece">
                             <li>Recap the terminology for 3D modelling basics</li>
                             <li>Understand the terms UV unwrapping, texture maps and texture painting</li>
-                            <li>Know what kinds of maps are used in 3D modelling</li>
                             <li>Learn how to use smart UV projection and how to manually unwrap a model in Blender</li>
                             <li>Cleanly unwrap geometry into 2D islands for texture painting</li>
-                        </ol>
-                    </section>
-
-                    <section class="page_section complex_only" id="slide_plan" data-slide-label="The plan" data-transition="push" data-code="lesson.Plan();">
-                        <h2>The plan</h2>
-                        <ol class="lesson_numbers deck_piece">
-                            <li>To explore the difficulties of unwrapping models with <strong>bad topology</strong></li>
-                            <li>To look at ways to <strong>fix</strong> them</li>
-                            <li>To compare the different ways to unwrap a model, and create <strong>clean texture maps</strong></li>
                         </ol>
                     </section>
 
@@ -136,7 +128,7 @@ scripts:
                                     </div>
                                     <figure class="lesson_figure is_light deck_piece">
                                         <img src="/Assets/Images/Lessons/UV%20Mapping/Mercator%20Projection.webp" alt="A map of the world in the Mercator projection" width="900" height="900" loading="lazy">
-                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Mercator_projection">Wikipedia, Mercator</a></figcaption>
+                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Mercator_projection" target="_blank" rel="noopener noreferrer">Wikipedia, Mercator</a></figcaption>
                                     </figure>
                                 </div>
                             </div>
@@ -148,7 +140,7 @@ scripts:
                                     </div>
                                     <figure class="lesson_figure is_light deck_piece">
                                         <img src="/Assets/Images/Lessons/UV%20Mapping/Equal%20Earth%20Projection.webp" alt="A map of the world in the Equal Earth projection" width="1200" height="587" loading="lazy">
-                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Equal_Earth_projection">Wikipedia, Equal Earth</a></figcaption>
+                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Equal_Earth_projection" target="_blank" rel="noopener noreferrer">Wikipedia, Equal Earth</a></figcaption>
                                     </figure>
                                 </div>
                             </div>
@@ -160,7 +152,7 @@ scripts:
                                     </div>
                                     <figure class="lesson_figure is_light deck_piece">
                                         <img src="/Assets/Images/Lessons/UV%20Mapping/Dymaxion%20Projection.webp" alt="A map of the world in the Fuller Dymaxion projection" width="1200" height="567" loading="lazy">
-                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Dymaxion_map">Wikipedia, Fuller Dymaxion</a></figcaption>
+                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Dymaxion_map" target="_blank" rel="noopener noreferrer">Wikipedia, Fuller Dymaxion</a></figcaption>
                                     </figure>
                                 </div>
                             </div>
@@ -172,7 +164,7 @@ scripts:
                                     </div>
                                     <figure class="lesson_figure is_light deck_piece">
                                         <img src="/Assets/Images/Lessons/UV%20Mapping/Waterman%20Butterfly%20Projection.webp" alt="A map of the world in the Waterman Butterfly projection" width="1200" height="672" loading="lazy">
-                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Waterman_butterfly_projection">Wikipedia, Waterman Butterfly</a></figcaption>
+                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Waterman_butterfly_projection" target="_blank" rel="noopener noreferrer">Wikipedia, Waterman Butterfly</a></figcaption>
                                     </figure>
                                 </div>
                             </div>
@@ -184,7 +176,7 @@ scripts:
                                     </div>
                                     <figure class="lesson_figure is_light deck_piece">
                                         <img src="/Assets/Images/Lessons/UV%20Mapping/Goode%20Homolosine%20Projection.webp" alt="A map of the world in the Goode Homolosine projection" width="1200" height="525" loading="lazy">
-                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Goode_homolosine_projection">Wikipedia, Goode Homolosine</a></figcaption>
+                                        <figcaption>Source: <a href="https://en.wikipedia.org/wiki/Goode_homolosine_projection" target="_blank" rel="noopener noreferrer">Wikipedia, Goode Homolosine</a></figcaption>
                                     </figure>
                                 </div>
                             </div>
@@ -193,6 +185,24 @@ scripts:
 
                     <section class="page_section complex_only" id="slide_why" data-slide-label="Why?" data-transition="wipe" data-code="Why.AmIShowingYouThese();">
                         <h2>They are examples of unwrapping geometry into 2D</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">The flat map is a <strong>texture</strong>, and the globe is the <strong>model</strong> that wears it.</p>
+                                <p>Move over either picture to find the same place on both.</p>
+                                <p>Try the very top of the map: the whole edge is stretched out from a single point, the North Pole.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <div class="lesson_demo" data-demo="sample" data-demo-texture="/Assets/Textures/Lessons/Globe.webp">
+                                    <canvas width="960" height="480" role="img" aria-label="Left: a flat map of the world, with a point moving across it. Right: a globe wearing that map, with the same place marked on it"></canvas>
+                                    <p class="lesson_readout" data-demo-output></p>
+                                </div>
+                                <figcaption>Map: <a href="https://visibleearth.nasa.gov/images/57752/blue-marble-land-surface-shallow-water-and-shaded-topography" target="_blank" rel="noopener noreferrer">NASA, Blue Marble</a></figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_models" data-slide-label="Your models" data-transition="stack" data-code="Unwrap(model);">
+                        <h2>What about your models?</h2>
                         <div class="lesson_split lesson_split_wide">
                             <div class="deck_piece">
                                 <p class="lesson_lead">A model is the same problem: a 3D surface that has to be <strong>laid flat</strong>.</p>
@@ -282,9 +292,29 @@ scripts:
                                 <a class="page_button" href="?view=exercise_2#exercise_seams" data-view-link="exercise_2">Open exercise 2</a>
                             </div>
                             <figure class="lesson_figure deck_piece">
-                                <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Manual%20Unwrap.webp" alt="A monkey head in Blender, with its ears, eyes, face and neck each unwrapped as separate, tidy islands" width="1400" height="673" loading="lazy">
+                                <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Manual%20Unwrap.webp" alt="Left: a few tidy UV islands on a gradient texture, one large one for the head and smaller ones for the ears, eyes and nose. Right: the monkey head in Blender, with its seams marked in red" width="1400" height="676" loading="lazy">
                             </figure>
                         </div>
+                    </section>
+
+                    <!-- ==================== Riddle ==================== -->
+
+                    <!-- A starter that fills the screen, to be left up on the board (Riddle.js) -->
+                    <section class="page_section riddle_only lesson_riddle" id="riddle" data-riddle="orange">
+                        <div>
+                            <p class="riddle_code" aria-hidden="true">riddle.WhatAmI();</p>
+                            <h1>What am I?</h1>
+                            <ul class="riddle_lines">
+                                <li>I have a <strong>skin</strong>, but no bones.</li>
+                                <li>I have <strong>segments</strong>, but I am not a worm.</li>
+                                <li>I can be <strong>peeled</strong>, but my skin won’t lie flat.</li>
+                            </ul>
+                            <div class="riddle_answer" aria-live="polite">
+                                <p data-riddle-answer hidden>An orange!</p>
+                                <button type="button" data-riddle-reveal>Reveal the answer</button>
+                            </div>
+                        </div>
+                        <canvas aria-hidden="true"></canvas>
                     </section>
 
                     <!-- ==================== Exercise 1 ==================== -->
@@ -299,8 +329,7 @@ scripts:
 
                     <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
                         <p>
-                            This is the quick way to unwrap a model. Tick the steps off as you go, and your place is kept on this device.
-                            If you get stuck, open one hint at a time before asking.
+                            This is the quick way to unwrap a model.
                         </p>
                     </section>
 
@@ -309,6 +338,7 @@ scripts:
                         <p class="exercise_goal"><strong>Goal:</strong> unwrap a model with Smart UV Project, and find out what its settings do. <span data-exercise-count></span></p>
                         <div class="exercise_body">
                             <div>
+                                {% include exercise-help.html %}
                                 <ol class="exercise_steps">
                                     <li><label><input type="checkbox"> <span>Open Blender, and add a <strong>Monkey</strong> mesh, or use a model of your own</span></label></li>
                                     <li><label><input type="checkbox"> <span>Switch to the <strong>UV Editing</strong> workspace</span></label></li>
@@ -358,13 +388,13 @@ scripts:
                         <h2>Exercise materials</h2>
                         <div>
                             <a class="exercise_material" href="/Assets/Textures/Lessons/Gradient.png" download><span>Gradient texture</span> <small>Download PNG file</small></a>
+                            <a class="exercise_material" href="/Assets/Models/Lessons/Manual%20UV%20Unwrapped%20Monkey.blend" download><span>Manually unwrapped monkey</span> <small>Download BLEND file</small></a>
                         </div>
                     </section>
 
                     <section class="page_section exercise_intro exercise_2_only" id="exercise_intro_2">
                         <p>
-                            This is the better way, when you need control. Tick the steps off as you go, and your place is kept on this device.
-                            If you get stuck, open one hint at a time before asking.
+                            This is the better way, when you need control.
                         </p>
                     </section>
 
@@ -373,6 +403,7 @@ scripts:
                         <p class="exercise_goal"><strong>Goal:</strong> unwrap the model with your own seams, so that it has a few tidy islands. <span data-exercise-count></span></p>
                         <div class="exercise_body">
                             <div>
+                                {% include exercise-help.html %}
                                 <ol class="exercise_steps">
                                     <li><label><input type="checkbox"> <span>Start from the same model as exercise 1, with the <strong>gradient texture</strong> on it</span></label></li>
                                     <li><label><input type="checkbox"> <span>In <strong>Edit</strong> mode, switch to selecting <strong>edges</strong></span></label></li>
@@ -401,7 +432,7 @@ scripts:
                             </div>
                             <figure class="exercise_target">
                                 <figure class="lesson_figure">
-                                    <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Manual%20Unwrap.webp" alt="A monkey head with separate, tidy islands" width="1400" height="673" loading="lazy">
+                                    <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Manual%20Unwrap.webp" alt="A few tidy UV islands on a gradient texture, beside the monkey head they came from, with its seams marked in red" width="1400" height="676" loading="lazy">
                                 </figure>
                                 <figcaption>What you are aiming for</figcaption>
                             </figure>

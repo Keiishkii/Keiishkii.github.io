@@ -1,0 +1,51 @@
+---
+layout: default
+title: Attributions
+permalink: /Attributions
+description: "Credits for the images on this website that were made by other people, with their sources and licences."
+twitter_card: summary
+styles:
+  - /Code/CSS/Pages/Attributions.css
+---
+<!-- Page Content. The credits themselves are in _data/attributions.yml -->
+<main id="content_container_root">
+    <section id="content_container_center">
+        <article id="content_container">
+            <!-- Title -->
+            <header class="page_title">
+                <h1>Attributions</h1>
+            </header>
+
+            <!-- Content -->
+            <section class="content">
+                <article class="page_content page_roomy">
+
+                    <section class="page_section" id="section_about">
+                        <p>Some of the images on this website were made by other people. This page credits them, grouped by the page they appear on.</p>
+                        <p>Where no licence is listed, I haven’t found one, and all rights stay with the owner. If something of yours is here and you would like it changed or removed, please get in touch with the email button at the bottom of the page.</p>
+                    </section>
+                    {% for group in site.data.attributions %}
+                    <section class="page_section" id="section_{{ group.key }}">
+                        <h2>{{ group.page | escape }}</h2>
+                        <p class="page_meta">Used in <a href="{{ group.url }}">{{ group.page | escape }}</a></p>
+                        <ul class="attribution_list">
+                            {%- for item in group.items %}
+                            <li>
+                                <img src="{{ item.image }}" alt="" loading="lazy">
+                                <div>
+                                    <h3>{% if item.source %}<a href="{{ item.source }}" target="_blank" rel="noopener noreferrer">{{ item.title | escape }}</a>{% else %}{{ item.title | escape }}{% endif %}</h3>
+                                    <p>{{ item.author | escape }}</p>
+                                    {%- if item.licence or item.changes %}
+                                    <p class="attribution_licence">{% if item.licence_url %}<a href="{{ item.licence_url }}" target="_blank" rel="noopener noreferrer">{{ item.licence }}</a>{% else %}{{ item.licence }}{% endif %}{% if item.licence and item.changes %} | {% endif %}{{ item.changes | escape }}</p>
+                                    {%- endif %}
+                                </div>
+                            </li>
+                            {%- endfor %}
+                        </ul>
+                    </section>
+                    {% endfor %}
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

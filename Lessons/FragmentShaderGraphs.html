@@ -44,7 +44,7 @@ scripts:
 
                     <section class="page_section deck_title complex_only" id="slide_title" data-slide-label="Start" data-code="lesson.Load(&quot;Fragment Shader Graphs&quot;);">
                         <h1>Creating Fragment Shader&nbsp;Graphs</h1>
-                        <p>Unity materials and shaders, lesson 5</p>
+                        <p>Unity materials and shaders: the fragment shader</p>
                         <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
                         <button type="button" class="deck_arrow" aria-label="Next slide"></button>
                     </section>
@@ -113,7 +113,7 @@ scripts:
                             </div>
                             <figure class="lesson_figure is_large deck_piece">
                                 <img src="/Assets/Images/Lessons/Fragment%20Shaders/Depth%20Texture.webp" alt="A scene of monkey heads in shades of grey: nearly black in front, and white in the distance" width="665" height="370" loading="lazy">
-                                <figcaption>Source: <a href="https://www.ronja-tutorials.com/">Ronja’s tutorials</a></figcaption>
+                                <figcaption>Source: <a href="https://www.ronja-tutorials.com/" target="_blank" rel="noopener noreferrer">Ronja’s tutorials</a></figcaption>
                             </figure>
                         </div>
                     </section>
@@ -313,8 +313,7 @@ scripts:
 
                     <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
                         <p>
-                            You will need a texture that repeats, such as arrows, water or bricks. Tick the steps off as you go, and your place is kept on this device.
-                            If you get stuck, open one hint at a time before asking.
+                            You will need a texture that repeats, such as arrows, water or bricks.
                         </p>
                     </section>
 
@@ -323,6 +322,7 @@ scripts:
                         <p class="exercise_goal"><strong>Goal:</strong> make a texture scroll across an object, using only the fragment shader. <span data-exercise-count></span></p>
                         <div class="exercise_body">
                             <div>
+                                {% include exercise-help.html %}
                                 <ol class="exercise_steps">
                                     <li><label><input type="checkbox"> <span>Create a new <strong>Unlit Shader Graph</strong>, and a material that uses it. Put it on a <strong>Quad</strong></span></label></li>
                                     <li><label><input type="checkbox"> <span>Add a <strong>Texture 2D</strong> property for your texture</span></label></li>
@@ -373,8 +373,7 @@ scripts:
 
                     <section class="page_section exercise_intro exercise_2_only" id="exercise_intro_2">
                         <p>
-                            You will need two textures, such as grass and stone. Tick the steps off as you go, and your place is kept on this device.
-                            If you get stuck, open one hint at a time before asking.
+                            You will need two textures, such as grass and stone.
                         </p>
                     </section>
 
@@ -383,6 +382,7 @@ scripts:
                         <p class="exercise_goal"><strong>Goal:</strong> fade smoothly from one texture to another with a slider. <span data-exercise-count></span></p>
                         <div class="exercise_body">
                             <div>
+                                {% include exercise-help.html %}
                                 <ol class="exercise_steps">
                                     <li><label><input type="checkbox"> <span>Create a new shader graph, or duplicate the one from exercise 1</span></label></li>
                                     <li><label><input type="checkbox"> <span>Add two <strong>Texture 2D</strong> properties, and a <strong>Sample Texture 2D</strong> node for each</span></label></li>
@@ -430,8 +430,7 @@ scripts:
 
                     <section class="page_section exercise_intro exercise_3_only" id="exercise_intro_3">
                         <p>
-                            This puts exercise 1 together with noise. You will need a picture of a flame on a black or transparent background. Tick the steps off as you go, and your place is kept on this device.
-                            If you get stuck, open one hint at a time before asking.
+                            This puts exercise 1 together with noise. You will need a picture of a flame on a black or transparent background.
                         </p>
                     </section>
 
@@ -440,6 +439,7 @@ scripts:
                         <p class="exercise_goal"><strong>Goal:</strong> turn a still picture of a flame into moving fire. <span data-exercise-count></span></p>
                         <div class="exercise_body">
                             <div>
+                                {% include exercise-help.html %}
                                 <ol class="exercise_steps">
                                     <li><label><input type="checkbox"> <span>Create an <strong>Unlit Shader Graph</strong> that samples your flame texture, on a <strong>Quad</strong></span></label></li>
                                     <li><label><input type="checkbox"> <span>Add a noise node, such as <strong>Gradient Noise</strong></span></label></li>

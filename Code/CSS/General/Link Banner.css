@@ -3,7 +3,7 @@
 
 :root
 {
-    --button_count: 4;
+    --button_count: 5;
     --height: 52px;
     --border_width: 6px;
     --button_width: 44px;       /* button (36px) plus the gap between buttons */

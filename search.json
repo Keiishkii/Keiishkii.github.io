@@ -8,8 +8,9 @@ sitemap: false
     pages and lessons are added by themselves. Each page has its title, description and views, and each of its sections
     with an id: that id, the view it belongs to, and its heading and words.
     Left out: pages with "sitemap: false", riddles (it would give away the answer), and the introductions to
-    lessons and exercises.
+    lessons and exercises, and the note on how to use the steps (exercise-help.html).
 {%- endcomment -%}
+{%- capture exercise_help -%}{% include exercise-help.html %}{%- endcapture -%}
 {%- assign first_page = true -%}
 [
 {%- for entry in site.html_pages -%}
@@ -27,7 +28,7 @@ sitemap: false
 {%- assign view = "" -%}
 {%- assign classes = tag | split: '"' | first | split: " " -%}
 {%- for class in classes -%}{%- if class contains "_only" -%}{%- assign view = class | remove: "_only" -%}{%- endif -%}{%- endfor -%}
-{%- assign body = part | split: "</section>" | first -%}
+{%- assign body = part | split: "</section>" | first | remove: exercise_help -%}
 {%- assign words = body | replace: "</", " </" | replace: "<br", " <br" | prepend: "<" | strip_html | normalize_whitespace -%}
 {%- assign heading = "" -%}
 {%- if body contains "<h2" -%}{%- assign heading = body | split: "<h2" | slice: 1 | first | split: "</h2>" | first | prepend: "<h2" | strip_html | normalize_whitespace -%}{%- endif -%}

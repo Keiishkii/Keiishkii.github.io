@@ -41,7 +41,7 @@ scripts:
 
                     <section class="page_section deck_title complex_only" id="slide_title" data-slide-label="Start" data-code='lesson.Load("Vertex Shader Graphs");'>
                         <h1>Creating Vertex Shader&nbsp;Graphs</h1>
-                        <p>Unity materials and shaders, lesson 4</p>
+                        <p>Unity materials and shaders: the vertex shader</p>
                         <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
                         <button type="button" class="deck_arrow" aria-label="Next slide"></button>
                     </section>
@@ -316,14 +316,14 @@ scripts:
 
                     <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
                         <p>
-                            Do the warm-up first, then the crystal. Tick the steps off as you go, and your place is kept on this device.
-                            If you get stuck, open one hint at a time before asking.
+                            Do the warm-up first, then the crystal.
                         </p>
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_properties" data-partner="slide_properties">
                         <h2>Warm-up: Add some properties</h2>
                         <p class="exercise_goal"><strong>Goal:</strong> make a material you can change from the Inspector. <span data-exercise-count></span></p>
+                        {% include exercise-help.html %}
                         <ol class="exercise_steps">
                             <li><label><input type="checkbox"> <span>Create a new <strong>Lit Shader Graph</strong> and open it</span></label></li>
                             <li><label><input type="checkbox"> <span>In the Blackboard, add a <strong>Color</strong> property and a <strong>Float</strong> property</span></label></li>
@@ -396,8 +396,7 @@ scripts:
 
                     <section class="page_section exercise_intro exercise_2_only" id="exercise_intro_2">
                         <p>
-                            This builds on your crystal shader from exercise 1. Tick the steps off as you go, and your place is kept on this device.
-                            If you get stuck, open one hint at a time before asking.
+                            This builds on your crystal shader from exercise 1.
                         </p>
                     </section>
 
@@ -406,6 +405,7 @@ scripts:
                         <p class="exercise_goal"><strong>Goal:</strong> turn a flat plane into a moving sea by sampling noise. <span data-exercise-count></span></p>
                         <div class="exercise_body">
                             <div>
+                                {% include exercise-help.html %}
                                 <ol class="exercise_steps">
                             <li><label><input type="checkbox"> <span>Duplicate your crystal shader, and put it on the <strong>wave plane</strong> mesh</span></label></li>
                             <li><label><input type="checkbox"> <span>Replace the sine with a noise node, such as <strong>Simple Noise</strong></span></label></li>

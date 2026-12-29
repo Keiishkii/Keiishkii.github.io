@@ -1,0 +1,91 @@
+# Credits for images made by other people, shown on /Attributions (Attributions.html). To add one, copy an entry
+# into the group for its page, or start a new group.
+#
+#   title, author, image    always. image is its address on this site
+#   source                  the page it came from
+#   licence, licence_url    only when its source states one. Leave out if not: the page explains what that means
+#   changes                 what was changed, which Creative Commons licences ask for
+
+- key: uv_mapping
+  page: UV Mapping
+  url: /Lessons/UVMapping
+  items:
+    - title: Mercator projection
+      author: Strebe
+      source: https://commons.wikimedia.org/wiki/File:Mercator_projection_Square.JPG
+      licence: CC BY-SA 3.0
+      licence_url: https://creativecommons.org/licenses/by-sa/3.0/
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/UV%20Mapping/Mercator%20Projection.webp
+    - title: Equal Earth projection
+      author: Strebe
+      source: https://commons.wikimedia.org/wiki/File:Equal_Earth_projection_SW.jpg
+      licence: CC BY-SA 4.0
+      licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/UV%20Mapping/Equal%20Earth%20Projection.webp
+    - title: Dymaxion projection
+      author: Justin Kunimune
+      source: https://commons.wikimedia.org/wiki/File:Dymaxion_projection.png
+      licence: Public domain
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/UV%20Mapping/Dymaxion%20Projection.webp
+    - title: Waterman projection
+      author: Justin Kunimune
+      source: https://commons.wikimedia.org/wiki/File:Waterman_projection.png
+      licence: CC0
+      licence_url: https://creativecommons.org/publicdomain/zero/1.0/
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/UV%20Mapping/Waterman%20Butterfly%20Projection.webp
+    - title: Goode homolosine projection
+      author: Strebe
+      source: https://commons.wikimedia.org/wiki/File:Goode_homolosine_projection_SW.jpg
+      licence: CC BY-SA 3.0
+      licence_url: https://creativecommons.org/licenses/by-sa/3.0/
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/UV%20Mapping/Goode%20Homolosine%20Projection.webp
+    - title: "Blue Marble: land surface, shallow water and shaded topography"
+      author: NASA Goddard Space Flight Center, image by Reto Stöckli, enhancements by Robert Simmon
+      source: https://visibleearth.nasa.gov/images/57752/blue-marble-land-surface-shallow-water-and-shaded-topography
+      licence: Public domain
+      changes: Resized and converted to WebP, and shown on a sphere
+      image: /Assets/Textures/Lessons/Globe.webp
+
+- key: texture_painting
+  page: Texture Painting
+  url: /Lessons/TexturePainting
+  items:
+    - title: How to Bake Emission Maps (Blender Tutorial)
+      author: Ryan King Art, on YouTube
+      source: https://www.youtube.com/watch?v=7qXwd2M3wzA
+      image: /Assets/Images/Lessons/Texture%20Painting/Emission%20Map.webp
+    - title: Displacement map
+      author: All3DP
+      source: https://all3dp.com
+      image: /Assets/Images/Lessons/Texture%20Painting/Displacement%20Map.webp
+    - title: The PBR Guide, part 2
+      author: Adobe Substance 3D
+      source: https://www.adobe.com/learn/substance-3d-designer/web/the-pbr-guide-part-2
+      image: /Assets/Images/Lessons/Texture%20Painting/Metallic%20Map.webp
+    - title: Roughness map
+      author: A23D
+      source: https://www.a23d.co/
+      image: /Assets/Images/Lessons/Texture%20Painting/Roughness%20Map.webp
+    - title: Alpha maps of a branch and a leaf
+      author: Vanda Engine documentation, and Richard Leck
+      image: /Assets/Images/Lessons/Texture%20Painting/Alpha%20Map.webp
+    - title: A Beginner’s Guide to Substance Painter
+      author: Author not recorded
+      image: /Assets/Images/Lessons/Texture%20Painting/Substance%20Painter.webp
+    - title: Blender 2.8 daily tips
+      author: Author not recorded
+      image: /Assets/Images/Lessons/Texture%20Painting/Blender%20Texture%20Paint.webp
+
+- key: fragment_shaders
+  page: Fragment Shader Graphs
+  url: /Lessons/FragmentShaderGraphs
+  items:
+    - title: Postprocessing with the Depth Texture
+      author: Ronja’s tutorials
+      source: https://www.ronja-tutorials.com/post/017-postprocessing-depth/
+      image: /Assets/Images/Lessons/Fragment%20Shaders/Depth%20Texture.webp

@@ -8,11 +8,16 @@ image_alt: "A smiley face painted on a texture in Blender, and on the cube that 
 # The first view is the one the page opens in. With only one, there is no switch
 view_modes:
   - { key: complex, label: Slides }
+  - { key: riddle, label: Riddle }
+  - { key: exercise_1, label: Exercise }
 styles:
   - /Code/CSS/General/Deck.css
   - /Code/CSS/Pages/Lesson.css
 scripts:
+  - /Code/Javascript/Lesson%20Questions.js
+  - /Code/Javascript/Exercises.js
   - /Code/Javascript/Deck%20Panel.js
+  - /Code/Javascript/Riddle.js
   - /Code/Javascript/Deck.js
 ---
 <!-- Page Content -->
@@ -20,6 +25,10 @@ scripts:
     <section id="content_container_center">
 
         <article id="content_container">
+            <header class="page_title exercise_1_only">
+                <h1>Exercise: Paint a Monkey</h1>
+            </header>
+
             <section class="content">
                 <article class="page_content page_roomy">
 
@@ -27,9 +36,32 @@ scripts:
 
                     <section class="page_section deck_title complex_only" id="slide_title" data-slide-label="Start" data-code="lesson.Load(&quot;Texture Painting&quot;);">
                         <h1>Texture Painting</h1>
-                        <p>Blender materials and textures, lesson 2</p>
+                        <p>Blender materials and textures: texture painting</p>
                         <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
                         <button type="button" class="deck_arrow" aria-label="Next slide"></button>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
+                        <h2>Learning objectives</h2>
+                        <ol class="lesson_numbers deck_piece">
+                            <li>Understand what a material is, and how to use textures to create painted geometry</li>
+                            <li>Know what kinds of maps are used in 3D modelling and how they affect rendering</li>
+                            <li>Create materials in Blender and apply them to our models</li>
+                            <li>Create textures in Blender by painting directly on our models</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_recap" data-slide-label="Before that" data-transition="cube" data-code="foreach (var question in recap)">
+                        <h2>But before that…</h2>
+                        <p class="deck_piece">What do you remember about UV mapping? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_questions deck_piece">
+                            <li><button type="button" aria-expanded="false">What does a UV coordinate do?</button><p>It links a point on a 3D model to a place on a 2D <strong>texture</strong></p></li>
+                            <li><button type="button" aria-expanded="false">Why are they called U and V?</button><p>Because <strong>X</strong>, <strong>Y</strong> and <strong>Z</strong> were already taken</p></li>
+                            <li><button type="button" aria-expanded="false">What is UV unwrapping?</button><p><strong>Unfolding</strong> the surface of a 3D model, so that it lies flat in 2D</p></li>
+                            <li><button type="button" aria-expanded="false">What is a UV island?</button><p>A group of connected faces, laid out as <strong>one flat piece</strong></p></li>
+                            <li><button type="button" aria-expanded="false">What does a seam do?</button><p>It marks an edge where the surface will be <strong>cut</strong> when it is unwrapped</p></li>
+                            <li><button type="button" aria-expanded="false">When is Smart UV Project useful?</button><p>When you want a <strong>quick</strong> unwrap, and don’t mind lots of small islands</p></li>
+                        </ol>
                     </section>
 
                     <section class="page_section complex_only" id="slide_colour" data-slide-label="Colouring models" data-transition="push" data-code="new Material();">
@@ -49,7 +81,7 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <h3>Albedo maps</h3>
-                                        <p class="page_meta">Also called base colour. They used to be called diffuse maps</p>
+                                        <p class="page_meta">Also called base colour. Diffuse maps are similar, but often have some lighting and shadows baked into their colours</p>
                                         <p class="lesson_lead">The plain <strong>colour</strong> of the surface, without any lighting or shadows.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
@@ -61,12 +93,12 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <h3>Emission maps</h3>
-                                        <p class="page_meta">Emissive lighting</p>
+                                        <p class="page_meta">Emissive lighting: make parts of the surface glow</p>
                                         <p class="lesson_lead">The parts that <strong>glow</strong>, and in what colour. Black doesn’t glow.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/Texture%20Painting/Emission%20Map.webp" alt="A cube with glowing lines, and the black texture with only those lines on it" width="1280" height="584" loading="lazy">
-                                        <figcaption>Source: <a href="https://www.youtube.com/watch?v=7qXwd2M3wzA">YouTube</a></figcaption>
+                                        <figcaption>Source: <a href="https://www.youtube.com/watch?v=7qXwd2M3wzA" target="_blank" rel="noopener noreferrer">YouTube</a></figcaption>
                                     </figure>
                                 </div>
                             </div>
@@ -74,7 +106,8 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <h3>Normal maps</h3>
-                                        <p class="lesson_lead">Change the <strong>direction</strong> the surface seems to face, so that light picks out small details. The shape itself stays the same.</p>
+                                        <p class="page_meta">Fake small bumps, dents and cracks</p>
+                                        <p class="lesson_lead">Change the <strong>direction</strong> the surface seems to face, so that during lighting calculations small details in the surface geometry can be faked. The shape itself stays the same.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/Texture%20Painting/Normal%20Map.webp" alt="Three pieces of rock: detailed, simple, and coloured blue and purple by its normal map" width="866" height="230" loading="lazy">
@@ -86,11 +119,12 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <h3>Displacement maps</h3>
-                                        <p class="lesson_lead">Really <strong>move</strong> the surface: white pushes it out, and black pulls it in. The model needs enough vertices to move.</p>
+                                        <p class="page_meta">Change the actual shape of the model</p>
+                                        <p class="lesson_lead">Really <strong>move</strong> the surface: white pushes it out, and black pulls it in. The model needs enough vertices to move cleanly, as this only occurs on a per-vertex basis.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/Texture%20Painting/Displacement%20Map.webp" alt="A flat plane, a black and white texture, and the mountains they make together" width="1200" height="600" loading="lazy">
-                                        <figcaption>Source: <a href="https://all3dp.com">All3DP</a></figcaption>
+                                        <figcaption>Source: <a href="https://all3dp.com" target="_blank" rel="noopener noreferrer">All3DP</a></figcaption>
                                     </figure>
                                 </div>
                             </div>
@@ -98,6 +132,7 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <h3>Metallic maps</h3>
+                                        <p class="page_meta">Set which parts are metal, and so reflect like metal</p>
                                         <p class="lesson_lead">Which parts are bare <strong>metal</strong>. White is metal and black isn’t, such as paint or rust.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
@@ -110,11 +145,12 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <h3>Roughness maps</h3>
+                                        <p class="page_meta">Set how sharp or blurry reflections are</p>
                                         <p class="lesson_lead">How <strong>blurry</strong> reflections are. 0 is a smooth shine, and 1 is completely matte.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/Texture%20Painting/Roughness%20Map.webp" alt="Three blue balls: shiny with a roughness of 0, softer at 0.5, and matte at 1" width="1400" height="536" loading="lazy">
-                                        <figcaption>Source: <a href="https://a23d.co">A23D</a></figcaption>
+                                        <figcaption>Source: <a href="https://a23d.co" target="_blank" rel="noopener noreferrer">A23D</a></figcaption>
                                     </figure>
                                 </div>
                             </div>
@@ -122,6 +158,7 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <h3>Alpha maps</h3>
+                                        <p class="page_meta">Set which parts are see-through</p>
                                         <p class="lesson_lead">Which parts can be <strong>seen through</strong>. White is solid and black is invisible, so a leaf can be painted on a simple flat plane.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
@@ -133,9 +170,10 @@ scripts:
                         </div>
                     </section>
 
-                    <section class="page_section complex_only" id="slide_uvs" data-slide-label="UVs for textures" data-transition="zoom" data-code="material.uv2 = lightmap;">
-                        <h2>UVs for textures</h2>
+                    <section class="page_section complex_only" id="slide_uvs" data-slide-label="UVs for texture maps" data-transition="zoom" data-code="material.uv2 = lightmap;">
+                        <h2>UVs for texture maps</h2>
                         <p class="lesson_lead">Depending on how you are implementing your material, you can use <strong>different UVs</strong> for each different map.</p>
+                        <p class="lesson_lead">Though most of the time, the <strong>same UV coordinate system</strong> is used for every map.</p>
                     </section>
 
                     <!-- Part 2: making them -->
@@ -157,17 +195,32 @@ scripts:
                                 </figure>
                             </div>
                         </div>
+                        <p class="lesson_lead lesson_pair_note deck_piece">You can make materials in <strong>Blender</strong>, or use other software such as <strong>Substance Painter</strong>.</p>
                     </section>
 
                     <section class="page_section complex_only" id="slide_materials" data-slide-label="Materials" data-transition="push" data-code="materials.Add(material);">
-                        <h2>Creating materials</h2>
+                        <h2>Creating materials in Blender</h2>
                         <div class="lesson_split">
                             <div class="deck_piece">
-                                <p class="lesson_lead">This is the <strong>Materials</strong> tab.</p>
+                                <p class="lesson_lead">After selecting your object, you will be able to access the <strong>Materials</strong> tab.</p>
                                 <p>Use the <strong>New</strong> button to create a material, or the <strong>+</strong> button to add a slot for another one. The drop-down beside New picks a material that already exists.</p>
                             </div>
                             <figure class="lesson_figure deck_piece">
                                 <img src="/Assets/Images/Lessons/Texture%20Painting/Materials%20Tab.webp" alt="Blender’s Materials tab for a cube, with an empty list and a New button" width="482" height="560" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_properties" data-slide-label="Properties" data-transition="stack" data-code="material.baseColor = Color.blue;">
+                        <h2>Changing material properties</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Once you have a material, you will be able to see all the different <strong>properties</strong> for how it is rendered.</p>
+                                <p>For starters, try changing the <strong>Base Color</strong> of the material. Your object will change to that colour too.</p>
+                                <p>If it doesn’t, switch the 3D view to <strong>Material Preview</strong>.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/Texture%20Painting/Material%20Properties.webp" alt="The properties of a material in Blender, with a blue Base Color, and sliders such as Metallic, Roughness and Alpha" width="524" height="484" loading="lazy">
                             </figure>
                         </div>
                     </section>
@@ -218,7 +271,112 @@ scripts:
 
                     <section class="page_section complex_only" id="slide_separate" data-slide-label="Separate textures" data-transition="zoom" data-code="materials.Length &gt; 1">
                         <h2>It doesn’t all have to be on one texture</h2>
-                        <p class="lesson_lead">You can create new materials, so each part of a model can have its own, with <strong>its own textures</strong>.</p>
+                        <p class="lesson_lead">A model can have several materials, and <strong>each material can use its own textures</strong>.</p>
+                        <p>A character’s head, body and clothes could each have their own, for example. Each part then gets a whole texture to itself, so it can hold more detail.</p>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_task" data-slide-label="Your turn" data-transition="wipe" data-code="task.Start(&quot;Paint A Monkey&quot;);">
+                        <h2>Have a go at painting your own monkey</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Now it’s your turn: give the monkey a <strong>material</strong>, and paint its <strong>texture</strong>.</p>
+                                <p>It can be realistic, silly or completely made up. What will yours look like?</p>
+                                <a class="page_button" href="?view=exercise_1#exercise_paint" data-view-link="exercise_1">Open the exercise</a>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/Texture%20Painting/Painted%20Monkey.webp" alt="Left: a painted texture, with the monkey’s UV islands over it. Right: the monkey head wearing it, with brown fur, green eyes and pink ears" width="1400" height="676" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <!-- ==================== Riddle ==================== -->
+
+                    <!-- A starter that fills the screen, to be left up on the board (Riddle.js) -->
+                    <section class="page_section riddle_only lesson_riddle" id="riddle" data-riddle="brush">
+                        <div>
+                            <p class="riddle_code" aria-hidden="true">riddle.WhatAmI();</p>
+                            <h1>What am I?</h1>
+                            <ul class="riddle_lines">
+                                <li>I have <strong>hair</strong>, but no head.</li>
+                                <li>I have a <strong>handle</strong>, but I do not open.</li>
+                                <li>I touch every <strong>colour</strong>, and <strong>colour</strong> everything I touch.</li>
+                            </ul>
+                            <div class="riddle_answer" aria-live="polite">
+                                <p data-riddle-answer hidden>A paintbrush!</p>
+                                <button type="button" data-riddle-reveal>Reveal the answer</button>
+                            </div>
+                        </div>
+                        <canvas aria-hidden="true"></canvas>
+                    </section>
+
+                    <!-- ==================== Exercise 1 ==================== -->
+
+                    <section class="page_section exercise_materials exercise_1_only" id="exercise_materials_1">
+                        <h2>Exercise materials</h2>
+                        <div>
+                            <a class="exercise_material" href="/Assets/Models/Lessons/Monkey%20To%20Paint.blend" download><span>Monkey to paint</span> <small>Download BLEND file</small></a>
+                        </div>
+                    </section>
+
+                    <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
+                        <p>
+                            This monkey has already been unwrapped, so it is ready to paint. If you finished the UV mapping lesson, you can use your own instead.
+                        </p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_paint" data-partner="slide_task">
+                        <h2>Paint a simple texture</h2>
+                        <p class="exercise_goal"><strong>Goal:</strong> create a material for the monkey, and paint a simple colour texture for it in Blender. <span data-exercise-count></span></p>
+                        <div class="exercise_body">
+                            <div>
+                                {% include exercise-help.html %}
+                                <ol class="exercise_steps">
+                                    <li><label><input type="checkbox"> <span>Open the monkey in Blender, and select it</span></label></li>
+                                    <li><label><input type="checkbox"> <span>In the <strong>Materials</strong> tab, click <strong>New</strong>, and give your material a name</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Switch to the <strong>Texture Paint</strong> workspace</span></label></li>
+                                    <li><label><input type="checkbox"> <span>In the <strong>Materials</strong> tab, click the little circle by <strong>Base Color</strong>, and select <strong>Image Texture</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Click <strong>New</strong>, name the texture, choose your monkey’s main colour, and click <strong>OK</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Pick a new brush colour, and paint the large areas first, such as the face and ears</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Use a smaller brush for the details, such as the eyes and mouth</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Turn the monkey around, and fill in anything you missed</span></label></li>
+                                    <li><label><input type="checkbox"> <span>In the image editor on the left, choose <strong>Image &gt; Save As</strong> to save your texture, then save your Blender file too</span></label></li>
+                                </ol>
+                                <details class="lesson_hint">
+                                    <summary>How do I change the size of my brush?</summary>
+                                    <p>Press F, move the mouse, and click. Shift and F changes its strength in the same way.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>I can’t see my texture in the image editor</summary>
+                                    <p>Open the drop-down of images at the top of the image editor, and choose your texture by its name.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>Small areas are hard to paint on the model</summary>
+                                    <p>Paint them on the flat texture instead. The eyes are the two round islands.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>My paint shows up in two places at once</summary>
+                                    <p>If you are using your own model, some of its UV islands may overlap, so they share the same part of the texture. Move them apart in the UV Editing workspace.</p>
+                                </details>
+                            </div>
+                            <figure class="exercise_target">
+                                <figure class="lesson_figure">
+                                    <img src="/Assets/Images/Lessons/Texture%20Painting/Painted%20Monkey.webp" alt="A painted texture with the monkey’s UV islands over it, beside the monkey head wearing it" width="1400" height="676" loading="lazy">
+                                </figure>
+                                <figcaption>An example. Yours can look completely different</figcaption>
+                            </figure>
+                        </div>
+                        <p class="exercise_extend"><strong>Extend it:</strong> have a play with making other types of maps, and see how they work. For instance, what happens if you use an emission map or a roughness map?</p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_check_1">
+                        <h2>Check yourself</h2>
+                        <p>Can you answer these without looking at the slides?</p>
+                        <ol class="lesson_numbers lesson_numbers_small">
+                            <li>What is the difference between a material and a texture?</li>
+                            <li>What does an albedo map store, and what should it leave out?</li>
+                            <li>Why does a model need UVs before you can paint a texture for it?</li>
+                        </ol>
+                        <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
                     </section>
                 </article>
             </section>

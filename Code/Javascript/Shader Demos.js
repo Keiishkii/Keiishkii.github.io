@@ -10,15 +10,19 @@
  *       <button type="button" data-demo-choice="<setting>" value="..." aria-pressed="true">    optional choices
  *       <button type="button" data-demo-play="<setting>" data-demo-back="...">    optional: plays the slider of that setting
  *                                                                  to its end, then back. data-demo-back is its text for going back
+ *       <button type="button" data-demo-rerun>                     optional: starts the demo again (pixels)
  *       <span data-demo-output></span>                             optional readout
  *   </div>
  *
  *   crystal    height, speed: floats up and down.  offset: moved by hand instead
  *   waves      height, scale, speed: a flat plane moved by noise
  *   noise      the noise itself, seen from above; with a readout, a point that samples it
- *   sample     a texture beside a sphere that wears it, with the same UV marked on both. The pointer moves it, on either; with a readout
+ *   sample     a texture beside a sphere that wears it, with the same UV marked on both. The pointer moves it, on either; with a readout.
+ *              data-demo-texture="<picture>" wears that picture, twice as wide as it is high, in place of the numbered squares
  *   unfold     unfold: a cube opened out flat, from 0 to 1
  *   lit        model: sphere, crystal or cube, once lit and once unlit. The light follows the pointer, which is a light bulb (see Lesson.css)
+ *   pixels     shader: ball, fire or ripples.  across: how many pixels wide. Every pixel is worked out at the same time, then they
+ *              all take on their colours at once, and stay. It runs again with each new shader or number of pixels. The pointer picks a pixel to follow; with a readout
  *   scroll     x, y: a texture that scrolls at that speed.  offsetX, offsetY: moved by hand instead
  *   lerp       t: a line between two values; with a readout
  *   blend      t: one texture turning into another
@@ -31,7 +35,7 @@
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var root = document.documentElement;
     var PLAY = 2.4;             // seconds for a play button to move its slider all the way
-    var DEMOS = { crystal: crystal, waves: waves, noise: noisePicture, sample: sample, unfold: unfold, lit: lit, scroll: scroll, lerp: lerpGraph, blend: blend, fire: fire };
+    var DEMOS = { crystal: crystal, waves: waves, noise: noisePicture, sample: sample, unfold: unfold, lit: lit, pixels: pixels, scroll: scroll, lerp: lerpGraph, blend: blend, fire: fire };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
@@ -50,6 +54,7 @@
                 settings: {},
                 output: node.querySelector('[data-demo-output]'),
                 choices: Array.prototype.slice.call(node.querySelectorAll('[data-demo-choice]')),
+                texture: node.getAttribute('data-demo-texture'),
                 pointer: null,
                 time: 0.8,          // a good-looking moment, for when it holds still
                 stale: true
@@ -77,6 +82,14 @@
             });
             var play = node.querySelector('[data-demo-play]');
             if (play) { addPlay(demo, play, node.querySelector('[data-demo-input="' + play.getAttribute('data-demo-play') + '"]')); }
+            var rerun = node.querySelector('[data-demo-rerun]');
+            if (rerun) {
+                rerun.hidden = reducedMotion;       // only the finished picture is shown then
+                rerun.addEventListener('click', function () {
+                    demo.run = null;
+                    demo.stale = true;
+                });
+            }
             canvas.addEventListener('pointermove', function (event) {
                 var box = canvas.getBoundingClientRect();
                 demo.pointer = [(event.clientX - box.left) / box.width, (event.clientY - box.top) / box.height];
@@ -329,10 +342,11 @@
     var BALL = { x: 760, y: 226, radius: 166 };
     var TILT = 0.3;             // how far the ball leans towards us
     var TURN = Math.PI * 2;
-    var worn = null;            // the texture, and what each pixel of the ball needs to look it up
+    var wearing = {};           // each texture, and what each pixel of the ball needs to look it up
 
     function sample(pen, width, height, demo) {
-        worn = worn || wear();
+        var worn = dressed(demo);
+        if (!worn) { return; }      // its picture is still loading
         var at = demo.at = demo.at || { u: 0.4, v: 0.6, facing: 0.42 };
         var passed = demo.time - (demo.before || 0);
         demo.before = demo.time;
@@ -362,7 +376,7 @@
         pen.strokeStyle = '#4b6b5b';
         pen.lineWidth = 1.5;
         pen.strokeRect(SHEET.x, SHEET.y, SHEET.width, SHEET.height);
-        drawBall(pen, at.facing);
+        drawBall(pen, worn, at.facing);
 
         // The same UV, found on both
         var colour = worn.colour(at.u, at.v);
@@ -415,8 +429,38 @@
         return [Math.atan2(x, near) / TURN, Math.asin(clamp((high + 1) / 2) * 2 - 1) / Math.PI + 0.5];
     }
 
-    // Draws the texture once, and works out the UV and light of each pixel of the ball once: only its turn changes
-    function wear() {
+    // The texture of this demo, ready to wear. A picture has to load first; if it can't, the numbered squares stand in
+    function dressed(demo) {
+        var name = demo.texture || '';
+        if (!(name in wearing)) {
+            wearing[name] = null;
+            if (!name) {
+                wearing[name] = wear(squares());
+            } else {
+                var picture = new Image();
+                picture.onload = function () { ready(pictureSheet(picture)); };
+                picture.onerror = function () { ready(squares()); };
+                picture.src = name;
+            }
+        }
+        return wearing[name];
+
+        function ready(canvas) {
+            wearing[name] = wear(canvas);
+            demo.stale = true;
+        }
+    }
+
+    function pictureSheet(picture) {
+        var canvas = document.createElement('canvas');
+        canvas.width = picture.naturalWidth;
+        canvas.height = picture.naturalHeight;
+        canvas.getContext('2d', { willReadFrequently: true }).drawImage(picture, 0, 0);
+        return canvas;
+    }
+
+    // The numbered, coloured squares
+    function squares() {
         var columns = 8, rows = 4, cell = 128;
         var canvas = document.createElement('canvas');
         canvas.width = columns * cell;
@@ -436,7 +480,12 @@
                 pen.fillText('ABCDEFGH'[column] + (rows - row), (column + 0.5) * cell, (row + 0.5) * cell + 4);
             }
         }
-        var pixels = pen.getImageData(0, 0, canvas.width, canvas.height);
+        return canvas;
+    }
+
+    // Works out the UV and light of each pixel of the ball once: only its turn changes
+    function wear(canvas) {
+        var pixels = canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height);
 
         var size = 440;
         var ball = document.createElement('canvas');
@@ -464,7 +513,7 @@
         };
     }
 
-    function drawBall(pen, facing) {
+    function drawBall(pen, worn, facing) {
         var data = worn.image.data, bytes = worn.bytes, wide = worn.canvas.width;
         for (var i = 0, at = 0; i < worn.lights.length; i++, at += 4) {
             var light = worn.lights[i];
@@ -764,6 +813,74 @@
             var bright = 0.16 + 0.89 * Math.max(0, x * toLight[0] + y * toLight[1] + Math.sqrt(1 - far) * toLight[2]);
             return [clamp(UNLIT[0] * bright), clamp(UNLIT[1] * bright), clamp(UNLIT[2] * bright)];
         });
+    }
+
+    var BLANK = 0.7, WORKING = 2.4, APPLY = 0.35;       // seconds for each part of the pixels demo
+
+    // Small programs, each given the UV of one pixel, and a height that keeps circles round
+    var PROGRAMS = {
+        ball: function (u, v) {
+            var x = (u - 0.5) * 2.7, y = (v - 0.5) * 2.7 * 0.75;
+            var out = x * x + y * y;
+            if (out > 0.78) { return lerpColour([0.03, 0.07, 0.07], [0.09, 0.19, 0.18], v); }
+            var size = Math.sqrt(0.78);
+            var light = Math.max(0, (x * LIGHT[0] + y * LIGHT[1] + Math.sqrt(0.78 - out) * LIGHT[2]) / size);
+            return lerpColour(lerpColour([0.07, 0.30, 0.24], [0.25, 0.80, 0.58], light), [0.95, 1, 0.97], Math.pow(light, 18) * 0.9);
+        },
+        fire: function (u, v) {
+            var push = (noise(u * 5, v * 5 + 3) - 0.5) * 0.3 * Math.min(1, v * 2);
+            return flame(u + push, v + push);
+        },
+        ripples: function (u, v) {
+            var far = Math.sqrt(Math.pow(u - 0.5, 2) + Math.pow((v - 0.5) * 0.75, 2));
+            return lerpColour([0.05, 0.16, 0.26], [0.45, 0.86, 0.80], (0.5 + 0.5 * Math.cos(far * 42)) * clamp(1.15 - far * 1.3));
+        }
+    };
+
+    function pixels(pen, width, height, demo) {
+        var name = setting(demo, 'shader', 'ball');
+        var across = setting(demo, 'across', 16);
+        var down = Math.round(across * height / width);
+        var run = name + across;
+        if (demo.run !== run) {        // starts again with each shader or number of pixels, or from the re-run button
+            demo.run = run;
+            demo.began = demo.time;
+        }
+        var end = BLANK + WORKING + APPLY;
+        var time = reducedMotion ? end : Math.min(end, demo.time - demo.began);      // stops on the finished picture
+        var working = time > BLANK && time < BLANK + WORKING;
+        var done = clamp((time - BLANK) / WORKING);
+        var applied = ease(clamp((time - BLANK - WORKING) / APPLY));
+        var cell = width / across;
+
+        // Every pixel goes through this together: none of them waits for another
+        for (var y = 0; y < down; y++) {
+            for (var x = 0; x < across; x++) {
+                var flicker = working ? random(x + Math.floor(time * 9) * 7, y + 3) : 0;
+                var colour = lerpColour(lerpColour([0.11, 0.17, 0.14], [0.25, 0.75, 0.56], flicker * 0.8 * Math.min(1, done * 5)),
+                    PROGRAMS[name]((x + 0.5) / across, 1 - (y + 0.5) / down), applied);
+                var size = cell * lerp(0.16 + 0.34 * ease(done), 1, applied) - Math.min(1.5, cell * 0.06);
+                pen.fillStyle = 'rgb(' + colour.map(function (part) { return Math.round(clamp(part) * 255); }).join() + ')';
+                pen.fillRect((x + 0.5) * cell - size / 2, (y + 0.5) * cell - size / 2, size, size);
+            }
+        }
+
+        // The one being followed
+        var column = Math.min(across - 1, Math.floor((demo.pointer ? clamp(demo.pointer[0]) : 0.42) * across));
+        var row = Math.min(down - 1, Math.floor((demo.pointer ? clamp(demo.pointer[1]) : 0.36) * down));
+        pen.strokeStyle = '#050706';
+        pen.lineWidth = 6;
+        pen.strokeRect(column * cell, row * cell, cell, cell);
+        pen.strokeStyle = '#f5f5f5';
+        pen.lineWidth = 2.5;
+        pen.strokeRect(column * cell, row * cell, cell, cell);
+
+        if (demo.output) {
+            var result = time <= BLANK ? 'waiting' : working ? 'working…' : '#' + PROGRAMS[name]((column + 0.5) / across, 1 - (row + 0.5) / down).map(function (part) {
+                return ('0' + Math.round(clamp(part) * 255).toString(16)).slice(-2);
+            }).join('');
+            demo.output.textContent = 'Pixel (' + column + ', ' + (down - 1 - row) + ')  →  ' + result;
+        }
     }
 
     // A boost panel: arrows pointing up. It repeats, as a texture set to Repeat does

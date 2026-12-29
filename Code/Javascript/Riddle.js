@@ -24,7 +24,8 @@
 
     var root = document.documentElement;
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-    var PICTURES = { map: { dot: mapDot, over: mapOver }, fire: { dot: fireDot, moves: true } };
+    var PICTURES = { map: { dot: mapDot, over: mapOver }, fire: { dot: fireDot, moves: true }, shadow: { dot: shadowDot, moves: true },
+        orange: { dot: orangeDot, moves: true }, brush: { dot: brushDot, moves: true } };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
@@ -69,7 +70,7 @@
 
         function update() {
             answer.hidden = !revealed;
-            button.textContent = revealed ? 'Hide the answer' : question;
+            button.textContent = revealed ? 'Hide' : question;
             section.classList.toggle('is_revealed', revealed);
         }
 
@@ -240,6 +241,106 @@
         var at = Math.min(HEAT.length - 1.001, heat * (HEAT.length - 1));
         var low = Math.floor(at);
         return HEAT[low].map(function (part, i) { return part + (HEAT[low + 1][i] - part) * (at - low); });
+    }
+
+    /* ---------- the shadow ---------- */
+
+    var FEET = 0.66;                // where the person stands, from 0 to 1 down the picture
+    var TALL = 0.46;
+
+    // A person in front of a low sun, which drifts from side to side. Their shadow swings the other way
+    function shadowDot(x, y, time) {
+        var drift = Math.sin(time * 0.6 + 0.9);
+        var sun = Math.sqrt(Math.pow(x - 0.5 - drift * 0.3, 2) + Math.pow(y - 0.2, 2));
+
+        if (person(x - 0.5, (FEET - y) / TALL)) {
+            var lit = clamp(0.5 + (x - 0.5) * drift * 9);           // brighter on the side by the sun
+            return { size: 5.4, colour: [38 + 102 * lit, 138 + 92 * lit, 101 + 89 * lit] };
+        }
+        if (y > FEET - 0.03) {
+            var along = (y - FEET) / 0.3;                           // from the feet to the top of the shadow's head
+            if (person((x - 0.5 + drift * 0.36 * along) / (1 + 0.25 * along), along)) { return { size: 1, colour: [39, 58, 49] }; }
+            return { size: 3 + clamp(along) * 1.6, colour: [140, 171, 153] };
+        }
+        if (sun < 0.085) { return { size: 5.8, colour: [255, 236, 170] }; }
+        return { size: 1.1 + clamp(1 - (sun - 0.085) / 0.14) * 2, colour: sun < 0.225 ? [255, 170, 60] : [39, 58, 49] };
+    }
+
+    // Whether a point is on the person: across from their middle, and up from their feet (0) to the top of their head (1)
+    function person(across, up) {
+        var side = Math.abs(across);
+        if (up < 0 || up > 1) { return false; }
+        if (Math.pow(side / 0.062, 2) + Math.pow((up - 0.865) / 0.135, 2) < 1) { return true; }     // head
+        if (up > 0.38 && up < 0.72) { return side < 0.075 || (side > 0.092 && side < 0.13); }        // body and arms
+        return up <= 0.38 && side > 0.014 && side < 0.07;                                           // legs
+    }
+
+    /* ---------- the orange ---------- */
+
+    var EMPTY = { size: 1.1, colour: [39, 58, 49] };
+    var PIECES = 6;                 // of peel
+
+    // An orange that slowly turns, over its own peel cut into pieces and laid out: a sphere, and its unwrapped surface
+    function orangeDot(x, y, time) {
+        var across = (x - 0.5) / 0.27, up = (0.36 - y) / 0.27;
+        var out = across * across + up * up;
+        if (out < 1) {
+            var near = Math.sqrt(1 - out);
+            var turn = Math.atan2(across, near) / 6.2832 + time * 0.05;
+            var light = clamp(0.25 + 0.8 * (-across * 0.45 + up * 0.6 + near * 0.65));
+            var seam = Math.abs(turn * PIECES - Math.round(turn * PIECES)) * Math.sqrt(1 - up * up) < 0.035;
+            return { size: seam ? 2.8 : 3.6 + light * 2.2, colour: peel(light) };
+        }
+        if (Math.pow((x - 0.57) / 0.075, 2) + Math.pow((y - 0.075 + (x - 0.57) * 0.35) / 0.026, 2) < 1) { return { size: 5.4, colour: MINT }; }    // leaf
+
+        // The pieces of peel, which spread apart and close up again
+        var spread = 0.128 + 0.018 * Math.sin(time * 0.9);
+        var piece = Math.round((x - 0.5) / spread - 0.5) + 0.5;
+        var along = (y - 0.83) / 0.15;
+        if (Math.abs(piece) < PIECES / 2 && Math.abs(along) < 1 && Math.abs(x - 0.5 - piece * spread) < 0.06 * Math.cos(along * 1.5708)) {
+            return { size: 5.2, colour: peel(0.75 - along * 0.25) };
+        }
+        return EMPTY;
+    }
+
+    function peel(light) { return [150 + 105 * light, 62 + 108 * light, 20 + 40 * light]; }
+
+    /* ---------- the paintbrush ---------- */
+
+    var PAINTS = [[232, 92, 36], [255, 190, 70], [65, 192, 144], [84, 150, 235], [214, 96, 176]];
+
+    // A brush that paints a wavy line, back and forth, in new colours each time
+    function brushDot(x, y, time) {
+        var strokes = time / 3.6 + 0.6;
+        var count = Math.floor(strokes);
+        var right = count % 2 === 0;                            // which way it is going
+        var tip = 0.1 + 0.6 * (right ? smooth(strokes - count) : 1 - smooth(strokes - count));
+
+        // The brush leans to the right. Along it from the tip, and out to the side
+        var over = x - tip, above = wave(tip) - y;
+        var along = over * 0.4 + above * 0.9165;
+        var side = Math.abs(over * 0.9165 - above * 0.4);
+        if (along > 0 && along < 0.17 && side < 0.05 * Math.sqrt(Math.sin(Math.min(1, along / 0.12) * 1.5708))) {
+            return { size: 5.5, colour: along < 0.1 ? paint(tip, count) : [222, 196, 150] };             // hair
+        }
+        if (along >= 0.17 && along < 0.25 && side < 0.047) { return { size: 5.5, colour: [205, 214, 212] }; }
+        if (along >= 0.25 && along < 0.68 && side < 0.043 - (along - 0.25) * 0.05) { return { size: 5.5, colour: [38, 138, 101] }; }
+
+        // The paint: this stroke's colours where the brush has been, and the last stroke's where it hasn't yet
+        if (x > 0.05 && x < 0.76 && Math.abs(y - wave(x)) < 0.055) {
+            var painted = right ? x < tip : x > tip;
+            return { size: 5.4, colour: paint(x, painted ? count : count - 1) };
+        }
+        return EMPTY;
+    }
+
+    function wave(x) { return 0.82 + 0.055 * Math.sin(x * 11); }
+
+    function paint(x, stroke) {
+        var at = x * 3 + (stroke + 5) * 2;
+        var low = Math.floor(at), t = smooth((at - low) * 1.6 - 0.3);
+        var from = PAINTS[low % PAINTS.length], to = PAINTS[(low + 1) % PAINTS.length];
+        return from.map(function (part, i) { return part + (to[i] - part) * t; });
     }
 
     // A smooth line through a few points
