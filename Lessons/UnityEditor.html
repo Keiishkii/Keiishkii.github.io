@@ -1,0 +1,338 @@
+---
+layout: default
+title: "Introduction to the Unity Editor"
+permalink: /Lessons/UnityEditor
+description: "A first Unity lesson: the editor’s windows, moving around a scene, game objects and components, and white boxing a platformer."
+image: /Assets/Images/Lessons/Unity%20Editor/White%20Box.webp
+image_alt: "A platformer level made of plain boxes"
+# The first view is the one the page opens in. With only one, there is no switch
+view_modes:
+  - { key: complex, label: Slides }
+  - { key: riddle, label: Riddle }
+  - { key: exercise_1, label: Exercise }
+styles:
+  - /Code/CSS/General/Deck.css
+  - /Code/CSS/Pages/Lesson.css
+scripts:
+  - /Code/Javascript/Lesson%20Questions.js
+  - /Code/Javascript/Exercises.js
+  - /Code/Javascript/Deck%20Panel.js
+  - /Code/Javascript/Riddle.js
+  - /Code/Javascript/Lesson%20Video.js
+  - /Code/Javascript/Deck.js
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+
+        <article id="content_container">
+            <header class="page_title exercise_1_only">
+                <h1>Exercise: White Box a Platformer</h1>
+            </header>
+
+            <section class="content">
+                <article class="page_content page_roomy">
+
+                    <!-- ==================== Slides ==================== -->
+
+                    <section class="page_section deck_title complex_only" id="slide_title" data-slide-label="Start" data-code="lesson.Load(&quot;Introduction to the Unity Editor&quot;);">
+                        <h1>Introduction to the Unity Editor</h1>
+                        <p>Through the role of a level designer</p>
+                        <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
+                        <button type="button" class="deck_arrow" aria-label="Next slide"></button>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
+                        <h2>Learning objectives</h2>
+                        <ol class="lesson_numbers deck_piece">
+                            <li>Find your way around the Unity editor</li>
+                            <li>Understand the words we use in Unity, such as scenes, game objects and components</li>
+                            <li>Move the editor’s camera, and place objects in a scene</li>
+                            <li>White box a simple 3D platformer</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_setup" data-slide-label="Getting started" data-transition="push" data-code="UnityHub.NewProject();">
+                        <h2>Before we start</h2>
+                        <ol class="lesson_numbers deck_piece">
+                            <li>Open <strong>Unity Hub</strong>, and sign in to your Unity account, or create one</li>
+                            <li>Choose <strong>New project</strong></li>
+                            <li>Pick the <strong>Universal 3D</strong> template, and give your project a name</li>
+                            <li>Choose <strong>Create project</strong>. The first time takes a few minutes</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_interface" data-slide-label="The interface" data-transition="zoom" data-code="EditorWindow.GetWindow();">
+                        <h2>The Unity editor</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">The editor is made of <strong>windows</strong>, and each has its own job.</p>
+                                        <p>Drag a window’s tab to move it. Yours may be laid out differently from this one.</p>
+                                        <p>Lost one? Look in the <strong>Window</strong> menu, or choose Window &gt; Layouts &gt; Default to put everything back.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Editor/Interface.webp" alt="The Unity editor, with the Hierarchy on the left, the Scene in the middle, and the Project, Inspector and Game windows around it" width="1400" height="842" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Project</h3>
+                                        <p class="lesson_lead">Your <strong>library</strong>: every file that the game could use.</p>
+                                        <p>Code, textures, models, materials, prefabs and scenes all live here. These files are called <strong>assets</strong>.</p>
+                                    </div>
+                                    <figure class="lesson_figure deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Editor/Project.webp" alt="The Project window, with folders on the left and the files in Assets on the right" width="582" height="607" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Hierarchy</h3>
+                                        <p class="lesson_lead">Everything that is in the scene <strong>right now</strong>.</p>
+                                        <p>SampleScene, at the top, is the open scene. Below it are its game objects.</p>
+                                        <p>Drag one object onto another to make it a <strong>child</strong>. It will then move with its parent.</p>
+                                    </div>
+                                    <figure class="lesson_figure deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Editor/Hierarchy.webp" alt="The Hierarchy window, listing a camera, a light, a volume and a game object inside SampleScene" width="495" height="686" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Inspector</h3>
+                                        <p class="lesson_lead">The <strong>details</strong> of whatever you have selected.</p>
+                                        <p>It lists an object’s components, and lets you change their settings. Select several objects to edit them all at once.</p>
+                                        <p>This object is empty, so all it has is a <strong>Transform</strong>: its position, rotation and scale.</p>
+                                    </div>
+                                    <figure class="lesson_figure deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Editor/Inspector.webp" alt="The Inspector, showing the Transform of an empty game object" width="545" height="682" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Scene</h3>
+                                        <p class="lesson_lead">Where you <strong>build</strong> your level.</p>
+                                        <p>You can fly around it freely, and place objects wherever you like.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Editor/Scene%20View.webp" alt="The Scene window, with an object selected and arrows for moving it" width="1400" height="753" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Game</h3>
+                                        <p class="lesson_lead">What the <strong>player</strong> will see.</p>
+                                        <p>It shows the view from the scene’s main camera, not from yours. You can only interact with it in <strong>Play</strong> mode.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Editor/Game%20View.webp" alt="The Game window, showing an empty scene with a horizon" width="1400" height="755" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_camera" data-slide-label="Moving around" data-transition="push" data-code="camera.transform.position += move;">
+                        <h2>Moving around the scene</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <dl class="lesson_terms deck_piece">
+                                    <dt>Look around</dt><dd>Hold the <kbd>right mouse button</kbd></dd>
+                                    <dt>Fly</dt><dd>Keep holding it, and use <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dd>
+                                    <dt>Down and up</dt><dd>Keep holding it, and use <kbd>Q</kbd> and <kbd>E</kbd></dd>
+                                    <dt>Go faster</dt><dd>Hold <kbd>Shift</kbd> as well</dd>
+                                    <dt>Change speed</dt><dd><kbd>Scroll</kbd> while you fly</dd>
+                                    <dt>Pan</dt><dd>Hold the <kbd>middle mouse button</kbd></dd>
+                                    <dt>Find an object</dt><dd>Select it, and press <kbd>F</kbd></dd>
+                                </dl>
+                            </div>
+                            <figure class="lesson_figure is_large deck_piece">
+                                <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Unity%20Camera.webp" src="/Assets/Videos/Lessons/Unity%20Camera.mp4" width="1100" height="586" aria-label="The Scene window’s camera flying around a level in Unity"></video>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_terms" data-slide-label="Terminology" data-transition="stack" data-code="GameObject cube;">
+                        <h2>The words we use</h2>
+                        <dl class="lesson_terms deck_piece">
+                            <dt>Scene</dt><dd>A space that holds objects. It is often one level, or one menu</dd>
+                            <dt>Game object</dt><dd>Anything in a scene. Other engines may call them actors or nodes</dd>
+                            <dt>Component</dt><dd>A part that gives a game object an ability, such as being visible or falling</dd>
+                            <dt>Primitive</dt><dd>A simple built-in shape, such as a cube, sphere or capsule</dd>
+                            <dt>Gizmo</dt><dd>A drawing that only shows in the editor, such as the arrows for moving an object</dd>
+                        </dl>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_primitives" data-slide-label="Adding objects" data-transition="wipe" data-code="GameObject.CreatePrimitive(PrimitiveType.Cube);">
+                        <h2>Adding objects</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">Right click in the <strong>Hierarchy</strong>, and choose <strong>3D Object &gt; Cube</strong>.</p>
+                                        <p>The GameObject menu at the top of the editor has the same list.</p>
+                                    </div>
+                                    <figure class="lesson_figure deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Editor/Add%20Menu.webp" alt="The menu that opens when you right click in the Hierarchy. 3D Object is part of the way down" width="577" height="962" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">Then choose a <strong>tool</strong>.</p>
+                                        <dl class="lesson_terms deck_piece">
+                                            <dt><kbd>W</kbd></dt><dd>Move</dd>
+                                            <dt><kbd>E</kbd></dt><dd>Rotate</dd>
+                                            <dt><kbd>R</kbd></dt><dd>Scale</dd>
+                                            <dt><kbd>Ctrl</kbd> + <kbd>D</kbd></dt><dd>Duplicate</dd>
+                                        </dl>
+                                        <p>Drag a coloured handle to keep to one axis. <strong>Y</strong> is up.</p>
+                                    </div>
+                                    <figure class="lesson_figure deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Editor/Tools.webp" alt="The Scene window with a cube selected. Its tools are circled in red on the left" width="724" height="826" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_white_box" data-slide-label="White boxing" data-transition="cube" data-code="level.Build(PrimitiveType.Cube);">
+                        <h2>What is white boxing?</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Building a level out of <strong>simple shapes</strong> first, to test how it plays before anyone spends time on how it looks.</p>
+                                <p>It is also called grey boxing, or a blockout.</p>
+                                <p>If a jump is too far, or a room is too small, it only takes a few seconds to fix. That isn’t true once it is full of finished art.</p>
+                            </div>
+                            <figure class="lesson_figure is_large deck_piece">
+                                <img src="/Assets/Images/Lessons/Unity%20Editor/White%20Box.webp" alt="A platformer level made only of plain boxes: large platforms, small ones to jump between, and two gates" width="1400" height="875" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_task" data-slide-label="Task" data-transition="zoom" data-code="return new Level();">
+                        <h2>Task: white box a platformer</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Design and build a simple <strong>3D platformer</strong> level, using only primitives.</p>
+                                <ol class="lesson_numbers lesson_numbers_small">
+                                    <li>Start with a platform for the player to stand on</li>
+                                    <li>Add boxes to jump between</li>
+                                    <li>Make a simple path first, then add to it</li>
+                                </ol>
+                                <p>In the next lesson, we will add a player and try it out.</p>
+                                <a class="page_button" href="?view=exercise_1#exercise_level" data-view-link="exercise_1">Open the exercise</a>
+                            </div>
+                            <figure class="lesson_figure is_large deck_piece">
+                                <img src="/Assets/Images/Lessons/Unity%20Editor/White%20Box.webp" alt="A platformer level made only of plain boxes" width="1400" height="875" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <!-- ==================== Riddle ==================== -->
+
+                    <section class="page_section riddle_only lesson_riddle" id="riddle" data-riddle="stairs">
+                        <div>
+                            <p class="riddle_code" aria-hidden="true">riddle.WhatAmI();</p>
+                            <h1>What am I?</h1>
+                            <ul class="riddle_lines">
+                                <li>I go <strong>up</strong> and <strong>down</strong>, but I never move.</li>
+                                <li>I have <strong>steps</strong>, but no feet.</li>
+                                <li>I have <strong>flights</strong>, but no wings.</li>
+                            </ul>
+                            <div class="riddle_answer" aria-live="polite">
+                                <p data-riddle-answer hidden>A staircase!</p>
+                                <button type="button" data-riddle-reveal>Reveal the answer</button>
+                            </div>
+                        </div>
+                        <canvas aria-hidden="true"></canvas>
+                    </section>
+
+                    <!-- ==================== Exercise 1 ==================== -->
+
+                    <section class="page_section exercise_materials exercise_1_only" id="exercise_materials_1">
+                        <h2>Exercise materials</h2>
+                        <div>
+                            <a class="exercise_material" href="https://unity.com/download" target="_blank" rel="noopener noreferrer"><span>Unity</span> <small>Get Unity Hub from unity.com</small></a>
+                        </div>
+                    </section>
+
+                    <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
+                        <p>
+                            You will use this level again in the next two lessons, so remember to save it.
+                        </p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_level" data-partner="slide_task">
+                        <h2>White box a platformer</h2>
+                        <p class="exercise_goal"><strong>Goal:</strong> build a level that a player could jump through, from a start to a finish. <span data-exercise-count></span></p>
+                        <div class="exercise_body">
+                            <div>
+                                {% include exercise-help.html %}
+                                <ol class="exercise_steps">
+                                    <li><label><input type="checkbox"> <span>Create a new project from the <strong>Universal 3D</strong> template, or open one you have already made</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Sketch your level from above, on paper. Mark the <strong>start</strong>, the <strong>finish</strong> and the path between them</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Right click in the Hierarchy, and choose <strong>3D Object &gt; Cube</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>In the Inspector, set its position to 0, 0, 0 and its scale to about <strong>8, 1, 8</strong>. This is where the player will start</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Rename it with <kbd>F2</kbd>, so you can find it later. For example: Start Platform</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Add a smaller cube for the first jump. Leave a gap of about <strong>2 to 3 metres</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Duplicate it with <kbd>Ctrl</kbd> + <kbd>D</kbd>, and move the copies to make a path to the finish</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Raise some of the platforms, but by no more than about <strong>1.5 metres</strong> at a time</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Add something that marks the finish, such as a gate made from three cubes</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Make an empty object called <strong>Level</strong>, and drag your platforms onto it, to keep the Hierarchy tidy</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Fly along the path as if you were the player. Is it always clear where to go next?</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Save the scene with <kbd>Ctrl</kbd> + <kbd>S</kbd></span></label></li>
+                                </ol>
+                                <details class="lesson_hint">
+                                    <summary>I can’t find my cube</summary>
+                                    <p>Select it in the Hierarchy, move the mouse over the Scene window, and press F.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>It is hard to line things up</summary>
+                                    <p>Hold Ctrl while you drag, to move in steps. You can also hold V and drag, to snap one corner to another.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>How big is a metre?</summary>
+                                    <p>A new cube is 1 metre on each side. The player will be 2 metres tall.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>My platforms change shape when I rotate them</summary>
+                                    <p>They may be children of an object with an uneven scale. Keep the scale of any parent at 1, 1, 1.</p>
+                                </details>
+                            </div>
+                            <figure class="exercise_target">
+                                <figure class="lesson_figure">
+                                    <img src="/Assets/Images/Lessons/Unity%20Editor/White%20Box.webp" alt="A platformer level made only of plain boxes: large platforms, small ones to jump between, and two gates" width="1400" height="875" loading="lazy">
+                                </figure>
+                                <figcaption>An example. The green capsule shows the size of the player</figcaption>
+                            </figure>
+                        </div>
+                        <p class="exercise_extend"><strong>Extend it:</strong> add a second path that is harder, but shorter. How will the player know that it is there?</p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_check_1">
+                        <h2>Check yourself</h2>
+                        <p>Can you answer these without looking at the slides?</p>
+                        <ol class="lesson_numbers lesson_numbers_small">
+                            <li>What is the difference between the Hierarchy and the Project window?</li>
+                            <li>What does every game object have?</li>
+                            <li>Why do level designers start with plain boxes?</li>
+                        </ol>
+                        <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
+                    </section>
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

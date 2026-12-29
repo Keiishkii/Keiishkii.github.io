@@ -1,0 +1,278 @@
+---
+layout: default
+title: "Materials in Unity"
+permalink: /Lessons/UnityMaterials
+description: "A Unity lesson on creating materials, using textures, and polishing a white boxed level."
+image: /Assets/Images/Lessons/Unity%20Materials/Polished%20Level.webp
+image_alt: "A platformer level with green platforms, orange steps and a golden gate"
+# The first view is the one the page opens in. With only one, there is no switch
+view_modes:
+  - { key: complex, label: Slides }
+  - { key: riddle, label: Riddle }
+  - { key: exercise_1, label: Exercise }
+styles:
+  - /Code/CSS/General/Deck.css
+  - /Code/CSS/Pages/Lesson.css
+scripts:
+  - /Code/Javascript/Lesson%20Questions.js
+  - /Code/Javascript/Exercises.js
+  - /Code/Javascript/Deck%20Panel.js
+  - /Code/Javascript/Riddle.js
+  - /Code/Javascript/Deck.js
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+
+        <article id="content_container">
+            <header class="page_title exercise_1_only">
+                <h1>Exercise: Polish Your Level</h1>
+            </header>
+
+            <section class="content">
+                <article class="page_content page_roomy">
+
+                    <!-- ==================== Slides ==================== -->
+
+                    <section class="page_section deck_title complex_only" id="slide_title" data-slide-label="Start" data-code="lesson.Load(&quot;Materials in Unity&quot;);">
+                        <h1>Materials in Unity</h1>
+                        <p>Unity: adding colour to our level</p>
+                        <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
+                        <button type="button" class="deck_arrow" aria-label="Next slide"></button>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
+                        <h2>Learning objectives</h2>
+                        <ol class="lesson_numbers deck_piece">
+                            <li>Understand what a material does in Unity</li>
+                            <li>Create materials, and apply them to game objects</li>
+                            <li>Use textures in a material</li>
+                            <li>Bring in new models, and polish a white boxed level</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_recap" data-slide-label="Before that" data-transition="cube" data-code="foreach (var question in recap)">
+                        <h2>But before that…</h2>
+                        <p class="deck_piece">What do you remember so far? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_questions deck_piece">
+                            <li><button type="button" aria-expanded="false">What is an asset?</button><p>Any <strong>file</strong> in the Project window that your game can use</p></li>
+                            <li><button type="button" aria-expanded="false">What is a prefab?</button><p>A game object <strong>saved</strong> as an asset, to use again and again</p></li>
+                            <li><button type="button" aria-expanded="false">Which component draws a mesh?</button><p>The <strong>Mesh Renderer</strong></p></li>
+                            <li><button type="button" aria-expanded="false">Which component makes an object solid?</button><p>A <strong>collider</strong></p></li>
+                            <li><button type="button" aria-expanded="false">What happens to changes made in Play mode?</button><p>They are <strong>lost</strong> when you stop</p></li>
+                            <li><button type="button" aria-expanded="false">In Blender, what is a material?</button><p>The <strong>properties</strong> needed to draw a surface, such as its colour and textures</p></li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_what" data-slide-label="What is a material?" data-transition="push" data-code="new Material(shader);">
+                        <h2>What is a material?</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">It decides how a surface <strong>looks</strong>: its colour, how shiny it is, and which textures it uses.</p>
+                                <p>They work much like Blender’s. A <strong>shader</strong> holds the instructions for drawing the surface, and a material holds the settings for it.</p>
+                                <p>In Unity, a material is an <strong>asset</strong>, so many objects can share one. Change it, and they all change.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/Unity%20Materials/New%20Material.webp" alt="A new material in the Inspector, with Base Map underlined in red" width="442" height="487" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_create" data-slide-label="Creating one" data-transition="wipe" data-code="AssetDatabase.CreateAsset(material);">
+                        <h2>Creating a material</h2>
+                        <div data-steps>
+                            <div>
+                                <ol class="lesson_numbers deck_piece">
+                                    <li>Right click in the <strong>Project</strong> window</li>
+                                    <li>Choose <strong>Create &gt; Material</strong>. In some versions, it is inside Create &gt; Rendering</li>
+                                    <li>Give it a name that says what it is for, such as Grass or Player</li>
+                                    <li>Select it, to see its settings in the <strong>Inspector</strong></li>
+                                </ol>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">Click the box beside <strong>Base Map</strong> to choose a <strong>colour</strong>.</p>
+                                        <p>The ball at the bottom of the Inspector shows you how it will look.</p>
+                                        <p><strong>Metallic</strong> makes it look like metal, and <strong>Smoothness</strong> makes it shiny.</p>
+                                    </div>
+                                    <figure class="lesson_figure deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Materials/Red%20Material.webp" alt="A red material in the Inspector, with a preview on a ball" width="450" height="1055" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead"><strong>Drag</strong> it from the Project window onto an object in the scene.</p>
+                                        <p>You can also drop it on the object’s name in the Hierarchy, or into the Materials list on its Mesh Renderer.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Materials/Red%20Player.webp" alt="The player, now bright red" width="1400" height="611" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_textures" data-slide-label="Textures" data-transition="push" data-code="material.SetTexture(&quot;_BaseMap&quot;, texture);">
+                        <h2>Using textures</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">A texture goes in the <strong>small square</strong> to the left of Base Map.</p>
+                                        <ol class="lesson_numbers lesson_numbers_small">
+                                            <li>Drag an image file into the Project window</li>
+                                            <li>Drag it from there onto the square</li>
+                                            <li>Set the colour to <strong>white</strong>, as the texture is multiplied by it</li>
+                                        </ol>
+                                    </div>
+                                    <figure class="lesson_figure deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Materials/Texture%20Material.webp" alt="A material with an orange texture beside Base Map, which is circled in red" width="447" height="1027" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">The mesh’s <strong>UV coordinates</strong> decide where each part of the texture goes.</p>
+                                        <p>Unity’s primitives already have them. For your own models, unwrap them in Blender first.</p>
+                                        <p><strong>Tiling</strong> repeats the texture. Raise it if the texture looks stretched on a large platform.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Materials/Texture%20Player.webp" alt="The player, wearing an orange texture with white lines" width="1400" height="604" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_maps" data-slide-label="Other maps" data-transition="cube" data-code="material.EnableKeyword(&quot;_NORMALMAP&quot;);">
+                        <h2>The other slots</h2>
+                        <dl class="lesson_terms deck_piece">
+                            <dt>Metallic Map</dt><dd>Which parts are metal</dd>
+                            <dt>Normal Map</dt><dd>Small bumps and dents, without any more geometry</dd>
+                            <dt>Height Map</dt><dd>Makes the surface look deeper than it is</dd>
+                            <dt>Occlusion Map</dt><dd>Darkens gaps that light can’t easily reach</dd>
+                            <dt>Emission</dt><dd>Parts that glow, such as lamps and screens</dd>
+                        </dl>
+                        <p>These are the same kinds of map as in the <a href="/Lessons/TexturePainting">texture painting lesson</a>. Most materials only need one or two of them.</p>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_task" data-slide-label="Task" data-transition="zoom" data-code="level.Polish();">
+                        <h2>Task: make your level look better</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Take your white box, and give it <strong>colour</strong>.</p>
+                                <p>Use materials to show the player what is safe, what is dangerous, and where to go. Then replace some of the boxes with <strong>3D models</strong>, from Blender or the Asset Store.</p>
+                                <a class="page_button" href="?view=exercise_1#exercise_polish" data-view-link="exercise_1">Open the exercise</a>
+                            </div>
+                            <figure class="lesson_figure is_large deck_piece">
+                                <img src="/Assets/Images/Lessons/Unity%20Materials/Polished%20Level.webp" alt="The boxes from the first lesson with colour: green platforms, orange steps, grey stone and a golden gate" width="1400" height="875" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <!-- ==================== Riddle ==================== -->
+
+                    <section class="page_section riddle_only lesson_riddle" id="riddle" data-riddle="chameleon">
+                        <div>
+                            <p class="riddle_code" aria-hidden="true">riddle.WhatAmI();</p>
+                            <h1>What am I?</h1>
+                            <ul class="riddle_lines">
+                                <li>I change my <strong>coat</strong>, though I’ve nothing to wear,</li>
+                                <li>You can look straight at me and swear I’m <strong>not there</strong>.</li>
+                                <li>One <strong>eye</strong>’s on the ground while one’s on the sky,</li>
+                                <li>And my <strong>tongue</strong> is the last thing that’s seen by a fly.</li>
+                            </ul>
+                            <div class="riddle_answer" aria-live="polite">
+                                <p data-riddle-answer hidden>A chameleon!</p>
+                                <button type="button" data-riddle-reveal>Reveal the answer</button>
+                            </div>
+                        </div>
+                        <canvas aria-hidden="true"></canvas>
+                    </section>
+
+                    <!-- ==================== Exercise 1 ==================== -->
+
+                    <section class="page_section exercise_materials exercise_1_only" id="exercise_materials_1">
+                        <h2>Exercise materials</h2>
+                        <div>
+                            <a class="exercise_material" href="/Assets/Textures/Lessons/Prototype%20Grid.png" download><span>Prototype grid</span> <small>Download PNG texture</small></a>
+                            <a class="exercise_material" href="https://assetstore.unity.com/" target="_blank" rel="noopener noreferrer"><span>Unity Asset Store</span> <small>Free and paid assets</small></a>
+                            <a class="exercise_material" href="https://kenney.nl/assets" target="_blank" rel="noopener noreferrer"><span>Kenney</span> <small>Free game assets</small></a>
+                        </div>
+                    </section>
+
+                    <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
+                        <p>
+                            Use the level from the last two lessons. Small changes make a big difference here, so start with colour, and add models afterwards.
+                        </p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_polish" data-partner="slide_task">
+                        <h2>Polish your level</h2>
+                        <p class="exercise_goal"><strong>Goal:</strong> use materials and models to make your level look better, and easier to understand. <span data-exercise-count></span></p>
+                        <div class="exercise_body">
+                            <div>
+                                {% include exercise-help.html %}
+                                <ol class="exercise_steps">
+                                    <li><label><input type="checkbox"> <span>Choose three or four <strong>colours</strong> that go well together. Decide what each one means, such as green for safe ground</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Make a folder called <strong>Materials</strong> in the Project window, and create a material for each colour</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Drag them onto your platforms</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Give the <strong>player</strong> a colour that stands out from everything else</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Drag the <strong>prototype grid</strong> into your project, and use it as the Base Map of a new material</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Put that material on a large platform, and change its <strong>Tiling</strong> until the squares look right</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Make the finish <strong>glow</strong>: tick Emission on its material, and choose a colour</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Import some <strong>3D models</strong>. Use your own from Blender, exported as FBX, or find some free ones</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Swap some of your boxes for models, and check they have <strong>colliders</strong> if the player should stand on them</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Play it through again. Is it easier to see where to go?</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Save the scene</span></label></li>
+                                </ol>
+                                <details class="lesson_hint">
+                                    <summary>Everything I imported is bright pink</summary>
+                                    <p>Its materials were made for a different render pipeline. Select them, and choose Edit &gt; Rendering &gt; Materials &gt; Convert Selected Built-in Materials to URP.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>My texture is stretched</summary>
+                                    <p>Raise the Tiling numbers on the material. If your platforms are very different sizes, each may need its own material.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>I changed one object, and others changed too</summary>
+                                    <p>They share the same material. Select the material, duplicate it with Ctrl and D, and use the copy.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>The player falls through my new model</summary>
+                                    <p>Models don’t always come with a collider. Select it, choose Add Component, and add a Box Collider or a Mesh Collider.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>My Blender model is the wrong size</summary>
+                                    <p>In Blender, select it, press Ctrl and A, choose Scale, and export it again.</p>
+                                </details>
+                            </div>
+                            <figure class="exercise_target">
+                                <figure class="lesson_figure">
+                                    <img src="/Assets/Images/Lessons/Unity%20Materials/Polished%20Level.webp" alt="A platformer level with green platforms, orange steps, grey stone, a red player and a golden gate" width="1400" height="875" loading="lazy">
+                                </figure>
+                                <figcaption>An example, using only materials. Models would take it further</figcaption>
+                            </figure>
+                        </div>
+                        <p class="exercise_extend"><strong>Extend it:</strong> change the colour of the light, and the time of day. Rotate the <strong>Directional Light</strong>, and see how it changes the mood of your level.</p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_check_1">
+                        <h2>Check yourself</h2>
+                        <p>Can you answer these without looking at the slides?</p>
+                        <ol class="lesson_numbers lesson_numbers_small">
+                            <li>What is the difference between a material and a shader?</li>
+                            <li>Why should the colour be white when you use a texture?</li>
+                            <li>How can colour help a player find their way?</li>
+                        </ol>
+                        <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
+                    </section>
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

@@ -13,9 +13,11 @@
  * The page fades out, changes while it can't be seen, and fades back in: while it is out, <html> has the class
  * view_fading (see Viewing Modes.css). Visitors who prefer reduced motion get the new view straight away.
  *
- * The layout writes the page's views in data-views, and starts it in the first. The visitor's own choice is
- * remembered and restored here, in the <head>, before the page is painted. Pages with different views remember
- * separately, so picking Slides on a lesson doesn't change how the profile opens.
+ * The layout writes the page's views in data-views, and starts it in the first. What the visitor picked is restored
+ * here, in the <head>, before the page is painted:
+ *   - Simple / Complex is remembered from one visit to the next
+ *   - a page with its own views, such as a lesson, always opens in the first. Only refreshing it, or coming back to it
+ *     with the browser's Back button, keeps the view, so nobody loses their place in an exercise
  *
  * A link can ask for a view:
  *   /Lessons/VertexShaderGraphs?view=exercise_1         from anywhere. Not remembered as the visitor's choice
@@ -35,7 +37,8 @@
 
     var list = root.getAttribute('data-views') || DEFAULT_VIEWS;
     var views = list.split(' ');
-    var storageKey = 'viewing_mode' + (list === DEFAULT_VIEWS ? '' : ': ' + list);
+    var ownViews = list !== DEFAULT_VIEWS;
+    var storageKey = 'viewing_mode' + (ownViews ? ': ' + location.pathname : '');
 
     var asked = new URLSearchParams(location.search).get('view');
     var saved = load();
@@ -60,12 +63,23 @@
     }
 
     // Storage can be blocked by the browser's privacy settings; the switch still works without it.
+    // A page with its own views is only remembered by this tab, and forgotten when it is opened afresh.
     function load() {
-        try { return localStorage.getItem(storageKey); } catch (error) { return null; }
+        try {
+            if (!ownViews) { return localStorage.getItem(storageKey); }
+            if (!isReturning()) { sessionStorage.removeItem(storageKey); }
+            return sessionStorage.getItem(storageKey);
+        } catch (error) { return null; }
     }
 
     function save(mode) {
-        try { localStorage.setItem(storageKey, mode); } catch (error) { /* not remembered */ }
+        try { (ownViews ? sessionStorage : localStorage).setItem(storageKey, mode); } catch (error) { /* not remembered */ }
+    }
+
+    // Refreshed, or reached with Back or Forward, rather than opened from a link
+    function isReturning() {
+        var entry = performance.getEntriesByType('navigation')[0];
+        return !!entry && (entry.type === 'reload' || entry.type === 'back_forward');
     }
 
     function init() {

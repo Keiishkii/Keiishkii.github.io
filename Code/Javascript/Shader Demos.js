@@ -14,6 +14,8 @@
  *       <span data-demo-output></span>                             optional readout
  *   </div>
  *
+ * Those for the Blender lessons are in Blender Demos.js, which has to be loaded first.
+ *
  *   crystal    height, speed: floats up and down.  offset: moved by hand instead
  *   waves      height, scale, speed: a flat plane moved by noise
  *   noise      the noise itself, seen from above; with a readout, a point that samples it
@@ -50,7 +52,7 @@
                 canvas: canvas,
                 pen: canvas.getContext('2d'),
                 section: canvas.closest('.page_section'),
-                draw: DEMOS[node.getAttribute('data-demo')],
+                draw: DEMOS[node.getAttribute('data-demo')] || window.lessonDemos[node.getAttribute('data-demo')],
                 settings: {},
                 output: node.querySelector('[data-demo-output]'),
                 choices: Array.prototype.slice.call(node.querySelectorAll('[data-demo-choice]')),

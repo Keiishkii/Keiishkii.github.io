@@ -1,12 +1,13 @@
 /* Viewing Modes.css
    How a page differs between its views. Loaded on pages with "view_modes" in their front matter;
    Viewing Mode Banner.js keeps the current view in <html data-view="...">: simple, complex, or on lessons
-   riddle and exercise_1 to exercise_4.
+   riddle, cheatsheet and exercise_1 to exercise_4.
 
    Most content is shared, and written once. To make something belong to one view, give it a class:
      complex_only    shown only in Complex (e.g. an opening slide)
      simple_only     shown only in Simple
      riddle_only     shown only in Riddle (lessons)
+     cheatsheet_only shown only in Cheat Sheet (lessons)
      exercise_1_only shown only in Exercise 1 (lessons), and so on up to exercise_4_only
    To restyle shared content, start the rule with [data-view="simple"] or [data-view="complex"].
    Complex can be turned into a presentation by adding Deck.css and Deck.js to the page. */
@@ -15,6 +16,7 @@
 [data-view]:not([data-view="simple"]) .simple_only,
 [data-view]:not([data-view="complex"]) .complex_only,
 [data-view]:not([data-view="riddle"]) .riddle_only,
+[data-view]:not([data-view="cheatsheet"]) .cheatsheet_only,
 [data-view]:not([data-view="exercise_1"]) .exercise_1_only,
 [data-view]:not([data-view="exercise_2"]) .exercise_2_only,
 [data-view]:not([data-view="exercise_3"]) .exercise_3_only,

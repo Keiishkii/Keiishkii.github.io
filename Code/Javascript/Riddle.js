@@ -25,7 +25,9 @@
     var root = document.documentElement;
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var PICTURES = { map: { dot: mapDot, over: mapOver }, fire: { dot: fireDot, moves: true }, shadow: { dot: shadowDot, moves: true },
-        orange: { dot: orangeDot, moves: true }, brush: { dot: brushDot, moves: true } };
+        orange: { dot: orangeDot, moves: true }, brush: { dot: brushDot, moves: true },
+        dice: { dot: diceDot, moves: true }, stairs: { dot: stairsDot, moves: true }, present: { dot: presentDot, moves: true },
+        chameleon: { dot: chameleonDot, moves: true }, puppet: { dot: puppetDot, over: puppetStrings, moves: true }, clock: { dot: clockDot, moves: true } };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
@@ -128,7 +130,7 @@
                 pen.arc(dot.x, dot.y, radius, 0, 6.2832);
                 pen.fill();
             });
-            if (picture.over) { picture.over(pen, turned); }
+            if (picture.over) { picture.over(pen, turned, time); }
         }
     }
 
@@ -341,6 +343,241 @@
         var low = Math.floor(at), t = smooth((at - low) * 1.6 - 0.3);
         var from = PAINTS[low % PAINTS.length], to = PAINTS[(low + 1) % PAINTS.length];
         return from.map(function (part, i) { return part + (to[i] - part) * t; });
+    }
+
+    /* ---------- the dice ---------- */
+
+    // The spots on each side, from the front, right and top. Opposite sides add up to seven
+    var SPOTS = [[], [[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]], [[-1, -1], [1, -1], [-1, 1], [1, 1]],
+        [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]]];
+    var SIDES = [[3, 4], [2, 5], [1, 6]];           // across, up and towards us
+
+    // A cube, tumbling slowly. Each dot looks straight into the picture, and finds the side of the cube it meets first
+    function diceDot(x, y, time) {
+        var turn = time * 0.5 + 0.7, tip = 0.62 + Math.sin(time * 0.37) * 0.35;
+        var across = (x - 0.5) / 0.25, up = (0.5 - y) / 0.25;
+
+        // Turned the opposite way, so that the cube itself can stay still
+        function still(a, b, c) {
+            var up = b * Math.cos(tip) + c * Math.sin(tip), near = c * Math.cos(tip) - b * Math.sin(tip);
+            return [a * Math.cos(turn) - near * Math.sin(turn), up, a * Math.sin(turn) + near * Math.cos(turn)];
+        }
+        var from = still(across, up, 4), way = still(0, 0, -1);
+        var first = -Infinity, last = Infinity, side = 0;
+        for (var i = 0; i < 3; i++) {
+            var slope = Math.abs(way[i]) < 1e-6 ? 1e-6 : way[i];
+            var a = (-1 - from[i]) / slope, b = (1 - from[i]) / slope;
+            if (Math.min(a, b) > first) { first = Math.min(a, b); side = i; }
+            last = Math.min(last, Math.max(a, b));
+        }
+        if (first > last) { return EMPTY; }
+
+        var at = from.map(function (part, i) { return part + way[i] * first; });
+        var u = at[(side + 1) % 3], v = at[(side + 2) % 3];
+        var spotted = SPOTS[SIDES[side][at[side] > 0 ? 0 : 1]].some(function (spot) {
+            return Math.pow(u - spot[0] * 0.52, 2) + Math.pow(v - spot[1] * 0.52, 2) < 0.036;
+        });
+        if (spotted) { return { size: 5.6, colour: [16, 40, 31] }; }
+        if (Math.max(Math.abs(u), Math.abs(v)) > 0.93) { return { size: 3, colour: [222, 244, 234] }; }         // edges
+        var light = 0.45 + 0.55 * Math.abs(way[side]);                      // brighter when it faces us
+        return { size: 5.2, colour: [65 + 90 * light, 120 + 110 * light, 95 + 100 * light] };
+    }
+
+    /* ---------- the staircase ---------- */
+
+    var STEPS = 6;
+
+    // A small player, who hops to the top and back down again
+    function stairsDot(x, y, time) {
+        var there = time * 0.9 % (STEPS * 2 - 2);
+        var hop = there % 1;
+        var on = Math.floor(there), next = on + 1;
+        if (on >= STEPS - 1) { on = STEPS * 2 - 2 - on; next = on - 1; }
+        var t = smooth((hop - 0.25) / 0.6);                                 // waits a moment on each step
+        var middle = 0.12 + (on + (next - on) * t) * 0.152;
+        var feet = top(on) + (top(next) - top(on)) * t - 0.13 * Math.sin(t * Math.PI);
+
+        var side = x - middle, up = feet - y;
+        var bend = up < 0.045 ? 0.045 - up : up > 0.125 ? up - 0.125 : 0;   // a capsule: a line with a round end
+        if (up > 0 && side * side + bend * bend < 0.045 * 0.045) {
+            return { size: 5.6, colour: side < 0 ? [255, 214, 120] : [240, 160, 60] };
+        }
+
+        var step = Math.floor((x - 0.044) / 0.152);
+        if (step < 0 || step >= STEPS || y < top(step) || y > 0.93) { return EMPTY; }
+        if (y < top(step) + 0.03) { return { size: 5.8, colour: [178, 232, 209] }; }        // the part you stand on
+        return { size: 4.6 - (y - top(step)) * 3, colour: [38, 138 - step * 6, 101 - step * 4] };
+    }
+
+    function top(step) { return 0.86 - step * 0.106; }
+
+    /* ---------- the present ---------- */
+
+    // A box that keeps opening, to show the player that is inside
+    function presentDot(x, y, time) {
+        var open = smooth(Math.sin(time * 1.1 - 1.2) * 1.4 + 0.1);
+        var ribbon = [255, 190, 70];
+
+        // The lid tips as it lifts. Across it and up it, from its own middle
+        var lean = open * 0.22;
+        var dx = x - 0.5 - open * 0.05, dy = 0.5 - open * 0.25 - y;
+        var across = dx * Math.cos(lean) + dy * Math.sin(lean), up = dy * Math.cos(lean) - dx * Math.sin(lean);
+        if (Math.abs(across) < 0.32 && Math.abs(up) < 0.05) {
+            return { size: 5.6, colour: Math.abs(across) < 0.045 ? ribbon : [92, 206, 162] };
+        }
+
+        // Two loops for the bow, with a knot between them
+        var loop = Math.pow((Math.abs(across) - 0.085) / 0.078, 2) + Math.pow((up - 0.1 - (Math.abs(across) - 0.085) * 0.4) / 0.045, 2);
+        if (loop < 1) { return loop < 0.22 ? EMPTY : { size: 5.2, colour: ribbon }; }
+        if (across * across + Math.pow(up - 0.075, 2) < 0.0009) { return { size: 5.6, colour: [255, 222, 140] }; }
+
+        if (Math.abs(x - 0.5) < 0.28 && y > 0.55 && y < 0.92) {
+            return { size: 5.2, colour: Math.abs(x - 0.5) < 0.045 ? ribbon : [38, 138, 101] };
+        }
+
+        // The player comes up from behind the front of the box
+        var head = 0.6 - open * 0.17;
+        var below = Math.max(0, y - head);
+        var above = Math.min(0, y - head);
+        if (y <= 0.55 && below < 0.2 && Math.pow(x - 0.5, 2) + above * above < 0.0064) { return { size: 5.5, colour: [205, 214, 212] }; }
+        return EMPTY;
+    }
+
+    /* ---------- the chameleon ---------- */
+
+    // From its back, down and around into a curl
+    var TAIL = [];
+    for (var turnOf = 0; turnOf <= 1; turnOf += 0.02) {
+        var round = -1.5 - turnOf * 9.5, wide = 0.135 * (1 - turnOf * 0.82);
+        TAIL.push([0.215 + Math.cos(round) * wide, 0.525 + Math.sin(round) * wide, 0.034 - turnOf * 0.018]);
+    }
+    var LEGS = [[[0.36, 0.52], [0.31, 0.61], [0.35, 0.7]], [[0.59, 0.52], [0.65, 0.61], [0.61, 0.7]]];
+
+    // On a branch, with colours that wash over it from its head to its tail
+    function chameleonDot(x, y, time) {
+        var eye = Math.sqrt(Math.pow(x - 0.735, 2) + Math.pow(y - 0.385, 2));
+        if (eye < 0.052) {
+            var look = Math.pow(x - 0.735 - Math.cos(time * 0.8) * 0.018, 2) + Math.pow(y - 0.385 - Math.sin(time * 1.3) * 0.014, 2);
+            return look < 0.0004 ? { size: 5.8, colour: [10, 18, 15] } : { size: 5.4, colour: [240, 236, 205] };
+        }
+
+        var skin = Math.pow((x - 0.48) / 0.235, 2) + Math.pow((y - 0.435) / (y < 0.435 ? 0.165 : 0.125), 2) < 1 ||      // body
+            Math.pow((x - 0.745) / 0.125, 2) + Math.pow((y - 0.41) / 0.09, 2) < 1 ||                                    // head
+            (x > 0.6 && x < 0.76 && y < 0.41 && y > 0.41 - 0.17 * (1 - Math.abs(x - 0.655) / 0.105)) ||    // crest
+            TAIL.some(function (at) { return Math.pow(x - at[0], 2) + Math.pow(y - at[1], 2) < at[2] * at[2]; }) ||
+            LEGS.some(function (leg) { return near(x, y, leg[0], leg[1]) < 0.034 || near(x, y, leg[1], leg[2]) < 0.026; });
+        if (skin) {
+            var stripe = Math.sin(x * 62 + Math.sin(y * 16) * 1.5) > 0.55;
+            var colour = paint(x * 0.45 + time * 0.13 + 1, 0);
+            return { size: stripe ? 3.6 : 5.4, colour: colour };
+        }
+
+        // Its tongue flicks out every few seconds
+        var flick = Math.max(0, Math.sin(time * 1.4)), out = 0.86 + 0.12 * Math.pow(flick, 12);
+        if (flick > 0.7 && x > 0.85 && (near(x, y, [0.85, 0.445], [out, 0.445]) < 0.012 || Math.pow(x - out, 2) + Math.pow(y - 0.445, 2) < 0.0006)) {
+            return { size: 5, colour: [240, 110, 130] };
+        }
+        if (Math.abs(y - 0.735 - Math.sin(x * 7) * 0.012) < 0.032) { return { size: 5, colour: [128, 92, 60] }; }          // branch
+        if (Math.pow((x - 0.88) / 0.07, 2) + Math.pow((y - 0.655 + (x - 0.88) * 0.5) / 0.03, 2) < 1) { return { size: 5, colour: [38, 138, 101] }; }
+        return EMPTY;
+    }
+
+    /* ---------- the puppet ---------- */
+
+    var pose = {};
+
+    // Where each part is. The bar rocks, and pulls on the strings
+    function puppet(time) {
+        if (pose.time === time) { return pose; }
+        var rock = Math.sin(time * 2.1), bob = Math.abs(Math.sin(time * 2.1)) * 0.018;
+        var middle = 0.5 + Math.sin(time * 1.05) * 0.03;
+        var neck = [middle + rock * 0.012, 0.42 - bob], hips = [middle - rock * 0.012, 0.63 - bob];
+        pose = { time: time, neck: neck, hips: hips, head: [neck[0] + rock * 0.008, 0.325 - bob], bar: [], limbs: [], ends: [] };
+        [-1, 1].forEach(function (side) {
+            var lift = (1 + side * rock) / 2;                       // one side goes up as the other comes down
+            var end = [0.5 + side * 0.25, 0.085 - side * rock * 0.03];
+            var shoulder = [neck[0] + side * 0.065, neck[1] + 0.02], elbow = [shoulder[0] + side * 0.095, shoulder[1] + 0.075 - lift * 0.07];
+            var hand = [elbow[0] + side * 0.04, elbow[1] + 0.06 - lift * 0.17];
+            var hip = [hips[0] + side * 0.035, hips[1]], knee = [hip[0] + side * (0.03 + lift * 0.05), hip[1] + 0.14 - lift * 0.045];
+            var foot = [knee[0] + side * 0.005, knee[1] + 0.135];
+            pose.bar.push(end);
+            pose.limbs.push([shoulder, elbow], [elbow, hand], [hip, knee], [knee, foot]);
+            pose.ends.push([end, hand], [[0.5 + side * 0.12, 0.085 - side * rock * 0.014], knee]);
+        });
+        pose.ends.push([[0.5, 0.085], [pose.head[0], pose.head[1] - 0.07]]);
+        return pose;
+    }
+
+    function puppetDot(x, y, time) {
+        var now = puppet(time);
+        if (near(x, y, now.bar[0], now.bar[1]) < 0.02) { return { size: 5.4, colour: [205, 160, 105] }; }
+        if (Math.pow(x - now.head[0], 2) + Math.pow(y - now.head[1], 2) < 0.0053) { return { size: 5.5, colour: [240, 214, 170] }; }
+        if (near(x, y, now.neck, now.hips) < 0.058) { return { size: 5.5, colour: MINT }; }
+        for (var i = 0; i < now.limbs.length; i++) {
+            var limb = now.limbs[i];
+            if (near(x, y, limb[0], limb[1]) < 0.025) {
+                return { size: 5.2, colour: i % 4 === 1 ? [240, 214, 170] : i % 4 ? [84, 150, 235] : [38, 138, 101] };
+            }
+        }
+        return EMPTY;
+    }
+
+    // The strings are too thin for dots
+    function puppetStrings(pen, turned, time) {
+        var drawn = smooth((turned - 0.7) / 0.3);
+        if (!drawn) { return; }
+        var now = puppet(time);
+        pen.globalAlpha = drawn;
+        pen.lineWidth = 2;
+        pen.strokeStyle = '#d5e3dc';
+        now.ends.forEach(function (string) {
+            pen.beginPath();
+            pen.moveTo(string[0][0] * SIZE, string[0][1] * SIZE);
+            pen.lineTo(string[1][0] * SIZE, string[1][1] * SIZE);
+            pen.stroke();
+        });
+        pen.fillStyle = '#050706';
+        now.limbs.forEach(function (limb) {                         // a pin in every joint
+            pen.beginPath();
+            pen.arc(limb[0][0] * SIZE, limb[0][1] * SIZE, 5, 0, 6.2832);
+            pen.fill();
+            pen.stroke();
+        });
+        pen.globalAlpha = 1;
+    }
+
+    /* ---------- the clock ---------- */
+
+    // It runs fast, so that every hand can be seen to move
+    function clockDot(x, y, time) {
+        var across = x - 0.5, down = y - 0.5;
+        var out = Math.sqrt(across * across + down * down);
+        if (out > 0.45) { return EMPTY; }
+        if (out > 0.4) { return { size: 5.6, colour: [38, 138, 101] }; }
+        if (out < 0.026) { return { size: 5.8, colour: [255, 190, 70] }; }
+
+        // How far a point is from a hand, which points up at 0 and goes all the way round by 1
+        function hand(turn, length) {
+            var angle = turn * 6.2832;
+            return near(across, down, [0, 0], [Math.sin(angle) * length, -Math.cos(angle) * length]);
+        }
+        var tick = Math.floor(time) + smooth((time % 1) * 5);       // jumps, then waits
+        if (hand(tick / 60, 0.33) < 0.011) { return { size: 4.6, colour: [255, 190, 70] }; }
+        if (hand(0.15 + time / 40, 0.29) < 0.019) { return { size: 5.6, colour: [245, 245, 245] }; }
+        if (hand(0.8458 + time / 480, 0.19) < 0.026) { return { size: 5.6, colour: [245, 245, 245] }; }
+
+        var hour = Math.atan2(across, -down) / 6.2832 * 12;
+        var off = Math.abs(hour - Math.round(hour)) * 0.5236 * out;
+        var main = Math.round(hour) % 3 === 0;
+        if (off < (main ? 0.02 : 0.013) && out > (main ? 0.31 : 0.335) && out < 0.375) { return { size: 5, colour: main ? [178, 232, 209] : MINT }; }
+        return { size: 1.8, colour: [52, 82, 69] };
+    }
+
+    // How far a point is from the line between two others
+    function near(x, y, a, b) {
+        var dx = b[0] - a[0], dy = b[1] - a[1];
+        var t = clamp(((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1));
+        return Math.sqrt(Math.pow(x - a[0] - dx * t, 2) + Math.pow(y - a[1] - dy * t, 2));
     }
 
     // A smooth line through a few points

@@ -1,0 +1,337 @@
+---
+layout: default
+title: "Introduction to Animation"
+permalink: /Lessons/IntroductionToAnimation
+description: "A Blender lesson on animating a rig: timelines, key frames, forward and inverse kinematics, in-betweening, and a walk cycle."
+image: /Assets/Images/Lessons/Animation/Walk%20Poses.webp
+image_alt: "Four poses of The Boss walking"
+# The first view is the one the page opens in. With only one, there is no switch
+view_modes:
+  - { key: complex, label: Slides }
+  - { key: riddle, label: Riddle }
+  - { key: exercise_1, label: Exercise }
+styles:
+  - /Code/CSS/General/Deck.css
+  - /Code/CSS/Pages/Lesson.css
+scripts:
+  - /Code/Javascript/Lesson%20Questions.js
+  - /Code/Javascript/Exercises.js
+  - /Code/Javascript/Deck%20Panel.js
+  - /Code/Javascript/Riddle.js
+  - /Code/Javascript/Blender%20Demos.js
+  - /Code/Javascript/Shader%20Demos.js
+  - /Code/Javascript/Lesson%20Video.js
+  - /Code/Javascript/Deck.js
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+
+        <article id="content_container">
+            <header class="page_title exercise_1_only">
+                <h1>Exercise: A Walk Cycle</h1>
+            </header>
+
+            <section class="content">
+                <article class="page_content page_roomy">
+
+                    <!-- ==================== Slides ==================== -->
+
+                    <section class="page_section deck_title complex_only" id="slide_title" data-slide-label="Start" data-code="lesson.Load(&quot;Introduction to Animation&quot;);">
+                        <h1>Introduction to Animation</h1>
+                        <p>Animation, part 2: bringing a rig to life</p>
+                        <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
+                        <button type="button" class="deck_arrow" aria-label="Next slide"></button>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
+                        <h2>Learning objectives</h2>
+                        <ol class="lesson_numbers deck_piece">
+                            <li>Understand what a timeline is, and what key frames do</li>
+                            <li>Know the common ways to make the poses of an animation</li>
+                            <li>Know the difference between forward and inverse kinematics</li>
+                            <li>Understand in-betweening and interpolation</li>
+                            <li>Create a walk cycle in Blender</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_recap" data-slide-label="Before that" data-transition="cube" data-code="foreach (var question in recap)">
+                        <h2>But before that…</h2>
+                        <p class="deck_piece">What do you remember about rigging? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_questions deck_piece">
+                            <li><button type="button" aria-expanded="false">What is rigging?</button><p><strong>Binding</strong> a mesh to simpler controls, such as bones</p></li>
+                            <li><button type="button" aria-expanded="false">What does Blender call a skeleton?</button><p>An <strong>armature</strong></p></li>
+                            <li><button type="button" aria-expanded="false">Why does the hand move when you turn the shoulder?</button><p>It is a <strong>child</strong> of the arm, so it follows its parent</p></li>
+                            <li><button type="button" aria-expanded="false">What is a weight?</button><p>How much a vertex <strong>follows</strong> a bone</p></li>
+                            <li><button type="button" aria-expanded="false">What does red mean in Weight Paint mode?</button><p>A weight of 1: it follows the bone <strong>completely</strong></p></li>
+                            <li><button type="button" aria-expanded="false">Which mode do you pose a rig in?</button><p><strong>Pose</strong> mode</p></li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_timeline" data-slide-label="What is a timeline?" data-transition="push" data-code="timeline.frame++;">
+                        <h2>What is a timeline?</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">An animation is a set of <strong>still images</strong>, shown quickly enough to look like movement.</p>
+                                        <p>Each one is a <strong>frame</strong>: this walk only has 12 a second. A flipbook has one on every page, and Pivot Animator has a row of them along the top.</p>
+                                        <p>A <strong>timeline</strong> lays those frames out in order, so we can choose what happens and when.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_square deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Walk%20Cycle.webp" src="/Assets/Videos/Lessons/Walk%20Cycle.mp4" width="640" height="640" aria-label="The Boss, a stocky man in a hat, walking on the spot"></video>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_strips deck_piece">
+                                    <div>
+                                        <h3>Blender</h3>
+                                        <figure class="lesson_figure">
+                                            <img src="/Assets/Images/Lessons/Animation/Blender%20Timeline.webp" alt="Blender’s Timeline: a row of numbered frames, with buttons to play them" width="1400" height="134" loading="lazy">
+                                        </figure>
+                                    </div>
+                                    <div>
+                                        <h3>Unity</h3>
+                                        <figure class="lesson_figure">
+                                            <img src="/Assets/Images/Lessons/Animation/Unity%20Timeline.webp" alt="Unity’s Animation window: a list of properties, with diamonds where each has a key frame" width="1400" height="262" loading="lazy">
+                                        </figure>
+                                    </div>
+                                </div>
+                                <p>Most programs have one, and they all work in much the same way. The diamonds are <strong>key frames</strong>: places where a value has been set.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_ways" data-slide-label="Making the poses" data-transition="stack" data-code="timeline.AddKey(pose);">
+                        <h2>How do we fill the timeline?</h2>
+                        <dl class="lesson_terms deck_piece">
+                            <dt>Forward kinematics</dt><dd>Turn each bone yourself, from the shoulder down to the hand</dd>
+                            <dt>Inverse kinematics</dt><dd>Move the hand, and let the computer work out the rest of the arm</dd>
+                            <dt>Motion capture</dt><dd>Record the movement of a real person</dd>
+                            <dt>Physics baking</dt><dd>Let a simulation move things, and save the result as key frames</dd>
+                        </dl>
+                        <p>Most animations use more than one of these.</p>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_fk" data-slide-label="Forward kinematics" data-transition="push" data-code="shoulder.Rotate(angle);">
+                        <h2>Forward kinematics</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">You choose the <strong>angles</strong>, and they decide where the hand ends up.</p>
+                                <p>It gives you full control, and natural arcs. It is good for swinging arms.</p>
+                                <p>But try to keep the hand in one place while you move the shoulder: you have to correct every other joint.</p>
+                            </div>
+                            <div class="lesson_demo deck_piece" data-demo="arm">
+                                <canvas width="760" height="520" role="img" aria-label="An arm with three bones, which bends as the sliders are moved"></canvas>
+                                <div class="lesson_sliders"><label>Shoulder <input type="range" data-demo-input="shoulder" min="-80" max="80" step="1" value="-25"></label><label>Elbow <input type="range" data-demo-input="elbow" min="0" max="140" step="1" value="60"></label><label>Wrist <input type="range" data-demo-input="wrist" min="-60" max="60" step="1" value="15"></label></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_ik" data-slide-label="Inverse kinematics" data-transition="wipe" data-code="arm.Reach(target);">
+                        <h2>Inverse kinematics</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">You choose where the <strong>hand</strong> goes, and the computer finds the angles.</p>
+                                <p>Move the pointer over the arm, and it will reach for it.</p>
+                                <p>It is good for anything that has to stay put, such as feet on the ground or a hand on a door. In Blender, it is a <strong>bone constraint</strong>.</p>
+                            </div>
+                            <div class="lesson_demo deck_piece" data-demo="arm">
+                                <canvas width="760" height="520" role="img" aria-label="An arm that reaches for the pointer, bending its own shoulder and elbow"></canvas>
+                                <div class="lesson_sliders"><input type="hidden" data-demo-input="ik" value="1"></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_capture" data-slide-label="Capture and physics" data-transition="cube" data-code="recorder.Start();">
+                        <h2>Recording movement</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <h3>Motion capture</h3>
+                                <p class="lesson_lead">Cameras or sensors follow an <strong>actor</strong>, and their movement is copied onto a rig.</p>
+                                <p>It looks very real, and is common in films and games. But it needs equipment, and the recording usually has to be cleaned up by an animator.</p>
+                            </div>
+                            <div class="deck_piece">
+                                <h3>Physics baking</h3>
+                                <p class="lesson_lead">The computer <strong>simulates</strong> cloth, hair or falling objects, and saves every frame.</p>
+                                <p>Once it is baked, it plays back the same way each time, without having to be worked out again.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_inbetween" data-slide-label="In-betweening" data-transition="push" data-code="Mathf.Lerp(a, b, t);">
+                        <h2>In-betweening</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">We don’t pose every frame. We pose the important ones, called <strong>key poses</strong>, and fill in the rest.</p>
+                                        <p>In drawn animation, a lead artist draws the key poses, and other artists draw the frames in between.</p>
+                                        <p>On a computer, it is done for us. Try changing how many there are.</p>
+                                    </div>
+                                    <div class="lesson_demo deck_piece" data-demo="between">
+                                        <canvas width="760" height="520" role="img" aria-label="A stick figure jumping. Three key poses are bright, and the frames between them are faint. A timeline below shows which is which"></canvas>
+                                        <p class="lesson_readout" data-demo-output></p>
+                                        <div class="lesson_sliders"><label>In-betweens <input type="range" data-demo-input="between" min="0" max="12" step="1" value="5"></label></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead"><strong>Interpolation</strong> is how the computer gets from one key frame to the next.</p>
+                                        <dl class="lesson_terms deck_piece">
+                                            <dt>Constant</dt><dd>Holds still, then jumps</dd>
+                                            <dt>Linear</dt><dd>Moves at one steady speed</dd>
+                                            <dt>Bezier</dt><dd>Starts and ends gently. This is Blender’s default</dd>
+                                        </dl>
+                                    </div>
+                                    <div class="lesson_demo deck_piece" data-demo="between">
+                                        <canvas width="760" height="520" role="img" aria-label="The same jumping stick figure, moving in the chosen way between its key poses"></canvas>
+                                        <p class="lesson_readout" data-demo-output></p>
+                                        <div class="lesson_choices" role="group" aria-label="Interpolation">
+                                            <button type="button" data-demo-choice="curve" value="constant" aria-pressed="true">Constant</button>
+                                            <button type="button" data-demo-choice="curve" value="linear" aria-pressed="false">Linear</button>
+                                            <button type="button" data-demo-choice="curve" value="bezier" aria-pressed="false">Bezier</button>
+                                        </div>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="between" value="7"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_walk" data-slide-label="A walk cycle" data-transition="stack" data-code="while (true) Walk();">
+                        <h2>A walk in four poses</h2>
+                        <figure class="lesson_figure is_large deck_piece">
+                            <img src="/Assets/Images/Lessons/Animation/Walk%20Poses.webp" alt="Four poses of The Boss walking, seen from the side: legs passing, legs apart, legs passing, legs apart" width="1500" height="597" loading="lazy">
+                        </figure>
+                        <p>Two poses where the legs <strong>pass</strong> each other, and two where they are furthest <strong>apart</strong>. The second pair are mirror images of the first. If the last frame is the same as the first, it can <strong>loop</strong> forever.</p>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_task" data-slide-label="Task" data-transition="zoom" data-code="animation.Play();">
+                        <h2>Task: create a walk cycle</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Make The Boss <strong>walk</strong> on the spot.</p>
+                                <p>You will set the four key poses, and Blender will fill in the rest.</p>
+                                <a class="page_button" href="?view=exercise_1#exercise_walk" data-view-link="exercise_1">Open the exercise</a>
+                            </div>
+                            <figure class="lesson_figure is_square deck_piece">
+                                <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Walk%20Cycle.webp" src="/Assets/Videos/Lessons/Walk%20Cycle.mp4" width="640" height="640" aria-label="The Boss, a stocky man in a hat, walking on the spot"></video>
+                            </figure>
+                        </div>
+                    </section>
+
+                    <!-- ==================== Riddle ==================== -->
+
+                    <section class="page_section riddle_only lesson_riddle" id="riddle" data-riddle="clock">
+                        <div>
+                            <p class="riddle_code" aria-hidden="true">riddle.WhatAmI();</p>
+                            <h1>What am I?</h1>
+                            <ul class="riddle_lines">
+                                <li>I have a <strong>face</strong>, but I cannot smile.</li>
+                                <li>I have <strong>hands</strong>, but I cannot clap.</li>
+                                <li>I can <strong>run</strong>, but I have no legs.</li>
+                            </ul>
+                            <div class="riddle_answer" aria-live="polite">
+                                <p data-riddle-answer hidden>A clock!</p>
+                                <button type="button" data-riddle-reveal>Reveal the answer</button>
+                            </div>
+                        </div>
+                        <canvas aria-hidden="true"></canvas>
+                    </section>
+
+                    <!-- ==================== Exercise 1 ==================== -->
+
+                    <section class="page_section exercise_materials exercise_1_only" id="exercise_materials_1">
+                        <h2>Exercise materials</h2>
+                        <div>
+                            <a class="exercise_material" href="https://www.mixamo.com/#/?page=1&amp;query=the+boss&amp;type=Character" target="_blank" rel="noopener noreferrer"><span>The Boss</span> <small>Download from Mixamo, free with an Adobe account</small></a>
+                        </div>
+                    </section>
+
+                    <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
+                        <p>
+                            Use The Boss, as you rigged him in the last lesson.
+                        </p>
+                        <p>
+                            If you didn’t finish, download him from Mixamo above, as <strong>FBX Binary</strong> in a <strong>T-pose</strong>, and import him into Blender. He comes with a skeleton of his own, so leave it in place. He also has a few key frames: in Pose mode, press <kbd>A</kbd>, then press <kbd>A</kbd> and <kbd>X</kbd> over the timeline to delete them before you start.
+                        </p>
+                        <p>
+                            Left and right mean <strong>The Boss’s</strong> left and right, not yours.
+                        </p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_walk" data-partner="slide_task">
+                        <h2>Create a walk cycle</h2>
+                        <p class="exercise_goal"><strong>Goal:</strong> animate a walk that loops without a jump. <span data-exercise-count></span></p>
+                        <div class="exercise_body">
+                            <div>
+                                {% include exercise-help.html %}
+                                <ol class="exercise_steps">
+                                    <li><label><input type="checkbox"> <span>Open your rigged Boss. Select the armature, and press <kbd>Ctrl</kbd> + <kbd>Tab</kbd> for <strong>Pose</strong> mode</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select every bone, and choose <strong>Pose &gt; Clear Transform &gt; All</strong>. Then rotate the arms down to his sides</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Set the <strong>End</strong> frame of the timeline to <strong>80</strong>, and go to frame <strong>1</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Pose 1: the <strong>left</strong> leg is straight, with its foot on the ground. The right knee is bent, and passing it</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select every bone, then <kbd>I</kbd> to insert a <strong>key frame</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Go to frame <strong>21</strong>. Pose 2: the <strong>right</strong> heel lands in front, and the left foot is about to leave the ground behind. Insert a key frame for every bone</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Go to frame <strong>41</strong>. Pose 3: the opposite of pose 1. The <strong>right</strong> leg is straight, and the left is passing it. Insert a key frame</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Go to frame <strong>61</strong>. Pose 4: the opposite of pose 2. The <strong>left</strong> heel lands in front. Insert a key frame</span></label></li>
+                                    <li><label><input type="checkbox"> <span>In the timeline, select the key frames at frame 1, copy them with <kbd>Ctrl</kbd> + <kbd>C</kbd>, go to frame <strong>81</strong>, and paste them with <kbd>Ctrl</kbd> + <kbd>V</kbd></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <kbd>Space</kbd> to play it. The loop ends at frame 80, as frame 81 is the same as frame 1</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Save your file</span></label></li>
+                                </ol>
+                                <details class="lesson_hint">
+                                    <summary>Do I have to make poses 3 and 4 from scratch?</summary>
+                                    <p>No. Go to pose 1, select every bone, and choose Pose &gt; Copy Pose. Go to frame 41, and choose Pose &gt; Paste Pose Flipped. It needs the .L and .R names from the last lesson, so it won’t work on the skeleton that comes from Mixamo. Then do the same with pose 2, at frame 61.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>My pose disappeared when I changed frame</summary>
+                                    <p>It wasn’t saved as a key frame. Pose it again, select every bone, and press I before you move on.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>A leg spins the long way round</summary>
+                                    <p>Rotations can be stored in different ways, and some of them can take the long way between two poses. Keep the bones on Quaternion, which is Blender’s default, and add another key frame half way if you need to.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>The feet slide or sink into the ground</summary>
+                                    <p>Lower the hips a little in poses 2 and 4, as the legs reach less far down when they are apart.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>It looks like a robot</summary>
+                                    <p>Make the arms swing opposite to the legs, and let the hips rise in poses 1 and 3. Small changes help a lot.</p>
+                                </details>
+                            </div>
+                            <figure class="exercise_target">
+                                <figure class="lesson_figure">
+                                    <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Walk%20Cycle.webp" src="/Assets/Videos/Lessons/Walk%20Cycle.mp4" width="640" height="640" aria-label="The Boss, a stocky man in a hat, walking on the spot"></video>
+                                </figure>
+                                <figure class="lesson_figure">
+                                    <img src="/Assets/Images/Lessons/Animation/Walk%20Poses.webp" alt="The four key poses of the walk, seen from the side" width="1500" height="597" loading="lazy">
+                                </figure>
+                                <figure class="lesson_figure">
+                                    <img src="/Assets/Images/Lessons/Animation/Walk%20Timeline.webp" alt="Blender’s timeline, with evenly spaced columns of key frames" width="1700" height="374" loading="lazy">
+                                </figure>
+                                <figcaption>The finished walk, its four poses, and what its key frames look like in the timeline</figcaption>
+                            </figure>
+                        </div>
+                        <p class="exercise_extend"><strong>Extend it:</strong> add an in-between pose of your own where the walk looks weakest. Then try changing the timing: how would a tired, angry or sneaking character walk?</p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_check_1">
+                        <h2>Check yourself</h2>
+                        <p>Can you answer these without looking at the slides?</p>
+                        <ol class="lesson_numbers lesson_numbers_small">
+                            <li>What is the difference between a key frame and an in-between?</li>
+                            <li>When would inverse kinematics be more useful than forward?</li>
+                            <li>Why does the last frame need to match the first?</li>
+                        </ol>
+                        <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
+                    </section>
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

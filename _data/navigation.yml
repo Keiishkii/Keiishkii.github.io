@@ -55,6 +55,12 @@
           url: /404
     - label: Unity
       children:
+        - label: Introduction to the Unity Editor
+          url: /Lessons/UnityEditor
+        - label: Scripts, Components and Packages
+          url: /Lessons/ScriptsAndComponents
+        - label: Materials
+          url: /Lessons/UnityMaterials
         - label: Shaders
           children:
             - label: Introduction to Shaders
@@ -65,7 +71,13 @@
               url: /Lessons/FragmentShaderGraphs
     - label: Blender
       children:
+        - label: Introduction to 3D Modelling
+          url: /Lessons/IntroductionTo3DModelling
         - label: UV Mapping
           url: /Lessons/UVMapping
         - label: Texture Painting
           url: /Lessons/TexturePainting
+        - label: Introduction to Rigging
+          url: /Lessons/IntroductionToRigging
+        - label: Introduction to Animation
+          url: /Lessons/IntroductionToAnimation

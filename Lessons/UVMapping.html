@@ -305,9 +305,9 @@ scripts:
                             <p class="riddle_code" aria-hidden="true">riddle.WhatAmI();</p>
                             <h1>What am I?</h1>
                             <ul class="riddle_lines">
-                                <li>I have a <strong>skin</strong>, but no bones.</li>
-                                <li>I have <strong>segments</strong>, but I am not a worm.</li>
-                                <li>I can be <strong>peeled</strong>, but my skin won’t lie flat.</li>
+                                <li>I have <strong>skin</strong>, but no bones.</li>
+                                <li>I'm seen in <strong>trees</strong>, and appear in the <strong>sky</strong> after rain.</li>
+                                <li>My name describes my most prominent <strong>feature</strong>.</li>
                             </ul>
                             <div class="riddle_answer" aria-live="polite">
                                 <p data-riddle-answer hidden>An orange!</p>
@@ -329,7 +329,9 @@ scripts:
 
                     <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
                         <p>
-                            This is the quick way to unwrap a model.
+                            Smart UV Projection is the fast and easy way of unwrapping your models.
+                            This gives the burden of untangling the geometry over to Blender, which can be useful but usually ends up with somewhat messy UV's.
+                            This is still an important skill to understand, so have a go at trying it yourself.
                         </p>
                     </section>
 
@@ -394,7 +396,11 @@ scripts:
 
                     <section class="page_section exercise_intro exercise_2_only" id="exercise_intro_2">
                         <p>
-                            This is the better way, when you need control.
+                            You would have seen how unwrapping with <strong>Smart UV Project</strong> has a habit of creating many UV islands, separating out the geometry all over the place.
+                            This is to avoid distorting the faces as much as possible.
+                            Sometimes however, distortion should be allowed and its actually more beneficial to keep specific faces connected on your texture maps.
+                            Think of an example where you are working on a design for a characters t-shirt, you would not want half the design to be on the opposite side of the texture map.
+                            Instead, use seams to plan out where you want to <strong>cut</strong> the geometry and unwrap manually.
                         </p>
                     </section>
 

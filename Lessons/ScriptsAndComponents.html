@@ -1,0 +1,358 @@
+---
+layout: default
+title: "Scripts, Components and Packages"
+permalink: /Lessons/ScriptsAndComponents
+description: "A Unity lesson on assets, packages, prefabs and components, by adding a player to a level and making it playable."
+image: /Assets/Images/Lessons/Unity%20Components/Player.webp
+image_alt: "A capsule-shaped player standing on a platform in Unity"
+# The first view is the one the page opens in. With only one, there is no switch
+view_modes:
+  - { key: complex, label: Slides }
+  - { key: riddle, label: Riddle }
+  - { key: exercise_1, label: Exercise }
+styles:
+  - /Code/CSS/General/Deck.css
+  - /Code/CSS/Pages/Lesson.css
+scripts:
+  - /Code/Javascript/Lesson%20Questions.js
+  - /Code/Javascript/Exercises.js
+  - /Code/Javascript/Deck%20Panel.js
+  - /Code/Javascript/Riddle.js
+  - /Code/Javascript/Deck.js
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+
+        <article id="content_container">
+            <header class="page_title exercise_1_only">
+                <h1>Exercise: Add a Player</h1>
+            </header>
+
+            <section class="content">
+                <article class="page_content page_roomy">
+
+                    <!-- ==================== Slides ==================== -->
+
+                    <section class="page_section deck_title is_long complex_only" id="slide_title" data-slide-label="Start" data-code="lesson.Load(&quot;Scripts, Components and Packages&quot;);">
+                        <h1>Scripts, Components and Packages</h1>
+                        <p>Unity: adding a player to our level</p>
+                        <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
+                        <button type="button" class="deck_arrow" aria-label="Next slide"></button>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
+                        <h2>Learning objectives</h2>
+                        <ol class="lesson_numbers deck_piece">
+                            <li>Know what assets and packages are, and where to get them</li>
+                            <li>Import a package into a project</li>
+                            <li>Understand what a prefab is</li>
+                            <li>Know what the components on a simple player do</li>
+                            <li>Change a script’s settings in the Inspector</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_recap" data-slide-label="Before that" data-transition="cube" data-code="foreach (var question in recap)">
+                        <h2>But before that…</h2>
+                        <p class="deck_piece">What do you remember about the Unity editor? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_questions deck_piece">
+                            <li><button type="button" aria-expanded="false">What does the Hierarchy show?</button><p>Every <strong>game object</strong> in the open scene</p></li>
+                            <li><button type="button" aria-expanded="false">What does the Project window show?</button><p>Every <strong>file</strong> that the game could use</p></li>
+                            <li><button type="button" aria-expanded="false">What is the Inspector for?</button><p>Seeing and changing the <strong>details</strong> of what is selected</p></li>
+                            <li><button type="button" aria-expanded="false">What is a component?</button><p>A part that gives a game object an <strong>ability</strong></p></li>
+                            <li><button type="button" aria-expanded="false">What is white boxing?</button><p>Building a level from <strong>simple shapes</strong>, to test it early</p></li>
+                            <li><button type="button" aria-expanded="false">Which way is up in Unity?</button><p><strong>Y</strong></p></li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_assets" data-slide-label="Assets" data-transition="push" data-code="AssetDatabase.FindAssets(&quot;t:Model&quot;);">
+                        <h2>What is an asset?</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Any <strong>file</strong> in the Project window that your game can use.</p>
+                                <p>There are two ways to get them: <strong>make</strong> them yourself, or <strong>find</strong> ones that other people have made. Some cost money, and many are free.</p>
+                                <p>Always check an asset’s licence, to see what you are allowed to do with it.</p>
+                            </div>
+                            <ul class="lesson_tiles deck_piece">
+                                <li>Models</li>
+                                <li>Textures</li>
+                                <li>Materials</li>
+                                <li>Sounds</li>
+                                <li>Scripts</li>
+                                <li>Scenes</li>
+                            </ul>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_packages" data-slide-label="Packages" data-transition="push" data-code="PackageManager.Client.Add(name);">
+                        <h2>What is a package?</h2>
+                        <div data-steps>
+                            <div>
+                                <p class="lesson_lead">A <strong>bundle</strong> of assets that belong together.</p>
+                                <ol class="lesson_numbers deck_piece">
+                                    <li>It might hold a character, with its model, textures, sounds and scripts</li>
+                                    <li>Some are added with Unity’s <strong>Package Manager</strong></li>
+                                    <li>Others are a single <strong>.unitypackage</strong> file, which you import yourself</li>
+                                </ol>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>The Asset Store</h3>
+                                        <p class="lesson_lead">Unity’s own shop for assets, with plenty that are <strong>free</strong>.</p>
+                                        <p>Find one you like on <a href="https://assetstore.unity.com/" target="_blank" rel="noopener noreferrer">assetstore.unity.com</a>, and choose <strong>Add to My Assets</strong>. Use the filters on the left and top to show only free ones.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Components/Asset%20Store.webp" alt="Search results for free trees on the Unity Asset Store" width="1400" height="750" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>The Package Manager</h3>
+                                        <p class="lesson_lead">Then <strong>download</strong> it into your project from here.</p>
+                                        <p>Open it from <strong>Window &gt; Package Management &gt; Package Manager</strong>, and choose My Assets. In older versions of Unity, it is directly inside the Window menu.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Components/Package%20Manager.webp" alt="The Package Manager, with a list of assets on the left and an Import button on the right" width="1327" height="767" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>A package of your own</h3>
+                                        <p class="lesson_lead">Right click in the <strong>Project</strong> window, and choose <strong>Import Package &gt; Custom Package</strong>.</p>
+                                        <p>Find the .unitypackage file on your computer, and Unity lists what is inside. Choose <strong>Import</strong> to add it all.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Unity%20Components/Import%20Package.webp" alt="The menu in the Project window, open at Import Package and Custom Package" width="1051" height="933" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_task_import" data-slide-label="Task: import" data-transition="stack" data-code="AssetDatabase.ImportPackage(&quot;Player&quot;);">
+                        <h2>Task: import the player</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Import the <strong>Player</strong> package into your project.</p>
+                                <p>It is in the exercise materials. Do the first part of the exercise, then come back here.</p>
+                                <a class="page_button" href="?view=exercise_1#exercise_player" data-view-link="exercise_1">Open the exercise</a>
+                            </div>
+                            <div class="deck_piece">
+                                <ol class="lesson_numbers lesson_numbers_small">
+                                    <li>Download the package</li>
+                                    <li>Import it into your project</li>
+                                    <li>Find the <strong>Player</strong> folder in the Project window</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_prefabs" data-slide-label="Prefabs" data-transition="wipe" data-code="Instantiate(zombiePrefab);">
+                        <h2>What is a prefab?</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">A game object that has been <strong>saved</strong> as an asset, so you can use it again and again.</p>
+                                <p>Think of a game with a hundred zombies. Instead of building each one, you make one prefab and place copies of it.</p>
+                                <p>Change the prefab, and every copy changes too.</p>
+                            </div>
+                            <div class="deck_piece">
+                                <ol class="lesson_numbers lesson_numbers_small">
+                                    <li>Find the prefab in the <strong>Project</strong> window</li>
+                                    <li><strong>Drag</strong> it into the scene</li>
+                                    <li>To make your own, drag an object from the Hierarchy into the Project window</li>
+                                </ol>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_character" data-slide-label="Our character" data-transition="push" data-code="GameObject.FindWithTag(&quot;Player&quot;);">
+                        <h2>This is our character</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">It may not look like much, but it is everything we need to <strong>test</strong> a level.</p>
+                                <p>Like the white box, it is simple on purpose. It could be swapped for a finished model later.</p>
+                                <p>Select it, and look at the <strong>Inspector</strong> to see its components.</p>
+                            </div>
+                            <figure class="lesson_figure is_large deck_piece">
+                                <img src="/Assets/Images/Lessons/Unity%20Components/Player.webp" alt="A plain grey capsule standing on a platform" width="1272" height="670" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_components" data-slide-label="Its components" data-transition="cube" data-code="player.GetComponents&lt;Component&gt;();">
+                        <h2>What is it made of?</h2>
+                        <div data-steps>
+                            <div>
+                                <h3>What you can see</h3>
+                                <dl class="lesson_terms deck_piece">
+                                    <dt>Transform</dt><dd>Where it is, which way it faces, and how big it is. Every game object has one</dd>
+                                    <dt>Mesh Filter</dt><dd>Which <strong>mesh</strong> to use. Here, it is a capsule</dd>
+                                    <dt>Mesh Renderer</dt><dd>Draws that mesh, using a <strong>material</strong></dd>
+                                </dl>
+                                <p>Turn off the Mesh Renderer, and the player is still there. You just can’t see it.</p>
+                            </div>
+                            <div>
+                                <h3>How it behaves</h3>
+                                <dl class="lesson_terms deck_piece">
+                                    <dt>Rigidbody</dt><dd>Hands the object over to the <strong>physics</strong> engine, so it falls and can be pushed. Its settings include mass, damping and gravity</dd>
+                                    <dt>Capsule Collider</dt><dd>The <strong>solid</strong> shape that other objects bump into. It is separate from the mesh, and can’t be seen in the game</dd>
+                                </dl>
+                                <p>They can be used apart. A collider with no mesh is an invisible wall. A mesh with no collider can be walked through, like a waterfall with a secret behind it.</p>
+                            </div>
+                            <div>
+                                <h3>What makes it ours</h3>
+                                <div class="lesson_split">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">The <strong>Player Controller</strong> is a component too, but we wrote it ourselves, as a <strong>script</strong>.</p>
+                                        <p>It reads the keyboard, and tells the Rigidbody how to move.</p>
+                                    </div>
+                                    <dl class="lesson_terms deck_piece">
+                                        <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Move</dd>
+                                        <dt><kbd>Space</kbd></dt><dd>Jump</dd>
+                                        <dt>Movement Speed</dt><dd>How fast it goes</dd>
+                                        <dt>Jump Height</dt><dd>How high it jumps, in metres</dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_scripts" data-slide-label="Scripts" data-transition="push" data-code="public class PlayerController : MonoBehaviour">
+                        <h2>What is a script?</h2>
+                        <div class="lesson_split">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">A file of <strong>code</strong>, written in C#, that can be added to a game object as a component.</p>
+                                <p>To work as one, it has to be a <strong>MonoBehaviour</strong>: Unity’s starting point for components.</p>
+                                <p>Any setting it shares appears in the <strong>Inspector</strong>, so you can change how it behaves without touching the code.</p>
+                            </div>
+                            <dl class="lesson_terms deck_piece">
+                                <dt>Awake</dt><dd>Runs once, when the object is first loaded</dd>
+                                <dt>Update</dt><dd>Runs every frame. Good for reading the keyboard</dd>
+                                <dt>FixedUpdate</dt><dd>Runs in time with the physics. Good for moving a Rigidbody</dd>
+                            </dl>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_task" data-slide-label="Task: play" data-transition="zoom" data-code="EditorApplication.EnterPlaymode();">
+                        <h2>Task: press play</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Put the player in your level, and press <strong>Play</strong>.</p>
+                                <p>Can you get to the end? Change your level, or the player’s settings, until it feels good.</p>
+                                <p>Changes you make in Play mode are <strong>lost</strong> when you stop, so write down any numbers you like.</p>
+                                <a class="page_button" href="?view=exercise_1#exercise_player" data-view-link="exercise_1">Open the exercise</a>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/Unity%20Components/Play%20Button.webp" alt="The play, pause and step buttons at the top of the Unity editor" width="310" height="62" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
+                    <!-- ==================== Riddle ==================== -->
+
+                    <section class="page_section riddle_only lesson_riddle" id="riddle" data-riddle="present">
+                        <div>
+                            <p class="riddle_code" aria-hidden="true">riddle.WhatAmI();</p>
+                            <h1>What am I?</h1>
+                            <ul class="riddle_lines">
+                                <li>I am <strong>wrapped</strong> up, but not cold.</li>
+                                <li>I have a <strong>bow</strong>, but no arrows.</li>
+                                <li>I am not the <strong>past</strong> or the <strong>future</strong>.</li>
+                            </ul>
+                            <div class="riddle_answer" aria-live="polite">
+                                <p data-riddle-answer hidden>A present!</p>
+                                <button type="button" data-riddle-reveal>Reveal the answer</button>
+                            </div>
+                        </div>
+                        <canvas aria-hidden="true"></canvas>
+                    </section>
+
+                    <!-- ==================== Exercise 1 ==================== -->
+
+                    <section class="page_section exercise_materials exercise_1_only" id="exercise_materials_1">
+                        <h2>Exercise materials</h2>
+                        <div>
+                            <a class="exercise_material" href="/Assets/Models/Lessons/Player.unitypackage" download><span>Player</span> <small>Download UNITYPACKAGE file</small></a>
+                            <a class="exercise_material" href="https://unity.com/download" target="_blank" rel="noopener noreferrer"><span>Unity</span> <small>Get Unity Hub from unity.com</small></a>
+                        </div>
+                    </section>
+
+                    <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
+                        <p>
+                            Use the level you made in the last lesson. If you don’t have one, a few cubes to jump between are enough.
+                        </p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_player" data-partner="slide_task">
+                        <h2>Add a player to your level</h2>
+                        <p class="exercise_goal"><strong>Goal:</strong> import the player, and make your level playable from start to finish. <span data-exercise-count></span></p>
+                        <div class="exercise_body">
+                            <div>
+                                {% include exercise-help.html %}
+                                <ol class="exercise_steps">
+                                    <li><label><input type="checkbox"> <span>Download the <strong>Player</strong> package from the exercise materials, and open your level in Unity</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Right click in the Project window, and choose <strong>Import Package &gt; Custom Package</strong>. Find the file, and import everything in it</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Open the <strong>Player</strong> folder, and drag the Player prefab into your scene</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Move it so that it is just <strong>above</strong> your first platform</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Look at each of its <strong>components</strong> in the Inspector. What do you think each one does?</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <strong>Play</strong>, and click inside the Game window. Move with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, and jump with <kbd>Space</kbd></span></label></li>
+                                    <li><label><input type="checkbox"> <span>While it is playing, change <strong>Movement Speed</strong> and <strong>Jump Height</strong>. Write down the numbers that feel best</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press Play again to stop, and set those numbers again</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Play your level to the end. Move any platform that is too far away, or too easy to reach</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Ask someone else to try it, without giving them any help. Where do they get stuck?</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Save the scene</span></label></li>
+                                </ol>
+                                <details class="lesson_hint">
+                                    <summary>The player falls through the floor</summary>
+                                    <p>Your platform needs a collider. Cubes have one already, so check that its Box Collider is still there and is ticked. Then check that the player starts above it.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>Nothing happens when I press the keys</summary>
+                                    <p>Click inside the Game window first. If the Console shows a red error, read it: a mistake in any script will stop them all from running.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>My changes disappeared</summary>
+                                    <p>You were in Play mode when you made them. Stop, and then make them again.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>The camera doesn’t follow the player</summary>
+                                    <p>It needs a camera with the MainCamera tag. The Main Camera in a new scene already has it. Then check that Camera Follows is ticked on the Player Controller.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>I fell off, and nothing happened</summary>
+                                    <p>Keep falling. The player returns to the start once it is 25 metres below it.</p>
+                                </details>
+                            </div>
+                            <figure class="exercise_target">
+                                <figure class="lesson_figure">
+                                    <img src="/Assets/Images/Lessons/Unity%20Components/Player.webp" alt="The player, a plain grey capsule, standing on a platform" width="1272" height="670" loading="lazy">
+                                </figure>
+                                <figure class="lesson_figure">
+                                    <img src="/Assets/Images/Lessons/Unity%20Editor/White%20Box.webp" alt="A white boxed level, with the player at the start" width="1400" height="875" loading="lazy">
+                                </figure>
+                                <figcaption>The player, and a level for it to explore</figcaption>
+                            </figure>
+                        </div>
+                        <p class="exercise_extend"><strong>Extend it:</strong> add a <strong>Rigidbody</strong> to a cube, and push it around. Then turn off the collider on another, and use it to hide a secret path.</p>
+                    </section>
+
+                    <section class="page_section exercise exercise_1_only" id="exercise_check_1">
+                        <h2>Check yourself</h2>
+                        <p>Can you answer these without looking at the slides?</p>
+                        <ol class="lesson_numbers lesson_numbers_small">
+                            <li>What is the difference between a prefab and a game object?</li>
+                            <li>What would happen if the player had no collider?</li>
+                            <li>Why can we change the jump height without opening the script?</li>
+                        </ol>
+                        <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
+                    </section>
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

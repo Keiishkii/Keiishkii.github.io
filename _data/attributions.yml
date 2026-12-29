@@ -89,3 +89,23 @@
       author: Ronja’s tutorials
       source: https://www.ronja-tutorials.com/post/017-postprocessing-depth/
       image: /Assets/Images/Lessons/Fragment%20Shaders/Depth%20Texture.webp
+
+- key: rigging
+  page: Introduction to Rigging
+  url: /Lessons/IntroductionToRigging
+  items:
+    - title: The Boss
+      author: Adobe Mixamo
+      source: "https://www.mixamo.com/#/?page=1&query=the+boss&type=Character"
+      changes: Posed and rendered in Blender, for all the pictures of him in the lesson
+      image: /Assets/Images/Lessons/Rigging/The%20Boss.webp
+
+- key: animation
+  page: Introduction to Animation
+  url: /Lessons/IntroductionToAnimation
+  items:
+    - title: The Boss
+      author: Adobe Mixamo
+      source: "https://www.mixamo.com/#/?page=1&query=the+boss&type=Character"
+      changes: Animated and rendered in Blender, for the walk cycle
+      image: /Assets/Images/Lessons/Animation/Walk%20Poses.webp
