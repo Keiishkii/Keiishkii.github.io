@@ -55,40 +55,54 @@
   page: Texture Painting
   url: /Lessons/TexturePainting
   items:
-    - title: How to Bake Emission Maps (Blender Tutorial)
-      author: Ryan King Art, on YouTube
-      source: https://www.youtube.com/watch?v=7qXwd2M3wzA
-      image: /Assets/Images/Lessons/Texture%20Painting/Emission%20Map.webp
-    - title: Displacement map
-      author: All3DP
-      source: https://all3dp.com
+    - title: Facade 023 B, a material of office windows
+      author: ambientCG
+      source: https://ambientcg.com/view?id=Facade023B
+      licence: CC0
+      licence_url: https://creativecommons.org/publicdomain/zero/1.0/
+      changes: Used on a model, and rendered in Blender
+      image: /Assets/Images/Lessons/Texture%20Painting/Emission%20Example.webp
+    - title: Normal map example with scene and result
+      author: Julian Herzog
+      source: https://commons.wikimedia.org/wiki/File:Normal_map_example_with_scene_and_result.png
+      licence: CC BY 4.0
+      licence_url: https://creativecommons.org/licenses/by/4.0/
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Texture%20Painting/Normal%20Map%20Example.webp
+    - title: Displacement Mapping
+      author: Nicola L.K.
+      source: https://commons.wikimedia.org/wiki/File:Displacement_Mapping.jpg
+      licence: Public domain
+      changes: Resized and converted to WebP
       image: /Assets/Images/Lessons/Texture%20Painting/Displacement%20Map.webp
-    - title: The PBR Guide, part 2
-      author: Adobe Substance 3D
-      source: https://www.adobe.com/learn/substance-3d-designer/web/the-pbr-guide-part-2
-      image: /Assets/Images/Lessons/Texture%20Painting/Metallic%20Map.webp
-    - title: Roughness map
-      author: A23D
-      source: https://www.a23d.co/
-      image: /Assets/Images/Lessons/Texture%20Painting/Roughness%20Map.webp
-    - title: Alpha maps of a branch and a leaf
-      author: Vanda Engine documentation, and Richard Leck
-      image: /Assets/Images/Lessons/Texture%20Painting/Alpha%20Map.webp
-    - title: A Beginner’s Guide to Substance Painter
-      author: Author not recorded
-      image: /Assets/Images/Lessons/Texture%20Painting/Substance%20Painter.webp
-    - title: Blender 2.8 daily tips
-      author: Author not recorded
-      image: /Assets/Images/Lessons/Texture%20Painting/Blender%20Texture%20Paint.webp
-
-- key: fragment_shaders
-  page: Fragment Shader Graphs
-  url: /Lessons/FragmentShaderGraphs
-  items:
-    - title: Postprocessing with the Depth Texture
-      author: Ronja’s tutorials
-      source: https://www.ronja-tutorials.com/post/017-postprocessing-depth/
-      image: /Assets/Images/Lessons/Fragment%20Shaders/Depth%20Texture.webp
+    - title: Painted Metal 004, a material of scratched paint
+      author: ambientCG
+      source: https://ambientcg.com/view?id=PaintedMetal004
+      licence: CC0
+      licence_url: https://creativecommons.org/publicdomain/zero/1.0/
+      changes: Used on a model, and rendered in Blender
+      image: /Assets/Images/Lessons/Texture%20Painting/Metallic%20Example.webp
+    - title: Leaf Set 024, a material of leaves
+      author: ambientCG
+      source: https://ambientcg.com/view?id=LeafSet024
+      licence: CC0
+      licence_url: https://creativecommons.org/publicdomain/zero/1.0/
+      changes: Used on a model, and rendered in Blender
+      image: /Assets/Images/Lessons/Texture%20Painting/Alpha%20Example.webp
+    - title: Painting in Material Maker
+      author: Rodolphe Suescun and contributors
+      source: https://github.com/RodZill4/material-maker
+      licence: MIT
+      licence_url: https://github.com/RodZill4/material-maker/blob/master/LICENSE.md
+      changes: Cropped and converted to WebP
+      image: /Assets/Images/Lessons/Texture%20Painting/Material%20Maker.webp
+    - title: Texture Paint, from the Blender Manual
+      author: Blender Documentation Team
+      source: https://docs.blender.org/manual/en/latest/sculpt_paint/texture_paint/introduction.html
+      licence: CC BY-SA 4.0
+      licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+      changes: Cropped and converted to WebP
+      image: /Assets/Images/Lessons/Texture%20Painting/Blender%20Paint%20Mode.webp
 
 - key: rigging
   page: Introduction to Rigging
@@ -109,3 +123,57 @@
       source: "https://www.mixamo.com/#/?page=1&query=the+boss&type=Character"
       changes: Animated and rendered in Blender, for the walk cycle
       image: /Assets/Images/Lessons/Animation/Walk%20Poses.webp
+
+- key: shaders
+  page: Introduction to Shaders
+  url: /Lessons/IntroductionToShaders
+  items:
+    - title: Gigabyte GeForce RTX 3050 Eagle OC
+      author: Sebastiaan Broekhoven, ITEagle Europe
+      source: https://commons.wikimedia.org/wiki/File:Gigabyte_GeForce_RTX_3050_Eagle_OC_6GB_GV-N3050EAGLE_OC-6GD_Rev._1.0_-_front_view.jpg
+      licence: CC BY-SA 4.0
+      licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+      changes: Cropped, resized and converted to WebP
+      image: /Assets/Images/Lessons/Shaders/Graphics%20Card%20Photo.webp
+    - title: Utah teapot with a displacement shader
+      author: Morn
+      source: https://commons.wikimedia.org/wiki/File:Aqsis_-_Utah_teapot_displacement_shader.png
+      licence: CC0
+      licence_url: https://creativecommons.org/publicdomain/zero/1.0/
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Shaders/RenderMan%20Teapot.webp
+    - title: Principled BSDF, from the Blender Manual
+      author: Blender Documentation Team
+      source: https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html
+      licence: CC BY-SA 4.0
+      licence_url: https://creativecommons.org/licenses/by-sa/4.0/
+      changes: Converted to WebP
+      image: /Assets/Images/Lessons/Shaders/Principled%20BSDF.webp
+    - title: Animating thousands of fish
+      author: Juan Linietsky, Ariel Manzur and the Godot community. Fish by QuaterniusDev
+      source: https://docs.godotengine.org/en/stable/tutorials/performance/vertex_animation/animating_thousands_of_fish.html
+      licence: CC BY 3.0
+      licence_url: https://creativecommons.org/licenses/by/3.0/
+      changes: Converted to MP4
+      image: /Assets/Videos/Lessons/Fish.webp
+    - title: Custom attributes example
+      author: three.js authors
+      source: https://threejs.org/examples/#webgl_custom_attributes
+      licence: MIT
+      licence_url: https://github.com/mrdoob/three.js/blob/dev/LICENSE
+      changes: Recorded as a video
+      image: /Assets/Videos/Lessons/Moving%20Points.webp
+    - title: Tessellation example
+      author: three.js authors
+      source: https://threejs.org/examples/#webgl_modifier_tessellation
+      licence: MIT
+      licence_url: https://github.com/mrdoob/three.js/blob/dev/LICENSE
+      changes: Recorded as a video
+      image: /Assets/Videos/Lessons/Moving%20Faces.webp
+    - title: Sprite Fright concept art
+      author: Vivien Lulkowski, Blender Foundation
+      source: https://commons.wikimedia.org/wiki/File:Sprite_Fright-concept_art-sprite_02.jpg
+      licence: CC BY 4.0
+      licence_url: https://creativecommons.org/licenses/by/4.0/
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Shaders/Character%20Sketches.webp

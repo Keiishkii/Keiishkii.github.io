@@ -1,6 +1,7 @@
 # The navigation menus (rendered by _includes/navigation.html).
 # Each group is a tab; "items" are its dropdown entries. An entry has a url, or "children" for a sub-menu,
 # whose entries can have children of their own.
+# "from" puts in the entries of another file in _data, which numbers its lessons.
 # Addresses have no ".html": GitHub Pages finds the file. Each entry is its own page: a role's "Overview"
 # is the page for the role as a whole, and each of its projects has a page of its own.
 
@@ -49,35 +50,10 @@
 - key: Learning
   label: Learning Resources
   items:
-    - label: C# Programming
-      children:
-        - label: Variable Types
-          url: /404
-    - label: Unity
-      children:
-        - label: Introduction to the Unity Editor
-          url: /Lessons/UnityEditor
-        - label: Scripts, Components and Packages
-          url: /Lessons/ScriptsAndComponents
-        - label: Materials
-          url: /Lessons/UnityMaterials
-        - label: Shaders
-          children:
-            - label: Introduction to Shaders
-              url: /Lessons/IntroductionToShaders
-            - label: Vertex Shader Graphs
-              url: /Lessons/VertexShaderGraphs
-            - label: Fragment Shader Graphs
-              url: /Lessons/FragmentShaderGraphs
-    - label: Blender
-      children:
-        - label: Introduction to 3D Modelling
-          url: /Lessons/IntroductionTo3DModelling
-        - label: UV Mapping
-          url: /Lessons/UVMapping
-        - label: Texture Painting
-          url: /Lessons/TexturePainting
-        - label: Introduction to Rigging
-          url: /Lessons/IntroductionToRigging
-        - label: Introduction to Animation
-          url: /Lessons/IntroductionToAnimation
+    - label: All Lessons
+      url: /AllLessons
+    - from: lessons         # Blender and Unity, with their subjects: see _data/lessons.yml
+    # Not ready yet. Lessons are added to _data/lessons.yml, not here
+    # - label: C# Programming
+    #   children:
+    #     - label: Variable Types

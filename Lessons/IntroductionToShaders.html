@@ -2,6 +2,7 @@
 layout: default
 title: Introduction to Shaders
 permalink: /Lessons/IntroductionToShaders
+theme: unity
 description: "A lesson on shaders and the role of a technical artist: what a GPU does, how rasterization works, and what fragment and vertex shaders can make."
 image: /Assets/Videos/Lessons/Fireball.webp
 image_alt: "A ball of fire made with a single quad and a fragment shader"
@@ -54,8 +55,8 @@ scripts:
                     <section class="page_section complex_only" id="slide_what" data-slide-label="What is this?" data-transition="zoom" data-code="Guess();">
                         <h2>What is this?</h2>
                         <figure class="lesson_figure is_large deck_piece">
-                            <img src="/Assets/Images/Lessons/Shaders/Graphics%20Card.webp" alt="A large graphics card with three fans" width="632" height="316" loading="lazy">
-                            <figcaption>Source: FSP Technology</figcaption>
+                            <img src="/Assets/Images/Lessons/Shaders/Graphics%20Card%20Photo.webp" alt="A graphics card with two fans, lying on a cardboard box" width="1300" height="1000" loading="lazy">
+                            <figcaption>Photo: <a href="https://commons.wikimedia.org/wiki/File:Gigabyte_GeForce_RTX_3050_Eagle_OC_6GB_GV-N3050EAGLE_OC-6GD_Rev._1.0_-_front_view.jpg" target="_blank" rel="noopener noreferrer">Sebastiaan Broekhoven</a></figcaption>
                         </figure>
                     </section>
 
@@ -112,8 +113,8 @@ scripts:
                                 <p>Pixar introduced the word in the late 1980s with RenderMan, the software it still uses to render its films. Back then, a shader’s main job was just that: <strong>shading</strong>.</p>
                             </div>
                             <figure class="lesson_figure deck_piece">
-                                <img src="/Assets/Images/Lessons/Shaders/Hoppers.webp" alt="Two scientists and a beaver in a laboratory, from an animated film" width="1600" height="451" loading="lazy">
-                                <figcaption>© Disney/Pixar</figcaption>
+                                <img src="/Assets/Images/Lessons/Shaders/RenderMan%20Teapot.webp" alt="A smooth green vase beside a teapot, whose surface looks like hammered metal" width="1100" height="756" loading="lazy">
+                                <figcaption>Shaded with RenderMan’s shading language. Source: <a href="https://commons.wikimedia.org/wiki/File:Aqsis_-_Utah_teapot_displacement_shader.png" target="_blank" rel="noopener noreferrer">Morn</a></figcaption>
                             </figure>
                         </div>
                     </section>
@@ -172,7 +173,7 @@ scripts:
                             </div>
                             <figure class="lesson_figure deck_piece">
                                 <img src="/Assets/Images/Lessons/Shaders/Principled%20BSDF.webp" alt="Blender’s Principled BSDF node, with inputs such as Base Color, Metallic and Roughness" width="244" height="470" loading="lazy">
-                                <figcaption>Source: Blender Manual</figcaption>
+                                <figcaption>Source: <a href="https://docs.blender.org/manual/en/latest/render/shader_nodes/shader/principled.html" target="_blank" rel="noopener noreferrer">Blender Manual</a></figcaption>
                             </figure>
                         </div>
                     </section>
@@ -220,10 +221,10 @@ scripts:
                                         <h3>Simple fire</h3>
                                         <p class="lesson_lead">A flame texture, pushed around by <strong>noise</strong>.</p>
                                     </div>
-                                    <figure class="lesson_figure is_square deck_piece">
-                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Fire.webp" src="/Assets/Videos/Lessons/Fire.mp4" width="400" height="400" aria-label="A small flickering fire"></video>
-                                        <figcaption>Gabriel Sanches, Simple Fire Shader</figcaption>
-                                    </figure>
+                                    <div class="lesson_demo deck_piece" data-demo="fire">
+                                        <canvas width="640" height="520" role="img" aria-label="A flame that flickers, more as the noise strength is turned up"></canvas>
+                                        <div class="lesson_sliders"><label>Strength <input type="range" data-demo-input="strength" min="0" max="1" step="0.05" value="0.5"></label></div>
+                                    </div>
                                 </div>
                             </div>
                             <div>
@@ -233,20 +234,18 @@ scripts:
                                         <p class="lesson_lead">Everything above the <strong>surface</strong> of the liquid isn’t drawn.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
-                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Liquid%20Bottle.webp" src="/Assets/Videos/Lessons/Liquid%20Bottle.mp4" width="720" height="430" aria-label="A round bottle with glowing blue liquid sloshing inside"></video>
-                                        <figcaption>Gregory Silva, Liquid bottle</figcaption>
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Liquid%20Flask.webp" src="/Assets/Videos/Lessons/Liquid%20Flask.mp4" width="960" height="576" aria-label="A round flask swinging from side to side, with blue liquid sloshing inside"></video>
                                     </figure>
                                 </div>
                             </div>
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
-                                        <h3>Mario Kart dash panels</h3>
-                                        <p class="lesson_lead">An arrow texture that <strong>scrolls</strong> over time.</p>
+                                        <h3>Dash panels</h3>
+                                        <p class="lesson_lead">An arrow texture that <strong>scrolls</strong> over time, as in Mario Kart.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
-                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Dash%20Panels.webp" src="/Assets/Videos/Lessons/Dash%20Panels.mp4" width="250" height="142" aria-label="A racing track with green and yellow arrows moving along it"></video>
-                                        <figcaption>© Nintendo. Source: Super Mario Wiki</figcaption>
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Speed%20Panels.webp" src="/Assets/Videos/Lessons/Speed%20Panels.mp4" width="960" height="544" aria-label="A racing track with panels of yellow arrows moving along it"></video>
                                     </figure>
                                 </div>
                             </div>
@@ -257,8 +256,7 @@ scripts:
                                         <p class="lesson_lead">Stretched <strong>noise</strong>, scrolling downwards.</p>
                                     </div>
                                     <figure class="lesson_figure is_square deck_piece">
-                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Flowing%20Water.webp" src="/Assets/Videos/Lessons/Flowing%20Water.mp4" width="532" height="498" aria-label="A stylised waterfall flowing into a pool"></video>
-                                        <figcaption>Filo, Real Time VFX forum</figcaption>
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Waterfall.webp" src="/Assets/Videos/Lessons/Waterfall.mp4" width="800" height="750" aria-label="A stylised waterfall flowing into a pool, with rings of foam spreading out"></video>
                                     </figure>
                                 </div>
                             </div>
@@ -289,8 +287,7 @@ scripts:
                                         <p class="lesson_lead">Each vertex moves with the <strong>height</strong> of the waves.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
-                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Ocean%20Waves.webp" src="/Assets/Videos/Lessons/Ocean%20Waves.mp4" width="660" height="372" aria-label="A rough sea around some rocks"></video>
-                                        <figcaption>Johan Svensson, dotcrossdot</figcaption>
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Rolling%20Waves.webp" src="/Assets/Videos/Lessons/Rolling%20Waves.mp4" width="960" height="540" aria-label="A rough sea around some rocks"></video>
                                     </figure>
                                 </div>
                             </div>
@@ -302,7 +299,7 @@ scripts:
                                     </div>
                                     <figure class="lesson_figure is_square deck_piece">
                                         <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Fish.webp" src="/Assets/Videos/Lessons/Fish.mp4" width="436" height="436" aria-label="A low-poly fish swimming"></video>
-                                        <figcaption>Godot Engine documentation</figcaption>
+                                        <figcaption>Source: <a href="https://docs.godotengine.org/en/stable/tutorials/performance/vertex_animation/animating_thousands_of_fish.html" target="_blank" rel="noopener noreferrer">Godot Engine documentation</a></figcaption>
                                     </figure>
                                 </div>
                             </div>
@@ -314,12 +311,12 @@ scripts:
                                     </div>
                                     <div class="lesson_pair">
                                         <figure class="lesson_figure deck_piece">
-                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Moving%20Vertices.webp" src="/Assets/Videos/Lessons/Moving%20Vertices.mp4" width="714" height="540" aria-label="A shape whose vertices move in and out over time"></video>
-                                            <figcaption>three.js forum</figcaption>
+                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Moving%20Points.webp" src="/Assets/Videos/Lessons/Moving%20Points.mp4" width="900" height="500" aria-label="A ball whose surface keeps changing, as its vertices move in and out"></video>
+                                            <figcaption>Source: <a href="https://threejs.org/examples/#webgl_custom_attributes" target="_blank" rel="noopener noreferrer">three.js</a></figcaption>
                                         </figure>
                                         <figure class="lesson_figure deck_piece">
-                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Polygon%20Flip.webp" src="/Assets/Videos/Lessons/Polygon%20Flip.mp4" width="592" height="600" aria-label="Balls whose faces flip over one after another"></video>
-                                            <figcaption>Epic Developer Community</figcaption>
+                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Moving%20Faces.webp" src="/Assets/Videos/Lessons/Moving%20Faces.mp4" width="900" height="500" aria-label="The word three.js breaking apart into triangles, and coming back together"></video>
+                                            <figcaption>Source: <a href="https://threejs.org/examples/#webgl_modifier_tessellation" target="_blank" rel="noopener noreferrer">three.js</a></figcaption>
                                         </figure>
                                     </div>
                                 </div>
@@ -331,8 +328,7 @@ scripts:
                                         <p class="lesson_lead">Waves that grow with the <strong>distance</strong> from the pole.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
-                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Flag.webp" src="/Assets/Videos/Lessons/Flag.mp4" width="600" height="340" aria-label="A chequered flag waving"></video>
-                                        <figcaption>codinBlack</figcaption>
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Waving%20Flag.webp" src="/Assets/Videos/Lessons/Waving%20Flag.mp4" width="960" height="544" aria-label="A chequered flag waving from a pole"></video>
                                     </figure>
                                 </div>
                             </div>
@@ -344,12 +340,10 @@ scripts:
                                     </div>
                                     <div class="lesson_pair">
                                         <figure class="lesson_figure deck_piece">
-                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Grass.webp" src="/Assets/Videos/Lessons/Grass.mp4" width="700" height="312" aria-label="A field of grass in the wind"></video>
-                                            <figcaption>GameIdea</figcaption>
+                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Grass%20In%20The%20Wind.webp" src="/Assets/Videos/Lessons/Grass%20In%20The%20Wind.mp4" width="960" height="540" aria-label="A field of grass in the wind"></video>
                                         </figure>
                                         <figure class="lesson_figure deck_piece">
-                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Interactive%20Grass.webp" src="/Assets/Videos/Lessons/Interactive%20Grass.mp4" width="298" height="246" aria-label="Grass that is pushed away by explosions"></video>
-                                            <figcaption>Real Time VFX forum</figcaption>
+                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Pushed%20Grass.webp" src="/Assets/Videos/Lessons/Pushed%20Grass.mp4" width="960" height="540" aria-label="Grass that is pushed aside by a rolling ball"></video>
                                         </figure>
                                     </div>
                                 </div>
@@ -361,8 +355,7 @@ scripts:
                                         <p class="lesson_lead">It works in <strong>2D</strong> too.</p>
                                     </div>
                                     <figure class="lesson_figure is_square deck_piece">
-                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Trees%20In%20The%20Wind.webp" src="/Assets/Videos/Lessons/Trees%20In%20The%20Wind.mp4" width="720" height="586" aria-label="A pixel art tree and bushes swaying"></video>
-                                        <figcaption>Godot Shaders</figcaption>
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Swaying%20Trees.webp" src="/Assets/Videos/Lessons/Swaying%20Trees.mp4" width="960" height="784" aria-label="A pixel art tree and bushes swaying"></video>
                                     </figure>
                                 </div>
                             </div>
@@ -396,8 +389,8 @@ scripts:
                                 <p>It is like a piece of paper to a drawing. The paper itself isn’t the drawing: it just contains it.</p>
                             </div>
                             <figure class="lesson_figure deck_piece">
-                                <img src="/Assets/Images/Lessons/Shaders/Drawing.webp" alt="A pencil drawing of the character from Hollow Knight on white paper" width="415" height="619" loading="lazy">
-                                <figcaption>Source: How to Draw Hollow Knight. Character © Team Cherry</figcaption>
+                                <img src="/Assets/Images/Lessons/Shaders/Character%20Sketches.webp" alt="Pencil-style sketches of a small character with a mushroom for a hat, in seven poses" width="1280" height="808" loading="lazy">
+                                <figcaption>Source: <a href="https://commons.wikimedia.org/wiki/File:Sprite_Fright-concept_art-sprite_02.jpg" target="_blank" rel="noopener noreferrer">Vivien Lulkowski, Sprite Fright</a></figcaption>
                             </figure>
                         </div>
                     </section>

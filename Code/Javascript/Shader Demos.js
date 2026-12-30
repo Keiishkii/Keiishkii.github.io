@@ -14,6 +14,11 @@
  *       <span data-demo-output></span>                             optional readout
  *   </div>
  *
+ * A demo can have handles, which are parts of the picture that can be dragged, by setting demo.handles as it draws:
+ *   [{ at: [x, y], moves: ['x', 'y'], place: function (values) { return [x, y]; } }]
+ * at is where the handle is on the canvas. Dragging it changes the sliders named in moves, to the values that place puts
+ * nearest to the pointer. So it stops at the same steps and limits as the sliders, and they move along with it.
+ *
  * Those for the Blender lessons are in Blender Demos.js, which has to be loaded first.
  *
  *   crystal    height, speed: floats up and down.  offset: moved by hand instead
@@ -37,6 +42,11 @@
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     var root = document.documentElement;
     var PLAY = 2.4;             // seconds for a play button to move its slider all the way
+    var DEEP = themeColour([8, 26, 22]), BRIGHT = themeColour([65, 192, 144]);      // for mix
+    // Pixels that haven't been coloured yet, from 0 to 1
+    var WAITING = themeColour([28, 43, 36]).map(function (part) { return part / 255; });
+    var WORKING = themeColour([64, 191, 143]).map(function (part) { return part / 255; });
+
     var DEMOS = { crystal: crystal, waves: waves, noise: noisePicture, sample: sample, unfold: unfold, lit: lit, pixels: pixels, scroll: scroll, lerp: lerpGraph, blend: blend, fire: fire };
 
     if (document.readyState === 'loading') {
@@ -54,6 +64,9 @@
                 section: canvas.closest('.page_section'),
                 draw: DEMOS[node.getAttribute('data-demo')] || window.lessonDemos[node.getAttribute('data-demo')],
                 settings: {},
+                inputs: {},
+                handles: [],
+                held: null,
                 output: node.querySelector('[data-demo-output]'),
                 choices: Array.prototype.slice.call(node.querySelectorAll('[data-demo-choice]')),
                 texture: node.getAttribute('data-demo-texture'),
@@ -62,6 +75,7 @@
                 stale: true
             };
             Array.prototype.forEach.call(node.querySelectorAll('[data-demo-input]'), function (input) {
+                demo.inputs[input.getAttribute('data-demo-input')] = input;
                 function read() {
                     demo.settings[input.getAttribute('data-demo-input')] = input.type === 'checkbox' ? Number(input.checked) : Number(input.value);
                     demo.stale = true;
@@ -98,6 +112,7 @@
                 demo.stale = true;
             });
             canvas.addEventListener('pointerleave', function () { demo.pointer = null; });
+            addDragging(demo);
             return demo;
         });
         if (!demos.length) { return; }
@@ -118,6 +133,89 @@
                 demo.draw(demo.pen, demo.canvas.width, demo.canvas.height, demo);
             });
             requestAnimationFrame(step);
+        });
+    }
+
+    // Lets the handles of a demo be dragged, with a mouse, a pen or a finger
+    function addDragging(demo) {
+        var canvas = demo.canvas;
+        var offset = [0, 0];        // from the pointer to the middle of the handle, so that it doesn't jump when it is picked up
+
+        function at(event) {
+            var box = canvas.getBoundingClientRect();
+            return [(event.clientX - box.left) * canvas.width / box.width, (event.clientY - box.top) * canvas.height / box.height];
+        }
+
+        // The nearest handle, if it is close enough. Fingers get more room than a mouse
+        function find(point, reach) {
+            var best = null, least = reach * canvas.width / canvas.getBoundingClientRect().width;
+            demo.handles.forEach(function (handle, i) {
+                var away = Math.hypot(handle.at[0] - point[0], handle.at[1] - point[1]);
+                if (away < least) { least = away; best = i; }
+            });
+            return best;
+        }
+
+        function drag(point) {
+            var handle = demo.handles[demo.held];
+            var best = null, least = Infinity;
+            (function tryAll(values, names) {
+                if (!names.length) {
+                    var place = handle.place(values);
+                    var away = Math.hypot(place[0] - point[0], place[1] - point[1]);
+                    if (away < least) { least = away; best = values; }
+                    return;
+                }
+                var input = demo.inputs[names[0]];
+                for (var value = Number(input.min); value <= Number(input.max) + 0.0001; value += Number(input.step)) {
+                    var next = Object.assign({}, values);
+                    next[names[0]] = value;
+                    tryAll(next, names.slice(1));
+                }
+            })({}, handle.moves);
+            handle.moves.forEach(function (name) {
+                var input = demo.inputs[name];
+                if (Number(input.value) === best[name]) { return; }
+                input.value = best[name];
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+            });
+        }
+
+        canvas.addEventListener('pointerdown', function (event) {
+            if (event.button) { return; }
+            var point = at(event);
+            var found = find(point, event.pointerType === 'touch' ? 40 : 24);
+            if (found === null) { return; }
+            event.preventDefault();         // so that it doesn't select text
+            demo.held = found;
+            demo.stale = true;
+            offset = [demo.handles[found].at[0] - point[0], demo.handles[found].at[1] - point[1]];
+            canvas.setPointerCapture(event.pointerId);
+            canvas.style.cursor = 'grabbing';
+        });
+        canvas.addEventListener('pointermove', function (event) {
+            var point = at(event);
+            if (demo.held === null) { canvas.style.cursor = find(point, 24) === null ? '' : 'grab'; return; }
+            drag([point[0] + offset[0], point[1] + offset[1]]);
+        });
+        ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (type) {
+            canvas.addEventListener(type, function () {
+                if (demo.held === null) { return; }
+                demo.held = null;
+                demo.stale = true;
+                canvas.style.cursor = '';
+            });
+        });
+
+        // A finger on a handle shouldn't scroll the page, or swipe to another slide
+        var touching = false;
+        canvas.addEventListener('touchstart', function (event) {
+            touching = event.touches.length === 1 && find(at(event.touches[0]), 40) !== null;
+            if (touching) { event.preventDefault(); event.stopPropagation(); }
+        }, { passive: false });
+        canvas.addEventListener('touchend', function (event) {
+            if (touching) { event.stopPropagation(); }
+            touching = false;
         });
     }
 
@@ -204,16 +302,16 @@
         if (view.depth(normal) >= 0) { return; }       // facing away
         var light = 0.28 + 0.72 * Math.max(0, normal[0] * LIGHT[0] + normal[1] * LIGHT[1] + normal[2] * LIGHT[2]);
         polygon(pen, corners.map(view));
-        pen.fillStyle = 'rgba(' + [65, 192, 144].map(function (part) { return Math.round(part * light); }).join() + ',0.9)';
+        pen.fillStyle = 'rgba(' + themeColour([65, 192, 144]).map(function (part) { return Math.round(part * light); }).join() + ',0.9)';
         pen.fill();
-        pen.strokeStyle = '#a2c0b5';
+        pen.strokeStyle = themeColour('#a2c0b5');
         pen.lineWidth = 1.5;
         pen.stroke();
     }
 
     function outline(pen, view, mesh) {
         pen.setLineDash([4, 6]);
-        pen.strokeStyle = '#8cab99';
+        pen.strokeStyle = themeColour('#8cab99');
         pen.lineWidth = 1.2;
         for (var side = 0; side < RING; side++) {
             polygon(pen, [mesh[0], mesh[2 + side], mesh[1]].map(view));
@@ -240,7 +338,7 @@
     }
 
     function ground(pen, view) {
-        pen.strokeStyle = '#273a31';
+        pen.strokeStyle = themeColour('#273a31');
         pen.lineWidth = 1;
         for (var i = -3; i <= 3; i++) {
             line(pen, view([i * 0.7, -1.9, -2.1]), view([i * 0.7, -1.9, 2.1]));
@@ -288,7 +386,7 @@
                 polygon(pen, corners.map(function (corner) { return corner.at; }));
                 pen.fillStyle = 'rgb(' + mix(level).join() + ')';
                 pen.fill();
-                pen.strokeStyle = 'rgba(162,192,181,0.28)';
+                pen.strokeStyle = themeColour('#a2c0b547');
                 pen.stroke();
             }
         }
@@ -316,7 +414,7 @@
         line(pen, [x, 0], [x, height]);
         line(pen, [0, y], [width, y]);
         dot(pen, [x, y], 9, '#050706');
-        dot(pen, [x, y], 6, '#41c090');
+        dot(pen, [x, y], 6, themeColour('#41c090'));
         demo.output.textContent = 'UV (' + u.toFixed(2) + ', ' + v.toFixed(2) + ')  →  ' + noise(u * scale, (1 - v) * scale).toFixed(2);
     }
 
@@ -375,7 +473,7 @@
         if (!onBall) { at.facing = lerp(at.facing, 0.5 + (at.u - 0.5) * 0.84, follow); }
 
         pen.drawImage(worn.canvas, SHEET.x, SHEET.y, SHEET.width, SHEET.height);
-        pen.strokeStyle = '#4b6b5b';
+        pen.strokeStyle = themeColour('#4b6b5b');
         pen.lineWidth = 1.5;
         pen.strokeRect(SHEET.x, SHEET.y, SHEET.width, SHEET.height);
         drawBall(pen, worn, at.facing);
@@ -401,7 +499,7 @@
             dot(pen, spot, 10, 'rgb(' + colour.join() + ')');
         });
 
-        pen.fillStyle = '#a2c0b5';
+        pen.fillStyle = themeColour('#a2c0b5');
         pen.font = '20px "IBM Plex Mono", monospace';
         pen.textBaseline = 'alphabetic';
         pen.textAlign = 'left';
@@ -533,7 +631,7 @@
         // A thin edge, which also hides the jagged pixels
         pen.beginPath();
         pen.arc(BALL.x, BALL.y, BALL.radius, 0, TURN);
-        pen.strokeStyle = '#4b6b5b';
+        pen.strokeStyle = themeColour('#4b6b5b');
         pen.lineWidth = 2.5;
         pen.stroke();
     }
@@ -859,7 +957,7 @@
         for (var y = 0; y < down; y++) {
             for (var x = 0; x < across; x++) {
                 var flicker = working ? random(x + Math.floor(time * 9) * 7, y + 3) : 0;
-                var colour = lerpColour(lerpColour([0.11, 0.17, 0.14], [0.25, 0.75, 0.56], flicker * 0.8 * Math.min(1, done * 5)),
+                var colour = lerpColour(lerpColour(WAITING, WORKING, flicker * 0.8 * Math.min(1, done * 5)),
                     PROGRAMS[name]((x + 0.5) / across, 1 - (y + 0.5) / down), applied);
                 var size = cell * lerp(0.16 + 0.34 * ease(done), 1, applied) - Math.min(1.5, cell * 0.06);
                 pen.fillStyle = 'rgb(' + colour.map(function (part) { return Math.round(clamp(part) * 255); }).join() + ')';
@@ -934,18 +1032,18 @@
         function at(share) { return [lerp(left, right, share), lerp(bottom - height * 0.14, top + height * 0.08, share)]; }
         var here = at(t);
 
-        pen.strokeStyle = '#273a31';
+        pen.strokeStyle = themeColour('#273a31');
         pen.lineWidth = 1;
         for (var i = 0; i <= 10; i++) {
             line(pen, [lerp(left, right, i / 10), top], [lerp(left, right, i / 10), bottom]);
             line(pen, [left, lerp(bottom, top, i / 10)], [right, lerp(bottom, top, i / 10)]);
         }
-        pen.strokeStyle = '#a2c0b5';
+        pen.strokeStyle = themeColour('#a2c0b5');
         pen.lineWidth = 2;
         line(pen, [left, top], [left, bottom]);
         line(pen, [left, bottom], [right, bottom]);
 
-        pen.strokeStyle = '#41c090';
+        pen.strokeStyle = themeColour('#41c090');
         pen.lineWidth = 5;
         line(pen, at(0), at(1));
         pen.setLineDash([6, 7]);
@@ -954,8 +1052,8 @@
         line(pen, here, [here[0], bottom]);
         line(pen, here, [left, here[1]]);
         pen.setLineDash([]);
-        dot(pen, at(0), 8, '#41c090');
-        dot(pen, at(1), 8, '#41c090');
+        dot(pen, at(0), 8, themeColour('#41c090'));
+        dot(pen, at(1), 8, themeColour('#41c090'));
         dot(pen, here, 11, '#f5f5f5');
 
         pen.fillStyle = '#d7e0db';
@@ -1033,9 +1131,9 @@
         return view;
     }
 
-    function mix(level) {       // deep green to mint
+    function mix(level) {       // deep to bright, in the page's colour
         var t = Math.max(0, Math.min(1, (level - 0.2) / 0.6));
-        return [[8, 65], [26, 192], [22, 144]].map(function (pair) { return Math.round(pair[0] + (pair[1] - pair[0]) * t); });
+        return DEEP.map(function (part, i) { return Math.round(part + (BRIGHT[i] - part) * t); });
     }
 
     function polygon(pen, points) {

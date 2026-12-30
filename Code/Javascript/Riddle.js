@@ -11,6 +11,7 @@
  *
  * A new riddle needs its own picture: a function that says what each dot becomes, and maybe one that draws over the
  * top. With moves, the dots are worked out again every frame, from the time in seconds.
+ * If a riddle is too tall for the window, its words and picture shrink until it fits with the answer showing.
  * Visitors who prefer reduced motion get the picture straight away.
  */
 (function () {
@@ -20,7 +21,12 @@
     var GAP = 16;                   // between dots
     var TURN = 1500;                // ms for the dots to become the picture
     var OPEN = 900;                 // ms for the panel to grow into place
-    var MINT = [65, 192, 144];
+    var SMALLEST = 50;              // how far a riddle can shrink to fit, as a percentage
+    var MINT = themeColour([65, 192, 144]);      // the page's colour (Theme.js). Things with a colour of their own, such as leaves, keep it
+    var FAINT = themeColour([39, 58, 49]);       // the small dots around a picture
+
+    // Part of the way from one colour to another
+    function blend(from, to, t) { return from.map(function (part, i) { return part + (to[i] - part) * t; }); }
 
     var root = document.documentElement;
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -60,7 +66,8 @@
         pen.scale(1.6, 1.6);
         build();
         // The question mark is drawn again once the site's font has arrived
-        if (document.fonts && document.fonts.load) { document.fonts.load('700 100px "Space Grotesk"').then(function () { build(); draw(); }); }
+        if (document.fonts && document.fonts.load) { document.fonts.load('700 100px "Space Grotesk"').then(function () { build(); draw(); fit(); }); }
+        window.addEventListener('resize', fit);
 
         button.addEventListener('click', function () {
             revealed = !revealed;
@@ -76,6 +83,26 @@
             section.classList.toggle('is_revealed', revealed);
         }
 
+        // Sizes the riddle for the answer from the start, so that revealing it changes nothing else
+        function fit() {
+            if (!showing) { return; }
+            var wasRevealed = revealed;
+            var row = answer.parentNode;
+            answer.style.visibility = 'hidden';     // so that a screen reader doesn't give it away
+            revealed = true;
+            update();
+            var fits = false;
+            for (var size = 100; size >= SMALLEST && !fits; size -= 2) {
+                section.style.setProperty('--riddle_fit', size / 100);
+                fits = section.scrollHeight <= section.clientHeight && row.scrollWidth <= row.clientWidth;
+            }
+            // Nowhere near enough room, such as a phone on its side: keep it readable, and let it scroll
+            if (!fits) { section.style.setProperty('--riddle_fit', 0.8); }
+            revealed = wasRevealed;
+            update();
+            answer.style.visibility = '';
+        }
+
         // Turns on and off with the view
         function check(event) {
             var now = root.getAttribute('data-view') === 'riddle';
@@ -83,6 +110,7 @@
             showing = now;
             cancelAnimationFrame(frame);
             if (!now) { panel.hide(); return; }
+            fit();
 
             // The panel fades in with the page, or grows if there is no fade: not both
             var grow = !reducedMotion && !(event && event.detail.faded);
@@ -124,7 +152,7 @@
                 var before = dot.before ? 5.6 * dot.before * swell : 1.1;
                 var radius = before + (dot.after.size - before) * t;
                 if (radius < 0.3) { return; }
-                var from = dot.before ? MINT : [39, 58, 49];
+                var from = dot.before ? MINT : FAINT;
                 pen.fillStyle = 'rgb(' + from.map(function (part, i) { return Math.round(part + (dot.after.colour[i] - part) * t); }).join() + ')';
                 pen.beginPath();
                 pen.arc(dot.x, dot.y, radius, 0, 6.2832);
@@ -229,10 +257,10 @@
         up += (noise(x * 4 + 31, y * 4 + time * 1.5) - 0.5) * push * 0.8;
 
         var v = (up - 0.06) / 0.86;
-        if (v <= 0 || v >= 1) { return { size: 1.1, colour: [39, 58, 49] }; }
+        if (v <= 0 || v >= 1) { return { size: 1.1, colour: FAINT }; }
         var reach = 0.47 * Math.pow(v, 0.35) * Math.pow(1 - v, 0.8);
         var heat = (1 - Math.abs(x - 0.5) / reach) * (1.2 - v * 0.55);
-        if (heat <= 0) { return { size: 1.1, colour: [39, 58, 49] }; }
+        if (heat <= 0) { return { size: 1.1, colour: FAINT }; }
         return { size: 2.6 + clamp(heat * 3) * 3.1, colour: heatColour(clamp(heat * 1.15)) };
     }
 
@@ -249,6 +277,7 @@
 
     var FEET = 0.66;                // where the person stands, from 0 to 1 down the picture
     var TALL = 0.46;
+    var BODY = themeColour([38, 138, 101]), BODY_LIT = themeColour([140, 230, 190]);
 
     // A person in front of a low sun, which drifts from side to side. Their shadow swings the other way
     function shadowDot(x, y, time) {
@@ -257,15 +286,15 @@
 
         if (person(x - 0.5, (FEET - y) / TALL)) {
             var lit = clamp(0.5 + (x - 0.5) * drift * 9);           // brighter on the side by the sun
-            return { size: 5.4, colour: [38 + 102 * lit, 138 + 92 * lit, 101 + 89 * lit] };
+            return { size: 5.4, colour: blend(BODY, BODY_LIT, lit) };
         }
         if (y > FEET - 0.03) {
             var along = (y - FEET) / 0.3;                           // from the feet to the top of the shadow's head
-            if (person((x - 0.5 + drift * 0.36 * along) / (1 + 0.25 * along), along)) { return { size: 1, colour: [39, 58, 49] }; }
-            return { size: 3 + clamp(along) * 1.6, colour: [140, 171, 153] };
+            if (person((x - 0.5 + drift * 0.36 * along) / (1 + 0.25 * along), along)) { return { size: 1, colour: FAINT }; }
+            return { size: 3 + clamp(along) * 1.6, colour: themeColour([140, 171, 153]) };
         }
         if (sun < 0.085) { return { size: 5.8, colour: [255, 236, 170] }; }
-        return { size: 1.1 + clamp(1 - (sun - 0.085) / 0.14) * 2, colour: sun < 0.225 ? [255, 170, 60] : [39, 58, 49] };
+        return { size: 1.1 + clamp(1 - (sun - 0.085) / 0.14) * 2, colour: sun < 0.225 ? [255, 170, 60] : FAINT };
     }
 
     // Whether a point is on the person: across from their middle, and up from their feet (0) to the top of their head (1)
@@ -279,7 +308,7 @@
 
     /* ---------- the orange ---------- */
 
-    var EMPTY = { size: 1.1, colour: [39, 58, 49] };
+    var EMPTY = { size: 1.1, colour: FAINT };
     var PIECES = 6;                 // of peel
 
     // An orange that slowly turns, over its own peel cut into pieces and laid out: a sphere, and its unwrapped surface
@@ -348,6 +377,7 @@
     /* ---------- the dice ---------- */
 
     // The spots on each side, from the front, right and top. Opposite sides add up to seven
+    var DICE = themeColour([65, 120, 95]), DICE_LIT = themeColour([155, 230, 195]);
     var SPOTS = [[], [[0, 0]], [[-1, -1], [1, 1]], [[-1, -1], [0, 0], [1, 1]], [[-1, -1], [1, -1], [-1, 1], [1, 1]],
         [[-1, -1], [1, -1], [0, 0], [-1, 1], [1, 1]], [[-1, -1], [1, -1], [-1, 0], [1, 0], [-1, 1], [1, 1]]];
     var SIDES = [[3, 4], [2, 5], [1, 6]];           // across, up and towards us
@@ -377,15 +407,16 @@
         var spotted = SPOTS[SIDES[side][at[side] > 0 ? 0 : 1]].some(function (spot) {
             return Math.pow(u - spot[0] * 0.52, 2) + Math.pow(v - spot[1] * 0.52, 2) < 0.036;
         });
-        if (spotted) { return { size: 5.6, colour: [16, 40, 31] }; }
-        if (Math.max(Math.abs(u), Math.abs(v)) > 0.93) { return { size: 3, colour: [222, 244, 234] }; }         // edges
+        if (spotted) { return { size: 5.6, colour: themeColour([16, 40, 31]) }; }
+        if (Math.max(Math.abs(u), Math.abs(v)) > 0.93) { return { size: 3, colour: themeColour([222, 244, 234]) }; }         // edges
         var light = 0.45 + 0.55 * Math.abs(way[side]);                      // brighter when it faces us
-        return { size: 5.2, colour: [65 + 90 * light, 120 + 110 * light, 95 + 100 * light] };
+        return { size: 5.2, colour: blend(DICE, DICE_LIT, light) };
     }
 
     /* ---------- the staircase ---------- */
 
     var STEPS = 6;
+    var STAIR = themeColour([38, 138, 101]), STAIR_TOP = themeColour([38, 108, 81]);
 
     // A small player, who hops to the top and back down again
     function stairsDot(x, y, time) {
@@ -405,8 +436,8 @@
 
         var step = Math.floor((x - 0.044) / 0.152);
         if (step < 0 || step >= STEPS || y < top(step) || y > 0.93) { return EMPTY; }
-        if (y < top(step) + 0.03) { return { size: 5.8, colour: [178, 232, 209] }; }        // the part you stand on
-        return { size: 4.6 - (y - top(step)) * 3, colour: [38, 138 - step * 6, 101 - step * 4] };
+        if (y < top(step) + 0.03) { return { size: 5.8, colour: themeColour([178, 232, 209]) }; }        // the part you stand on
+        return { size: 4.6 - (y - top(step)) * 3, colour: blend(STAIR, STAIR_TOP, step / (STEPS - 1)) };
     }
 
     function top(step) { return 0.86 - step * 0.106; }
@@ -423,7 +454,7 @@
         var dx = x - 0.5 - open * 0.05, dy = 0.5 - open * 0.25 - y;
         var across = dx * Math.cos(lean) + dy * Math.sin(lean), up = dy * Math.cos(lean) - dx * Math.sin(lean);
         if (Math.abs(across) < 0.32 && Math.abs(up) < 0.05) {
-            return { size: 5.6, colour: Math.abs(across) < 0.045 ? ribbon : [92, 206, 162] };
+            return { size: 5.6, colour: Math.abs(across) < 0.045 ? ribbon : themeColour([92, 206, 162]) };
         }
 
         // Two loops for the bow, with a knot between them
@@ -432,7 +463,7 @@
         if (across * across + Math.pow(up - 0.075, 2) < 0.0009) { return { size: 5.6, colour: [255, 222, 140] }; }
 
         if (Math.abs(x - 0.5) < 0.28 && y > 0.55 && y < 0.92) {
-            return { size: 5.2, colour: Math.abs(x - 0.5) < 0.045 ? ribbon : [38, 138, 101] };
+            return { size: 5.2, colour: Math.abs(x - 0.5) < 0.045 ? ribbon : themeColour([38, 138, 101]) };
         }
 
         // The player comes up from behind the front of the box
@@ -516,7 +547,7 @@
         for (var i = 0; i < now.limbs.length; i++) {
             var limb = now.limbs[i];
             if (near(x, y, limb[0], limb[1]) < 0.025) {
-                return { size: 5.2, colour: i % 4 === 1 ? [240, 214, 170] : i % 4 ? [84, 150, 235] : [38, 138, 101] };
+                return { size: 5.2, colour: i % 4 === 1 ? [240, 214, 170] : i % 4 ? [84, 150, 235] : themeColour([38, 138, 101]) };
             }
         }
         return EMPTY;
@@ -529,7 +560,7 @@
         var now = puppet(time);
         pen.globalAlpha = drawn;
         pen.lineWidth = 2;
-        pen.strokeStyle = '#d5e3dc';
+        pen.strokeStyle = themeColour('#d5e3dc');
         now.ends.forEach(function (string) {
             pen.beginPath();
             pen.moveTo(string[0][0] * SIZE, string[0][1] * SIZE);
@@ -553,7 +584,7 @@
         var across = x - 0.5, down = y - 0.5;
         var out = Math.sqrt(across * across + down * down);
         if (out > 0.45) { return EMPTY; }
-        if (out > 0.4) { return { size: 5.6, colour: [38, 138, 101] }; }
+        if (out > 0.4) { return { size: 5.6, colour: themeColour([38, 138, 101]) }; }
         if (out < 0.026) { return { size: 5.8, colour: [255, 190, 70] }; }
 
         // How far a point is from a hand, which points up at 0 and goes all the way round by 1
@@ -569,8 +600,8 @@
         var hour = Math.atan2(across, -down) / 6.2832 * 12;
         var off = Math.abs(hour - Math.round(hour)) * 0.5236 * out;
         var main = Math.round(hour) % 3 === 0;
-        if (off < (main ? 0.02 : 0.013) && out > (main ? 0.31 : 0.335) && out < 0.375) { return { size: 5, colour: main ? [178, 232, 209] : MINT }; }
-        return { size: 1.8, colour: [52, 82, 69] };
+        if (off < (main ? 0.02 : 0.013) && out > (main ? 0.31 : 0.335) && out < 0.375) { return { size: 5, colour: main ? themeColour([178, 232, 209]) : MINT }; }
+        return { size: 1.8, colour: themeColour([52, 82, 69]) };
     }
 
     // How far a point is from the line between two others

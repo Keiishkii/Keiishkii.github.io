@@ -1,0 +1,82 @@
+---
+layout: default
+title: All Lessons
+permalink: /AllLessons
+description: "Every Blender and Unity lesson on this website, by subject and in the order to take them."
+image: /Assets/Images/Lessons/3D%20Modelling/House.webp
+image_alt: "Four stages of a low poly house, starting from a cube"
+styles:
+  - /Code/CSS/Pages/All%20Lessons.css
+---
+<!-- Page Content. The lessons themselves are in _data/lessons.yml, which makes the menu as well -->
+<main id="content_container_root">
+    <section id="content_container_center">
+        <article id="content_container">
+            <!-- Title -->
+            <header class="page_title">
+                <h1>All Lessons</h1>
+            </header>
+
+            <!-- Content -->
+            <section class="content">
+                <article class="page_content page_roomy">
+
+                    <section class="page_section" id="section_about">
+                        <p>Each subject is numbered in the order I’d take it. Lessons have slides to read through and exercises to try for yourself.</p>
+                        <nav class="lesson_contents" aria-label="Subjects on this page">
+                            {%- for software in site.data.lessons %}
+                            <div data-theme="{{ software.theme }}">
+                                <p><a href="#section_{{ software.key }}">{{ software.label | escape }}</a></p>
+                                <ul>
+                                    {%- for subject in software.children %}
+                                    <li data-theme="{{ subject.theme | default: software.theme }}"><a href="#subject_{{ subject.key }}">{{ subject.label | escape }}</a> <span>{{ subject.children.size }} lesson{% if subject.children.size != 1 %}s{% endif %}</span></li>
+                                    {%- endfor %}
+                                </ul>
+                            </div>
+                            {%- endfor %}
+                        </nav>
+                    </section>
+                    {%- for software in site.data.lessons %}
+
+                    <section class="page_section lesson_software" id="section_{{ software.key }}" data-theme="{{ software.theme }}">
+                        <h2>{{ software.label | escape }}</h2>
+                        <p>{{ software.start | escape }}</p>
+                        {%- for subject in software.children %}
+                        <div class="lesson_subject" id="subject_{{ subject.key }}" data-theme="{{ subject.theme | default: software.theme }}">
+                            <h3>{{ subject.label | escape }}</h3>
+                            <p>{{ subject.about | escape }}</p>
+                            <ol class="lesson_list">
+                                {%- for lesson in subject.children %}
+                                {%- assign lesson_page = site.html_pages | where: "url", lesson.url | first %}
+                                {%- assign slides = lesson_page.content | split: 'id="slide_' | size | minus: 1 %}
+                                {%- assign exercises = 0 %}
+                                {%- assign cheat_sheet = false %}
+                                {%- for view in lesson_page.view_modes %}
+                                    {%- if view.key contains "exercise" %}{% assign exercises = exercises | plus: 1 %}{% endif %}
+                                    {%- if view.key == "cheatsheet" %}{% assign cheat_sheet = true %}{% endif %}
+                                {%- endfor %}
+                                <li>
+                                    <img src="{{ lesson_page.image }}" alt="" loading="lazy">
+                                    <div>
+                                        <p class="lesson_level">Lesson {{ forloop.index }} <span>{{ lesson.level }}</span></p>
+                                        <h4><a class="lesson_link" href="{{ lesson.url }}">{{ lesson.label | escape }}</a></h4>
+                                        <p>{{ lesson.about | escape }}</p>
+                                        <p class="lesson_facts">{{ slides }} slides, {{ exercises }} exercise{% if exercises != 1 %}s{% endif %}{% if cheat_sheet %}, cheat sheet{% endif %}</p>
+                                        {%- if lesson.after %}
+                                        {%- for other in site.data.lessons %}{% for group in other.children %}{% for first in group.children %}{% if first.url == lesson.after %}
+                                        <p class="lesson_after">Do first: <a href="{{ first.url }}">{{ first.label | escape }}</a></p>
+                                        {%- endif %}{% endfor %}{% endfor %}{% endfor %}
+                                        {%- endif %}
+                                    </div>
+                                </li>
+                                {%- endfor %}
+                            </ol>
+                        </div>
+                        {%- endfor %}
+                    </section>
+                    {%- endfor %}
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

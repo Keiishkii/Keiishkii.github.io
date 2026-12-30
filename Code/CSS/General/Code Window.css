@@ -88,7 +88,7 @@
 
 .page_code .code_line.is_current
 {
-    background-color: #8cab9922;
+    background-color: color-mix(in srgb, var(--UI_chrome_accent_colour) 13.3%, transparent);
     box-shadow: inset 3px 0 0 var(--UI_chrome_accent_colour);
 }
 
@@ -180,7 +180,7 @@
 {
     padding: 8px 18px;
     color: #6c7a73;
-    border-right: 1px solid #1a2620;
+    border-right: 1px solid var(--UI_chrome_divider_colour);
 }
 
 /* The open file: lighter, with an accent line along its top, joined to the code below */

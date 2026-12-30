@@ -3,7 +3,10 @@
  * More live pictures, for the modelling, rigging and animation lessons. Shader Demos.js runs them, and explains the markup
  * for their sliders, choices and readouts. Here X is right, Y is away and Z is up, as in Blender.
  *
- *   space      x, y, z: a point in space, and its coordinates. Without a z, it is a flat graph. With a readout
+ *   space      x, y, z: a point in space, and its coordinates. Without a z, it is a flat graph. With a readout.
+ *              The point can be dragged. In 3D that moves it level with the ground, and the arrow above it moves it up and down
+ *   planes     facing: all, xy, xz or yz. Three planes that cross where the axes do, with the right angle marked on each.
+ *              Choosing one turns the view to face it, so that its corner looks square. With a readout
  *   transform  kind: move, rotate, scale or mirror.  amount: from -1 to 1. A house, with an outline of where it began
  *   projection view: perspective or orthographic.  turn: the camera, from -1 to 1. Rows of cubes that are all the same size
  *   arm        shoulder, elbow, wrist: angles, in degrees.  ik: 1 follows the pointer instead, and works the angles out
@@ -14,9 +17,10 @@
 window.lessonDemos = (function () {
     'use strict';
 
-    var MINT = '#41c090', PALE = '#8cab99', DIM = '#33473d', WHITE = '#f5f5f5';
+    var MINT = themeColour('#41c090'), PALE = themeColour('#8cab99'), DIM = themeColour('#33473d'), WHITE = '#f5f5f5';
     var AXES = { x: '#e5534b', y: '#7fb93b', z: '#4b8fe5' };        // Blender's own colours for them
     var RADIANS = Math.PI / 180;
+    var ARROW = 0.95;       // how far the tip of the arrow is above the point, in space
 
     function clamp(value) { return Math.max(0, Math.min(1, value)); }
     function lerp(a, b, t) { return a + (b - a) * t; }
@@ -95,7 +99,7 @@ window.lessonDemos = (function () {
             path(pen, face.corners, true);
             pen.fillStyle = 'rgb(' + colour.map(function (part) { return Math.round(part * face.light); }).join() + ')';
             pen.fill();
-            pen.strokeStyle = '#0a120f';
+            pen.strokeStyle = themeColour('#0a120f');
             pen.lineWidth = 2;
             pen.lineJoin = 'round';
             pen.stroke();
@@ -117,8 +121,13 @@ window.lessonDemos = (function () {
             line(pen, place([0, y]), place([x, y]), AXES.x, 2.5, [7, 7]);
             label(pen, 'X', place([3.35, 0])[0], place([3.35, 0])[1], AXES.x, 24);
             label(pen, 'Y', place([0, 3.4])[0], place([0, 3.4])[1], AXES.y, 24);
+            demo.handles = [{ at: place([x, y]), moves: ['x', 'y'], place: function (to) { return place([to.x, to.y]); } }];
         } else {
-            place = camera(width, height, { turn: 0.55 + Math.sin(demo.time * 0.35) * 0.18, tilt: 0.42, distance: 13, zoom: height / 8.4, middle: [0, 0, 0.9] });
+            // The view sways, but holds still while something is being dragged
+            if (demo.sway === undefined) { demo.sway = demo.lastTime = demo.time; }
+            if (demo.held === null) { demo.sway += demo.time - demo.lastTime; }
+            demo.lastTime = demo.time;
+            place = camera(width, height, { turn: 0.55 + Math.sin(demo.sway * 0.35) * 0.18, tilt: 0.42, distance: 13, zoom: height / 8.4, middle: [0, 0, 0.9] });
             grid(pen, place, 3);
             line(pen, place([0, 0, 0]), place([0, 0, 3]), AXES.z, 2.5);
             line(pen, place([0, 0, 0]), place([x, 0, 0]), AXES.x, 6);
@@ -127,11 +136,116 @@ window.lessonDemos = (function () {
             label(pen, 'X', place([3.5, 0, 0])[0], place([3.5, 0, 0])[1], AXES.x, 24);
             label(pen, 'Y', place([0, 3.5, 0])[0], place([0, 3.5, 0])[1], AXES.y, 24);
             label(pen, 'Z', place([0, 0, 3.35])[0], place([0, 0, 3.35])[1], AXES.z, 24);
+
+            // The arrow, like the one on Blender's Move tool
+            var tip = place([x, y, z + ARROW]), under = place([x, y, z + ARROW - 0.3]);
+            line(pen, place([x, y, z]), under, AXES.z, 3);
+            pen.fillStyle = AXES.z;
+            path(pen, [tip, [under[0] - 9, under[1]], [under[0] + 9, under[1]]], true);
+            pen.fill();
+            demo.handles = [
+                { at: place([x, y, z]), moves: ['x', 'y'], place: function (to) { return place([to.x, to.y, z]); } },
+                { at: place([x, y, z + ARROW - 0.15]), moves: ['z'], place: function (to) { return place([x, y, to.z + ARROW - 0.15]); } }
+            ];
         }
         dot(pen, place([0, 0, 0]), 5, WHITE);
         dot(pen, place([x, y, z]), 12, '#050706');
         dot(pen, place([x, y, z]), 9, WHITE);
         if (demo.output) { demo.output.textContent = flat ? '( X ' + x + ', Y ' + y + ' )' : '( X ' + x + ', Y ' + y + ', Z ' + z + ' )'; }
+    }
+
+    /* ---------- planes ---------- */
+
+    // Looking straight at a plane, a right angle looks like one. From anywhere else it is squashed
+    var FACING = { all: { turn: 0.6, tilt: 0.46 }, xy: { turn: 0, tilt: Math.PI / 2 }, xz: { turn: 0, tilt: 0 }, yz: { turn: Math.PI / 2, tilt: 0 } };
+    var NAMES = ['X', 'Y', 'Z'], COLOURS = [AXES.x, AXES.y, AXES.z];
+    // Each plane by the two axes that lie in it, and the corner of it that faces the usual view
+    var PLANES = [{ name: 'xy', a: 0, b: 1, front: [1, -1] }, { name: 'xz', a: 0, b: 2, front: [1, 1] }, { name: 'yz', a: 1, b: 2, front: [-1, 1] }];
+    var stillness = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+
+    function planes(pen, width, height, demo) {
+        var facing = demo.settings.facing || 'all';
+        var goal = FACING[facing];
+        if (!demo.view) { demo.view = { turn: goal.turn, tilt: goal.tilt, all: 1, xy: 0, xz: 0, yz: 0, time: demo.time }; }
+        var view = demo.view;
+        var part = stillness && stillness.matches ? 1 : 1 - Math.exp(-(demo.time - view.time) * 5);     // how much of the way to go in this frame
+        view.time = demo.time;
+        view.turn = lerp(view.turn, goal.turn, part);
+        view.tilt = lerp(view.tilt, goal.tilt, part);
+        Object.keys(FACING).forEach(function (name) { view[name] = lerp(view[name], name === facing ? 1 : 0, part); });
+
+        var place = camera(width, height, { turn: view.turn + Math.sin(demo.time * 0.4) * 0.16 * view.all, tilt: view.tilt, distance: 13, zoom: height / 6.9 });
+        var SIZE = 2.3, REACH = 2.75;
+        var parts = [];
+
+        // Where two amounts along two of the axes are in space
+        function on(plane, a, b) { var point = [0, 0, 0]; point[plane.a] = a; point[plane.b] = b; return point; }
+        function add(middle, draw) { parts.push({ depth: place(middle)[2], draw: draw }); }
+
+        // The planes cross, so each is drawn as four corners, from the furthest to the nearest
+        PLANES.forEach(function (plane) {
+            var shown = Math.max(view.all, view[plane.name]);
+            [[1, 1], [1, -1], [-1, 1], [-1, -1]].forEach(function (side) {
+                add(on(plane, side[0] * SIZE / 2, side[1] * SIZE / 2), function () {
+                    path(pen, [on(plane, 0, 0), on(plane, side[0] * SIZE, 0), on(plane, side[0] * SIZE, side[1] * SIZE), on(plane, 0, side[1] * SIZE)].map(place), true);
+                    pen.fillStyle = PALE;
+                    pen.globalAlpha = 0.05 + 0.13 * shown;
+                    pen.fill();
+                    pen.globalAlpha = 0.2 + 0.5 * shown;
+                    pen.setLineDash([]);
+                    pen.lineWidth = 1.5;
+                    pen.strokeStyle = PALE;
+                    pen.stroke();
+                    pen.globalAlpha = 1;
+                });
+            });
+        });
+        // Each half of an axis is just in front of the corners that it borders
+        COLOURS.forEach(function (colour, axis) {
+            [1, -1].forEach(function (side) {
+                var end = [0, 0, 0], middle = [0, 0, 0];
+                end[axis] = side * (side > 0 ? REACH : SIZE);
+                middle[axis] = side * SIZE / 2;
+                parts.push({ depth: place(middle)[2] - 0.9, draw: function () { line(pen, place([0, 0, 0]), place(end), colour, side > 0 ? 6 : 3); } });
+            });
+        });
+        parts.sort(function (a, b) { return b.depth - a.depth; });
+        parts.forEach(function (one) { one.draw(); });
+
+        // The right angles. Facing a plane, its mark is between the ends of the axes that have their names on
+        function mark(plane, side, strength) {
+            if (strength < 0.02) { return; }
+            var a = side[0] * 0.7, b = side[1] * 0.7;
+            pen.globalAlpha = strength * 0.28;
+            path(pen, [on(plane, 0, 0), on(plane, a, 0), on(plane, a, b), on(plane, 0, b)].map(place), true);
+            pen.fillStyle = MINT;
+            pen.fill();
+            pen.globalAlpha = strength;
+            // The two sides along the axes in their colours, so it is clear which two meet there
+            line(pen, place([0, 0, 0]), place(on(plane, a, 0)), COLOURS[plane.a], 5);
+            line(pen, place([0, 0, 0]), place(on(plane, 0, b)), COLOURS[plane.b], 5);
+            line(pen, place(on(plane, a, 0)), place(on(plane, a, b)), WHITE, 3);
+            line(pen, place(on(plane, a, b)), place(on(plane, 0, b)), WHITE, 3);
+            var text = place(on(plane, side[0] * 1.25, side[1] * 1.1));
+            label(pen, '90°', text[0], text[1], WHITE, 22);
+            pen.globalAlpha = 1;
+        }
+        PLANES.forEach(function (plane) {
+            mark(plane, plane.front, view.all);
+            mark(plane, [1, 1], view[plane.name]);
+        });
+
+        // The name of an axis that points straight at the viewer would only cover the middle
+        NAMES.forEach(function (name, axis) {
+            var end = [0, 0, 0];
+            end[axis] = REACH + 0.32;
+            var at = place(end);
+            if (Math.hypot(at[0] - width / 2, at[1] - height / 2) > 60) { label(pen, name, at[0], at[1], COLOURS[axis], 26); }
+        });
+        dot(pen, place([0, 0, 0]), 6, WHITE);
+        if (demo.output) {
+            demo.output.textContent = facing === 'all' ? 'X, Y and Z all meet at 90°' : facing.charAt(0).toUpperCase() + ' and ' + facing.charAt(1).toUpperCase() + ' meet at 90°';
+        }
     }
 
     /* ---------- transformations ---------- */
@@ -161,7 +275,7 @@ window.lessonDemos = (function () {
         }
 
         grid(pen, place, 3);
-        solid(pen, place, points.map(change), faces, [92, 206, 162]);
+        solid(pen, place, points.map(change), faces, themeColour([92, 206, 162]));
         pen.globalAlpha = 0.7;
         faces.forEach(function (face) {
             path(pen, face.map(function (i) { return place(points[i]); }), true);
@@ -188,7 +302,7 @@ window.lessonDemos = (function () {
         [6, 4, 2, 0, -2].forEach(function (y) {
             [-1.5, 1.5].forEach(function (x) {
                 var s = 0.5;
-                solid(pen, place, [[x - s, y - s, 0], [x + s, y - s, 0], [x + s, y + s, 0], [x - s, y + s, 0], [x - s, y - s, 1], [x + s, y - s, 1], [x + s, y + s, 1], [x - s, y + s, 1]], BOX, [92, 206, 162]);
+                solid(pen, place, [[x - s, y - s, 0], [x + s, y - s, 0], [x + s, y + s, 0], [x - s, y + s, 0], [x - s, y - s, 1], [x + s, y - s, 1], [x + s, y + s, 1], [x - s, y + s, 1]], BOX, themeColour([92, 206, 162]));
             });
         });
     }
@@ -244,16 +358,16 @@ window.lessonDemos = (function () {
         angles.forEach(function (angle, i) { joints.push([joints[i][0] + Math.cos(angle) * BONES[i], joints[i][1] + Math.sin(angle) * BONES[i]]); });
 
         // The mesh, see-through so that the bones show
-        pen.fillStyle = '#26352e';
+        pen.fillStyle = themeColour('#26352e');
         pen.fillRect(0, root[1] - 95, root[0] - 24, 190);
         for (var i = 0; i < 3; i++) {
             var from = joints[i], to = joints[i + 1], n = [-Math.sin(angles[i]), Math.cos(angles[i])];
-            pen.fillStyle = '#3d554a';
+            pen.fillStyle = themeColour('#3d554a');
             path(pen, [[from[0] + n[0] * THICK[i][0], from[1] + n[1] * THICK[i][0]], [to[0] + n[0] * THICK[i][1], to[1] + n[1] * THICK[i][1]],
                 [to[0] - n[0] * THICK[i][1], to[1] - n[1] * THICK[i][1]], [from[0] - n[0] * THICK[i][0], from[1] - n[1] * THICK[i][0]]], true);
             pen.fill();
-            dot(pen, from, THICK[i][0], '#3d554a');
-            dot(pen, to, THICK[i][1], '#3d554a');
+            dot(pen, from, THICK[i][0], themeColour('#3d554a'));
+            dot(pen, to, THICK[i][1], themeColour('#3d554a'));
         }
         for (i = 0; i < 3; i++) { bone(pen, joints[i], joints[i + 1], MINT); }
         if (target) {
@@ -362,17 +476,17 @@ window.lessonDemos = (function () {
         var frame = Math.min(last, Math.floor((demo.time % 3.2) / 2.2 * (last + 1)));
         line(pen, [0, floor], [width, floor], DIM, 3);
         for (var i = 0; i <= last; i++) {
-            if (i % gap) { figure(pen, poseAt(i), width, floor, '#41c09038', 3); }
+            if (i % gap) { figure(pen, poseAt(i), width, floor, themeColour('#41c09038'), 3); }
         }
-        for (i = 0; i <= last; i += gap) { figure(pen, poseAt(i), width, floor, '#a2c0b588', 4); }
+        for (i = 0; i <= last; i += gap) { figure(pen, poseAt(i), width, floor, themeColour('#a2c0b588'), 4); }
         figure(pen, poseAt(frame), width, floor, WHITE, 7);
 
         // The timeline: diamonds are key frames, as in Blender
         function along(at) { return width * lerp(0.08, 0.92, at / last); }
-        pen.fillStyle = '#181f1c';
+        pen.fillStyle = themeColour('#181f1c');
         pen.fillRect(width * 0.04, bar - 20, width * 0.92, 40);
         for (i = 0; i <= last; i++) {
-            if (i % gap) { dot(pen, [along(i), bar], 4, MINT); continue; }
+            if (i % gap) { dot(pen, [along(i), bar], 4, PALE); continue; }
             path(pen, [[along(i), bar - 11], [along(i) + 11, bar], [along(i), bar + 11], [along(i) - 11, bar]], true);
             pen.fillStyle = '#ffbe46';
             pen.fill();
@@ -383,5 +497,5 @@ window.lessonDemos = (function () {
         }
     }
 
-    return { space: space, transform: transform, projection: projection, arm: arm, weights: weights, between: between };
+    return { space: space, planes: planes, transform: transform, projection: projection, arm: arm, weights: weights, between: between };
 })();

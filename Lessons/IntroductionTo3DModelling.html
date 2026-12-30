@@ -2,6 +2,7 @@
 layout: default
 title: "Introduction to 3D Modelling"
 permalink: /Lessons/IntroductionTo3DModelling
+theme: blender
 description: "A first Blender lesson: 3D space, vertices, edges and faces, finding your way around, and modelling in Edit mode. With a cheat sheet of keys."
 image: /Assets/Images/Lessons/3D%20Modelling/House.webp
 image_alt: "A low poly house modelled in Blender"
@@ -54,11 +55,11 @@ scripts:
                     <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
                         <h2>Learning objectives</h2>
                         <ol class="lesson_numbers deck_piece">
-                            <li>Understand the words we use for 3D: spaces, axes and transformations</li>
-                            <li>Know what vertices, edges and faces are, and how they make a mesh</li>
-                            <li>Find your way around Blender, and know what its modes are for</li>
-                            <li>Know the difference between perspective and orthographic views</li>
-                            <li>Change the shape of geometry in Edit mode</li>
+                            <li>To understand the terminology used for 3D: spaces, axes and transformations</li>
+                            <li>To understand what a vertex, edge and face is, and how they used to make a mesh</li>
+                            <li>To be able to use the different modes within Blender for creating geometry</li>
+                            <li>To understand the difference between perspective and orthographic projections</li>
+                            <li>To be able to create and modify your own models within Blender</li>
                         </ol>
                     </section>
 
@@ -69,10 +70,11 @@ scripts:
                                 <div class="lesson_split">
                                     <div class="deck_piece">
                                         <p class="lesson_lead">In <strong>2D</strong>, two numbers are enough to say where something is.</p>
-                                        <p><strong>X</strong> is how far across it is, and <strong>Y</strong> is how far up, like a point on a graph.</p>
+                                        <p>These numbers are described as the <strong>X</strong> and <strong>Y</strong> components of a position vector</p>
+                                        <p>The <strong>X</strong> component describes how far across it is, and <strong>Y</strong> component describes how far up, you might remember this from maths.</p>
                                     </div>
                                     <div class="lesson_demo deck_piece" data-demo="space">
-                                        <canvas width="640" height="480" role="img" aria-label="A flat grid with X and Y axes, and a point on it that the sliders move"></canvas>
+                                        <canvas width="640" height="480" role="img" aria-label="A flat grid with X and Y axes, and a point on it that can be dragged, or moved with the sliders"></canvas>
                                         <p class="lesson_readout" data-demo-output></p>
                                         <div class="lesson_sliders"><label>X <input type="range" data-demo-input="x" min="-3" max="3" step="0.5" value="2"></label><label>Y <input type="range" data-demo-input="y" min="-3" max="3" step="0.5" value="1"></label></div>
                                     </div>
@@ -81,12 +83,12 @@ scripts:
                             <div>
                                 <div class="lesson_split">
                                     <div class="deck_piece">
-                                        <p class="lesson_lead">In <strong>3D</strong>, we need a third number: <strong>Z</strong>.</p>
-                                        <p>Blender uses X and Y for the ground, and Z for up. Not every program agrees: in Unity, Y is up.</p>
-                                        <p>The point where all three are 0 is called the <strong>origin</strong>.</p>
+                                        <p class="lesson_lead">In <strong>3D</strong>, we need a third number: the <strong>Z</strong> component.</p>
+                                        <p>In Blender, X and Y are used to describe the where the point is across the ground, then Z is used for how far up or down it is. Unity on the other hand uses Y as up.</p>
+                                        <p>The point where all three components are 0 is called the <strong>origin</strong>.</p>
                                     </div>
                                     <div class="lesson_demo deck_piece" data-demo="space">
-                                        <canvas width="640" height="480" role="img" aria-label="A 3D grid with X, Y and Z axes, and a point above it that the sliders move"></canvas>
+                                        <canvas width="640" height="480" role="img" aria-label="A 3D grid with X, Y and Z axes, and a point above it that can be dragged, or moved with the sliders"></canvas>
                                         <p class="lesson_readout" data-demo-output></p>
                                         <div class="lesson_sliders"><label>X <input type="range" data-demo-input="x" min="-3" max="3" step="0.5" value="2"></label><label>Y <input type="range" data-demo-input="y" min="-3" max="3" step="0.5" value="1"></label><label>Z <input type="range" data-demo-input="z" min="0" max="3" step="0.5" value="2"></label></div>
                                     </div>
@@ -97,12 +99,24 @@ scripts:
 
                     <section class="page_section complex_only" id="slide_axes" data-slide-label="Axes" data-transition="cube" data-code="Vector3.Cross(x, y) == z;">
                         <h2>Axes</h2>
-                        <ol class="lesson_numbers deck_piece">
-                            <li>An <strong>axis</strong> is a direction that we can measure along</li>
-                            <li>Each one is <strong>independent</strong>: moving along X never changes Y or Z</li>
-                            <li>That works because each axis is at <strong>90°</strong> to all of the others</li>
-                            <li>Blender colours them the same way everywhere: X is red, Y is green and Z is blue</li>
-                        </ol>
+                        <div class="lesson_split">
+                            <ol class="lesson_numbers lesson_numbers_small deck_piece">
+                                <li>An <strong>axis</strong> is a direction that we can measure along</li>
+                                <li>Each one is <strong>independent</strong>: moving along X never changes Y or Z</li>
+                                <li>That works because each axis is at <strong>90°</strong> to all of the others</li>
+                                <li>Blender colours them the same way everywhere: X is red, Y is green and Z is blue</li>
+                            </ol>
+                            <div class="lesson_demo deck_piece" data-demo="planes">
+                                <canvas width="640" height="500" role="img" aria-label="Three see-through planes that cross where the X, Y and Z axes meet, with the right angle between each pair of axes marked. The buttons turn the view to face one of the planes"></canvas>
+                                <p class="lesson_readout" data-demo-output></p>
+                                <div class="lesson_choices" role="group" aria-label="Which right angle to look at">
+                                    <button type="button" data-demo-choice="facing" value="all" aria-pressed="true">All</button>
+                                    <button type="button" data-demo-choice="facing" value="xy" aria-pressed="false">XY</button>
+                                    <button type="button" data-demo-choice="facing" value="xz" aria-pressed="false">XZ</button>
+                                    <button type="button" data-demo-choice="facing" value="yz" aria-pressed="false">YZ</button>
+                                </div>
+                            </div>
+                        </div>
                     </section>
 
                     <section class="page_section complex_only" id="slide_transformations" data-slide-label="Transformations" data-transition="wipe" data-code="transform.Translate(x, y, z);">
@@ -490,7 +504,7 @@ scripts:
                             <ul class="riddle_lines">
                                 <li>I have six <strong>faces</strong>, but no mouth.</li>
                                 <li>I have <strong>edges</strong>, but I cannot cut.</li>
-                                <li>I have <strong>spots</strong>, but I am not ill.</li>
+                                <li>I have <strong>spots</strong>, but I am not sick.</li>
                             </ul>
                             <div class="riddle_answer" aria-live="polite">
                                 <p data-riddle-answer hidden>A dice!</p>

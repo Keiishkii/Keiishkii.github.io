@@ -108,7 +108,7 @@ html.boot_js
 
 .page_run
 {
-    background-color: #8cab991f;
+    background-color: color-mix(in srgb, var(--UI_chrome_accent_colour) 12.2%, transparent);
     border-color: var(--UI_chrome_accent_colour);
 }
 
@@ -123,7 +123,7 @@ html.boot_js
 .page_skip:focus-visible
 {
     border-color: var(--UI_hightlight_secondary_colour, var(--UI_chrome_accent_colour));
-    background-color: #16201b;
+    background-color: var(--UI_chrome_hover_colour);
     outline: none;
 }
 
@@ -167,8 +167,8 @@ html.boot_js
 
 @keyframes page_run_pulse
 {
-    0%, 100% { box-shadow: 0 0 4px 0 #8cab9955; border-color: var(--UI_chrome_accent_colour); }
-    50%      { box-shadow: 0 0 16px 3px #8cab99AA; border-color: #d7efe2; }
+    0%, 100% { box-shadow: 0 0 4px 0 color-mix(in srgb, var(--UI_chrome_accent_colour) 33.3%, transparent); border-color: var(--UI_chrome_accent_colour); }
+    50%      { box-shadow: 0 0 16px 3px color-mix(in srgb, var(--UI_chrome_accent_colour) 66.7%, transparent); border-color: #d7efe2; }
 }
 
 /* ----- Prompt above the code window: points at Run, and folds away once the code has run ----- */
@@ -335,12 +335,12 @@ html.boot_js
 .page_nav_link.is_active .page_nav_dot
 {
     background-color: var(--UI_chrome_accent_colour);
-    box-shadow: 0 0 10px #8cab99AA;
+    box-shadow: 0 0 10px color-mix(in srgb, var(--UI_chrome_accent_colour) 66.7%, transparent);
 }
 
 .page_nav_link.is_new .page_nav_dot
 {
-    box-shadow: 0 0 14px 2px #8cab99AA;
+    box-shadow: 0 0 14px 2px color-mix(in srgb, var(--UI_chrome_accent_colour) 66.7%, transparent);
 }
 
 /* Labels are hidden on narrower screens (dots only) and shown on hover, focus,
@@ -419,7 +419,7 @@ html.boot_js
 
     /* a soft green glow rising from the bottom edge, over a dark base for legibility */
     background:
-            radial-gradient(ellipse 60% 100% at 50% 100%, #8cab9966 0%, #8cab9922 45%, transparent 75%),
+            radial-gradient(ellipse 60% 100% at 50% 100%, color-mix(in srgb, var(--UI_chrome_accent_colour) 40%, transparent) 0%, color-mix(in srgb, var(--UI_chrome_accent_colour) 13.3%, transparent) 45%, transparent 75%),
             linear-gradient(to top, #000000AA, transparent);
 
     opacity: 0;
@@ -447,7 +447,7 @@ html.boot_js
     background-color: #101010E6;
     border: 1px solid var(--UI_chrome_accent_colour);
     border-radius: 5px;
-    box-shadow: 0 0 22px #8cab9955;
+    box-shadow: 0 0 22px color-mix(in srgb, var(--UI_chrome_accent_colour) 33.3%, transparent);
     pointer-events: auto;
 
     color: whitesmoke;
@@ -464,7 +464,7 @@ html.boot_js
 .page_scroll_cue_link:focus-visible
 {
     background-color: #181818;
-    box-shadow: 0 0 32px #8cab99AA;
+    box-shadow: 0 0 32px color-mix(in srgb, var(--UI_chrome_accent_colour) 66.7%, transparent);
 }
 
 /* Chevron drawn in CSS, so it doesn't depend on a font glyph */
@@ -498,8 +498,8 @@ html.boot_js
 
 @keyframes page_cue_glow
 {
-    0%, 100% { box-shadow: 0 0 14px #8cab9944; }
-    50%      { box-shadow: 0 0 32px #8cab99AA; }
+    0%, 100% { box-shadow: 0 0 14px color-mix(in srgb, var(--UI_chrome_accent_colour) 26.7%, transparent); }
+    50%      { box-shadow: 0 0 32px color-mix(in srgb, var(--UI_chrome_accent_colour) 66.7%, transparent); }
 }
 
 /* ----- Flash along the bottom edge each time a section appears (same glow as the cue above) ----- */
@@ -517,7 +517,7 @@ html.boot_js
     opacity: 0;
 
     background:
-            radial-gradient(ellipse 60% 100% at 50% 100%, #8cab9988 0%, #8cab9933 45%, transparent 75%),
+            radial-gradient(ellipse 60% 100% at 50% 100%, color-mix(in srgb, var(--UI_chrome_accent_colour) 53.3%, transparent) 0%, color-mix(in srgb, var(--UI_chrome_accent_colour) 20%, transparent) 45%, transparent 75%),
             linear-gradient(to top, #000000AA, transparent);
 }
 
@@ -633,7 +633,7 @@ html.wire_docked .page_stage .page_wire    /* beats the is_split rule below */
     width: 70%;
     margin: 0 auto 4px;
     border-radius: 3px;
-    background-color: #8cab9955;
+    background-color: color-mix(in srgb, var(--UI_chrome_accent_colour) 33.3%, transparent);
     visibility: hidden;
 }
 
@@ -656,7 +656,7 @@ html.wire_docked .page_stage .page_wire    /* beats the is_split rule below */
 .page_wire_section.is_new
 {
     border-color: var(--UI_chrome_accent_colour);
-    box-shadow: 0 0 12px #8cab9955;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--UI_chrome_accent_colour) 33.3%, transparent);
 }
 
 .page_wire_section span { display: block; }
@@ -858,8 +858,8 @@ html.wire_docked .page_stage .page_wire    /* beats the is_split rule below */
 .page_wire .page_wire_section.is_active
 {
     border-color: var(--UI_chrome_accent_colour);
-    background-color: #8cab9922;
-    box-shadow: 0 0 10px #8cab9955;
+    background-color: color-mix(in srgb, var(--UI_chrome_accent_colour) 13.3%, transparent);
+    box-shadow: 0 0 10px color-mix(in srgb, var(--UI_chrome_accent_colour) 33.3%, transparent);
 }
 
 .page_wire .page_wire_section.is_active .w_label,

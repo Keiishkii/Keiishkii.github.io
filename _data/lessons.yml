@@ -1,0 +1,94 @@
+# Every lesson, in the order it should be taken: software > subject > lesson.
+# This makes both the Learning Resources menu and the All Lessons page (AllLessons.html), so a lesson only needs adding
+# here. Lessons are numbered by their place in their subject, so to change the order, move them.
+#
+#   software   key, label, theme (its colours, see Themes.css), start (what to say to a beginner)
+#   subject    key, label, about, and theme if it differs from the software's
+#   lesson     label, url, level (Beginner, Intermediate or Advanced), about,
+#              and after: the lesson to do first, by its address (leave out if there isn't one)
+#
+# The picture comes from the lesson's own page, and so do its numbers of slides and exercises.
+
+- key: blender
+  label: Blender
+  theme: blender
+  start: New to Blender? Start with Modelling. The other subjects build on it.
+  children:
+    - key: modelling
+      label: Modelling
+      about: Making 3D shapes, and finding your way around Blender.
+      children:
+        - label: Introduction to 3D Modelling
+          url: /Lessons/IntroductionTo3DModelling
+          level: Beginner
+          about: Learn what 3D models are made of and how to move around Blender, then build a low poly house.
+    - key: materials
+      label: Materials and Textures
+      about: Giving your models colour and detail.
+      children:
+        - label: UV Mapping
+          url: /Lessons/UVMapping
+          level: Beginner
+          about: Unfold a 3D model so that a flat picture can be wrapped around it.
+          after: /Lessons/IntroductionTo3DModelling
+        - label: Texture Painting
+          url: /Lessons/TexturePainting
+          level: Beginner
+          about: Create materials, and paint colour straight onto a model.
+          after: /Lessons/UVMapping
+    - key: animation
+      label: Animation
+      about: Making characters move.
+      children:
+        - label: Introduction to Rigging
+          url: /Lessons/IntroductionToRigging
+          level: Intermediate
+          about: Give a character a skeleton, so that you can pose it.
+          after: /Lessons/IntroductionTo3DModelling
+        - label: Introduction to Animation
+          url: /Lessons/IntroductionToAnimation
+          level: Intermediate
+          about: Bring your rigged character to life with a walk cycle.
+          after: /Lessons/IntroductionToRigging
+
+- key: unity
+  label: Unity
+  theme: unity
+  start: New to Unity? Start with Getting Started. Its three lessons build one level together.
+  children:
+    - key: getting_started
+      label: Getting Started
+      about: Build a small platformer level, make it playable, then make it look good.
+      children:
+        - label: Introduction to the Unity Editor
+          url: /Lessons/UnityEditor
+          level: Beginner
+          about: Find your way around the editor, and block out a platformer level.
+        - label: Scripts, Components and Packages
+          url: /Lessons/ScriptsAndComponents
+          level: Beginner
+          about: Add a player to your level, and make it playable.
+          after: /Lessons/UnityEditor
+        - label: Materials
+          url: /Lessons/UnityMaterials
+          level: Beginner
+          about: Use colours, textures and models to polish your level.
+          after: /Lessons/ScriptsAndComponents
+    - key: shaders
+      label: Shaders
+      about: Small programs that decide where things are drawn, and what colour they are.
+      children:
+        - label: Introduction to Shaders
+          url: /Lessons/IntroductionToShaders
+          level: Beginner
+          about: Find out what shaders are, what they can do, and who makes them.
+        - label: Vertex Shader Graphs
+          url: /Lessons/VertexShaderGraphs
+          level: Intermediate
+          about: Move the points of a model to make a floating crystal and ocean waves.
+          after: /Lessons/IntroductionToShaders
+        - label: Fragment Shader Graphs
+          url: /Lessons/FragmentShaderGraphs
+          level: Intermediate
+          about: Change the colour of each pixel to scroll textures, blend them, and make fire.
+          after: /Lessons/VertexShaderGraphs

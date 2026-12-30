@@ -104,7 +104,7 @@ li:last-child .navigation_banner_content
 #navigation_banner .is_current .navigation_banner_content
 {
     color: whitesmoke;
-    background-color: #16201b;
+    background-color: var(--UI_chrome_hover_colour);
     box-shadow: inset 0 -2px 0 var(--UI_chrome_accent_colour);
 }
 
@@ -173,7 +173,7 @@ li:last-child .navigation_banner_content
     text-decoration: none;
 
     border: 0;
-    border-bottom: 1px solid #1a2620;
+    border-bottom: 1px solid var(--UI_chrome_divider_colour);
     box-shadow: inset 0 0 0 transparent;
 
     transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
@@ -196,7 +196,7 @@ li:last-child .navigation_banner_content
 #dropdown .dropdown_item[aria-current="page"]
 {
     color: whitesmoke;
-    background-color: #16201b;
+    background-color: var(--UI_chrome_hover_colour);
     box-shadow: inset 2px 0 0 var(--UI_chrome_accent_colour);
     outline: none;
 }
@@ -232,6 +232,15 @@ li:last-child .navigation_banner_content
 }
 #dropdown .submenu .submenu .dropdown_item { padding-left: 50px; }
 #dropdown .submenu .submenu .submenu .dropdown_item { padding-left: 66px; }
+
+/* A lesson's place in its subject */
+.dropdown_number
+{
+    display: inline-block;
+    min-width: 1.4em;
+    color: var(--UI_chrome_accent_colour);
+    font-family: var(--font_mono);
+}
 
 .dropdown_item.has-children .dropdown_label::after
 {

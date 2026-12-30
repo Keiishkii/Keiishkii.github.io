@@ -42,7 +42,7 @@
     #content_container .page_content .page_card:where(:has(.page_more)):hover
     {
         border-color: var(--UI_chrome_accent_colour);
-        box-shadow: 0 8px 25px black, 0 0 12px #8cab9944;
+        box-shadow: 0 8px 25px black, 0 0 12px color-mix(in srgb, var(--UI_chrome_accent_colour) 26.7%, transparent);
     }
 }
 
@@ -148,7 +148,7 @@
     {
         transform: translateY(-2px);
         border-color: var(--UI_chrome_accent_colour);
-        background-color: #8cab9933;
+        background-color: color-mix(in srgb, var(--UI_chrome_accent_colour) 20%, transparent);
     }
 }
 
@@ -762,7 +762,7 @@
 
     transform: none;
     border-color: var(--UI_chrome_accent_colour);
-    box-shadow: 0 14px 40px black, 0 0 22px #8cab9966;
+    box-shadow: 0 14px 40px black, 0 0 22px color-mix(in srgb, var(--UI_chrome_accent_colour) 40%, transparent);
 }
 
 #content_container .page_content .page_card.is_active .page_card_image

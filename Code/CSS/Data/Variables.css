@@ -3,12 +3,19 @@
     /*#region [ UI Colours ]*/
     --UI_hightlight_secondary_colour: #41c090;
 
+    /* These are the site's own colours, teal. Themes.css changes them for the lessons of a subject.
+       For a see-through one: color-mix(in srgb, var(--UI_chrome_accent_colour) 40%, transparent) */
+
     /* Theme: flat layered panels, thin lines and a green-grey accent, matching the code window */
     --UI_chrome_back_colour: #050706;       /* outer layer */
     --UI_chrome_front_colour: #101513;      /* inner, raised layer */
     --UI_chrome_line_colour: #273a31;       /* thin borders */
     --UI_chrome_text_colour: #a2c0b5;       /* muted labels and icons */
     --UI_chrome_accent_colour: #8cab99;     /* hover, current page */
+    --UI_chrome_edge_colour: #4b6b5b;       /* stronger borders. Must be written as #rrggbb: Deck Panel.js reads it */
+    --UI_chrome_hover_colour: #16201b;      /* behind menu entries and buttons being pointed at */
+    --UI_chrome_divider_colour: #1a2620;    /* faint lines between rows */
+    --UI_chrome_dim_colour: #33473d;        /* quiet marks, such as the dots of a grid */
     /*#endregion*/
 
     /*#region [ Z-Indexes ]*/

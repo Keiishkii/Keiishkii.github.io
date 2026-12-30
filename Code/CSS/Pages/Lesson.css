@@ -134,13 +134,13 @@
     max-height: 30vh;
 
     path, circle, rect { stroke-linejoin: round; stroke-linecap: round; }
-    .box { fill: #050706CC; stroke: var(--UI_chrome_line_colour); stroke-width: 1.5; }
+    .box { fill: color-mix(in srgb, var(--UI_chrome_back_colour) 80%, transparent); stroke: var(--UI_chrome_line_colour); stroke-width: 1.5; }
     .shader { stroke: var(--UI_hightlight_secondary_colour); }
-    .edge { fill: #41c09022; stroke: var(--UI_hightlight_secondary_colour); stroke-width: 2; }
-    .grid { fill: none; stroke: #33473d; stroke-width: 1; }
-    .px { fill: #8cab99; }
+    .edge { fill: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 13.3%, transparent); stroke: var(--UI_hightlight_secondary_colour); stroke-width: 2; }
+    .grid { fill: none; stroke: var(--UI_chrome_dim_colour); stroke-width: 1; }
+    .px { fill: var(--UI_chrome_accent_colour); }
     .hot { fill: var(--UI_hightlight_secondary_colour); }
-    .screen { fill: #0e2a2e; }
+    .screen { fill: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 20%, var(--UI_chrome_back_colour)); }
     .point { fill: whitesmoke; }
     .arrow { fill: none; stroke: var(--UI_chrome_accent_colour); stroke-width: 2; }
     text { fill: whitesmoke; font: 600 14px var(--font_display); text-anchor: middle; }
@@ -258,7 +258,7 @@
         transition: background-color 0.2s ease;
 
         &:nth-child(6) { border-top: 0; }
-        &:hover { background-color: #41c09014; }
+        &:hover { background-color: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 7.8%, transparent); }
     }
 
     button
@@ -329,8 +329,8 @@
     display: inline-block;
     min-width: 1.2em;
     padding: 0.1em 0.5em;
-    background-color: #181f1c;
-    border: 1px solid #4b6b5b;
+    background-color: var(--UI_chrome_front_colour);
+    border: 1px solid var(--UI_chrome_edge_colour);
     border-bottom-width: 3px;
     border-radius: 5px;
     color: whitesmoke;
@@ -398,7 +398,7 @@
     {
         padding: 8px 16px;
         background-color: #181818;
-        border: 1px solid #4b6b5b;
+        border: 1px solid var(--UI_chrome_edge_colour);
         border-radius: 5px;
         color: whitesmoke;
         font-size: var(--font_size_md);
@@ -424,7 +424,7 @@
     max-width: 100%;
     margin: 0 auto;
     overflow: hidden;
-    background-color: #050706CC;
+    background-color: color-mix(in srgb, var(--UI_chrome_back_colour) 80%, transparent);
     border: 1px solid var(--UI_chrome_line_colour);
     border-radius: 5px;
 
@@ -480,7 +480,7 @@
 }
 #content_container .page_content .lesson_demo :is(canvas:hover ~ .lesson_tick, .lesson_tick:hover, .lesson_tick:has(:focus-visible))
 {
-    background-color: #050706CC;
+    background-color: color-mix(in srgb, var(--UI_chrome_back_colour) 80%, transparent);
     border-color: var(--UI_chrome_line_colour);
     span { opacity: 1; }
 }
@@ -488,7 +488,7 @@
 {
     #content_container .page_content .lesson_demo .lesson_tick
     {
-        background-color: #050706CC;
+        background-color: color-mix(in srgb, var(--UI_chrome_back_colour) 80%, transparent);
         border-color: var(--UI_chrome_line_colour);
         span { opacity: 1; }
     }
@@ -538,7 +538,7 @@
     {
         min-height: 34px;
         padding: 4px 12px;
-        background-color: #41c09026;
+        background-color: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 14.9%, transparent);
         border: 1px solid var(--UI_hightlight_secondary_colour);
         border-radius: 5px;
         color: whitesmoke;
@@ -546,7 +546,7 @@
         cursor: pointer;
         transition: background-color 0.2s ease;
 
-        &:hover { background-color: #41c0904D; }
+        &:hover { background-color: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 30.2%, transparent); }
         &:focus-visible { outline: 2px solid var(--UI_hightlight_secondary_colour); outline-offset: 2px; }
     }
 
@@ -596,7 +596,7 @@
         &:focus-visible { outline: 2px solid var(--UI_hightlight_secondary_colour); outline-offset: -3px; }
         &[aria-pressed="true"]
         {
-            background-color: #41c09026;
+            background-color: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 14.9%, transparent);
             box-shadow: inset 0 -2px var(--UI_hightlight_secondary_colour);
             color: whitesmoke;
         }
@@ -612,14 +612,14 @@
     max-height: 46vh;
 
     path { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
-    .obj { stroke: var(--UI_hightlight_secondary_colour); fill: #41c09022; }
-    .out { stroke: #4b6b5b; stroke-dasharray: 4 5; }
+    .obj { stroke: var(--UI_hightlight_secondary_colour); fill: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 13.3%, transparent); }
+    .out { stroke: var(--UI_chrome_edge_colour); stroke-dasharray: 4 5; }
     .axis { stroke: whitesmoke; stroke-width: 1.5; }
     .grid { stroke: var(--UI_chrome_line_colour); stroke-width: 1.5; }
     .link { stroke: var(--UI_chrome_accent_colour); stroke-dasharray: 5 6; }
-    .cam { stroke: var(--UI_chrome_text_colour); fill: #a2c0b522; }
+    .cam { stroke: var(--UI_chrome_text_colour); fill: color-mix(in srgb, var(--UI_chrome_text_colour) 13.3%, transparent); }
     .origin { fill: whitesmoke; }
-    .cell { fill: #14201a; }
+    .cell { fill: var(--UI_chrome_hover_colour); }
     .px { fill: var(--UI_hightlight_secondary_colour); }
     text { fill: var(--UI_chrome_text_colour); font: 13px var(--font_mono); }
 }
@@ -643,6 +643,7 @@ html[data-view="riddle"] { overflow: hidden; }
         inset: var(--header_clearance) var(--deck_side) var(--deck_bottom);
         z-index: 2;
 
+        /* --riddle_fit is 1, or less if the riddle would be too tall for the window (Riddle.js) */
         display: grid;
         grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
         gap: 16px clamp(24px, 4vw, 80px);
@@ -660,7 +661,7 @@ html[data-view="riddle"] { overflow: hidden; }
     {
         display: block;
         justify-self: center;
-        width: min(100%, 62vh);
+        width: calc(var(--riddle_fit, 1) * min(100%, 62vh));
         height: auto;
         aspect-ratio: 1;
     }
@@ -676,9 +677,9 @@ html[data-view="riddle"] { overflow: hidden; }
 
     h1
     {
-        margin: 0 0 clamp(12px, 3.4vh, 44px);
+        margin: 0 0 calc(var(--riddle_fit, 1) * clamp(12px, 3.4vh, 44px));
         color: whitesmoke;
-        font-size: clamp(40px, min(6.6vw, 11.5vh), 124px);
+        font-size: calc(var(--riddle_fit, 1) * clamp(40px, min(6.6vw, 11.5vh), 124px));
         line-height: 1;
         letter-spacing: -0.04em;
     }
@@ -692,11 +693,11 @@ html[data-view="riddle"] { overflow: hidden; }
         li
         {
             margin: 0;
-            padding: clamp(8px, 1.6vh, 20px) 0;
+            padding: calc(var(--riddle_fit, 1) * clamp(8px, 1.6vh, 20px)) 0;
             border-top: 1px solid var(--UI_chrome_line_colour);
             color: #c5d3cc;
             font-family: var(--font_display);
-            font-size: clamp(21px, min(2.45vw, 4.6vh), 46px);
+            font-size: calc(var(--riddle_fit, 1) * clamp(21px, min(2.45vw, 4.6vh), 46px));
             text-wrap: balance;
             line-height: 1.25;
             letter-spacing: -0.01em;
@@ -705,7 +706,7 @@ html[data-view="riddle"] { overflow: hidden; }
         li::before { content: none; }
 
         /* A verse of four longer lines is a little smaller, so it still fits */
-        &:has(> li:nth-child(4)) li { padding-block: clamp(4px, min(1.3vh, 1vw), 16px); font-size: clamp(17px, min(1.52vw, 3.8vh), 36px); }
+        &:has(> li:nth-child(4)) li { padding-block: calc(var(--riddle_fit, 1) * clamp(4px, min(1.3vh, 1vw), 16px)); font-size: calc(var(--riddle_fit, 1) * clamp(17px, min(1.52vw, 3.8vh), 36px)); }
 
         strong { color: whitesmoke; font-weight: 600; transition: color 0.6s ease 0.6s; }
     }
@@ -718,15 +719,15 @@ html[data-view="riddle"] { overflow: hidden; }
         display: flex;
         align-items: center;
         gap: 12px 32px;
-        min-height: clamp(52px, 10vh, 96px);
-        margin-top: clamp(10px, 2.4vh, 28px);
+        min-height: calc(var(--riddle_fit, 1) * clamp(52px, 10vh, 96px));
+        margin-top: calc(var(--riddle_fit, 1) * clamp(10px, 2.4vh, 28px));
 
         p
         {
             margin: 0;
             color: var(--UI_hightlight_secondary_colour);
             font-family: var(--font_display);
-            font-size: clamp(36px, min(4.6vw, 8.4vh), 84px);
+            font-size: calc(var(--riddle_fit, 1) * clamp(36px, min(4.6vw, 8.4vh), 84px));
             font-weight: 700;
             line-height: 1;
             letter-spacing: -0.03em;
@@ -740,7 +741,7 @@ html[data-view="riddle"] { overflow: hidden; }
         border: 0;
         background-color: var(--UI_hightlight_secondary_colour);
         clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%);     /* the slant of the slide buttons */
-        color: #050706;
+        color: var(--UI_chrome_back_colour);
         font-family: var(--font_display);
         font-size: clamp(16px, 1.3vw, 22px);
         font-weight: 600;
@@ -757,13 +758,13 @@ html[data-view="riddle"] { overflow: hidden; }
         color: whitesmoke;
         font-size: var(--font_size_md);
 
-        &:hover, &:focus-visible { background-color: #4b6b5b; }
+        &:hover, &:focus-visible { background-color: var(--UI_chrome_edge_colour); }
     }
 
     @media (max-width: 800px)
     {
         .lesson_riddle { grid-template-columns: minmax(0, 1fr); }
-        .lesson_riddle canvas { order: -1; width: clamp(90px, 34vh - 110px, 100%); }
+        .lesson_riddle canvas { order: -1; width: calc(var(--riddle_fit, 1) * clamp(90px, 34vh - 110px, 100%)); }
         .riddle_code { display: none; }
         .riddle_answer { gap: 12px 20px; }
     }
@@ -820,7 +821,7 @@ html[data-view="riddle"] { overflow: hidden; }
     min-height: 58px;
     padding-right: 20px;
     overflow: hidden;
-    border: 1px dashed #4b6b5b;
+    border: 1px dashed var(--UI_chrome_edge_colour);
     border-radius: 5px;
     color: whitesmoke;
     font-family: var(--font_display);
@@ -851,14 +852,14 @@ html[data-view="riddle"] { overflow: hidden; }
 
     &[download]
     {
-        background-color: #12251d;
+        background-color: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 15%, var(--UI_chrome_back_colour));
         border: 1px solid var(--UI_hightlight_secondary_colour);
         &::before { background-color: var(--UI_hightlight_secondary_colour); }
-        &::after { background-color: #050706; mask-image: url("/Assets/Images/Icons/Download.svg"); }
+        &::after { background-color: var(--UI_chrome_back_colour); mask-image: url("/Assets/Images/Icons/Download.svg"); }
     }
 
-    &:hover, &:focus-visible { background-color: #16201b; border-color: var(--UI_chrome_text_colour); }
-    &[download]:is(:hover, :focus-visible) { background-color: #1d3a2f; border-color: var(--UI_hightlight_secondary_colour); }
+    &:hover, &:focus-visible { background-color: var(--UI_chrome_hover_colour); border-color: var(--UI_chrome_text_colour); }
+    &[download]:is(:hover, :focus-visible) { background-color: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 27%, var(--UI_chrome_back_colour)); border-color: var(--UI_hightlight_secondary_colour); }
     &:focus-visible { outline: 2px solid var(--UI_hightlight_secondary_colour); outline-offset: 3px; }
 }
 
@@ -989,7 +990,7 @@ html[data-view="riddle"] { overflow: hidden; }
         box-sizing: border-box;
         width: max(100%, min(900px, 72vw));
         padding: 16px 20px;
-        background-color: #0d1512;
+        background-color: var(--UI_chrome_front_colour);
         border: 1px solid var(--UI_hightlight_secondary_colour);
         border-radius: 5px;
         box-shadow: 0 10px 30px #000000B3;

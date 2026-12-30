@@ -127,7 +127,7 @@
 #page_footer .footer_link_button:hover .footer_button_visual,
 #page_footer .footer_link_button:focus-visible .footer_button_visual
 {
-    background-color: #16201b;
+    background-color: var(--UI_chrome_hover_colour);
 }
 
 #page_footer .footer_link_button:hover .footer_button_icon,

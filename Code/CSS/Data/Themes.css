@@ -1,0 +1,57 @@
+/* The colours of a subject, for pages with "theme" in their front matter, e.g. "theme: blender". Pages without it stay
+   teal, which is set in Variables.css.
+
+   To add a theme, copy a block, change its name and colours, and give it a background, here and at the bottom.
+   Demos and riddles follow by themselves: they work theirs out from the highlight colour (Theme.js). */
+
+/*#region [ Blender: orange ]*/
+[data-theme="blender"]
+{
+    --UI_hightlight_secondary_colour: #f0943c;
+    --UI_chrome_back_colour: #080604;
+    --UI_chrome_front_colour: #17130e;
+    --UI_chrome_line_colour: #46301d;
+    --UI_chrome_text_colour: #d0b293;
+    --UI_chrome_accent_colour: #c3987b;
+    --UI_chrome_edge_colour: #80593a;
+    --UI_chrome_hover_colour: #271a11;
+    --UI_chrome_divider_colour: #2e1f14;
+    --UI_chrome_dim_colour: #543c28;
+
+    #background_image { background-image: url('/Assets/Images/Backgrounds/Background%20-%20Blender.webp'); }
+}
+/*#endregion*/
+
+/*#region [ Unity: blue ]*/
+[data-theme="unity"]
+{
+    --UI_hightlight_secondary_colour: #4faaf2;
+    --UI_chrome_back_colour: #050709;
+    --UI_chrome_front_colour: #101418;
+    --UI_chrome_line_colour: #233749;
+    --UI_chrome_text_colour: #a2bbd8;
+    --UI_chrome_accent_colour: #81a8c5;
+    --UI_chrome_edge_colour: #426784;
+    --UI_chrome_hover_colour: #141f28;
+    --UI_chrome_divider_colour: #172430;
+    --UI_chrome_dim_colour: #2e4457;
+
+    #background_image { background-image: url('/Assets/Images/Backgrounds/Background%20-%20Unity.webp'); }
+}
+/*#endregion*/
+
+/*#region [ Changing theme ]*/
+/* When the last page had another theme, its background fades out over this page's (Theme.js) */
+[data-theme-from] #background_image::before
+{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--theme_from_picture) center / cover;
+    opacity: var(--theme_from_left, 0);
+    will-change: opacity;
+}
+[data-theme-from="teal"]    { --theme_from_picture: url('/Assets/Images/Backgrounds/Background.webp'); }
+[data-theme-from="blender"] { --theme_from_picture: url('/Assets/Images/Backgrounds/Background%20-%20Blender.webp'); }
+[data-theme-from="unity"]   { --theme_from_picture: url('/Assets/Images/Backgrounds/Background%20-%20Unity.webp'); }
+/*#endregion*/

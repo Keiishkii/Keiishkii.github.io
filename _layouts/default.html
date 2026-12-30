@@ -14,6 +14,7 @@
       scripts:        page-specific scripts, as a list of addresses
       view_modes:     adds the switch between views: true for Simple / Complex, or a list of the page's own views
                       in the form of _data/view_modes.yml (see Viewing Modes.css). With only one there is no switch
+      theme:          optional, the colours of a subject: "blender" or "unity" (Themes.css). Teal without it
       permalink:      the page's address, without ".html", e.g. /INCISIV
 {%- endcomment -%}
 {%- if page.title -%}
@@ -29,7 +30,7 @@
 {%- if page.view_modes -%}
     {%- if page.view_modes.first -%}{%- assign views = page.view_modes -%}{%- else -%}{%- assign views = site.data.view_modes -%}{%- endif -%}
 {%- endif %}
-<html lang = "en"{% if page.view_modes %} data-view = "{{ views.first.key }}" data-views = "{{ views | map: 'key' | join: ' ' }}"{% endif %}>
+<html lang = "en"{% if page.theme %} data-theme = "{{ page.theme }}"{% endif %}{% if page.view_modes %} data-view = "{{ views.first.key }}" data-views = "{{ views | map: 'key' | join: ' ' }}"{% endif %}>
 <head>
     <!--#region [ Page Meta ]  -->
     <meta charset="UTF-8">
@@ -72,6 +73,7 @@
     <!--#region [ Stylesheets ]  -->
     <link rel = "stylesheet" href = "/Code/CSS/Data/Variables.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Background.css">
+    <link rel = "stylesheet" href = "/Code/CSS/Data/Themes.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Title%20Banner.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Navigation%20Banner.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Search.css">
@@ -90,6 +92,7 @@
 
     <!--#region [ Scripts ]  -->
     <script src = "/Code/Javascript/Frame%20Guard.js"></script>
+    <script src = "/Code/Javascript/Theme.js"></script>
     <script src = "/Code/Javascript/Background.js"></script>
     <script src = "/Code/Javascript/Content%20Toggle.js"></script>
     <script src = "/Code/Javascript/Navigation%20Banner.js"></script>

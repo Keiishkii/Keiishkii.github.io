@@ -171,7 +171,7 @@
     #content_container .page_content .gallery_tile:hover
     {
         transform: translateY(-4px) scale(1.015);
-        box-shadow: 0 8px 25px black, 0 0 12px #8cab9944;
+        box-shadow: 0 8px 25px black, 0 0 12px color-mix(in srgb, var(--UI_chrome_accent_colour) 26.7%, transparent);
     }
 
     #content_container .page_content .gallery_tile:hover .gallery_tile_image img
@@ -322,7 +322,7 @@ html:has(.gallery_viewer[open])
 .gallery_viewer button:focus-visible
 {
     color: whitesmoke;
-    background-color: #16201b;
+    background-color: var(--UI_chrome_hover_colour);
     border-color: var(--UI_chrome_accent_colour);
     outline: none;
 }
