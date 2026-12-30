@@ -108,6 +108,20 @@
 
 .viewing_mode_option:focus-visible { box-shadow: inset 0 -2px 0 var(--UI_chrome_accent_colour); }
 
+/* A tick after the name of an exercise that has every step done (Exercises.js) */
+.viewing_mode_tick
+{
+    display: inline-block;
+    width: 5px;
+    height: 10px;
+    margin: 0 2px 1px 9px;
+    border: solid var(--UI_chrome_accent_colour);
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+}
+.viewing_mode_option:has(.viewing_mode_tick) { opacity: 0.85; }
+.viewing_mode_option[aria-pressed="true"]:has(.viewing_mode_tick) { opacity: 1; }
+
 /* A view's shorter label, for phones */
 .viewing_mode_short { display: none; }
 
@@ -122,6 +136,7 @@
         padding: 0 14px 0 8px;
         .viewing_mode_label { display: none; }
         .viewing_mode_option { padding: 0 7px; }
+        .viewing_mode_tick { position: absolute; top: 5px; right: 1px; width: 3px; height: 7px; margin: 0; }
     }
 }
 

@@ -3,12 +3,13 @@ layout: default
 title: Renders
 permalink: /Renders
 description: "3D models and renders by Charlie Lloyd-Buckingham."
-image: /Assets/Images/Gallery%20Images/Renders/Gauntlet.png
+image: /Assets/Images/Gallery%20Images/Renders/Player%20Character.png
 redirect_from:
   - /Code/HTML/Pages/Renders.html
 styles:
   - /Code/CSS/General/Gallery.css
 scripts:
+  - /Code/Javascript/Model Viewer.js
   - /Code/Javascript/Gallery.js
 ---
 <!-- Page Content -->
@@ -25,20 +26,34 @@ scripts:
                 <article class="page_content page_roomy">
 
                     <section class="page_section" id="section_gallery">
-                        <p>3D models and renders. Select a piece to view it full size.</p>
+                        <p>3D models and renders, from game projects and practice. Select a piece to view it full size. The ones marked <strong>3D</strong> are the models themselves: drag to turn them around, and scroll or pinch to zoom. They are free to use in education: see the <a href="#section_licence">licence</a>.</p>
 
                         <div class="gallery_toolbar">
                             <label for="gallery_size">Tile size</label>
                             <input type="range" id="gallery_size" min="0" max="100" value="40" data-gallery-size>
-                            <span class="gallery_count">1 piece</span>
+                            <span class="gallery_count">{{ site.data.renders | size }} pieces</span>
                         </div>
 
                         <ul class="gallery_grid" data-gallery aria-label="Renders">
-                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Renders/Gauntlet.webp" data-title="Gauntlet" data-series="">
-                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Renders/Thumbnails/Gauntlet.webp" alt="3D render of a gauntlet" loading="lazy" width="600" height="521"></span>
-                            <span class="gallery_tile_caption"><span class="gallery_tile_title">Gauntlet</span></span>
+                        {%- for piece in site.data.renders %}
+                        {%- comment %} The time the render was last changed goes on the end of its address, so that browsers fetch a new render instead of showing a saved copy of the old one {% endcomment %}
+                        {%- assign picture = "/Assets/Images/Gallery Images/Renders/" | append: piece.name | append: ".webp" %}
+                        {%- assign file = site.static_files | where: "path", picture | first %}
+                        {%- assign version = file.modified_time | date: "%s" %}
+                        <li><button class="gallery_tile" type="button" data-src="{{ picture }}?v={{ version }}" data-title="{{ piece.name }}" data-series="{{ piece.series }}"
+                            {%- if piece.model %} data-model="/Assets/Models/Gallery/{{ piece.name }}" data-model-view="{{ piece.model.yaw }} {{ piece.model.pitch }} {{ piece.model.distance }} {{ piece.model.glow }} {{ piece.model.exposure | default: 1 }}"{% endif %}>
+                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Renders/Thumbnails/{{ piece.name }}.webp?v={{ version }}" alt="{{ piece.alt | escape }}" loading="lazy" width="{{ piece.size[0] }}" height="{{ piece.size[1] }}">
+                                {%- if piece.model %}<span class="gallery_tile_badge">3D</span>{% endif %}</span>
+                            <span class="gallery_tile_caption">{% if piece.series %}<span class="gallery_tile_series">{{ piece.series }}</span>{% endif %}<span class="gallery_tile_title">{{ piece.name }}</span></span>
                         </button></li>
+                        {%- endfor %}
                         </ul>
+                    </section>
+
+                    <!-- Licence -->
+                    <section class="page_section" id="section_licence">
+                        <h2>Licence</h2>
+                        {% include licence-note.html what="The 3D models on this page, and the renders of them," %}
                     </section>
 
                     <!-- More -->

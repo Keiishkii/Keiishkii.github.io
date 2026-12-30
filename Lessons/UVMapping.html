@@ -67,10 +67,10 @@ scripts:
                             <li><button type="button" aria-expanded="false">What is <strong>Object</strong> mode in Blender?</button><p>For moving, rotating and scaling whole objects</p></li>
                             <li><button type="button" aria-expanded="false">What is <strong>Edit</strong> mode in Blender?</button><p>For editing a mesh’s vertices, edges and faces</p></li>
                             <li><button type="button" aria-expanded="false">What is <strong>Sculpt</strong> mode in Blender?</button><p>For shaping a mesh with brushes, like clay</p></li>
-                            <li><button type="button" aria-expanded="false">What is the key to scale an object?</button><p><strong>S</strong></p></li>
-                            <li><button type="button" aria-expanded="false">What is the key to rotate an object?</button><p><strong>R</strong></p></li>
-                            <li><button type="button" aria-expanded="false">What is the key to move an object?</button><p><strong>G</strong>, for grab</p></li>
-                            <li><button type="button" aria-expanded="false">What is the key to extrude?</button><p><strong>E</strong>, in Edit mode</p></li>
+                            <li><button type="button" aria-expanded="false">What is the key to scale an object?</button><p><kbd>S</kbd></p></li>
+                            <li><button type="button" aria-expanded="false">What is the key to rotate an object?</button><p><kbd>R</kbd></p></li>
+                            <li><button type="button" aria-expanded="false">What is the key to move an object?</button><p><kbd>G</kbd>, for grab</p></li>
+                            <li><button type="button" aria-expanded="false">What is the key to extrude?</button><p><kbd>E</kbd>, in Edit mode</p></li>
                         </ol>
                     </section>
 
@@ -220,7 +220,8 @@ scripts:
                         <div class="lesson_split lesson_split_wide">
                             <div class="deck_piece">
                                 <p class="lesson_lead">The same model and the same texture, but a <strong>different unwrap</strong>.</p>
-                                <p>Compare the colours on the face with the last slide.</p>
+                                <p>You can see how different parts of the monkeys face are now different colours from the last slide, even with the same texture.</p>
+                                <p>A general rule is to always do your unwrapping before you start working on your textures. This can be broken in some situations though.</p>
                             </div>
                             <figure class="lesson_figure deck_piece">
                                 <img src="/Assets/Images/Lessons/UV%20Mapping/Monkey%20Messy%20Unwrap.webp" alt="The same monkey head with its surface cut into many small, crowded UV islands, so its colours are broken up" width="1400" height="616" loading="lazy">
@@ -255,8 +256,8 @@ scripts:
                             <div class="deck_piece">
                                 <p class="lesson_lead">The quick and easy way of UV mapping.</p>
                                 <ol class="lesson_numbers lesson_numbers_small">
-                                    <li>In <strong>Edit</strong> mode, press <strong>A</strong> to select all of the geometry</li>
-                                    <li>Press <strong>U</strong> to open the UV mapping menu</li>
+                                    <li>In <strong>Edit</strong> mode, press <kbd>A</kbd> to select all of the geometry</li>
+                                    <li>Press <kbd>U</kbd> to open the UV mapping menu</li>
                                     <li>Choose <strong>Smart UV Project</strong></li>
                                     <li>A small menu opens: have a play with the settings. Can you figure out what the <strong>Island Margin</strong> does?</li>
                                 </ol>
@@ -275,7 +276,10 @@ scripts:
                                 <p class="lesson_lead">Think of them like planning <strong>where you would cut</strong> a shape out of paper.</p>
                                 <ol class="lesson_numbers lesson_numbers_small">
                                     <li>Select the edges you wish to cut along</li>
-                                    <li>Choose <strong>Mark Seam</strong> in the UV mapping menu</li>
+                                    <li>Press <kbd>U</kbd> to open the UV mapping menu</li>
+                                    <li>Choose <strong>Mark Seam</strong> to let Blender know this is where you want the model to be cut, do this for all seams you want to mark.</li>
+                                    <li>Press <kbd>U</kbd> to open the UV mapping menu again</li>
+                                    <li>And finally choose <strong>Unwrap Angle Based</strong></li>
                                 </ol>
                             </div>
                             <figure class="lesson_figure deck_piece">
@@ -324,6 +328,7 @@ scripts:
                         <h2>Exercise materials</h2>
                         <div>
                             <a class="exercise_material" href="/Assets/Textures/Lessons/Gradient.png" download><span>Gradient texture</span> <small>Download PNG file</small></a>
+                            <a class="exercise_material" href="/Assets/Models/Lessons/Monkey.blend" download><span>Monkey</span> <small>Download BLEND file</small></a>
                             <a class="exercise_material" href="/Assets/Models/Lessons/UV%20Unwrapped%20Monkey.blend" download><span>Unwrapped monkey</span> <small>Download BLEND file</small></a>
                         </div>
                     </section>
@@ -343,25 +348,20 @@ scripts:
                             <div>
                                 {% include exercise-help.html %}
                                 <ol class="exercise_steps">
-                                    <li><label><input type="checkbox"> <span>Open Blender, and add a <strong>Monkey</strong> mesh, or use a model of your own</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Download the <strong>Monkey</strong> model and open it in Blender</span></label></li>
                                     <li><label><input type="checkbox"> <span>Switch to the <strong>UV Editing</strong> workspace</span></label></li>
-                                    <li><label><input type="checkbox"> <span>In <strong>Edit</strong> mode, press <strong>A</strong> to select everything</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <strong>U</strong>, and choose <strong>Smart UV Project</strong>. Keep the settings as they are the first time</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Give it a material that uses the <strong>gradient texture</strong> from the exercise materials, so you can see where each part of the image ends up</span></label></li>
+                                    <li><label><input type="checkbox"> <span>In <strong>Edit</strong> mode, press <kbd>A</kbd> to select everything</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <kbd>U</kbd>, and choose <strong>Smart UV Project</strong>. Keep the settings as they are the first time</span></label></li>
                                     <li><label><input type="checkbox"> <span>Unwrap it again with a different <strong>Angle Limit</strong>. What happens to the number of islands?</span></label></li>
                                     <li><label><input type="checkbox"> <span>Unwrap it again with a different <strong>Island Margin</strong>. What does it change?</span></label></li>
                                 </ol>
                                 <details class="lesson_hint">
                                     <summary>I can’t see any islands</summary>
-                                    <p>The UV editor only shows what is selected. Press A over the 3D view, in Edit mode.</p>
+                                    <p>The UV editor only shows what is selected. Press <kbd>A</kbd> over the 3D view, in Edit mode.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>It is hard to see any stretching</summary>
                                     <p>The gradient shows where the colours come from, but not stretching. For that, create a new image in Blender and set its Generated Type to Color Grid: its squares should stay square.</p>
-                                </details>
-                                <details class="lesson_hint">
-                                    <summary>My texture doesn’t show on the model</summary>
-                                    <p>Check that the image is connected to the Base Color of the material, and that the 3D view is set to Material Preview.</p>
                                 </details>
                             </div>
                             <figure class="exercise_target">
@@ -375,7 +375,7 @@ scripts:
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
-                        <h2>Check yourself</h2>
+                        <h2>Check your knowledge</h2>
                         <p>Can you answer these without looking at the slides?</p>
                         <ol class="lesson_numbers lesson_numbers_small">
                             <li>What do the letters U and V stand for a position on?</li>
@@ -391,6 +391,7 @@ scripts:
                         <h2>Exercise materials</h2>
                         <div>
                             <a class="exercise_material" href="/Assets/Textures/Lessons/Gradient.png" download><span>Gradient texture</span> <small>Download PNG file</small></a>
+                            <a class="exercise_material" href="/Assets/Models/Lessons/Monkey.blend" download><span>Monkey</span> <small>Download BLEND file</small></a>
                             <a class="exercise_material" href="/Assets/Models/Lessons/Manual%20UV%20Unwrapped%20Monkey.blend" download><span>Manually unwrapped monkey</span> <small>Download BLEND file</small></a>
                         </div>
                     </section>
@@ -415,14 +416,14 @@ scripts:
                                     <li><label><input type="checkbox"> <span>Start from the same model as exercise 1, with the <strong>gradient texture</strong> on it</span></label></li>
                                     <li><label><input type="checkbox"> <span>In <strong>Edit</strong> mode, switch to selecting <strong>edges</strong></span></label></li>
                                     <li><label><input type="checkbox"> <span>Select a loop of edges where a cut would be hard to notice, such as around the neck or behind an ear</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <strong>U</strong>, and choose <strong>Mark Seam</strong>. The edges are now highlighted</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <strong>A</strong> to select everything, then <strong>U</strong>, and choose <strong>Unwrap</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <kbd>U</kbd>, and choose <strong>Mark Seam</strong>. The edges are now highlighted</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select everything, then <kbd>U</kbd>, and choose <strong>Unwrap</strong></span></label></li>
                                     <li><label><input type="checkbox"> <span>Look for stretching. Add another seam where it is worst, and unwrap again</span></label></li>
                                     <li><label><input type="checkbox"> <span>Compare it with your Smart UV Project from exercise 1</span></label></li>
                                 </ol>
                                 <details class="lesson_hint">
                                     <summary>Selecting edges one at a time is slow</summary>
-                                    <p>Hold Alt and click an edge to select the whole loop. Hold Shift as well to add another.</p>
+                                    <p>Hold <kbd>Alt</kbd> and click an edge to select the whole loop. Hold <kbd>Shift</kbd> as well to add another.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>Part of my model is badly stretched</summary>
@@ -430,7 +431,7 @@ scripts:
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>I marked a seam in the wrong place</summary>
-                                    <p>Select it, press U, and choose Clear Seam.</p>
+                                    <p>Select it, press <kbd>U</kbd>, and choose Clear Seam.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>Nothing changed after I added a seam</summary>
@@ -448,7 +449,7 @@ scripts:
                     </section>
 
                     <section class="page_section exercise exercise_2_only" id="exercise_check_2">
-                        <h2>Check yourself</h2>
+                        <h2>Check your knowledge</h2>
                         <p>Can you answer these without looking at the slides?</p>
                         <ol class="lesson_numbers lesson_numbers_small">
                             <li>Why does a sphere always stretch, or need cuts, while a cube doesn’t?</li>

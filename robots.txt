@@ -1,3 +1,29 @@
+# Search engines are welcome. Training AI on this site is not allowed: https://www.keiishkii.com/Attributions#section_licence
+
+# Crawlers that collect training data for AI, and names that search engines look for before using a page for it.
+# Google-Extended and Applebot-Extended do not change how the site appears in searches
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: anthropic-ai
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: AI2Bot
+User-agent: Diffbot
+User-agent: omgili
+User-agent: Webzio-Extended
+User-agent: PanguBot
+User-agent: Timpibot
+User-agent: ImagesiftBot
+User-agent: img2dataset
+Disallow: /
+
 User-agent: *
 Allow: /
 

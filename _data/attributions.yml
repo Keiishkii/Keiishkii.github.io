@@ -113,6 +113,35 @@
       source: "https://www.mixamo.com/#/?page=1&query=the+boss&type=Character"
       changes: Posed and rendered in Blender, for all the pictures of him in the lesson
       image: /Assets/Images/Lessons/Rigging/The%20Boss.webp
+    - title: "Pivot Animator, two screenshots"
+      author: Pivot Animator
+      source: https://pivotanimator.net/
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Rigging/Pivot%20Animator.webp
+    - title: "Rick and Morty"
+      author: © Adult Swim
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Rigging/Rick%20And%20Morty.webp
+    - title: "Final Space"
+      author: © TBS
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Rigging/Final%20Space.webp
+    - title: "Arcane"
+      author: © Riot Games
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Rigging/Arcane.webp
+    - title: "KPop Demon Hunters"
+      author: © Sony Pictures Animation and Netflix
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Rigging/KPop%20Demon%20Hunters.webp
+    - title: "Luca, behind the scenes"
+      author: © Disney/Pixar
+      changes: Converted to WebP
+      image: /Assets/Images/Lessons/Rigging/Luca.webp
+    - title: "Avengers: Infinity War"
+      author: © Marvel Studios
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Rigging/Infinity%20War.webp
 
 - key: animation
   page: Introduction to Animation

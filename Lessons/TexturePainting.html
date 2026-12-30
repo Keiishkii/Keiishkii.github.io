@@ -196,13 +196,15 @@ scripts:
                             </div>
                         </div>
                         <p class="lesson_lead lesson_pair_note deck_piece">Use <strong>Blender</strong>, or software such as <strong>Substance Painter</strong> or <strong>Material Maker</strong>, which is free.</p>
+                        <p>For us though, we will be making our materials directly in Blender.</p>
                     </section>
 
                     <section class="page_section complex_only" id="slide_materials" data-slide-label="Materials" data-transition="push" data-code="materials.Add(material);">
                         <h2>Creating materials in Blender</h2>
                         <div class="lesson_split">
                             <div class="deck_piece">
-                                <p class="lesson_lead">After selecting your object, you will be able to access the <strong>Materials</strong> tab.</p>
+                                <p class="lesson_lead">After selecting your object, you will be able to access the <span class="lesson_icon_word"><img class="lesson_icon" src="/Assets/Images/Icons/Blender%20Materials%20Tab.svg" alt="" width="24" height="24"> <strong>Materials</strong></span> tab.</p>
+                                <p>Look for this symbol, a red circle split into quarters, down the side of the Properties editor.</p>
                                 <p>Use the <strong>New</strong> button to create a material, or the <strong>+</strong> button to add a slot for another one. The drop-down beside New picks a material that already exists.</p>
                             </div>
                             <figure class="lesson_figure deck_piece">
@@ -217,7 +219,7 @@ scripts:
                             <div class="deck_piece">
                                 <p class="lesson_lead">Once you have a material, you will be able to see all the different <strong>properties</strong> for how it is rendered.</p>
                                 <p>For starters, try changing the <strong>Base Color</strong> of the material. Your object will change to that colour too.</p>
-                                <p>If it doesn’t, switch the 3D view to <strong>Material Preview</strong>.</p>
+                                <p>If it doesn’t, switch the 3D view to <strong>Material Preview</strong> by pressing the <kbd>Z</kbd>.</p>
                             </div>
                             <figure class="lesson_figure deck_piece">
                                 <img src="/Assets/Images/Lessons/Texture%20Painting/Material%20Properties.webp" alt="The properties of a material in Blender, with a blue Base Color, and sliders such as Metallic, Roughness and Alpha" width="524" height="484" loading="lazy">
@@ -252,6 +254,53 @@ scripts:
                             <figure class="lesson_figure deck_piece">
                                 <img src="/Assets/Images/Lessons/Texture%20Painting/Create%20Image.webp" alt="The Create a New Image menu, with its name, width, height, colour and type" width="385" height="320" loading="lazy">
                             </figure>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_use_texture" data-slide-label="Using textures" data-transition="wipe" data-code="material.baseColor = texture;">
+                        <h2>Using textures with your materials</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">In the <span class="lesson_icon_word"><img class="lesson_icon" src="/Assets/Images/Icons/Blender%20Materials%20Tab.svg" alt="" width="24" height="24"> <strong>Materials</strong></span> tab, click the <strong>yellow dot</strong> beside Base Color.</p>
+                                        <p>The dot lets you swap a plain colour for something else, such as a texture. The other properties have one too.</p>
+                                    </div>
+                                    <figure class="lesson_figure deck_piece">
+                                        <img src="/Assets/Images/Lessons/Texture%20Painting/Base%20Color%20Dot.webp" alt="The Surface properties of a material in Blender, with a ring around the yellow dot between Base Color and its colour" width="487" height="345" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">In the menu that opens, choose <strong>Image Texture</strong>.</p>
+                                        <p>It is in the Texture column. Your model will turn black, but only until you choose a texture for it.</p>
+                                    </div>
+                                    <figure class="lesson_figure deck_piece">
+                                        <img src="/Assets/Images/Lessons/Texture%20Painting/Image%20Texture%20Menu.webp" alt="The menu that the dot opens, with a ring around Image Texture in the Texture column" width="1180" height="445" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">Now choose the <strong>texture</strong> to use.</p>
+                                        <p>Click the picture icon for one that is already in Blender, <strong>Open</strong> for one from a file, or <strong>New</strong> to make one.</p>
+                                        <p>If you can’t see it on your model, switch the 3D view to <strong>Material Preview</strong> with <kbd>Z</kbd>.</p>
+                                    </div>
+                                    <div class="lesson_pair deck_piece">
+                                        <figure class="lesson_figure">
+                                            <img src="/Assets/Images/Lessons/Texture%20Painting/Choose%20Texture.webp" alt="Image Texture beside Base Color, with a ring around the row below it: a picture icon, New and Open" width="487" height="345" loading="lazy">
+                                            <figcaption>Choose a texture</figcaption>
+                                        </figure>
+                                        <figure class="lesson_figure">
+                                            <img src="/Assets/Images/Lessons/Texture%20Painting/Textured%20Cube.webp" alt="A cube in Blender with a gradient texture on it" width="640" height="453" loading="lazy">
+                                            <figcaption>The texture on a model</figcaption>
+                                        </figure>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </section>
 
@@ -343,7 +392,7 @@ scripts:
                                 </ol>
                                 <details class="lesson_hint">
                                     <summary>How do I change the size of my brush?</summary>
-                                    <p>Press F, move the mouse, and click. Shift and F changes its strength in the same way.</p>
+                                    <p>Press <kbd>F</kbd>, move the mouse, and click. <kbd>Shift</kbd> + <kbd>F</kbd> changes its strength in the same way.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>I can’t see my texture in the image editor</summary>
@@ -369,7 +418,7 @@ scripts:
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
-                        <h2>Check yourself</h2>
+                        <h2>Check your knowledge</h2>
                         <p>Can you answer these without looking at the slides?</p>
                         <ol class="lesson_numbers lesson_numbers_small">
                             <li>What is the difference between a material and a texture?</li>

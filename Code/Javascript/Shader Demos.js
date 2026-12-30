@@ -22,7 +22,7 @@
  * Those for the Blender lessons are in Blender Demos.js, which has to be loaded first.
  *
  *   crystal    height, speed: floats up and down.  offset: moved by hand instead
- *   waves      height, scale, speed: a flat plane moved by noise
+ *   waves      height, scale, speed: a flat plane moved by noise, and coloured by it: the brighter, the higher
  *   noise      the noise itself, seen from above; with a readout, a point that samples it
  *   sample     a texture beside a sphere that wears it, with the same UV marked on both. The pointer moves it, on either; with a readout.
  *              data-demo-texture="<picture>" wears that picture, twice as wide as it is high, in place of the numbered squares
@@ -382,7 +382,7 @@
             for (x = count - 1; x >= 0; x--) {
                 var a = z * (count + 1) + x;
                 var corners = [points[a], points[a + 1], points[a + count + 2], points[a + count + 1]];
-                var level = tall ? (corners[0].value + corners[2].value) / 2 : 0.35;
+                var level = (corners[0].value + corners[2].value) / 2;        // the noise shows even when it is flat
                 polygon(pen, corners.map(function (corner) { return corner.at; }));
                 pen.fillStyle = 'rgb(' + mix(level).join() + ')';
                 pen.fill();
@@ -915,7 +915,7 @@
         });
     }
 
-    var BLANK = 0.7, WORKING = 2.4, APPLY = 0.35;       // seconds for each part of the pixels demo
+    var BLANK_TIME = 0.7, WORK_TIME = 2.4, APPLY_TIME = 0.35;       // seconds for each part of the pixels demo
 
     // Small programs, each given the UV of one pixel, and a height that keeps circles round
     var PROGRAMS = {
@@ -946,11 +946,11 @@
             demo.run = run;
             demo.began = demo.time;
         }
-        var end = BLANK + WORKING + APPLY;
+        var end = BLANK_TIME + WORK_TIME + APPLY_TIME;
         var time = reducedMotion ? end : Math.min(end, demo.time - demo.began);      // stops on the finished picture
-        var working = time > BLANK && time < BLANK + WORKING;
-        var done = clamp((time - BLANK) / WORKING);
-        var applied = ease(clamp((time - BLANK - WORKING) / APPLY));
+        var working = time > BLANK_TIME && time < BLANK_TIME + WORK_TIME;
+        var done = clamp((time - BLANK_TIME) / WORK_TIME);
+        var applied = ease(clamp((time - BLANK_TIME - WORK_TIME) / APPLY_TIME));
         var cell = width / across;
 
         // Every pixel goes through this together: none of them waits for another
@@ -976,7 +976,7 @@
         pen.strokeRect(column * cell, row * cell, cell, cell);
 
         if (demo.output) {
-            var result = time <= BLANK ? 'waiting' : working ? 'working…' : '#' + PROGRAMS[name]((column + 0.5) / across, 1 - (row + 0.5) / down).map(function (part) {
+            var result = time <= BLANK_TIME ? 'waiting' : working ? 'working…' : '#' + PROGRAMS[name]((column + 0.5) / across, 1 - (row + 0.5) / down).map(function (part) {
                 return ('0' + Math.round(clamp(part) * 255).toString(16)).slice(-2);
             }).join('');
             demo.output.textContent = 'Pixel (' + column + ', ' + (down - 1 - row) + ')  →  ' + result;

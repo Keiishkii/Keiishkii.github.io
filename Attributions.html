@@ -1,8 +1,11 @@
 ---
 layout: default
-title: Attributions
+title: Licence and Attributions
 permalink: /Attributions
-description: "Credits for the images on this website that were made by other people, with their sources and licences."
+description: "How the work on this website can be used, and credits for the images that were made by other people."
+redirect_from:
+  - /Licence
+  - /License
 twitter_card: summary
 styles:
   - /Code/CSS/Pages/Attributions.css
@@ -13,15 +16,30 @@ styles:
         <article id="content_container">
             <!-- Title -->
             <header class="page_title">
-                <h1>Attributions</h1>
+                <h1>Licence and Attributions</h1>
             </header>
 
             <!-- Content -->
             <section class="content">
                 <article class="page_content page_roomy">
 
+                    <section class="page_section" id="section_licence">
+                        <h2>Licence</h2>
+                        <p>Everything on this website is © Charlie Lloyd-Buckingham, unless it is credited to someone else. That includes the lessons and their exercises, the files to download, and the 3D models, renders, artwork, images, videos, writing and code.</p>
+                        <ul>
+                            <li><strong>Educational use is allowed.</strong> You can use my work for teaching, studying and coursework, without asking me or crediting me.</li>
+                            <li><strong>Any other use needs my permission first, and credit.</strong> That includes fan projects, even free ones, and anything commercial.</li>
+                            <li><strong>Training AI is not allowed.</strong> You may not use anything on this website to train, fine-tune or test AI models, or add it to a dataset for them. This applies to everyone, including for education and research.</li>
+                        </ul>
+                        <p>When credit is needed, put this somewhere people will see it, with the name of what you used:</p>
+                        <p class="credit_example">“Gauntlet” by <span>Charlie Lloyd-Buckingham</span><br>www.keiishkii.com</p>
+                        <p>To ask for permission, please get in touch with any of the contact methods at the bottom of the page, or send email to me at <strong><a href="mailto:keiishkii@gmail.com">keiishkii@gmail.com</a></strong>.</p>
+                    </section>
+
                     <section class="page_section" id="section_about">
-                        <p>Some of the images on this website were made by other people. This page credits them, grouped by the page they appear on.</p>
+                        <h2>Work by other people</h2>
+                        <p>Some of the images on this website were made by other people, so my licence does not cover them. They are credited below, grouped by the page they appear on, and keep their own licences.</p>
+                        <p>Names, logos and pictures that belong to universities, companies, software or teams I have worked with also stay with their owners.</p>
                         <p>Where no licence is listed, I haven’t found one, and all rights stay with the owner. If something of yours is here and you would like it changed or removed, please get in touch with the email button at the bottom of the page.</p>
                     </section>
                     {% for group in site.data.attributions %}

@@ -101,6 +101,34 @@
         &:focus-visible::after { outline: 2px solid var(--UI_hightlight_secondary_colour); outline-offset: -2px; }
     }
 
+    /* On the corner of the picture, when every exercise is finished (Lesson Progress.js) */
+    .lesson_done
+    {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 4px 11px 4px 9px;
+        color: whitesmoke;
+        background-color: #101010E6;
+        border: 1px solid var(--UI_hightlight_secondary_colour);
+        border-radius: 5px;
+        font-size: var(--font_size_sm);
+        line-height: 1.4;
+        pointer-events: none;           /* the card behind it can still be clicked */
+
+        &::before
+        {
+            content: "";
+            display: inline-block;
+            width: 5px;
+            height: 10px;
+            margin: 0 9px 1px 3px;
+            border: solid var(--UI_hightlight_secondary_colour);
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+    }
+
     .lesson_facts { margin-top: auto; padding-top: 12px; color: var(--UI_chrome_text_colour); font-size: var(--font_size_sm); }
     .lesson_after { font-size: var(--font_size_sm); a { position: relative; z-index: 1; } }       /* above the link that covers the card */
 }

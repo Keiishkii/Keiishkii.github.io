@@ -127,6 +127,24 @@
     pointer-events: none;
 }
 
+/* On the pieces that open as a 3D model */
+#content_container .page_content .gallery_tile_badge
+{
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 1;
+    padding: 1px 8px;
+
+    background-color: var(--UI_chrome_back_colour);
+    border: 1px solid var(--UI_chrome_accent_colour);
+    border-radius: 3px;
+    color: whitesmoke;
+    font-family: var(--font_mono);
+    font-size: var(--font_size_xs);
+    letter-spacing: 1px;
+}
+
 #content_container .page_content .gallery_tile_caption
 {
     display: flex;
@@ -293,16 +311,72 @@ html:has(.gallery_viewer[open])
     height: auto;
 }
 
+/* A 3D model lies over its render, and fades in once it has loaded */
+.gallery_viewer_stage { position: relative; }
+
+.gallery_viewer_stage.is_square,
+.gallery_viewer_stage.is_square .gallery_viewer_image
+{
+    width: min(90vw, calc(100vh - 170px), 1400px);
+    aspect-ratio: 1 / 1;
+}
+
+.gallery_viewer_model
+{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+
+    opacity: 0;
+    pointer-events: none;
+    visibility: hidden;
+    cursor: grab;
+    touch-action: none;         /* dragging turns the model, instead of scrolling the page */
+    transition: opacity 0.5s ease;
+}
+
+.gallery_viewer_stage.has_model .gallery_viewer_model
+{
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+}
+
+.gallery_viewer_model.is_held { cursor: grabbing; }
+
+.gallery_viewer_model:focus-visible
+{
+    outline: 2px solid var(--UI_chrome_accent_colour);
+    outline-offset: -2px;
+}
+
+.gallery_viewer_message
+{
+    flex: none;
+    color: var(--UI_chrome_text_colour);
+    font-family: var(--font_mono);
+    font-size: var(--font_size_xs);
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+    .gallery_viewer_model { transition: none; }
+}
+
 /* Controls under the image */
 .gallery_viewer_controls
 {
     display: flex;
+    flex-wrap: wrap;            /* "Reset view" goes underneath on a phone */
     align-items: center;
+    justify-content: center;
     gap: 12px;
 }
 
 .gallery_viewer button
 {
+    white-space: nowrap;
     min-width: 44px;
     padding: 8px 14px;
 

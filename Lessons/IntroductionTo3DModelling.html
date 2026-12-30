@@ -67,9 +67,22 @@ scripts:
                         <h2>What is space?</h2>
                         <div data-steps>
                             <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead"><strong>Space</strong> is the environment that things are contained within.</p>
+                                        <p>A fish tank is a space for fish, and a level is a space for your game characters. In Blender, the endless void of your empty scene is the space, and everything you model lives inside it.</p>
+                                        <p>We use numbers to say where things are in a space.</p>
+                                        <p>Read more: <a href="https://en.wikipedia.org/wiki/Space" target="_blank" rel="noopener noreferrer">Space, on Wikipedia</a></p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/3D%20Modelling/Space.webp" alt="A cube, a ball and a cone in Blender, all inside the outline of a large box" width="1200" height="930" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
                                 <div class="lesson_split">
                                     <div class="deck_piece">
-                                        <p class="lesson_lead">In <strong>2D</strong>, two numbers are enough to say where something is.</p>
+                                        <p class="lesson_lead">In <strong>2D</strong> space, two numbers are enough to say where something is.</p>
                                         <p>These numbers are described as the <strong>X</strong> and <strong>Y</strong> components of a position vector</p>
                                         <p>The <strong>X</strong> component describes how far across it is, and <strong>Y</strong> component describes how far up, you might remember this from maths.</p>
                                     </div>
@@ -83,7 +96,7 @@ scripts:
                             <div>
                                 <div class="lesson_split">
                                     <div class="deck_piece">
-                                        <p class="lesson_lead">In <strong>3D</strong>, we need a third number: the <strong>Z</strong> component.</p>
+                                        <p class="lesson_lead">In <strong>3D</strong> space, we need a third number: the <strong>Z</strong> component.</p>
                                         <p>In Blender, X and Y are used to describe the where the point is across the ground, then Z is used for how far up or down it is. Unity on the other hand uses Y as up.</p>
                                         <p>The point where all three components are 0 is called the <strong>origin</strong>.</p>
                                     </div>
@@ -128,11 +141,15 @@ scripts:
                                     <dt>Translation</dt><dd>Moving it along the axes</dd>
                                     <dt>Rotation</dt><dd>Turning it around an axis</dd>
                                     <dt>Scaling</dt><dd>Making it bigger or smaller</dd>
-                                    <dt>Mirroring</dt><dd>Flipping it, as in a mirror</dd>
+                                    <dt class="lesson_note"><button type="button" aria-describedby="mirroring_note">Mirroring</button>
+                                        <span class="lesson_note_box" id="mirroring_note">
+                                            <span>Mirroring is really a kind of <strong>scaling</strong>: one axis is scaled by a <strong>negative</strong> number.</span>
+                                            <span>For example, a scale of −1 on X swaps left and right, and keeps the object the same size.</span>
+                                        </span></dt><dd>Flipping it, as in a mirror</dd>
                                 </dl>
                             </div>
                             <div class="lesson_demo deck_piece" data-demo="transform">
-                                <canvas width="640" height="460" role="img" aria-label="A small house on a grid, with a dotted outline of where it started. The buttons choose a transformation, and the slider applies it"></canvas>
+                                <canvas width="640" height="460" role="img" aria-label="A horned character standing on a grid, with two thick arms on one side and two thin arms on the other, and a dotted outline of where they started. The buttons choose a transformation, and the slider applies it"></canvas>
                                 <p class="lesson_readout" data-demo-output></p>
                                 <div class="lesson_choices" role="group" aria-label="Transformation">
                                     <button type="button" data-demo-choice="kind" value="move" aria-pressed="true">Move</button>
@@ -145,20 +162,26 @@ scripts:
                         </div>
                     </section>
 
-                    <section class="page_section complex_only" id="slide_geometry" data-slide-label="Vertices, edges and faces" data-transition="push" data-code="mesh.vertices[0];">
+                    <section class="page_section complex_only" id="slide_geometry" data-slide-label="What are models made of?" data-transition="push" data-code="mesh.vertices[0];">
                         <h2>What are 3D models made of?</h2>
                         <div data-steps>
+                            <div class="lesson_ask">
+                                <p class="lesson_big deck_piece">What is a <strong>vertex</strong>?</p>
+                            </div>
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <h3>Vertex</h3>
                                         <p class="lesson_lead">A single <strong>point</strong> in space.</p>
-                                        <p>It has a position, but no size or shape of its own. More than one are called <strong>vertices</strong>.</p>
+                                        <p>It has a position, but no size or shape of its own. The plural of vertex is <strong>vertices</strong>.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/3D%20Modelling/Vertex.webp" alt="A single orange point near the origin of Blender’s grid" width="1100" height="778" loading="lazy">
                                     </figure>
                                 </div>
+                            </div>
+                            <div class="lesson_ask">
+                                <p class="lesson_big deck_piece">What do we call <strong>two connected vertices</strong>?</p>
                             </div>
                             <div>
                                 <div class="lesson_split lesson_split_wide">
@@ -172,6 +195,9 @@ scripts:
                                     </figure>
                                 </div>
                             </div>
+                            <div class="lesson_ask">
+                                <p class="lesson_big deck_piece">What do we call a surface made of <strong>three or more edges</strong>?</p>
+                            </div>
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
@@ -184,15 +210,18 @@ scripts:
                                     </figure>
                                 </div>
                             </div>
+                            <div class="lesson_ask">
+                                <p class="lesson_big deck_piece">What do we call a shape made of <strong>vertices, edges and faces</strong>?</p>
+                            </div>
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <h3>Mesh</h3>
                                         <p class="lesson_lead">A collection of vertices, edges and faces that make up a <strong>shape</strong>.</p>
-                                        <p>This is Suzanne, the monkey that comes with Blender. Look for the flat faces she is made of.</p>
+                                        <p>This is a gauntlet that I modelled for a game. Look for the flat faces it is made of.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
-                                        <img src="/Assets/Images/Lessons/3D%20Modelling/Suzanne.webp" alt="A monkey head made of flat, grey faces" width="1327" height="1052" loading="lazy">
+                                        <img src="/Assets/Images/Lessons/3D%20Modelling/Gauntlet.webp" alt="A mechanical gauntlet with clawed fingers, made of flat, grey faces with their edges drawn in black" width="1327" height="1052" loading="lazy">
                                     </figure>
                                 </div>
                             </div>
@@ -206,7 +235,8 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <p class="lesson_lead">The large area in the middle is the <strong>3D viewport</strong>. It shows your scene.</p>
-                                        <p>A new file starts with three objects: a <strong>cube</strong>, a <strong>camera</strong> and a <strong>light</strong>.</p>
+                                        <p>A new file starts with three objects in the scene: a <strong>cube</strong>, a <strong>camera</strong> and a <strong>light</strong>.</p>
+                                        <p>Feel free to delete these so you have an empty scene to play with.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/3D%20Modelling/Interface.webp" alt="The Blender window, with a cube, a camera and a light in the 3D viewport" width="1400" height="763" loading="lazy">
@@ -217,7 +247,11 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <p class="lesson_lead">The <strong>Outliner</strong>, at the top right, lists every object in the scene.</p>
-                                        <p>It is a hierarchy, so objects can be put inside collections, or be children of other objects.</p>
+                                        <p class="lesson_note">It is a hierarchy, so objects can be put inside collections, or be <button type="button" aria-describedby="children_note">parented to other objects</button>.
+                                            <span class="lesson_note_box" id="children_note">
+                                                <span>A <strong>child</strong> follows its <strong>parent</strong>. Move, rotate or scale the parent, and the child goes with it. Moving the child leaves the parent where it is.</span>
+                                                <span>Hiding is different. Hiding a parent does not hide its children, unless you hold <kbd>Shift</kbd> as you click the eye. Whereas, hiding a <strong>collection</strong> does hide everything inside it.</span>
+                                            </span></p>
                                         <p>The eye hides an object while you work. The camera hides it from renders.</p>
                                     </div>
                                     <figure class="lesson_figure deck_piece">
@@ -273,8 +307,27 @@ scripts:
                                     </div>
                                     <div class="deck_piece">
                                         <p class="lesson_lead">These give you an <strong>exact</strong> view, which makes it easier to line things up.</p>
-                                        <p>Hold <kbd>Ctrl</kbd> with 1, 3 or 7 for the back, left and bottom.</p>
+                                        <p>Hold <kbd>Ctrl</kbd> with <kbd>1</kbd>, <kbd>3</kbd> or <kbd>7</kbd> for the back, left and bottom.</p>
                                         <p>No number pad? Click the coloured axes in the top right corner of the viewport.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <h3>With the free camera</h3>
+                                <div class="lesson_split">
+                                    <div class="deck_piece">
+                                        <dl class="lesson_terms deck_piece">
+                                            <dt><kbd>Shift</kbd> + <kbd>`</kbd></dt><dd>Start flying</dd>
+                                            <dt>Mouse</dt><dd>Look around</dd>
+                                            <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Move forwards, left, back and right</dd>
+                                            <dt><kbd>E</kbd> <kbd>Q</kbd></dt><dd>Move up and down</dd>
+                                            <dt><kbd>Scroll</kbd></dt><dd>Change your speed</dd>
+                                        </dl>
+                                    </div>
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">This lets you <strong>fly</strong> around your scene, as you would in a first-person game.</p>
+                                        <p>Click to stay where you are, or right click to go back to where you started.</p>
+                                        <p>The <kbd>`</kbd> key (grave) is just under <kbd>Esc</kbd>. Blender’s own name for this is Walk Navigation.</p>
                                     </div>
                                 </div>
                             </div>
@@ -308,11 +361,11 @@ scripts:
                         <dl class="lesson_terms deck_piece">
                             <dt>Object</dt><dd>Move, rotate and scale whole objects</dd>
                             <dt>Edit</dt><dd>Change the vertices, edges and faces of a mesh</dd>
-                            <dt>Sculpt</dt><dd>Shape a mesh with brushes, like clay</dd>
+                            <dt>Sculpt</dt><dd>Shape a mesh with brushes, like clay sculpting</dd>
                             <dt>Texture Paint</dt><dd>Paint colours straight onto a model</dd>
-                            <dt>Weight Paint</dt><dd>Choose how much each bone moves each part of a model</dd>
+                            <dt>Weight Paint</dt><dd>Choose how much each bone moves each part of a model when animating</dd>
                         </dl>
-                        <p>Today we only need the first two. <kbd>Tab</kbd> switches between them.</p>
+                        <p>Today we only need the first two. You can use <kbd>Tab</kbd> to switch between them, or access them through the mode dropdown at the top left of the 3D viewport.</p>
                     </section>
 
                     <section class="page_section complex_only" id="slide_object_mode" data-slide-label="Object mode" data-transition="push" data-code="bpy.ops.mesh.primitive_cube_add()">
@@ -334,7 +387,8 @@ scripts:
                                     <div class="deck_piece">
                                         <p class="lesson_lead">Click an object to <strong>select</strong> it, in the viewport or the Outliner.</p>
                                         <p>Hold <kbd>Shift</kbd> to select more than one in the viewport, or <kbd>Ctrl</kbd> in the Outliner.</p>
-                                        <p>The last one you select is the <strong>active</strong> object, and is a lighter orange.</p>
+                                        <p>The last one you select is the <strong class="lesson_active">active</strong> object, and is a lighter orange.</p>
+                                        <p>Other <strong class="lesson_selected">selected</strong> objects are a darker orange.</p>
                                     </div>
                                     <figure class="lesson_figure deck_piece">
                                         <img src="/Assets/Images/Lessons/3D%20Modelling/Several%20Selected.webp" alt="The Outliner with the camera, cube and light all selected. The cube is the active one" width="452" height="257" loading="lazy">
@@ -353,12 +407,13 @@ scripts:
                         </div>
                     </section>
 
-                    <section class="page_section complex_only" id="slide_edit_mode" data-slide-label="Edit mode" data-transition="wipe" data-code="bmesh.from_edit_mesh(mesh)">
+                    <section class="page_section complex_only" id="slide_edit_mode" data-slide-label="Edit mode" data-transition="wipe" data-code="bpy.ops.object.editmode_toggle()">
                         <h2>Edit mode</h2>
                         <div class="lesson_split">
                             <div class="deck_piece">
-                                <p class="lesson_lead">Press <kbd>Tab</kbd> to change the <strong>shape</strong> of the selected mesh.</p>
-                                <p>Move, rotate and scale work here too, on whichever parts you select.</p>
+                                <p class="lesson_lead">Press <kbd>Tab</kbd> to go into edit mode, this will let you change the <strong>shape</strong> of the selected mesh.</p>
+                                <p>You can also change mode, by clicking on the mode dropdown at the top right of the 3D viewport.</p>
+                                <p>Move, rotate and scale work here too, on whichever parts of your geometry you have selected.</p>
                             </div>
                             <dl class="lesson_terms deck_piece">
                                 <dt><kbd>1</kbd></dt><dd>Select vertices</dd>
@@ -368,7 +423,7 @@ scripts:
                                 <dt><kbd>Tab</kbd></dt><dd>Back to Object mode</dd>
                             </dl>
                         </div>
-                        <p>Use the numbers along the top of the keyboard for these. The ones on the number pad move the view.</p>
+                        <p>You can use the numbers along the top of the keyboard to change what you are selecting between vertices, edges and faces. Remember, the numbers on the numpad pad move the view, not change selection.</p>
                     </section>
 
                     <section class="page_section complex_only" id="slide_pivot" data-slide-label="Pivot points" data-transition="push" data-code="scene.tool_settings.transform_pivot_point">
@@ -377,8 +432,8 @@ scripts:
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
-                                        <p class="lesson_lead">The <strong>pivot point</strong> is what things turn around, and grow from.</p>
-                                        <p>Change it at the top of the viewport, or press <kbd>.</kbd>. It is usually the middle of what you have selected, which is called the Median Point.</p>
+                                        <p class="lesson_lead">The <strong>pivot point</strong> is what things turn around, and scale from.</p>
+                                        <p>You can change it at the top of the viewport, or press <kbd>.</kbd>. It is usually the middle of what you have selected, which is called the <strong>Median Point</strong>.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/3D%20Modelling/Pivot%20Point.webp" alt="The Transform Pivot Point menu, with 3D Cursor chosen" width="696" height="296" loading="lazy">
@@ -388,8 +443,8 @@ scripts:
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
-                                        <p class="lesson_lead">The <strong>3D cursor</strong> is the red and white ring. New objects appear there.</p>
-                                        <p>Press <kbd>Shift</kbd> + <kbd>S</kbd> to move it, such as to the corner you have selected. With it as the pivot point, a door can turn on its hinge.</p>
+                                        <p class="lesson_lead">The <strong>3D cursor</strong> is the red and white ring, new objects appear there.</p>
+                                        <p>You can press <kbd>Shift</kbd> + <kbd>S</kbd> to move it to your active selection, such as to the corner or a door. With it set as the pivot point, said door can then turn around its hinge.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/3D%20Modelling/Snap%20Menu.webp" alt="The Shift and S menu, a ring of choices that move the cursor or the selection" width="1027" height="630" loading="lazy">
@@ -407,11 +462,30 @@ scripts:
                                     <div class="deck_piece">
                                         <h3>Extrude</h3>
                                         <p class="lesson_lead"><kbd>E</kbd> pulls <strong>new geometry</strong> out of what you have selected.</p>
-                                        <p>Select a face, press E, and move the mouse. New sides are made to join it to the rest.</p>
+                                        <p>Select a face, press <kbd>E</kbd>, and move the mouse. New sides are made to join it to the rest.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/3D%20Modelling/Extrude.webp" alt="A box with an extra section pulled out of one end" width="930" height="701" loading="lazy">
                                     </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Inset</h3>
+                                        <p class="lesson_lead"><kbd>I</kbd> makes a <strong>smaller face</strong> inside the one you have selected.</p>
+                                        <p>Select a face, press <kbd>I</kbd>, and move the mouse towards its middle. Hold <kbd>Ctrl</kbd> and move the mouse to push it in or out. Click to accept it.</p>
+                                    </div>
+                                    <div class="lesson_pair deck_piece">
+                                        <figure class="lesson_figure">
+                                            <img src="/Assets/Images/Lessons/3D%20Modelling/Inset.webp" alt="A box with a smaller face inside its front face" width="1000" height="750" loading="lazy">
+                                            <figcaption>Inset</figcaption>
+                                        </figure>
+                                        <figure class="lesson_figure">
+                                            <img src="/Assets/Images/Lessons/3D%20Modelling/Inset%20Depth.webp" alt="The same box, with the smaller face pushed in to make a hollow" width="1000" height="750" loading="lazy">
+                                            <figcaption>Pushed in with <kbd>Ctrl</kbd></figcaption>
+                                        </figure>
+                                    </div>
                                 </div>
                             </div>
                             <div>
@@ -423,6 +497,18 @@ scripts:
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/3D%20Modelling/Loop%20Cut.webp" alt="A long box with a yellow line around it, where the loop cut will go" width="905" height="971" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Knife</h3>
+                                        <p class="lesson_lead"><kbd>K</kbd> lets you <strong>draw your own cuts</strong> across the mesh.</p>
+                                        <p>Click to place each point of the cut, then press <kbd>Enter</kbd> to finish. Hold <kbd>Shift</kbd> to snap to the middle of an edge, or press <kbd>Esc</kbd> to cancel.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/3D%20Modelling/Knife.webp" alt="A box with a zigzag line of new edges cut across its front face" width="1000" height="750" loading="lazy">
                                     </figure>
                                 </div>
                             </div>
@@ -455,7 +541,9 @@ scripts:
                             <li><kbd>R</kbd> Rotate</li>
                             <li><kbd>S</kbd> Scale</li>
                             <li><kbd>E</kbd> Extrude</li>
+                            <li><kbd>I</kbd> Inset</li>
                             <li><kbd>Ctrl</kbd> + <kbd>R</kbd> Loop cut</li>
+                            <li><kbd>K</kbd> Knife</li>
                             <li><kbd>F</kbd> Create face</li>
                         </ul>
                         <p>There are more on the cheat sheet, which you can keep open while you work.</p>
@@ -481,7 +569,7 @@ scripts:
                         <div class="lesson_split">
                             <div class="deck_piece">
                                 <p class="lesson_lead">Model a <strong>low poly</strong> object of your choice.</p>
-                                <p>Low poly means using few faces, so each one matters. Pick something simple, that you can look at while you work.</p>
+                                <p>Low poly means using only a few faces. Go online and find some references, pick something simple, that you can look at while you work.</p>
                                 <a class="page_button" href="?view=exercise_2#exercise_own" data-view-link="exercise_2">Open exercise 2</a>
                             </div>
                             <ul class="lesson_tiles deck_piece">
@@ -527,7 +615,9 @@ scripts:
                                     <div><dt><kbd>R</kbd></dt><dd>Rotate</dd></div>
                                     <div><dt><kbd>S</kbd></dt><dd>Scale</dd></div>
                                     <div><dt><kbd>E</kbd></dt><dd>Extrude</dd></div>
+                                    <div><dt><kbd>I</kbd></dt><dd>Inset</dd></div>
                                     <div><dt><kbd>Ctrl</kbd> + <kbd>R</kbd></dt><dd>Loop cut</dd></div>
+                                    <div><dt><kbd>K</kbd></dt><dd>Knife</dd></div>
                                     <div><dt><kbd>F</kbd></dt><dd>Create face</dd></div>
                                 </dl>
                             </section>
@@ -565,6 +655,7 @@ scripts:
                                     <dt><kbd>Numpad 7</kbd></dt><dd>Top. With <kbd>Ctrl</kbd>, bottom</dd>
                                     <dt><kbd>Numpad 9</kbd></dt><dd>The opposite side</dd>
                                     <dt><kbd>Numpad 5</kbd></dt><dd>Perspective or orthographic</dd>
+                                    <dt><kbd>Shift</kbd> + <kbd>`</kbd></dt><dd>Free camera. Fly with <kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd>, and click to stop</dd>
                                 </dl>
                             </section>
                             <section>
@@ -581,11 +672,31 @@ scripts:
                                 </dl>
                             </section>
                             <section>
-                                <h3>More tools in Edit mode</h3>
+                                <h3>Inset</h3>
                                 <dl>
                                     <dt><kbd>I</kbd></dt><dd>Inset: a smaller face inside a face</dd>
+                                    <dt>Hold <kbd>Ctrl</kbd></dt><dd>Push it in or out</dd>
+                                    <dt><kbd>I</kbd> again</dt><dd>Inset each selected face by itself</dd>
+                                    <dt><kbd>O</kbd></dt><dd>Go outwards instead of inwards</dd>
+                                    <dt>Click</dt><dd>Accept. Right click to cancel</dd>
+                                </dl>
+                            </section>
+                            <section>
+                                <h3>Knife</h3>
+                                <dl>
+                                    <dt><kbd>K</kbd></dt><dd>Knife: draw your own cuts</dd>
+                                    <dt>Click</dt><dd>Place a point</dd>
+                                    <dt>Hold <kbd>Shift</kbd></dt><dd>Snap to the middle of an edge</dd>
+                                    <dt><kbd>A</kbd></dt><dd>Keep the cut to set angles</dd>
+                                    <dt><kbd>C</kbd></dt><dd>Cut through to the other side as well</dd>
+                                    <dt>Right click</dt><dd>End this line, and start another</dd>
+                                    <dt><kbd>Enter</kbd></dt><dd>Finish. <kbd>Esc</kbd> to cancel</dd>
+                                </dl>
+                            </section>
+                            <section>
+                                <h3>More tools in Edit mode</h3>
+                                <dl>
                                     <dt><kbd>Ctrl</kbd> + <kbd>B</kbd></dt><dd>Bevel: round off an edge. Scroll for more cuts</dd>
-                                    <dt><kbd>K</kbd></dt><dd>Knife: draw your own cuts. Enter to finish</dd>
                                     <dt><kbd>M</kbd></dt><dd>Merge vertices into one</dd>
                                 </dl>
                             </section>
@@ -629,7 +740,8 @@ scripts:
 
                     <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
                         <p>
-                            Everything here starts from the cube in a new Blender file. The cheat sheet has all of the keys, if you forget one.
+                            In this exercise I want you to try and create a simple low poly house.
+                            You should start by adding in a cube, then move over to edit mode and by extruding and adding loop cuts try and create the rough shape of a house.
                         </p>
                     </section>
 
@@ -641,15 +753,11 @@ scripts:
                                 {% include exercise-help.html %}
                                 <ol class="exercise_steps">
                                     <li><label><input type="checkbox"> <span>Open Blender, and start a new <strong>General</strong> file. Click the cube to select it</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>S</kbd> <kbd>Y</kbd> <kbd>1.4</kbd> and then <kbd>Enter</kbd>, to make it longer in one direction</span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <kbd>Tab</kbd> for <strong>Edit</strong> mode</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>Ctrl</kbd> + <kbd>R</kbd>, and point at one of the short top edges until the yellow line runs along the length of the cube. Click, then right click to leave the cut in the middle</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>2</kbd> to select edges. Click the new edge along the top, press <kbd>G</kbd> <kbd>Z</kbd>, and lift it to make the <strong>roof</strong></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>3</kbd> to select faces. Click one side of the roof, and press <kbd>I</kbd> to inset a smaller face. Click when it is about the size of a chimney. <kbd>S</kbd> <kbd>Y</kbd> makes it shorter</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>E</kbd> and right click, so the new faces are made but don’t move. Then press <kbd>G</kbd> <kbd>Z</kbd> to lift the <strong>chimney</strong> straight up</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Its top is still sloped. Press <kbd>S</kbd> <kbd>Z</kbd> <kbd>0</kbd> and <kbd>Enter</kbd> to flatten it</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Start by creating a <strong>loop cut</strong> down the middle and bringing the newly created top edge up to create a pointed roof</label></li>
                                     <li><label><input type="checkbox"> <span>Click a large side wall, and press <kbd>I</kbd> to inset a <strong>window</strong></span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <kbd>E</kbd>, and push the window a little way into the wall</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Try making a chimney next, you can use the same process you have done with the window for this. But this time extrude the chimney outwards rather than inwards.</span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <kbd>Tab</kbd> to go back to Object mode, and save your file with <kbd>Ctrl</kbd> + <kbd>S</kbd></span></label></li>
                                 </ol>
                                 <details class="lesson_hint">
@@ -657,16 +765,12 @@ scripts:
                                     <p>It runs across whichever edge you point at. Move the mouse to an edge at 90° to the one you were on.</p>
                                 </details>
                                 <details class="lesson_hint">
-                                    <summary>I pressed E twice by mistake</summary>
-                                    <p>Right clicking cancels the movement, but the new faces are still there. Press Ctrl and Z until they have gone, and extrude again.</p>
-                                </details>
-                                <details class="lesson_hint">
                                     <summary>Nothing happens when I press a key</summary>
                                     <p>Check that the mouse is over the 3D viewport, and that you are in Edit mode.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>I’ve lost my model</summary>
-                                    <p>Select it in the Outliner, move the mouse back over the viewport, and press the full stop on the number pad. You can also choose View &gt; Frame Selected.</p>
+                                    <p>Select it in the Outliner, move the mouse back over the viewport, and press <kbd>Numpad .</kbd>. You can also choose View &gt; Frame Selected.</p>
                                 </details>
                             </div>
                             <figure class="exercise_target">
@@ -679,11 +783,11 @@ scripts:
                                 <figcaption>The finished house, and the stages on the way</figcaption>
                             </figure>
                         </div>
-                        <p class="exercise_extend"><strong>Extend it:</strong> add a door, a second chimney or a porch. Then bevel a few edges with Ctrl and B. How does it change the look?</p>
+                        <p class="exercise_extend"><strong>Extend it:</strong> add a door, a second chimney or a porch. Then bevel a few edges with <kbd>Ctrl</kbd> + <kbd>B</kbd>. How does it change the look?</p>
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
-                        <h2>Check yourself</h2>
+                        <h2>Check your knowledge</h2>
                         <p>Can you answer these without looking at the slides?</p>
                         <ol class="lesson_numbers lesson_numbers_small">
                             <li>What does extruding a face do?</li>
@@ -704,7 +808,7 @@ scripts:
 
                     <section class="page_section exercise_intro exercise_2_only" id="exercise_intro_2">
                         <p>
-                            Choose something simple, and find a photo of it, or put the real thing on your desk. You will notice much more than you would from memory.
+                            Go online and search up some house-hold objects, or look into other simple low poly models. Find something you can use as a reference and try to recreate it.
                         </p>
                     </section>
 
@@ -716,44 +820,37 @@ scripts:
                                 {% include exercise-help.html %}
                                 <ol class="exercise_steps">
                                     <li><label><input type="checkbox"> <span>Choose your object. A mug, chair, sword, tree, rocket or boat are all good first models</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Look at it, and ask which <strong>primitive</strong> it is most like: a cube, a cylinder, a cone or a sphere</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Add that shape with <kbd>Shift</kbd> + <kbd>A</kbd>. For round shapes, open the small panel at the bottom left straight away, and lower the number of <strong>vertices</strong></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Get the overall size right first, with <kbd>S</kbd> and one axis at a time</span></label></li>
-                                    <li><label><input type="checkbox"> <span>In Edit mode, use <strong>loop cuts</strong> to add edges only where the shape changes</span></label></li>
-                                    <li><label><input type="checkbox"> <span><strong>Extrude</strong> the parts that stick out, such as handles, legs and wings</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Consider which <strong>primitive</strong> would work best to start your model from then add it to your scene: a cube, a cylinder, a cone or a sphere</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Go into Edit mode, use <strong>loop cuts</strong>, <strong>extrusion</strong>, the <strong>knife tool</strong> and the <strong>inset tool</strong> to modify your primitives geometry to try and match your model</span></label></li>
                                     <li><label><input type="checkbox"> <span>Check it from the front, side and top with the number pad</span></label></li>
                                     <li><label><input type="checkbox"> <span>Orbit all the way around it, looking for holes and stray vertices</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Save your file</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Once your happy with what you have made, make sure to save your file</span></label></li>
                                 </ol>
                                 <details class="lesson_hint">
                                     <summary>I don’t know where to start</summary>
-                                    <p>Ignore the details. Which one shape would you draw if you only had five seconds? Start with that.</p>
-                                </details>
-                                <details class="lesson_hint">
-                                    <summary>It is meant to be the same on both sides</summary>
-                                    <p>Model half of it, then add a Mirror modifier from the blue spanner tab in the Properties editor.</p>
+                                    <p>Ignore the details. Focus on the overall shape your model if you are unsure a cube is usually a good choice to start with.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>There is a hole in my model</summary>
-                                    <p>Select the edges around it, and press F to fill it with a face.</p>
+                                    <p>Select the edges around it, and press <kbd>F</kbd> to fill it with a face.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>My model looks strange and jagged in places</summary>
-                                    <p>Some vertices may be on top of each other. Select everything, press M, and choose By Distance.</p>
+                                    <p>Some vertices may be on top of each other. Select everything, press <kbd>M</kbd>, and choose By Distance.</p>
                                 </details>
                             </div>
                             <figure class="exercise_target">
                                 <figure class="lesson_figure">
-                                    <img src="/Assets/Images/Lessons/3D%20Modelling/Suzanne.webp" alt="A monkey head made of flat, grey faces" width="1327" height="1052" loading="lazy">
+                                    <img src="/Assets/Images/Lessons/3D%20Modelling/Boomerang.webp" alt="A boomerang made of flat, grey faces" width="1224" height="970" loading="lazy">
                                 </figure>
-                                <figcaption>You can see every face, and it is still clearly a monkey</figcaption>
+                                <figcaption>Even without any textures, you can still tell the model is a boomerang</figcaption>
                             </figure>
                         </div>
-                        <p class="exercise_extend"><strong>Extend it:</strong> can you make the same object with half the number of faces? Turn on <strong>Statistics</strong>, in the Viewport Overlays menu, to count them.</p>
+                        <p class="exercise_extend"><strong>Extend it:</strong> try making another model with slightly more complex geometry? Or add more details to the model you are currently working on.</p>
                     </section>
 
                     <section class="page_section exercise exercise_2_only" id="exercise_check_2">
-                        <h2>Check yourself</h2>
+                        <h2>Check your knowledge</h2>
                         <p>Can you answer these without looking at the slides?</p>
                         <ol class="lesson_numbers lesson_numbers_small">
                             <li>What does low poly mean?</li>

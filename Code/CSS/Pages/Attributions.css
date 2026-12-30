@@ -34,6 +34,23 @@
     .attribution_licence { margin-top: 4px; color: var(--UI_chrome_text_colour); font-size: var(--font_size_sm); }
 }
 
+/* The credit to copy, in a box of its own */
+#content_container .page_content .page_section > .credit_example
+{
+    width: fit-content;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: 16px 0 24px;
+    padding: 14px 20px;
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+    background: rgb(0 0 0 / .35);
+    font-weight: 600;
+
+    /* Keeps the name on one line on phones, where it would split at the hyphen */
+    span { white-space: nowrap; }
+}
+
 @media (max-width: 600px)
 {
     #content_container .page_content .attribution_list li { grid-template-columns: 90px minmax(0, 1fr); gap: 16px; }

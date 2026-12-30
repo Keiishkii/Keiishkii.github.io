@@ -7,9 +7,11 @@
  *              The point can be dragged. In 3D that moves it level with the ground, and the arrow above it moves it up and down
  *   planes     facing: all, xy, xz or yz. Three planes that cross where the axes do, with the right angle marked on each.
  *              Choosing one turns the view to face it, so that its corner looks square. With a readout
- *   transform  kind: move, rotate, scale or mirror.  amount: from -1 to 1. A house, with an outline of where it began
+ *   transform  kind: move, rotate, scale or mirror.  amount: from -1 to 1. The player character, with an outline of where
+ *              they began. Two of their arms are thicker, so that turning or mirroring them can be seen
  *   projection view: perspective or orthographic.  turn: the camera, from -1 to 1. Rows of cubes that are all the same size
  *   arm        shoulder, elbow, wrist: angles, in degrees.  ik: 1 follows the pointer instead, and works the angles out
+ *              boss: 1 draws The Boss behind the bones, with his arm following them
  *   weights    bend: in degrees.  paint: smooth or hard. An arm with two bones, coloured by how much it follows the second
  *   between    between: how many frames there are between two key poses.  curve: constant, linear or bezier. A jump,
  *              with its timeline. With a readout
@@ -250,18 +252,115 @@ window.lessonDemos = (function () {
 
     /* ---------- transformations ---------- */
 
-    // A small house with a chimney on one side, so that turning or mirroring it can be seen
-    var HOUSE = [[-0.8, -1, 0], [0.8, -1, 0], [0.8, 1, 0], [-0.8, 1, 0], [-0.8, -1, 1.1], [0.8, -1, 1.1], [0.8, 1, 1.1], [-0.8, 1, 1.1], [0, -1, 1.9], [0, 1, 1.9]];
-    var HOUSE_FACES = [[0, 1, 5, 8, 4], [2, 3, 7, 9, 6], [1, 2, 6, 5], [3, 0, 4, 7], [5, 6, 9, 8], [7, 4, 8, 9], [3, 2, 1, 0]];
-    var CHIMNEY = [[0.25, 0.1, 1.2], [0.6, 0.1, 1.2], [0.6, 0.5, 1.2], [0.25, 0.5, 1.2], [0.25, 0.1, 2.1], [0.6, 0.1, 2.1], [0.6, 0.5, 2.1], [0.25, 0.5, 2.1]];
+    // The player character, built from simple blocks: { points, parts }, where a part is a list of faces, and a face of points.
+    // Fetched the first time it is drawn
+    var CHARACTER = '/Assets/Models/Lessons/Player Character.json';
+    var character = null, asked = false;
     var BOX = [[0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7], [4, 5, 6, 7]];
+
+    function fetchCharacter(demo) {
+        if (asked) { return; }
+        asked = true;
+        fetch(CHARACTER).then(function (reply) {
+            if (!reply.ok) { throw new Error(reply.status); }
+            return reply.json();
+        }).then(function (model) {
+            character = model;
+            demo.stale = true;
+        }).catch(function () { asked = false; });
+    }
+
+    // Its faces that point towards the camera, in the order to draw them: the furthest part first, and the furthest face of each part.
+    // Each is lit by the way it points. Mirroring a mesh turns its faces inside out, so then it is the others that are wanted
+    function facesSeen(view, points, mirrored) {
+        var seen = points.map(view), colour = themeColour([92, 206, 162]);
+        function furthest(a, b) { return b.depth - a.depth; }
+        function middle(of) { return of.reduce(function (sum, i) { return sum + seen[i][2]; }, 0) / of.length; }
+
+        return character.parts.map(function (part) {
+            return {
+                depth: middle([].concat.apply([], part)),
+                faces: part.map(function (face) {
+                    var corners = face.map(function (i) { return seen[i]; });
+                    var area = corners.reduce(function (sum, a, i) {
+                        var b = corners[(i + 1) % corners.length];
+                        return sum + a[0] * b[1] - b[0] * a[1];
+                    }, 0);
+                    var a = points[face[0]], b = points[face[1]], c = points[face[2]];
+                    var u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], v = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+                    var n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+                    var length = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) || 1;
+                    var light = 0.52 + 0.48 * Math.abs((n[0] * 0.35 - n[1] * 0.5 + n[2] * 0.8) / length);
+                    return {
+                        corners: corners,
+                        depth: middle(face),
+                        shown: mirrored ? area > 0 : area < 0,
+                        colour: 'rgb(' + colour.map(function (part) { return Math.round(part * light); }).join() + ')'
+                    };
+                }).filter(function (face) { return face.shown; }).sort(furthest)
+            };
+        }).sort(furthest).reduce(function (all, part) { return all.concat(part.faces); }, []);
+    }
+
+    function paint(pen, faces) {
+        pen.lineJoin = 'round';
+        pen.lineWidth = 1.6;
+        pen.strokeStyle = themeColour('#0a120f');
+        faces.forEach(function (face) {
+            path(pen, face.corners, true);
+            pen.fillStyle = face.colour;
+            pen.fill();
+            pen.stroke();
+        });
+    }
+
+    // The points of a line around the character, a little outside it. The faces are drawn with a thick edge, which fills in the
+    // small details, then the edge of that shape is followed all the way around, and points that barely bend it are left out
+    function outline(width, height, faces) {
+        var shape = document.createElement('canvas');
+        shape.width = width;
+        shape.height = height;
+        var pen = shape.getContext('2d', { willReadFrequently: true });
+        pen.lineWidth = 12;
+        pen.lineJoin = 'round';
+        faces.forEach(function (face) { path(pen, face.corners, true); pen.fill(); pen.stroke(); });
+        var pixels = pen.getImageData(0, 0, width, height).data;
+        function inside(x, y) { return x >= 0 && y >= 0 && x < width && y < height && pixels[(y * width + x) * 4 + 3] > 127; }
+
+        var start = 0;
+        while (start < width * height && pixels[start * 4 + 3] <= 127) { start++; }
+        if (start === width * height) { return []; }
+        var AROUND = [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1]];     // clockwise, from the right
+        var x = start % width, y = Math.floor(start / width), first = [x, y], points = [], facing = 0;
+        do {
+            points.push([x, y]);
+            for (var i = 0; i < 8; i++) {       // the first of its neighbours that is inside, starting from the left of the way it is facing
+                var way = (facing + 6 + i) % 8;
+                if (inside(x + AROUND[way][0], y + AROUND[way][1])) { break; }
+            }
+            facing = way;
+            x += AROUND[way][0];
+            y += AROUND[way][1];
+        } while ((x !== first[0] || y !== first[1]) && points.length < 20000);
+
+        function simpler(from, to) {        // the points between two that are needed to stay within 2 pixels of the line
+            var a = points[from], b = points[to], most = 2, at = -1;
+            var length = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+            for (var i = from + 1; i < to; i++) {
+                var away = Math.abs((b[0] - a[0]) * (a[1] - points[i][1]) - (a[0] - points[i][0]) * (b[1] - a[1])) / length;
+                if (away > most) { most = away; at = i; }
+            }
+            return at < 0 ? [a] : simpler(from, at).concat(simpler(at, to));
+        }
+        var half = Math.floor(points.length / 2);
+        return simpler(0, half).concat(simpler(half, points.length - 1));
+    }
 
     function transform(pen, width, height, demo) {
         var kind = setting(demo, 'kind', 'move');
         var amount = setting(demo, 'amount', 0.6);
-        var place = camera(width, height, { turn: 0.6, tilt: 0.4, distance: 14, zoom: height / 7.4, middle: [0, 0, 0.75] });
-        var points = HOUSE.concat(CHIMNEY);
-        var faces = HOUSE_FACES.concat(BOX.map(function (face) { return face.map(function (i) { return i + HOUSE.length; }); }));
+        var mirrored = kind === 'mirror' && amount < 0;
+        var place = camera(width, height, { turn: 0.45, tilt: 0.32, distance: 14, zoom: height / 6, middle: [0, 0, 1.65] });
 
         function change(point) {
             var x = point[0], y = point[1], z = point[2];
@@ -271,25 +370,32 @@ window.lessonDemos = (function () {
                 return [x * Math.cos(angle) - y * Math.sin(angle), x * Math.sin(angle) + y * Math.cos(angle), z];
             }
             if (kind === 'scale') { var size = Math.pow(1.75, amount); return [x * size, y * size, z * size]; }
-            return [amount < 0 ? -x : x, y, z];         // mirrored through X
+            return [mirrored ? -x : x, y, z];         // mirrored through X
         }
 
         grid(pen, place, 3);
-        solid(pen, place, points.map(change), faces, themeColour([92, 206, 162]));
-        pen.globalAlpha = 0.7;
-        faces.forEach(function (face) {
-            path(pen, face.map(function (i) { return place(points[i]); }), true);
-            pen.setLineDash([4, 6]);
+        if (character) {
+            // Only worked out again when something has changed
+            var now = kind + amount;
+            if (demo.drawn !== now) {
+                demo.drawn = now;
+                demo.began = demo.began || outline(width, height, facesSeen(place, character.points, false));
+                demo.seen = facesSeen(place, character.points.map(change), mirrored);
+            }
+            paint(pen, demo.seen);
+            pen.globalAlpha = 0.8;
+            path(pen, demo.began, true);
+            pen.setLineDash([5, 6]);
             pen.strokeStyle = WHITE;
-            pen.lineWidth = 1.2;
+            pen.lineWidth = 1.8;
             pen.stroke();
-        });
-        pen.setLineDash([]);
-        pen.globalAlpha = 1;
+            pen.setLineDash([]);
+            pen.globalAlpha = 1;
+        } else { fetchCharacter(demo); }
         if (demo.output) {
             demo.output.textContent = kind === 'move' ? 'Move X: ' + (amount * 2.2).toFixed(2) + ' m' :
                 kind === 'rotate' ? 'Rotate Z: ' + Math.round(amount * 180) + '°' :
-                kind === 'scale' ? 'Scale: ' + Math.pow(1.75, amount).toFixed(2) : amount < 0 ? 'Mirrored on X' : 'Not mirrored';
+                kind === 'scale' ? 'Scale: ' + Math.pow(1.75, amount).toFixed(2) : mirrored ? 'Mirrored on X' : 'Not mirrored';
         }
     }
 
@@ -325,9 +431,68 @@ window.lessonDemos = (function () {
         dot(pen, to, 5, colour);
     }
 
+    // The Boss, from the front, as a paper puppet: a picture of each part, which turns about its joint. Fetched the first time he is drawn.
+    // Each part is where it is in the picture, its size, and where it goes when his arm is held straight out. The pictures are twice the size
+    // that they are drawn
+    var BOSS = '/Assets/Images/Lessons/Rigging/The Boss Parts.webp';
+    var BOSS_JOINTS = [[265, 263], [382.5, 263.25], [508, 263.25], [608.5, 259.5]];       // shoulder, elbow, wrist and fingertips
+    var BOSS_PARTS = {
+        hand: [611, 0, 231, 100, 988, 497],
+        forearm: [611, 280, 330, 111, 715, 468],
+        upper: [611, 108, 365, 164, 451, 440],
+        body: [0, 0, 603, 1013, 0, 27]
+    };
+    var boss = null, bossAsked = false, layers = null;
+
+    function fetchBoss(demo) {
+        if (bossAsked) { return; }
+        bossAsked = true;
+        var picture = new Image();
+        picture.onload = function () { boss = picture; demo.stale = true; };
+        picture.onerror = function () { bossAsked = false; };
+        picture.src = BOSS;
+    }
+
+    function away(from, to) { return Math.sqrt(Math.pow(to[0] - from[0], 2) + Math.pow(to[1] - from[1], 2)); }
+
+    // Faint, so that the bones show, with a line around all of him
+    function drawBoss(pen, width, height, joints, angles) {
+        layers = layers || [document.createElement('canvas'), document.createElement('canvas')];
+        var sheets = layers.map(function (layer) {      // setting the size clears it too
+            layer.width = width;
+            layer.height = height;
+            return layer.getContext('2d');
+        });
+        ['hand', 'forearm', 'upper', 'body'].forEach(function (name, i) {
+            var part = BOSS_PARTS[name], bone = 2 - i, sheet = sheets[0];
+            sheet.save();
+            if (bone >= 0) {
+                var from = BOSS_JOINTS[bone], to = BOSS_JOINTS[bone + 1];
+                sheet.translate(joints[bone][0], joints[bone][1]);
+                sheet.rotate(angles[bone] - Math.atan2(to[1] - from[1], to[0] - from[0]));
+                sheet.translate(-from[0], -from[1]);
+            }
+            sheet.drawImage(boss, part[0], part[1], part[2], part[3], part[4] / 2, part[5] / 2, part[2] / 2, part[3] / 2);
+            sheet.restore();
+        });
+        // The line is his shape, moved a little each way and coloured in, with the shape itself then cut out
+        for (var i = 0; i < 16; i++) { sheets[1].drawImage(layers[0], Math.cos(i * Math.PI / 8) * 3, Math.sin(i * Math.PI / 8) * 3); }
+        sheets[1].globalCompositeOperation = 'source-in';
+        sheets[1].fillStyle = PALE;
+        sheets[1].fillRect(0, 0, width, height);
+        sheets[1].globalCompositeOperation = 'destination-out';
+        sheets[1].drawImage(layers[0], 0, 0);
+        pen.globalAlpha = 0.5;
+        pen.drawImage(layers[0], 0, 0);
+        pen.globalAlpha = 1;
+        pen.drawImage(layers[1], 0, 0);
+    }
+
     function arm(pen, width, height, demo) {
         var ik = setting(demo, 'ik', 0);
-        var root = [width * 0.24, height * 0.5];
+        var asBoss = setting(demo, 'boss', 0);
+        var root = asBoss ? BOSS_JOINTS[0] : [width * 0.24, height * 0.5];
+        var lengths = asBoss ? BONES.map(function (length, i) { return away(BOSS_JOINTS[i], BOSS_JOINTS[i + 1]); }) : BONES;
         var angles;
         var target = null;
 
@@ -339,12 +504,12 @@ window.lessonDemos = (function () {
             var way = Math.atan2(target[1] - root[1], target[0] - root[0]);
             var far = Math.sqrt(Math.pow(target[0] - root[0], 2) + Math.pow(target[1] - root[1], 2));
             var hand = way * 0.6;
-            var wristAt = [target[0] - Math.cos(hand) * BONES[2], target[1] - Math.sin(hand) * BONES[2]];
-            if (far > BONES[0] + BONES[1]) { hand = way; wristAt = [target[0] - Math.cos(way) * BONES[2], target[1] - Math.sin(way) * BONES[2]]; }
+            var wristAt = [target[0] - Math.cos(hand) * lengths[2], target[1] - Math.sin(hand) * lengths[2]];
+            if (far > lengths[0] + lengths[1]) { hand = way; wristAt = [target[0] - Math.cos(way) * lengths[2], target[1] - Math.sin(way) * lengths[2]]; }
             var toWrist = Math.atan2(wristAt[1] - root[1], wristAt[0] - root[0]);
-            var reach = Math.max(40, Math.min(BONES[0] + BONES[1] - 0.5, Math.sqrt(Math.pow(wristAt[0] - root[0], 2) + Math.pow(wristAt[1] - root[1], 2))));
-            var shoulder = toWrist + Math.acos(Math.max(-1, Math.min(1, (BONES[0] * BONES[0] + reach * reach - BONES[1] * BONES[1]) / (2 * BONES[0] * reach))));
-            var elbowAt = [root[0] + Math.cos(shoulder) * BONES[0], root[1] + Math.sin(shoulder) * BONES[0]];
+            var reach = Math.max(40, Math.min(lengths[0] + lengths[1] - 0.5, Math.sqrt(Math.pow(wristAt[0] - root[0], 2) + Math.pow(wristAt[1] - root[1], 2))));
+            var shoulder = toWrist + Math.acos(Math.max(-1, Math.min(1, (lengths[0] * lengths[0] + reach * reach - lengths[1] * lengths[1]) / (2 * lengths[0] * reach))));
+            var elbowAt = [root[0] + Math.cos(shoulder) * lengths[0], root[1] + Math.sin(shoulder) * lengths[0]];
             var end = [root[0] + Math.cos(toWrist) * reach, root[1] + Math.sin(toWrist) * reach];
             angles = [shoulder, Math.atan2(end[1] - elbowAt[1], end[0] - elbowAt[0]), hand];
         } else {
@@ -355,12 +520,12 @@ window.lessonDemos = (function () {
         }
 
         var joints = [root];
-        angles.forEach(function (angle, i) { joints.push([joints[i][0] + Math.cos(angle) * BONES[i], joints[i][1] + Math.sin(angle) * BONES[i]]); });
+        angles.forEach(function (angle, i) { joints.push([joints[i][0] + Math.cos(angle) * lengths[i], joints[i][1] + Math.sin(angle) * lengths[i]]); });
 
         // The mesh, see-through so that the bones show
-        pen.fillStyle = themeColour('#26352e');
-        pen.fillRect(0, root[1] - 95, root[0] - 24, 190);
-        for (var i = 0; i < 3; i++) {
+        if (asBoss) { fetchBoss(demo); if (boss) { drawBoss(pen, width, height, joints, angles); } }
+        else { pen.fillStyle = themeColour('#26352e'); pen.fillRect(0, root[1] - 95, root[0] - 24, 190); }
+        for (var i = 0; i < 3 && !asBoss; i++) {
             var from = joints[i], to = joints[i + 1], n = [-Math.sin(angles[i]), Math.cos(angles[i])];
             pen.fillStyle = themeColour('#3d554a');
             path(pen, [[from[0] + n[0] * THICK[i][0], from[1] + n[1] * THICK[i][0]], [to[0] + n[0] * THICK[i][1], to[1] + n[1] * THICK[i][1]],

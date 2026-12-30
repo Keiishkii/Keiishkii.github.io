@@ -47,6 +47,28 @@
     letter-spacing: -0.02em;
 }
 
+/* A question with a step to itself, before the step that answers it */
+.deck_on #content_container .page_content .lesson_ask { align-self: center; }
+#content_container_center #content_container .page_content .page_section .lesson_ask p.lesson_big { max-width: 20em; margin: 0; }
+#content_container .page_content .lesson_ask strong { color: var(--UI_hightlight_secondary_colour); }
+
+/* A button or tab of a program, shown beside its name in a sentence. The two stay on the same line */
+#content_container .page_content .lesson_icon
+{
+    display: inline-block;
+    width: 1.5em;
+    height: 1.5em;
+    margin: 0 0.1em 0 0;
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 0.25em;
+    vertical-align: -0.4em;
+}
+#content_container .page_content .lesson_icon_word { white-space: nowrap; }
+
+/* The oranges that Blender gives the active object, and the others that are selected */
+#content_container_center #content_container .page_content .page_section p strong.lesson_active { color: #ffa028; }
+#content_container_center #content_container .page_content .page_section p strong.lesson_selected { color: #ed5700; }
+
 #content_container_center #content_container .page_content .page_section p.lesson_answer { color: var(--UI_hightlight_secondary_colour); }
 
 #content_container .page_content .lesson_picture
@@ -414,6 +436,19 @@
 
     b { color: var(--UI_hightlight_secondary_colour); font-size: var(--font_size_xl); }
     .is_output { border-color: var(--UI_hightlight_secondary_colour); }
+}
+
+/* The same, on a term in a list: narrower, as its line is short */
+#content_container .page_content .lesson_terms .lesson_note
+{
+    button { color: inherit; }
+    .lesson_note_box
+    {
+        width: min(480px, 76vw);
+        color: whitesmoke;
+        font-family: var(--font_body);
+        font-weight: 400;
+    }
 }
 
 /* ----- Live demos (Shader Demos.js) ----- */
@@ -997,6 +1032,14 @@ html[data-view="riddle"] { overflow: hidden; }
         opacity: 0;
         visibility: hidden;
         transition: opacity 0.15s ease 0.15s, visibility 0s linear 0.3s;       /* time to move the pointer into the box */
+    }
+
+    .lesson_note_box.is_picture        /* a picture, with a line under it */
+    {
+        width: min(480px, 76vw);
+        font-size: 15px;
+
+        img { display: block; width: 100%; height: auto; border-radius: 3px; }
     }
 
     button:is(:hover, :focus) + .lesson_note_box,

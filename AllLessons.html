@@ -7,6 +7,8 @@ image: /Assets/Images/Lessons/3D%20Modelling/House.webp
 image_alt: "Four stages of a low poly house, starting from a cube"
 styles:
   - /Code/CSS/Pages/All%20Lessons.css
+scripts:
+  - /Code/Javascript/Lesson%20Progress.js
 ---
 <!-- Page Content. The lessons themselves are in _data/lessons.yml, which makes the menu as well -->
 <main id="content_container_root">
@@ -55,7 +57,14 @@ styles:
                                     {%- if view.key contains "exercise" %}{% assign exercises = exercises | plus: 1 %}{% endif %}
                                     {%- if view.key == "cheatsheet" %}{% assign cheat_sheet = true %}{% endif %}
                                 {%- endfor %}
-                                <li>
+                                {%- comment %} The sections with steps to tick, and how many each has, for Lesson Progress.js {% endcomment %}
+                                {%- capture steps %}
+                                    {%- assign parts = lesson_page.content | split: '<section class="page_section' %}
+                                    {%- for part in parts offset: 1 %}{% if part contains 'class="exercise_steps"' %}
+                                        {{- part | split: ' id="' | slice: 1 | first | split: '"' | first }}:{{ part | split: 'class="exercise_steps"' | slice: 1 | first | split: '</ol>' | first | split: '<input type="checkbox"' | size | minus: 1 }}{{ " " }}
+                                    {%- endif %}{% endfor %}
+                                {%- endcapture %}
+                                <li data-lesson="{{ lesson.url }}" data-exercises="{{ steps | strip }}">
                                     <img src="{{ lesson_page.image }}" alt="" loading="lazy">
                                     <div>
                                         <p class="lesson_level">Lesson {{ forloop.index }} <span>{{ lesson.level }}</span></p>
@@ -75,6 +84,12 @@ styles:
                         {%- endfor %}
                     </section>
                     {%- endfor %}
+
+                    <!-- Licence -->
+                    <section class="page_section" id="section_licence">
+                        <h2>Licence</h2>
+                        {% include licence-note.html what="The lessons, and the files in them," %}
+                    </section>
                 </article>
             </section>
         </article>

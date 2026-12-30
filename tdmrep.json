@@ -1,0 +1,10 @@
+---
+layout: null
+permalink: /.well-known/tdmrep.json
+sitemap: false
+---
+{%- comment -%}
+    Tells text and data mining tools, such as those that collect training data for AI, that the rights to everything on this
+    site are reserved. See https://www.w3.org/community/reports/tdmrep/CG-FINAL-tdmrep-20240202/ and the licence on /Attributions
+{%- endcomment -%}
+[{ "location": "/", "tdm-reservation": 1 }]

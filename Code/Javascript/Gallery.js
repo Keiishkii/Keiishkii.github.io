@@ -11,6 +11,10 @@
  *   data-src="<full-size image>"  data-title="<title>"  data-series="<optional series name>"
  * and its <img> alt text is used for the large image too.
  *
+ * A tile can also have a 3D model, which takes the place of its image once it has loaded (Model Viewer.js):
+ *   data-model="<address, without .glb>"  data-model-view="<yaw> <pitch> <distance> <glow> <exposure>"
+ * If the browser cannot show it, the image stays.
+ *
  * With reduced motion, everything works the same without the zoom and slide animations.
  */
 (function () {
@@ -115,17 +119,25 @@
         heading.appendChild(title);
         bar.appendChild(heading);
         var image = element('img', 'gallery_viewer_image');
+        var stage = element('div', 'gallery_viewer_stage');      // the image, with the 3D model over it
+        var message = element('span', 'gallery_viewer_message');
+        message.setAttribute('role', 'status');
+        bar.appendChild(message);
+        stage.appendChild(image);
         frame.appendChild(bar);
-        frame.appendChild(image);
+        frame.appendChild(stage);
 
         var controls = element('div', 'gallery_viewer_controls');
         var prevButton = element('button', '', '← Previous');
         var count = element('span', 'gallery_viewer_count');
         var nextButton = element('button', '', 'Next →');
-        prevButton.type = nextButton.type = 'button';
+        var resetButton = element('button', 'gallery_viewer_reset', 'Reset view');
+        prevButton.type = nextButton.type = resetButton.type = 'button';
+        resetButton.hidden = true;
         controls.appendChild(prevButton);
         controls.appendChild(count);
         controls.appendChild(nextButton);
+        controls.appendChild(resetButton);
 
         dialog.appendChild(closeButton);
         dialog.appendChild(frame);
@@ -135,7 +147,11 @@
         var current = 0;
         var busy = false;     // ignores input while an animation is running
 
+        var models;           // the 3D viewer, made the first time that it is needed. null if there cannot be one
+        var canvas = null;
+
         if (tiles.length < 2) { controls.hidden = true; }
+        resetButton.addEventListener('click', function () { if (models) { models.reset(); } });
 
         closeButton.addEventListener('click', close);
         prevButton.addEventListener('click', function () { step(-1); });
@@ -167,8 +183,43 @@
             title.textContent = tile.getAttribute('data-title') || '';
             series.textContent = tile.getAttribute('data-series') || '';
             count.textContent = (current + 1) + ' / ' + tiles.length;
+            showModel(tile);
 
             return image.decode ? image.decode().catch(function () {}) : Promise.resolve();
+        }
+
+        // Loads the tile's 3D model, if it has one, and fades it in over the image
+        function showModel(tile) {
+            var address = tile.getAttribute('data-model');
+            stage.classList.remove('has_model');
+            stage.classList.toggle('is_square', !!address);
+            resetButton.hidden = true;
+            message.textContent = '';
+            if (models) { models.stop(); }
+            if (!address || !window.ModelViewer) { return; }
+
+            if (models === undefined) {
+                canvas = element('canvas', 'gallery_viewer_model');
+                canvas.tabIndex = 0;
+                canvas.setAttribute('role', 'img');
+                stage.appendChild(canvas);
+                models = window.ModelViewer(canvas);
+                if (!models) { stage.removeChild(canvas); }
+            }
+            if (!models) { return; }
+
+            var view = (tile.getAttribute('data-model-view') || '').split(' ').map(Number);
+            canvas.setAttribute('aria-label', image.alt + '. A 3D model: turn it with the arrow keys, and zoom with + and -');
+            message.textContent = 'Loading 3D…';
+            models.show(address, { yaw: view[0] || 0, pitch: view[1] || 0, distance: view[2] || 1, glow: view[3] || 0, exposure: view[4] || 1 })
+                .then(function (shown) {
+                    if (!shown) { return; }         // another piece was opened first
+                    stage.classList.add('has_model');
+                    resetButton.hidden = false;
+                    message.textContent = 'Drag to turn';
+                }, function () {
+                    if (tiles[current] === tile) { message.textContent = '3D model unavailable'; }
+                });
         }
 
         // The transform that makes the frame sit over a tile's image, for the zoom.
@@ -212,6 +263,7 @@
 
             var done = function () {
                 dialog.close();
+                if (models) { models.stop(); }
                 busy = false;
                 tile.focus({ preventScroll: true });
             };

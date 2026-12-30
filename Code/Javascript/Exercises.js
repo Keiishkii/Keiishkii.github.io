@@ -13,6 +13,8 @@
  *   - A reworded step keeps its tick if it is still mostly the same (ALIKE). Otherwise it counts as a new step.
  *   - New steps start without a tick.
  * They belong to the page's address and the section's id, so changing either of those starts the exercise again.
+ *
+ * When every step of a view, such as Exercise 1, is done, its button in the view bar gets a tick (Viewing Mode Banner.css).
  */
 (function () {
     'use strict';
@@ -78,11 +80,31 @@
             }
 
             function update() {
+                markView(section);
                 if (!count) { return; }
                 var done = boxes.filter(function (box) { return box.checked; }).length;
                 count.textContent = done === boxes.length ? 'All done' : done + ' of ' + boxes.length + ' done';
             }
         });
+    }
+
+    // Ticks the button of the view that a section is in, e.g. "exercise_1_only", if all the steps in that view are done
+    function markView(section) {
+        var only = /(?:^|\s)(\S+)_only(?:\s|$)/.exec(section.className);
+        var button = only && document.querySelector('[data-view-option="' + only[1] + '"]');
+        if (!button) { return; }
+
+        var done = !document.querySelector('.' + only[1] + '_only .exercise_steps input[type="checkbox"]:not(:checked)');
+        var tick = button.querySelector('.viewing_mode_tick');
+        if (done && !tick) {
+            tick = document.createElement('span');
+            tick.className = 'viewing_mode_tick';
+            tick.setAttribute('role', 'img');
+            tick.setAttribute('aria-label', 'completed');
+            button.appendChild(tick);
+        } else if (!done && tick) {
+            tick.remove();
+        }
     }
 
     function words(element) { return element.textContent.toLowerCase().replace(/\s+/g, ' ').trim(); }

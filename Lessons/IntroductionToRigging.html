@@ -48,23 +48,11 @@ scripts:
                     <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
                         <h2>Learning objectives</h2>
                         <ol class="lesson_numbers deck_piece">
-                            <li>Know where rigging comes in the animation pipeline</li>
+                            <li>To understand where rigging fits in, in the animation pipeline</li>
                             <li>Understand what a rig is, and why we use one</li>
-                            <li>Have an idea of how transformations are stored, and how bones move vertices</li>
-                            <li>Know what weight painting is for</li>
-                            <li>Rig a humanoid character in Blender</li>
-                        </ol>
-                    </section>
-
-                    <section class="page_section complex_only" id="slide_pipeline" data-slide-label="The pipeline" data-transition="push" data-code="pipeline.Next();">
-                        <h2>From an idea to an animation</h2>
-                        <ol class="lesson_numbers deck_piece">
-                            <li><strong>Design:</strong> concept art and turnarounds</li>
-                            <li><strong>3D modelling:</strong> building the shape</li>
-                            <li><strong>Texture painting:</strong> giving it colour</li>
-                            <li><strong>Rigging:</strong> giving it a skeleton, which is today’s lesson</li>
-                            <li><strong>Key frame animation:</strong> the important poses</li>
-                            <li><strong>In-betweening:</strong> everything between them</li>
+                            <li>To explore how transformations are stored, and how bones can move geometry</li>
+                            <li>To understand what weight painting is, why it is used in rigging</li>
+                            <li>To rig a humanoid character in Blender</li>
                         </ol>
                     </section>
 
@@ -81,15 +69,103 @@ scripts:
                         </ol>
                     </section>
 
+                    <section class="page_section complex_only" id="slide_pipeline" data-slide-label="The pipeline" data-transition="push" data-code="pipeline.Next();">
+                        <h2>The animation pipeline</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>1. Design</h3>
+                                        <p class="lesson_lead"><strong>Concept art</strong> works out what it will look like, before anyone builds it.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Gallery%20Images/Concept%20Art/Gauntlet.webp" alt="Pencil sketches of a mechanical gauntlet from several sides, with arrows showing how its fingers move" width="1815" height="1606" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>2. 3D modelling</h3>
+                                        <p class="lesson_lead">The design is built as a <strong>mesh</strong>, out of vertices, edges and faces.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/3D%20Modelling/Gauntlet.webp" alt="The gauntlet as a grey 3D model in Blender, with the edges of its mesh showing" width="1327" height="1052" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>3. Texture painting</h3>
+                                        <p class="lesson_lead"><strong>Materials and textures</strong> give the mesh its colour.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Rigging/Gauntlet%20Colour.webp" alt="The same gauntlet, now in bronze with dark joints" width="1000" height="800" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>4. Rigging</h3>
+                                        <p class="lesson_lead">The model is given a <strong>skeleton</strong>, so that it can be moved.</p>
+                                        <p>This is today’s lesson.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Rigging/Gauntlet%20Rig.webp" alt="The gauntlet, darkened, with its bones drawn over it: a row of them along each finger" width="1000" height="800" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>5. Key frame animation</h3>
+                                        <p class="lesson_lead">The animator sets the <strong>important poses</strong>, and when each one happens.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Rigging/Gauntlet%20Key%20Poses.webp" alt="Four poses of the gauntlet, each with its frame number: fingers spread out, an open hand, a fist, and pointing" width="1208" height="968" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>6. In-betweening</h3>
+                                        <p class="lesson_lead">Every frame <strong>between</strong> those poses is filled in, which makes it move.</p>
+                                        <p>In 3D, the computer does most of this for you.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Gauntlet%20Hand.webp" src="/Assets/Videos/Lessons/Gauntlet%20Hand.mp4" width="1000" height="800" aria-label="The gauntlet spins its fingers like a fan, settles into a hand, makes a fist, points, then opens again"></video>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_boss" data-slide-label="The Boss" data-transition="stack" data-code="var model = mixamo.Find(&quot;The Boss&quot;);">
+                        <h2>The Boss</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">For this lesson we will be using Mixamo’s <strong>“The Boss”</strong>.</p>
+                                <p><a href="https://www.mixamo.com/" target="_blank" rel="noopener noreferrer">Mixamo</a> is a website from Adobe, with free 3D characters and animations to use in your own projects.</p>
+                                <p>You might see me use <strong>The Boss</strong> a lot in lessons, mainly just because I find him kinda goofy and fun.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/Rigging/The%20Boss.webp" alt="The Boss, a stocky man in a hat, with his arms out to the sides" width="926" height="1400" loading="lazy">
+                            </figure>
+                        </div>
+                    </section>
+
                     <section class="page_section complex_only" id="slide_what" data-slide-label="What is rigging?" data-transition="wipe" data-code="new Armature();">
                         <h2>What is rigging?</h2>
                         <div data-steps>
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
-                                        <p class="lesson_lead"><strong>Binding</strong> a mesh, or a 2D drawing, to a set of simpler controls.</p>
+                                        <p class="lesson_lead">The act of <strong>Binding</strong> a mesh, or a 2D drawing, to a set of simpler controls.</p>
                                         <p>Those controls are usually <strong>bones</strong>. Together they make a skeleton, which Blender calls an <strong>armature</strong>.</p>
-                                        <p>Move a bone, and the part of the model around it follows.</p>
+                                        <p>Once rigged, you can then move a bone, and the part of the model surrounding it follows.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/Rigging/Mesh%20And%20Skeleton.webp" alt="The Boss, a stocky man in a hat, with his arms out, beside the skeleton that is inside him" width="1400" height="840" loading="lazy">
@@ -100,7 +176,7 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <p class="lesson_lead">The Boss has over 5,000 vertices, but only <strong>21 bones</strong>.</p>
-                                        <p>Posing him by hand would mean moving every vertex, in every frame. With a rig, it takes a few rotations.</p>
+                                        <p>Posing him by hand would mean moving every vertex, for every single frame. With a rig, it takes a few rotations.</p>
                                     </div>
                                     <figure class="lesson_figure deck_piece">
                                         <img src="/Assets/Images/Lessons/Rigging/Posed%20Character.webp" alt="The Boss, waving with one knee raised" width="1000" height="1000" loading="lazy">
@@ -110,12 +186,13 @@ scripts:
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
-                                        <p class="lesson_lead">Try it: each slider turns <strong>one bone</strong>.</p>
-                                        <p>Turn the shoulder, and the elbow and hand come too. They are its <strong>children</strong>, so they follow their parent.</p>
+                                        <p class="lesson_lead">Each slider represents the rotation for <strong>one bone</strong> of the model.</p>
+                                        <p>This is an example of an animation method called <strong>Forwards Kinematics</strong>.</p>
+                                        <p>Turning the shoulder, also moves the elbow and hand too. This is because the those bones are <strong>children</strong> of the shoulder bone, so they follow their parent.</p>
                                     </div>
                                     <div class="lesson_demo deck_piece" data-demo="arm">
-                                        <canvas width="760" height="520" role="img" aria-label="An arm with three bones inside it, which bends as the sliders are moved"></canvas>
-                                        <div class="lesson_sliders"><label>Shoulder <input type="range" data-demo-input="shoulder" min="-80" max="80" step="1" value="-25"></label><label>Elbow <input type="range" data-demo-input="elbow" min="0" max="140" step="1" value="60"></label><label>Wrist <input type="range" data-demo-input="wrist" min="-60" max="60" step="1" value="15"></label></div>
+                                        <canvas width="760" height="520" role="img" aria-label="The Boss, see-through, with three bones inside his arm. The bones and the arm bend together as the sliders are moved"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="boss" value="1"><label>Shoulder <input type="range" data-demo-input="shoulder" min="-80" max="80" step="1" value="-25"></label><label>Elbow <input type="range" data-demo-input="elbow" min="0" max="140" step="1" value="60"></label><label>Wrist <input type="range" data-demo-input="wrist" min="-60" max="60" step="1" value="15"></label></div>
                                     </div>
                                 </div>
                             </div>
@@ -138,6 +215,108 @@ scripts:
                         </div>
                     </section>
 
+                    <section class="page_section complex_only" id="slide_examples_2d" data-slide-label="2D examples" data-transition="stack" data-code="foreach (var cartoon in rigged2D)">
+                        <h2>Examples of 2D rig based animation</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Pivot Animator</h3>
+                                        <p class="lesson_lead">A free program for animating <strong>stick figures</strong>.</p>
+                                        <p>Drag a handle, and that part of the figure turns about its joint.</p>
+                                    </div>
+                                    <div class="lesson_pair deck_piece">
+                                        <figure class="lesson_figure">
+                                            <img src="/Assets/Images/Lessons/Rigging/Pivot%20Animator.webp" alt="Pivot Animator, with two stick figures covered in red and blue handles at their joints" width="860" height="516" loading="lazy">
+                                            <figcaption>Software: <a href="https://pivotanimator.net/" target="_blank" rel="noopener noreferrer">Pivot Animator</a></figcaption>
+                                        </figure>
+                                        <figure class="lesson_figure">
+                                            <img src="/Assets/Images/Lessons/Rigging/Pivot%20Figure%20Builder.webp" alt="Pivot’s figure builder, with a dinosaur made from many joined pieces" width="485" height="472" loading="lazy">
+                                            <figcaption>A more detailed figure</figcaption>
+                                        </figure>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Rick and Morty</h3>
+                                        <p class="lesson_lead">The characters are digital <strong>puppets</strong>, made from separate drawings.</p>
+                                        <p>Animators pose the pieces, rather than drawing the whole character again for every frame.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Rigging/Rick%20And%20Morty.webp" alt="Rick, leaping with one arm in the air while he drinks from a flask" width="1100" height="840" loading="lazy">
+                                        <figcaption>© Adult Swim</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Final Space</h3>
+                                        <p class="lesson_lead">It was animated in <strong>Toon Boom Harmony</strong>, a program with tools for rigging drawings.</p>
+                                        <p>Rick and Morty uses the same program.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Rigging/Final%20Space.webp" alt="Gary and Mooncake, under the Final Space logo" width="760" height="570" loading="lazy">
+                                        <figcaption>© TBS</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_examples_3d" data-slide-label="3D examples" data-transition="cube" data-code="foreach (var film in rigged3D)">
+                        <h2>Examples of 3D rig based animation</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Arcane</h3>
+                                        <p class="lesson_lead">The characters are <strong>3D models with rigs</strong>, painted to look like a drawing.</p>
+                                        <p>The main characters were animated by hand, with key frames. Smoke, fire and water were often drawn in 2D on top.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Rigging/Arcane.webp" alt="Poster art for Arcane, with Vi in profile beside Jinx and other characters" width="1280" height="720" loading="lazy">
+                                        <figcaption>© Riot Games</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>KPop Demon Hunters</h3>
+                                        <p class="lesson_lead">The faces have rigs too, for <strong>big, cartoon expressions</strong>.</p>
+                                        <p>Since exaggerated expressions in 3D require pulling the models into quite strange poses, think when a character opens their mouth wider than possible, it can cause some very strange looking visuals when viewed from any angle other than the main camera.</p>
+                                        <p class="lesson_note">Luca had a great behind the scenes photo of <button type="button" aria-describedby="luca_note">exactly this</button>.
+                                            <span class="lesson_note_box is_picture" id="luca_note">
+                                                <img src="/Assets/Images/Lessons/Rigging/Luca.webp" alt="Two pictures of Alberto from Luca, shouting at the dinner table. From the film’s camera his open mouth looks normal. From the side, his jaw and teeth are stretched far out of his face" width="419" height="220">
+                                                <span>The same pose, from the film’s camera and from the side. © Disney/Pixar</span>
+                                            </span>
+                                        </p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Rigging/KPop%20Demon%20Hunters.webp" alt="Three singers with glowing weapons, ready to fight" width="1280" height="720" loading="lazy">
+                                        <figcaption>© Sony Pictures Animation and Netflix</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Avengers: Infinity War</h3>
+                                        <p class="lesson_lead">Films with real actors use rigs as well. <strong>Thanos</strong> is a 3D character.</p>
+                                        <p>The actor Josh Brolin’s movements and face were recorded, then used to move the rig. This is called motion capture.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Rigging/Infinity%20War.webp" alt="Poster art for Avengers: Infinity War, with Thanos above the heroes" width="1280" height="800" loading="lazy">
+                                        <figcaption>© Marvel Studios</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                     <section class="page_section complex_only" id="slide_points" data-slide-label="Moving points" data-transition="cube" data-code="v = M * v;">
                         <h2>Moving points in space</h2>
                         <div class="lesson_split lesson_split_wide">
@@ -156,20 +335,27 @@ scripts:
                         <h2>The transformation matrix</h2>
                         <div data-steps>
                             <div>
-                                <p class="lesson_lead">The <strong>identity</strong> matrix changes nothing. Multiply a point by it, and you get the same point back.</p>
+                                <p class="lesson_lead">This is the <strong>identity</strong> matrix, it changes nothing when multiplied by the position vector of a vertex.</p>
+                                <p>Multiply a point by it, and you get the same point back.</p>
                                 <math class="lesson_matrix deck_piece" display="block" aria-label="The identity matrix times the point x, y, z gives x, y, z"><mrow><mo>[</mo><mtable><mtr><mtd><mn class="hot">1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn class="hot">1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn class="hot">1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn class="hot">1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>×</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>x</mn></mtd></mtr><mtr><mtd><mn>y</mn></mtd></mtr><mtr><mtd><mn>z</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>x</mn></mtd></mtr><mtr><mtd><mn>y</mn></mtd></mtr><mtr><mtd><mn>z</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
                             </div>
                             <div>
-                                <p class="lesson_lead">To <strong>translate</strong>, put the distances in the last column. This moves a point 3 along X and 2 up Z.</p>
+                                <p class="lesson_lead">To <strong>translate</strong>, put the distance offset in the last column.</p>
+                                <p>This setup moves a point 3 along X and 2 up Z.</p>
                                 <math class="lesson_matrix deck_piece" display="block" aria-label="A translation matrix times the point x, y, z gives x plus 3, y, z plus 2"><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn class="hot">3</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn class="hot">0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn class="hot">2</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>×</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>x</mn></mtd></mtr><mtr><mtd><mn>y</mn></mtd></mtr><mtr><mtd><mn>z</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>x + 3</mn></mtd></mtr><mtr><mtd><mn>y</mn></mtd></mtr><mtr><mtd><mn>z + 2</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
                             </div>
                             <div>
-                                <p class="lesson_lead">To <strong>scale</strong>, change the numbers on the diagonal. This makes something twice as tall.</p>
+                                <p class="lesson_lead">To <strong>scale</strong>, change the numbers on the diagonal.</p>
+                                <p>Here, this will make something twice as tall.</p>
                                 <math class="lesson_matrix deck_piece" display="block" aria-label="A scale matrix times the point x, y, z gives x, y, 2 z"><mrow><mo>[</mo><mtable><mtr><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn class="hot">2</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>×</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>x</mn></mtd></mtr><mtr><mtd><mn>y</mn></mtd></mtr><mtr><mtd><mn>z</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>x</mn></mtd></mtr><mtr><mtd><mn>y</mn></mtd></mtr><mtr><mtd><mn>2z</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
-                                <p>Rotation uses the same nine numbers in the top left, filled in with sines and cosines.</p>
                             </div>
                             <div>
-                                <p class="lesson_lead">Matrices can be multiplied together, so one matrix can hold a move, a turn and a scale at once.</p>
+                                <p class="lesson_lead">To <strong>rotate</strong>, use the sine and cosine of the angle.</p>
+                                <p>This turns a point around Z by an angle, θ. Its height stays the same.</p>
+                                <math class="lesson_matrix deck_piece" display="block" aria-label="A rotation matrix times the point x, y, z gives x cos theta minus y sin theta, x sin theta plus y cos theta, z"><mrow><mo>[</mo><mtable><mtr><mtd><mn class="hot">cos θ</mn></mtd><mtd><mn class="hot">−sin θ</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn class="hot">sin θ</mn></mtd><mtd><mn class="hot">cos θ</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>×</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>x</mn></mtd></mtr><mtr><mtd><mn>y</mn></mtd></mtr><mtr><mtd><mn>z</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>x cos θ − y sin θ</mn></mtd></mtr><mtr><mtd><mn>x sin θ + y cos θ</mn></mtd></mtr><mtr><mtd><mn>z</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
+                            </div>
+                            <div>
+                                <p class="lesson_lead">Matrices can be multiplied together, so one matrix can translate, rotate and scale all at once.</p>
                                 <ol class="lesson_numbers deck_piece">
                                     <li>The <strong>order</strong> matters. Turning and then moving is not the same as moving and then turning</li>
                                     <li>A bone’s matrix is multiplied by its parent’s, and that one by its own parent’s</li>
@@ -182,6 +368,7 @@ scripts:
                     <section class="page_section complex_only" id="slide_skinning" data-slide-label="How bones move vertices" data-transition="wipe" data-code="position += weight * bone * vertex;">
                         <h2>How bones move vertices</h2>
                         <p class="lesson_lead">A vertex can follow <strong>more than one</strong> bone. Its new position is a mix of where each of them would put it.</p>
+                        <p>This process is called skinning.</p>
                         <math class="lesson_matrix deck_piece" display="block" aria-label="v prime equals the sum, over every bone j, of w j times M j times v"><mrow><msup><mi>v</mi><mo>′</mo></msup><mo>=</mo><munder><mo>∑</mo><mi>j</mi></munder><msub><mi class="hot">w</mi><mi>j</mi></msub><msub><mi>M</mi><mi>j</mi></msub><mi>v</mi></mrow></math>
                         <dl class="lesson_terms deck_piece">
                             <dt>v</dt><dd>Where the vertex starts, and v′ is where it ends up</dd>
@@ -197,7 +384,7 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <p class="lesson_lead">A <strong>weight</strong> is how much of an effect a bone has on part of a model.</p>
-                                        <p>Blender shows it as a colour. <strong>Red</strong> follows the bone completely, and <strong>blue</strong> ignores it.</p>
+                                        <p>Blender shows it as a colour. When <strong>Red</strong> the vertices will follow the bone completely, and when <strong>blue</strong> vertices completely ignore it.</p>
                                         <p>These are the weights of one upper arm. See how they fade at the shoulder and the elbow.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
@@ -226,6 +413,7 @@ scripts:
                                     <div class="deck_piece">
                                         <p class="lesson_lead">In <strong>Weight Paint</strong> mode, you paint weights on with a brush, much like painting a texture.</p>
                                         <p>You rarely start from nothing. Blender can work out <strong>automatic weights</strong>, and then you fix the parts that don’t bend well.</p>
+                                        <p>For this example though, I have a weightless cube in which I paint onto its vertices. Telling them to completely follow the bones' movement.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Weight%20Painting.webp" src="/Assets/Videos/Lessons/Weight%20Painting.mp4" width="960" height="574" aria-label="A cube in Blender being painted with weights, from blue to red"></video>
@@ -259,8 +447,8 @@ scripts:
                             <h1>What am I?</h1>
                             <ul class="riddle_lines">
                                 <li>I have <strong>joints</strong>, but no bones.</li>
-                                <li>I have <strong>strings</strong>, but no music.</li>
-                                <li>I can <strong>dance</strong>, but only with help.</li>
+                                <li>I have <strong>strings</strong>, but can play no music.</li>
+                                <li>I can <strong>dance</strong>, but not on my own.</li>
                             </ul>
                             <div class="riddle_answer" aria-live="polite">
                                 <p data-riddle-answer hidden>A puppet!</p>
@@ -294,31 +482,23 @@ scripts:
                                 <ol class="exercise_steps">
                                     <li><label><input type="checkbox"> <span>Open the link to <strong>The Boss</strong> above, and log in. Choose him, press <strong>Download</strong>, and pick the format <strong>FBX Binary</strong> and the pose <strong>T-pose</strong></span></label></li>
                                     <li><label><input type="checkbox"> <span>In a new Blender file, delete the cube, camera and light. Choose <strong>File &gt; Import &gt; FBX</strong>, and open the file you downloaded</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select everything, then <kbd>Alt</kbd> + <kbd>P</kbd>, and choose <strong>Clear and Keep Transformation</strong>. This frees the meshes from the old skeleton</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select everything, then <kbd>Alt</kbd> + <kbd>P</kbd>, and choose <strong>Clear and Keep Transformation</strong>. This frees the meshes from the old armature</span></label></li>
                                     <li><label><input type="checkbox"> <span>In the Outliner, delete <strong>Armature</strong> and <strong>mixamorig:Meshes</strong>. Only the meshes are left, still in a T-pose</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd>, then <kbd>Ctrl</kbd> + <kbd>A</kbd>, and choose <strong>All Transforms</strong>, so that every mesh has a scale of 1</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>Numpad 1</kbd> to look at him from the <strong>front</strong></span></label></li>
-                                    <li><label><input type="checkbox"> <span>In Object mode, press <kbd>Shift</kbd> + <kbd>A</kbd> and choose <strong>Armature</strong>. This adds one bone, at his feet</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>Z</kbd> and choose <strong>Wireframe</strong>, so you can see the bone inside the mesh</span></label></li>
-                                    <li><label><input type="checkbox"> <span>With the armature selected, press <kbd>Tab</kbd> for Edit mode. Select the whole bone, and move it up to the <strong>waist</strong> with <kbd>G</kbd> <kbd>Z</kbd></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Click the ball at the top of the bone, and press <kbd>E</kbd> to extrude up the <strong>spine</strong>, neck and head</span></label></li>
-                                    <li><label><input type="checkbox"> <span>From the top of the chest, extrude out to The Boss’s <strong>left</strong> shoulder (on the right of your screen), then the elbow, wrist and hand</span></label></li>
-                                    <li><label><input type="checkbox"> <span>From the bottom of the first bone, extrude to the left hip, then the knee, ankle and toes</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Name each bone in the Bone tab of the Properties editor, or with <kbd>F2</kbd>. End the names on this side with <strong>.L</strong>, such as <strong>Upper Arm.L</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Go into wireframe mode so you can see through the geometry, and press <kbd>Numpad 1</kbd> to look at him from the <strong>front</strong></span></label></li>
+
+                                    <li><label><input type="checkbox"> <span>Add a new <strong>armature</strong> to the scene</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Go into edit mode and start extruding your <strong>armature</strong> you can do this by selecting the bone and pressing <kbd>E</kbd></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Build up your characters skeleton, working up through the spine, adding a head, arms and legs</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Name each bone in the Bone tab of the Properties editor, or by pressing <kbd>F2</kbd>. Good naming practice is to end any bones that fall on the left or right side of the body with names on this side with the suffex <strong>.L</strong> or <strong>.R</strong>, such as <strong>Upper Arm.L</strong>. This will be important for mirroring your armature on symmetrical models.</span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <kbd>Numpad 3</kbd> to look from the <strong>side</strong>. Use <kbd>G</kbd> <kbd>Y</kbd> to move any joints that aren’t inside the mesh</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select every bone, then choose <strong>Armature &gt; Symmetrize</strong>. The other side appears, with names that end in <strong>.R</strong></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Go back to Object mode. Select every <strong>mesh</strong> first, then hold <kbd>Shift</kbd> and select the <strong>armature last</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Go back to Object mode. Select every <strong>mesh</strong> first, then hold <kbd>Shift</kbd> and select the <strong>armature last</strong>, you should see it coloured a lighter orange in the <strong>Outliner</strong>.</span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <kbd>Ctrl</kbd> + <kbd>P</kbd>, and choose <strong>With Automatic Weights</strong>. In the Outliner, the meshes should now be inside the armature</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Select only the armature, and press <kbd>Ctrl</kbd> + <kbd>Tab</kbd> for <strong>Pose</strong> mode. Rotate some bones with <kbd>R</kbd>, and check that the mesh follows</span></label></li>
+                                    <li><label><input type="checkbox"> <span>In object mode, select only the armature, and change the mode to <strong>Pose</strong> mode. Rotate some bones with <kbd>R</kbd>, and check that the mesh follows</span></label></li>
                                     <li><label><input type="checkbox"> <span>Save your file, ready for the next lesson</span></label></li>
                                 </ol>
                                 <details class="lesson_hint">
                                     <summary>The Boss became huge, or fell over</summary>
-                                    <p>The old skeleton was deleted before the meshes were freed from it. Undo with Ctrl and Z, press A, then Alt and P, and choose Clear and Keep Transformation. Then delete the skeleton.</p>
-                                </details>
-                                <details class="lesson_hint">
-                                    <summary>Symmetrize did nothing</summary>
-                                    <p>It only copies bones with names that end in .L or .R. Check the names, and that the bones are selected.</p>
+                                    <p>The old skeleton was deleted before the meshes were freed from it. Undo with <kbd>Ctrl</kbd> + <kbd>Z</kbd>, press <kbd>A</kbd>, then <kbd>Alt</kbd> + <kbd>P</kbd>, and choose Clear and Keep Transformation. Then delete the skeleton.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>My bones are hidden inside the mesh</summary>
@@ -326,19 +506,19 @@ scripts:
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>Blender says “Bone Heat Weighting: failed”</summary>
-                                    <p>This is usually caused by vertices that are on top of each other. In Edit mode on the mesh, select everything, press M, and choose By Distance. Then try again.</p>
+                                    <p>This is usually caused by vertices that are on top of each other. In Edit mode on the mesh, select everything, press <kbd>M</kbd>, and choose By Distance. Then try again.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>The mesh doesn’t follow the bones</summary>
-                                    <p>Undo, and check the order: the meshes first and the armature last. Then press Ctrl and P again.</p>
+                                    <p>Undo, and check the order: the meshes first and the armature last. Then press <kbd>Ctrl</kbd> + <kbd>P</kbd> again.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>Part of the body moves with the wrong bone</summary>
-                                    <p>Select the armature, then the mesh, and switch to Weight Paint mode. Hold Ctrl and Shift and click a bone to see its weights, then paint over the parts that are wrong.</p>
+                                    <p>Select the armature, then the mesh, and switch to Weight Paint mode. Hold <kbd>Ctrl</kbd> + <kbd>Shift</kbd> and click a bone to see its weights, then paint over the parts that are wrong. Remember you want to make any bones you don't want active have zero effect (A blue colour).</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>How do I get back to the T-pose?</summary>
-                                    <p>In Pose mode, press A to select every bone, then choose Pose &gt; Clear Transform &gt; All.</p>
+                                    <p>In Pose mode, press <kbd>A</kbd> to select every bone, then choose Pose &gt; Clear Transform &gt; All.</p>
                                 </details>
                             </div>
                             <figure class="exercise_target">
@@ -354,11 +534,11 @@ scripts:
                                 <figcaption>The finished skeleton. Below it, half a skeleton before Symmetrize, and the menu for binding it to the mesh</figcaption>
                             </figure>
                         </div>
-                        <p class="exercise_extend"><strong>Extend it:</strong> find a joint that doesn’t bend well, and improve it in Weight Paint mode. Shoulders and hips are good places to look.</p>
+                        <p class="exercise_extend"><strong>Extend it:</strong> Remove your armature again and this time only make half of it. Name the bones with the .L suffix (or .R if they are on the right side) and then select everything and click symterize under the Armature tab.</p>
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
-                        <h2>Check yourself</h2>
+                        <h2>Check your knowledge</h2>
                         <p>Can you answer these without looking at the slides?</p>
                         <ol class="lesson_numbers lesson_numbers_small">
                             <li>What is the difference between a mesh and an armature?</li>
