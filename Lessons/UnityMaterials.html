@@ -45,10 +45,10 @@ scripts:
                     <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
                         <h2>Learning objectives</h2>
                         <ol class="lesson_numbers deck_piece">
-                            <li>Understand what a material does in Unity</li>
-                            <li>Create materials, and apply them to game objects</li>
-                            <li>Use textures in a material</li>
-                            <li>Bring in new models, and polish a white boxed level</li>
+                            <li>To understand what a material does in Unity</li>
+                            <li>To create your own materials, and apply them to game objects</li>
+                            <li>To bring textures into Unity and apply them to your materials</li>
+                            <li>To bring models into Unity, and add them to your scene</li>
                         </ol>
                     </section>
 
@@ -61,7 +61,6 @@ scripts:
                             <li><button type="button" aria-expanded="false">Which component draws a mesh?</button><p>The <strong>Mesh Renderer</strong></p></li>
                             <li><button type="button" aria-expanded="false">Which component makes an object solid?</button><p>A <strong>collider</strong></p></li>
                             <li><button type="button" aria-expanded="false">What happens to changes made in Play mode?</button><p>They are <strong>lost</strong> when you stop</p></li>
-                            <li><button type="button" aria-expanded="false">In Blender, what is a material?</button><p>The <strong>properties</strong> needed to draw a surface, such as its colour and textures</p></li>
                         </ol>
                     </section>
 
@@ -70,8 +69,8 @@ scripts:
                         <div class="lesson_split lesson_split_wide">
                             <div class="deck_piece">
                                 <p class="lesson_lead">It decides how a surface <strong>looks</strong>: its colour, how shiny it is, and which textures it uses.</p>
-                                <p>They work much like Blender’s. A <strong>shader</strong> holds the instructions for drawing the surface, and a material holds the settings for it.</p>
-                                <p>In Unity, a material is an <strong>asset</strong>, so many objects can share one. Change it, and they all change.</p>
+                                <p>A <strong>shader</strong> holds the instructions for drawing the surface, and a material holds the settings for it.</p>
+                                <p>In Unity, materials are a type of <strong>asset</strong>, so many objects can share them. Changing the original material effects everything using it.</p>
                             </div>
                             <figure class="lesson_figure deck_piece">
                                 <img src="/Assets/Images/Lessons/Unity%20Materials/New%20Material.webp" alt="A new material in the Inspector, with Base Map underlined in red" width="442" height="487" loading="lazy">
@@ -162,11 +161,12 @@ scripts:
                     </section>
 
                     <section class="page_section complex_only" id="slide_task" data-slide-label="Task" data-transition="zoom" data-code="level.Polish();">
-                        <h2>Task: make your level look better</h2>
+                        <h2>Task: start to polish your level</h2>
                         <div class="lesson_split lesson_split_wide">
                             <div class="deck_piece">
                                 <p class="lesson_lead">Take your white box, and give it <strong>colour</strong>.</p>
-                                <p>Use materials to show the player what is safe, what is dangerous, and where to go. Then replace some of the boxes with <strong>3D models</strong>, from Blender or the Asset Store.</p>
+                                <p>Use materials to show the player what is safe, what is dangerous, and where to go.</p>
+                                <p>Then bringing have a go at replacing some of the boxes with <strong>3D models</strong>, from Blender or the Asset Store.</p>
                                 <a class="page_button" href="?view=exercise_1#exercise_polish" data-view-link="exercise_1">Open the exercise</a>
                             </div>
                             <figure class="lesson_figure is_large deck_piece">
@@ -249,7 +249,7 @@ scripts:
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>My Blender model is the wrong size</summary>
-                                    <p>In Blender, select it, press <kbd>Ctrl</kbd> + <kbd>A</kbd>, choose Scale, and export it again.</p>
+                                    <p>You can scale it in Unity, or if you would prefer select the model in Blender and press <kbd>S</kbd> to scale it, then export it again.</p>
                                 </details>
                             </div>
                             <figure class="exercise_target">

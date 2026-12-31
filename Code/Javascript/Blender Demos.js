@@ -15,6 +15,8 @@
  *   weights    bend: in degrees.  paint: smooth or hard. An arm with two bones, coloured by how much it follows the second
  *   between    between: how many frames there are between two key poses.  curve: constant, linear or bezier. A jump,
  *              with its timeline. With a readout
+ *   tweens     tweens: manual or none. The same jump, with or without the poses that were added by hand between
+ *              its key poses. The timeline shows key poses, manual in-betweens and interpolated frames differently. With a readout
  */
 window.lessonDemos = (function () {
     'use strict';
@@ -463,8 +465,9 @@ window.lessonDemos = (function () {
             layer.height = height;
             return layer.getContext('2d');
         });
-        ['hand', 'forearm', 'upper', 'body'].forEach(function (name, i) {
-            var part = BOSS_PARTS[name], bone = 2 - i, sheet = sheets[0];
+        // The forearm and hand are in front, so that they still show when he reaches across himself
+        ['upper', 'body', 'hand', 'forearm'].forEach(function (name) {
+            var part = BOSS_PARTS[name], bone = ['upper', 'forearm', 'hand'].indexOf(name), sheet = sheets[0];
             sheet.save();
             if (bone >= 0) {
                 var from = BOSS_JOINTS[bone], to = BOSS_JOINTS[bone + 1];
@@ -497,9 +500,10 @@ window.lessonDemos = (function () {
         var target = null;
 
         if (ik) {
-            // Without a pointer, the target draws a slow figure of eight
+            // Without a pointer, the target draws a slow figure of eight. For The Boss it stays well out in front, so that his arm never folds up
+            var path8 = asBoss ? [0.73, 0.06, 0.21] : [0.62, 0.2, 0.3];      // the middle, then how far it goes across and down
             target = demo.pointer ? [demo.pointer[0] * width, demo.pointer[1] * height] :
-                [width * (0.62 + 0.2 * Math.cos(demo.time * 0.8)), height * (0.5 + 0.3 * Math.sin(demo.time * 1.6))];
+                [width * (path8[0] + path8[1] * Math.cos(demo.time * 0.8)), height * (0.5 + path8[2] * Math.sin(demo.time * 1.6))];
             // The hand points along the way to the target. The law of cosines then gives the shoulder and the elbow
             var way = Math.atan2(target[1] - root[1], target[0] - root[0]);
             var far = Math.sqrt(Math.pow(target[0] - root[0], 2) + Math.pow(target[1] - root[1], 2));
@@ -587,80 +591,184 @@ window.lessonDemos = (function () {
 
     /* ---------- in-betweens ---------- */
 
-    // Three key poses of a jump. Angles are in degrees from straight down, and positive ones point forwards
-    var POSES = [
-        { x: 0.17, y: 0.285, body: 38, thighs: [78, 70], shins: [-42, -46], arms: [-58, -66], hands: [-30, -36] },
-        { x: 0.50, y: 0.56, body: 8, thighs: [52, -34], shins: [-6, -62], arms: [150, 128], hands: [164, 140] },
-        { x: 0.83, y: 0.31, body: 24, thighs: [70, 58], shins: [-34, -40], arms: [66, 50], hands: [92, 78] }
+    // A jump: its key poses, and the ones added by hand between them. "ground" is where the toes are planted, and a pose in the air has its hips at x, y instead.
+    // "curl" bends the back, "long" squashes or stretches it, and "toes" is the angle of the feet: 90 is flat
+    var JUMP = [
+        { frame: 0, key: true, ground: 0.17, body: 3, curl: 2, long: 1, thighs: [8, -2], shins: [-2, -10], arms: [8, -8], hands: [20, 4], toes: 90 },
+        { frame: 4, ground: 0.17, body: 16, curl: 6, long: 0.99, thighs: [44, 36], shins: [-28, -34], arms: [44, 34], hands: [66, 56], toes: 90 },
+        { frame: 9, key: true, ground: 0.17, body: 44, curl: 16, long: 0.95, thighs: [82, 74], shins: [-42, -48], arms: [-62, -72], hands: [-38, -48], toes: 90 },
+        { frame: 12, ground: 0.17, body: 24, curl: -6, long: 1.1, thighs: [-14, -22], shins: [-32, -38], arms: [104, 90], hands: [122, 106], toes: 32 },
+        { frame: 15, x: 0.385, y: 0.45, body: 14, curl: -10, long: 1.08, thighs: [28, -34], shins: [-34, -66], arms: [158, 142], hands: [168, 152], toes: 40 },
+        { frame: 18, key: true, x: 0.50, y: 0.51, body: 10, curl: 6, long: 1, thighs: [72, 34], shins: [-24, -62], arms: [150, 128], hands: [164, 140], toes: 66 },
+        { frame: 22, x: 0.655, y: 0.43, body: 24, curl: 12, long: 1, thighs: [70, 56], shins: [28, 12], arms: [104, 88], hands: [116, 100], toes: 100 },
+        { frame: 24, ground: 0.83, body: 16, curl: 6, long: 1.04, thighs: [44, 34], shins: [12, 6], arms: [78, 64], hands: [92, 78], toes: 112 },
+        { frame: 27, key: true, ground: 0.83, body: 48, curl: 18, long: 0.92, thighs: [88, 80], shins: [-38, -44], arms: [30, 16], hands: [58, 44], toes: 90 },
+        { frame: 32, ground: 0.83, body: -3, curl: -5, long: 1.03, thighs: [3, -5], shins: [-3, -9], arms: [-30, -40], hands: [-14, -24], toes: 74 },
+        { frame: 37, key: true, ground: 0.83, body: 3, curl: 2, long: 1, thighs: [8, -2], shins: [-2, -10], arms: [8, -8], hands: [20, 4], toes: 90 }
     ];
+    var JUMP_END = 37, JUMP_LASTS = 1.9, JUMP_REPEATS = 2.8;      // the last frame, and seconds
+    var HAND_MADE = '#6cc4ff', KEYED = '#ffbe46';
 
-    function mix(a, b, t) {
-        function part(name) { return a[name].map(function (value, i) { return lerp(value, b[name][i], t); }); }
-        return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), body: lerp(a.body, b.body, t), thighs: part('thighs'), shins: part('shins'), arms: part('arms'), hands: part('hands') };
+    // Where each part of the figure is, measured from the hips
+    function joints(pose, size) {
+        function out(from, angle, length) { return [from[0] + Math.sin(angle * RADIANS) * length, from[1] + Math.cos(angle * RADIANS) * length]; }
+        var spine = out([0, 0], 180 - pose.body + pose.curl, size * 0.7 * pose.long);
+        var neck = out(spine, 180 - pose.body - pose.curl, size * 0.7 * pose.long);
+        return {
+            spine: spine, neck: neck, head: out(neck, 180 - pose.body - pose.curl * 0.5, size * 0.38),
+            legs: pose.thighs.map(function (angle, i) {
+                var knee = out([0, 0], angle, size * 0.85), ankle = out(knee, pose.shins[i], size * 0.85);
+                return [[0, 0], knee, ankle, out(ankle, pose.toes, size * 0.26)];
+            }),
+            arms: pose.arms.map(function (angle, i) {
+                var elbow = out(neck, angle, size * 0.62);
+                return [neck, elbow, out(elbow, pose.hands[i], size * 0.58)];
+            })
+        };
     }
 
-    function figure(pen, pose, width, floor, colour, thickness) {
-        var size = floor * 0.17;
-        var hips = [pose.x * width, floor - (pose.y - 0.03) * floor];
-        function out(from, angle, length) { return [from[0] + Math.sin(angle * RADIANS) * length, from[1] + Math.cos(angle * RADIANS) * length]; }
-        var neck = out(hips, 180 - pose.body, size * 1.35);
+    // The hips of a pose on the canvas. With its toes planted, they are wherever the legs put them
+    function hipsOf(pose, size, width, floor) {
+        if (pose.ground === undefined) { return [pose.x * width, floor - pose.y * floor]; }
+        var legs = joints(pose, size).legs;
+        var lowest = Math.max(legs[0][2][1], legs[0][3][1], legs[1][2][1], legs[1][3][1]);
+        return [pose.ground * width - (legs[0][3][0] + legs[1][3][0]) / 2, floor - lowest];
+    }
+
+    // The value at a frame, on a smooth curve through the poses either side. It levels off at each peak, as Blender's curves do
+    function curveThrough(poses, at, frame, read) {
+        function slope(i) {
+            if (i === 0 || i === poses.length - 1) { return 0; }
+            var before = read(poses[i]) - read(poses[i - 1]), after = read(poses[i + 1]) - read(poses[i]);
+            return before * after <= 0 ? 0 : (before + after) / (poses[i + 1].frame - poses[i - 1].frame);
+        }
+        var a = poses[at], b = poses[at + 1], length = b.frame - a.frame, t = (frame - a.frame) / length;
+        var t2 = t * t, t3 = t2 * t;
+        return (2 * t3 - 3 * t2 + 1) * read(a) + (t3 - 2 * t2 + t) * length * slope(at) + (3 * t2 - 2 * t3) * read(b) + (t3 - t2) * length * slope(at + 1);
+    }
+
+    function jumper(pen, pose, hips, size, colour, farColour, thickness) {
+        var parts = joints(pose, size);
+        function limb(points, shade) {
+            path(pen, points.map(function (point) { return [hips[0] + point[0], hips[1] + point[1]]; }));
+            pen.strokeStyle = shade;
+            pen.stroke();
+        }
         pen.lineCap = pen.lineJoin = 'round';
-        pen.strokeStyle = colour;
         pen.lineWidth = thickness;
-        pose.thighs.forEach(function (angle, i) {
-            var knee = out(hips, angle, size * 0.85), foot = out(knee, pose.shins[i], size * 0.85);
-            path(pen, [hips, knee, foot, [foot[0] + size * 0.22, foot[1]]]);
-            pen.stroke();
-            var elbow = out(neck, pose.arms[i], size * 0.62);
-            path(pen, [neck, elbow, out(elbow, pose.hands[i], size * 0.58)]);
-            pen.stroke();
-        });
-        path(pen, [hips, neck]);
+        limb(parts.arms[1], farColour);
+        limb(parts.legs[1], farColour);
+        pen.beginPath();
+        pen.moveTo(hips[0], hips[1]);
+        pen.quadraticCurveTo(hips[0] + parts.spine[0], hips[1] + parts.spine[1], hips[0] + parts.neck[0], hips[1] + parts.neck[1]);
+        pen.strokeStyle = colour;
         pen.stroke();
-        dot(pen, out(neck, 180 - pose.body, size * 0.36), size * 0.32, colour);
+        limb(parts.legs[0], colour);
+        limb(parts.arms[0], colour);
+        dot(pen, [hips[0] + parts.head[0], hips[1] + parts.head[1]], size * 0.32, colour);
         pen.lineCap = 'butt';
     }
 
-    function between(pen, width, height, demo) {
-        var extra = setting(demo, 'between', 5);
-        var curve = setting(demo, 'curve', 'linear');
-        var gap = extra + 1;                        // frames from one key pose to the next
-        var last = gap * 2;
-        var floor = height * 0.8;
-        var bar = height * 0.9;
-
-        function poseAt(frame) {
-            var key = Math.min(1, Math.floor(frame / gap));
-            var t = (frame - key * gap) / gap;
-            if (curve === 'constant') { t = Math.floor(t); }
-            if (curve === 'bezier') { t = ease(t); }
-            return mix(POSES[key], POSES[key + 1], t);
-        }
-
-        // The whole jump always takes as long, so fewer frames means a choppier one. Then it waits
-        var frame = Math.min(last, Math.floor((demo.time % 3.2) / 2.2 * (last + 1)));
-        line(pen, [0, floor], [width, floor], DIM, 3);
-        for (var i = 0; i <= last; i++) {
-            if (i % gap) { figure(pen, poseAt(i), width, floor, themeColour('#41c09038'), 3); }
-        }
-        for (i = 0; i <= last; i += gap) { figure(pen, poseAt(i), width, floor, themeColour('#a2c0b588'), 4); }
-        figure(pen, poseAt(frame), width, floor, WHITE, 7);
-
-        // The timeline: diamonds are key frames, as in Blender
-        function along(at) { return width * lerp(0.08, 0.92, at / last); }
-        pen.fillStyle = themeColour('#181f1c');
-        pen.fillRect(width * 0.04, bar - 20, width * 0.92, 40);
-        for (i = 0; i <= last; i++) {
-            if (i % gap) { dot(pen, [along(i), bar], 4, PALE); continue; }
-            path(pen, [[along(i), bar - 11], [along(i) + 11, bar], [along(i), bar + 11], [along(i) - 11, bar]], true);
-            pen.fillStyle = '#ffbe46';
-            pen.fill();
-        }
-        line(pen, [along(frame), bar - 26], [along(frame), bar + 24], '#4b8fe5', 4);
-        if (demo.output) {
-            demo.output.textContent = 'Frame ' + (frame + 1) + ' of ' + (last + 1) + '  →  ' + (frame % gap ? 'in-between' : 'key pose');
-        }
+    // Works out a pose. "read" is given a way to look up one number in any pose, and says what that number is now
+    function poseFrom(a, b, read, size, width, floor) {
+        function one(name) { return read(function (pose) { return pose[name]; }); }
+        function pair(name) { return [0, 1].map(function (i) { return read(function (pose) { return pose[name][i]; }); }); }
+        var pose = { body: one('body'), curl: one('curl'), long: one('long'), toes: one('toes'), thighs: pair('thighs'), shins: pair('shins'), arms: pair('arms'), hands: pair('hands') };
+        if (a.ground !== undefined && a.ground === b.ground) {      // the feet stay put
+            pose.ground = a.ground;
+            pose.hips = hipsOf(pose, size, width, floor);
+        } else { pose.hips = pair('hips'); }
+        return pose;
     }
 
-    return { space: space, planes: planes, transform: transform, projection: projection, arm: arm, weights: weights, between: between };
+    function diamond(pen, x, y, reach) {
+        path(pen, [[x, y - reach], [x + reach, y], [x, y + reach], [x - reach, y]], true);
+        pen.fillStyle = KEYED;
+        pen.fill();
+    }
+
+    function ring(pen, x, y) {
+        dot(pen, [x, y], 8, HAND_MADE);
+        dot(pen, [x, y], 4, themeColour('#181f1c'));
+    }
+
+    // The timeline, and what each mark on it means. "kindOf" says if a frame is a key pose, a manual in-between or interpolated
+    function jumpTimeline(pen, width, height, demo, frame, last, kindOf, marks) {
+        var bar = height * 0.9;
+        function along(at) { return width * lerp(0.08, 0.92, at / last); }
+        function mark(kind, x, y, reach) {
+            if (kind === 'key pose') { diamond(pen, x, y, reach); }
+            else if (kind === 'manual in-between') { ring(pen, x, y); }
+            else { dot(pen, [x, y], 3, PALE); }
+        }
+        pen.fillStyle = themeColour('#181f1c');
+        pen.fillRect(width * 0.04, bar - 20, width * 0.92, 40);
+        line(pen, [along(frame), bar - 26], [along(frame), bar + 24], WHITE, 3);
+        for (var i = 0; i <= last; i++) { mark(kindOf(i), along(i), bar, 12); }
+        marks.forEach(function (kind, row) {
+            mark(kind, 34, 30 + row * 30, 10);
+            label(pen, '', 0, 0, WHITE, 18);        // sets the font
+            pen.textAlign = 'left';
+            pen.fillText(kind.charAt(0).toUpperCase() + kind.slice(1), 54, 30 + row * 30);
+        });
+        if (demo.output) { demo.output.textContent = 'Frame ' + (frame + 1) + ' of ' + (last + 1) + '  →  ' + kindOf(frame); }
+    }
+
+    // The whole jump always takes as long, so fewer frames means a choppier one. Then it waits
+    function jumpFrame(demo, last) { return Math.min(last, Math.floor((demo.time % JUMP_REPEATS) / JUMP_LASTS * (last + 1))); }
+
+    function between(pen, width, height, demo) {
+        var curve = setting(demo, 'curve', 'linear');
+        var gap = setting(demo, 'between', 5) + 1;      // frames from one key pose to the next
+        var floor = height * 0.8, size = floor * 0.17;
+        var keys = JUMP.filter(function (pose) { return pose.key; });
+        var last = gap * (keys.length - 1);
+        keys.forEach(function (pose) { pose.hips = hipsOf(pose, size, width, floor); });
+
+        function poseAt(frame) {
+            var at = Math.min(keys.length - 2, Math.floor(frame / gap)), a = keys[at], b = keys[at + 1];
+            var t = (frame - at * gap) / gap;
+            if (curve === 'constant') { t = Math.floor(t); }
+            if (curve === 'bezier') { t = ease(t); }
+            return poseFrom(a, b, function (read) { return lerp(read(a), read(b), t); }, size, width, floor);
+        }
+
+        line(pen, [0, floor + 4], [width, floor + 4], DIM, 3);
+        for (var i = 0; i <= last; i++) {
+            if (i % gap === 0 || curve === 'constant') { continue; }       // constant frames would only pile up on the key poses
+            var ghost = poseAt(i), faint = themeColour('#41c0901f');
+            jumper(pen, ghost, ghost.hips, size, faint, faint, 3);
+        }
+        keys.forEach(function (pose) { jumper(pen, pose, pose.hips, size, KEYED + '66', KEYED + '66', 3); });
+        var frame = jumpFrame(demo, last), now = poseAt(frame);
+        jumper(pen, now, now.hips, size, WHITE, '#a9b0ad', 7);
+        jumpTimeline(pen, width, height, demo, frame, last, function (at) { return at % gap ? 'interpolated' : 'key pose'; }, ['key pose', 'interpolated']);
+    }
+
+    function tweens(pen, width, height, demo) {
+        var byHand = setting(demo, 'tweens', 'manual') === 'manual';
+        var floor = height * 0.8, size = floor * 0.17;
+        var poses = JUMP.filter(function (pose) { return pose.key || byHand; });
+        poses.forEach(function (pose) { pose.hips = hipsOf(pose, size, width, floor); });
+
+        function poseAt(frame) {
+            var at = 0;
+            while (at < poses.length - 2 && poses[at + 1].frame <= frame) { at++; }
+            return poseFrom(poses[at], poses[at + 1], function (read) { return curveThrough(poses, at, frame, read); }, size, width, floor);
+        }
+
+        line(pen, [0, floor + 4], [width, floor + 4], DIM, 3);
+        poses.forEach(function (pose) {
+            var shade = pose.key ? KEYED + '66' : HAND_MADE + '4d';
+            jumper(pen, pose, pose.hips, size, shade, shade, 3);
+        });
+        var frame = jumpFrame(demo, JUMP_END), now = poseAt(frame);
+        jumper(pen, now, now.hips, size, WHITE, '#a9b0ad', 7);
+        jumpTimeline(pen, width, height, demo, frame, JUMP_END, function (at) {
+            var set = poses.filter(function (pose) { return pose.frame === at; })[0];
+            return !set ? 'interpolated' : set.key ? 'key pose' : 'manual in-between';
+        }, ['key pose', 'manual in-between', 'interpolated']);
+    }
+
+    return { space: space, planes: planes, transform: transform, projection: projection, arm: arm, weights: weights, between: between, tweens: tweens };
 })();

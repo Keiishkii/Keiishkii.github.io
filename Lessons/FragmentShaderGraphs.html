@@ -18,6 +18,7 @@ styles:
   - /Code/CSS/Pages/Lesson.css
 scripts:
   - /Code/Javascript/Shader%20Demos.js
+  - /Code/Javascript/Lesson%20Questions.js
   - /Code/Javascript/Exercises.js
   - /Code/Javascript/Deck%20Panel.js
   - /Code/Javascript/Riddle.js
@@ -50,17 +51,6 @@ scripts:
                         <button type="button" class="deck_arrow" aria-label="Next slide"></button>
                     </section>
 
-                    <section class="page_section complex_only" id="slide_recap" data-slide-label="Last lesson" data-transition="push" data-code="lesson.Recap();">
-                        <h2>Previously, we looked at</h2>
-                        <p class="lesson_lead">Using shaders to produce effects such as:</p>
-                        <ul class="lesson_tiles deck_piece">
-                            <li>Flowing water</li>
-                            <li>Fire</li>
-                            <li>Boost panels</li>
-                            <li>And many other examples</li>
-                        </ul>
-                    </section>
-
                     <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
                         <h2>Learning objectives</h2>
                         <ol class="lesson_numbers deck_piece">
@@ -72,8 +62,34 @@ scripts:
                         </ol>
                     </section>
 
+                    <section class="page_section complex_only" id="slide_questions" data-slide-label="Before that" data-transition="cube" data-code="foreach (var question in recap)">
+                        <h2>But before that…</h2>
+                        <p class="deck_piece">What do you remember about shaders? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_questions deck_piece">
+                            <li><button type="button" aria-expanded="false">What does a vertex shader do?</button><p>It runs on each <strong>vertex</strong>, and can move it to change the shape</p></li>
+                            <li><button type="button" aria-expanded="false">What does a fragment shader do?</button><p>It works out the <strong>colour</strong> of each fragment</p></li>
+                            <li><button type="button" aria-expanded="false">What does a UV coordinate tell us?</button><p>Where to look on a <strong>texture</strong></p></li>
+                            <li><button type="button" aria-expanded="false">How did we make our crystal come back down?</button><p>We used <strong>Sine Time</strong>, which goes between -1 and 1</p></li>
+                            <li><button type="button" aria-expanded="false">What does a noise node need, and what does it give back?</button><p>It needs a <strong>coordinate</strong>, such as a UV. It gives back a value between 0 and 1</p></li>
+                            <li><button type="button" aria-expanded="false">How did we make our waves travel?</button><p>We added <strong>Time</strong> to the UV, before sampling the noise</p></li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_consider" data-slide-label="What to consider" data-transition="push" data-code="return colour * light * shadow;">
+                        <h2 class="is_long is_longer">What to consider when rendering the colours of our geometry</h2>
+                        <p class="lesson_lead">For every fragment, we need to ask:</p>
+                        <ul class="lesson_tiles deck_piece">
+                            <li><strong>Colour</strong><br>What colour is the surface? Does it have a texture?</li>
+                            <li><strong>Lighting</strong><br>Is it in the light, or in shadow?</li>
+                            <li><strong>Material</strong><br>Is it shiny, rough or metallic?</li>
+                            <li><strong>Transparency</strong><br>Can we see through it?</li>
+                            <li><strong>Depth</strong><br>Is anything in front of it?</li>
+                            <li><strong>Time</strong><br>Does it change, move or glow?</li>
+                        </ul>
+                    </section>
+
                     <section class="page_section complex_only" id="slide_lit" data-slide-label="Lit and unlit" data-transition="cube" data-code="Tags { &quot;LightMode&quot; = &quot;UniversalForward&quot; }">
-                        <h2>Lit and unlit</h2>
+                        <h2>Lighting: lit and unlit</h2>
                         <div class="lesson_split">
                             <div class="deck_piece">
                                 <ol class="lesson_numbers lesson_numbers_small">
@@ -150,19 +166,69 @@ scripts:
                         </div>
                     </section>
 
-                    <section class="page_section complex_only" id="slide_scrolling" data-slide-label="Scrolling" data-transition="cube" data-code="uv += _Time.y * speed;">
-                        <h2>Scrolling textures</h2>
-                        <div class="lesson_split">
-                            <div class="deck_piece">
-                                <p class="lesson_lead">Add <strong>time</strong> to the UV, and the offset builds up continuously.</p>
-                                <p>We keep reading from further along the texture, which repeats, so it scrolls forever.</p>
-                                <div class="lesson_nodes" role="img" aria-label="UV plus time goes into the UV of Sample Texture 2D">
-                                    <span>UV<small>UV0</small></span><b>+</b><span>Time<small>Combined into X and Y</small></span><b>→</b><span class="is_output">Sample Texture 2D<small>UV</small></span>
+                    <section class="page_section complex_only" id="slide_scroll" data-slide-label="Scrolling textures" data-transition="zoom" data-code="lesson.Begin(&quot;Scrolling textures&quot;);">
+                        <h2 class="is_long">Let’s make a shader that scrolls a texture</h2>
+                        <div class="lesson_demo lesson_demo_plain deck_piece" data-demo="scroll">
+                            <canvas width="640" height="520" role="img" aria-label="A texture of arrows scrolling upwards"></canvas>
+                            <div class="lesson_sliders"><input type="hidden" data-demo-input="x" value="0"><input type="hidden" data-demo-input="y" value="-0.5"></div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_build_scroll" data-slide-label="Building the scroll" data-transition="push" data-code="graph.Connect(time);">
+                        <h2>Building the scroll</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>1. Sample the texture</h3>
+                                        <p><strong>Sample Texture 2D</strong> reads the texture at each fragment’s UV, and gives its colour to the <strong>Base Color</strong>.</p>
+                                    </div>
+                                    {% include scroll-graph.html step=1 label="Sample Texture 2D, with a texture of arrows, goes into the Base Color of the Fragment block" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="scroll">
+                                        <canvas width="640" height="520" role="img" aria-label="A texture of arrows, which isn’t moving"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="offsetY" value="0"></div>
+                                    </div>
                                 </div>
                             </div>
-                            <figure class="lesson_figure deck_piece">
-                                <img src="/Assets/Images/Lessons/Fragment%20Shaders/Scrolling%20Texture.webp" alt="A shader graph where Time goes through a Combine node, and is added to the UV" width="617" height="612" loading="lazy">
-                            </figure>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>2. Offset the UV</h3>
+                                        <p>An <strong>Add</strong> node changes where we read from. We read from a little further up, so the picture moves down.</p>
+                                    </div>
+                                    {% include scroll-graph.html step=2 label="UV and a Vector 2 of 0, 0.1 go into an Add node, which goes into the UV of Sample Texture 2D" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="scroll">
+                                        <canvas width="640" height="520" role="img" aria-label="The arrows, moved down slightly"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="offsetY" value="0.1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>3. Add the time instead</h3>
+                                        <p><strong>Time</strong> keeps growing, so the texture keeps moving. But why is it going diagonally?</p>
+                                    </div>
+                                    {% include scroll-graph.html step=3 label="UV and Time go into an Add node, which goes into the UV of Sample Texture 2D" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="scroll">
+                                        <canvas width="640" height="520" role="img" aria-label="The arrows scrolling diagonally"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="x" value="1"><input type="hidden" data-demo-input="y" value="1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>4. Only change the Y</h3>
+                                        <p>A single number is added to X <em>and</em> Y. A <strong>Vector 2</strong> lets us put it in just Y. How could we control its speed and direction?</p>
+                                    </div>
+                                    {% include scroll-graph.html step=4 label="Time goes into Y of a Vector 2, is added to the UV, and goes into the UV of Sample Texture 2D" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="scroll">
+                                        <canvas width="640" height="520" role="img" aria-label="The arrows scrolling straight down"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="x" value="0"><input type="hidden" data-demo-input="y" value="1"></div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </section>
 
@@ -170,6 +236,7 @@ scripts:
                         <h2>Task 1: Create a scrolling texture</h2>
                         <div class="lesson_split">
                             <div class="deck_piece">
+                                <p class="lesson_lead">Your turn now!</p>
                                 <ol class="lesson_numbers lesson_numbers_small">
                                     <li>Sample a texture in a new shader graph</li>
                                     <li>Add <strong>time</strong> to its UV</li>
@@ -216,20 +283,103 @@ scripts:
                         </div>
                     </section>
 
+                    <section class="page_section complex_only" id="slide_blend" data-slide-label="Blending textures" data-transition="zoom" data-code="lesson.Begin(&quot;Blending textures&quot;);">
+                        <h2 class="is_long">Let’s make a shader that blends two textures</h2>
+                        <div class="lesson_demo lesson_demo_plain deck_piece" data-demo="blend">
+                            <canvas width="572" height="572" role="img" aria-label="A photo of Charlie that fades into The Boss, and back again"></canvas>
+                            <div class="lesson_sliders"><input type="hidden" data-demo-input="sway" value="1"></div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_build_blend" data-slide-label="Building the blend" data-transition="push" data-code="graph.Connect(lerp);">
+                        <h2>Building the blend</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>1. Start with one texture</h3>
+                                        <p>This is the same as before: one <strong>Sample Texture 2D</strong>, connected to the <strong>Base Color</strong>.</p>
+                                    </div>
+                                    {% include blend-graph.html step=1 label="Sample Texture 2D, with a photo of Charlie, goes into the Base Color of the Fragment block" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="blend">
+                                        <canvas width="572" height="572" role="img" aria-label="A photo of Charlie"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="t" value="0"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>2. Add a second</h3>
+                                        <p>What if we just <strong>Add</strong> the two colours together? We can see both, but what has gone wrong?</p>
+                                    </div>
+                                    {% include blend-graph.html step=2 label="Two Sample Texture 2D nodes, for Charlie and The Boss, go into an Add node, which goes into the Base Color" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="blend">
+                                        <canvas width="572" height="572" role="img" aria-label="Charlie and The Boss added together, which is far too bright"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="sum" value="1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>3. Lerp between them</h3>
+                                        <p>Adding only makes things brighter. <strong>Lerp</strong> mixes them instead: with T at 0.5, we get half of each.</p>
+                                    </div>
+                                    {% include blend-graph.html step=3 label="The two textures go into A and B of a Lerp node, with a T of 0.5" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="blend">
+                                        <canvas width="572" height="572" role="img" aria-label="An even mix of Charlie and The Boss"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="t" value="0.5"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>4. Add a property</h3>
+                                        <p>Add a <strong>Float</strong> property called Weight, and connect it to T. What happens below 0, or above 1?</p>
+                                    </div>
+                                    {% include blend-graph.html step=4 label="A property called Weight goes into the T of the Lerp node" %}
+                                    <div class="lesson_demo" data-demo="blend">
+                                        <canvas width="572" height="572" role="img" aria-label="Charlie fading into The Boss as the slider moves, with strange colours at both ends"></canvas>
+                                        <div class="lesson_sliders"><label>Weight <input type="range" data-demo-input="t" min="-1" max="2" step="0.01" value="0.5"></label></div>
+                                        <p class="lesson_readout" data-demo-output></p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>5. Clamp it</h3>
+                                        <p>A <strong>Clamp</strong> node keeps a number between its Min and Max. Now T stays between 0 and 1.</p>
+                                    </div>
+                                    {% include blend-graph.html step=5 label="Weight goes through a Clamp node, with a Min of 0 and a Max of 1, before the T of the Lerp node" %}
+                                    <div class="lesson_demo" data-demo="blend">
+                                        <canvas width="572" height="572" role="img" aria-label="Charlie fading into The Boss as the slider moves, stopping at each of them"></canvas>
+                                        <div class="lesson_sliders"><label>Weight <input type="range" data-demo-input="t" min="-1" max="2" step="0.01" value="0.5"></label><input type="hidden" data-demo-input="clamp" value="1"></div>
+                                        <p class="lesson_readout" data-demo-output></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                     <section class="page_section complex_only" id="slide_task_blend" data-slide-label="Task 2" data-transition="wipe" data-code="task.Start(&quot;Blend Two Textures Together&quot;);">
                         <h2>Task 2: Blend two textures together</h2>
                         <div class="lesson_split">
                             <div class="deck_piece">
+                                <p class="lesson_lead">Your turn now!</p>
                                 <ol class="lesson_numbers lesson_numbers_small">
                                     <li>Sample <strong>two</strong> textures</li>
                                     <li>Blend between their colours with a <strong>Lerp</strong> node</li>
-                                    <li>Control the blend with a property</li>
+                                    <li>Control the blend with a <strong>Weight</strong> property</li>
+                                    <li><strong>Clamp</strong> it between 0 and 1</li>
                                 </ol>
                                 <a class="page_button" href="?view=exercise_2#exercise_blend" data-view-link="exercise_2">Open exercise 2</a>
                             </div>
                             <div class="lesson_demo deck_piece" data-demo="blend">
-                                <canvas width="640" height="520" role="img" aria-label="A square of grass that turns into stone as the slider moves"></canvas>
-                                <div class="lesson_sliders"><label>T <input type="range" data-demo-input="t" min="0" max="1" step="0.01" value="0.5"></label></div>
+                                <canvas width="572" height="572" role="img" aria-label="A photo of Charlie that fades into The Boss as the slider moves"></canvas>
+                                <div class="lesson_sliders"><label>Weight <input type="range" data-demo-input="t" min="0" max="1" step="0.01" value="0.5"></label></div>
                                 <p class="lesson_readout" data-demo-output></p>
                             </div>
                         </div>
@@ -271,10 +421,69 @@ scripts:
                         </div>
                     </section>
 
+                    <section class="page_section complex_only" id="slide_fire" data-slide-label="Creating fire" data-transition="zoom" data-code="lesson.Begin(&quot;Creating fire&quot;);">
+                        <h2 class="is_long">Let’s make a shader for fire</h2>
+                        <div class="lesson_demo lesson_demo_plain deck_piece" data-demo="fire">
+                            <canvas width="640" height="520" role="img" aria-label="A flickering flame"></canvas>
+                            <div class="lesson_sliders"><input type="hidden" data-demo-input="strength" value="0.35"><input type="hidden" data-demo-input="speed" value="1.2"></div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_build_fire" data-slide-label="Building the fire" data-transition="push" data-code="graph.Connect(noise);">
+                        <h2>Building the fire</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_build_over">
+                                    <h3>1. Sample the flame</h3>
+                                    <p>Just a picture of a flame, sampled as before. Everything else is about changing its <strong>UV</strong>.</p>
+                                    {% include fire-graph.html step=1 label="Sample Texture 2D, with a flame texture, goes into the Base Color of the Fragment block" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="fire">
+                                        <canvas width="640" height="520" role="img" aria-label="A flame, which isn’t moving"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="graph" value="1"><input type="hidden" data-demo-input="strength" value="0"><input type="hidden" data-demo-input="speed" value="0"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build_over">
+                                    <h3>2. Add noise to the UV</h3>
+                                    <p>Each fragment now reads from a slightly different place. But noise is between 0 and 1. What has gone wrong?</p>
+                                    {% include fire-graph.html step=2 label="UV goes into a Gradient Noise node. The noise is added to the UV, which goes into Sample Texture 2D" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="fire">
+                                        <canvas width="640" height="520" role="img" aria-label="A flame, torn apart and pushed towards the corner"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="graph" value="1"><input type="hidden" data-demo-input="strength" value="1"><input type="hidden" data-demo-input="speed" value="0"><input type="hidden" data-demo-input="middle" value="0"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build_over">
+                                    <h3>3. Calm it down</h3>
+                                    <p><strong>Subtract</strong> 0.5, so that it pushes both ways, then <strong>Multiply</strong> to make it weaker. It bends, but how do we make it move?</p>
+                                    {% include fire-graph.html step=3 label="The noise has 0.5 subtracted, and is multiplied by 0.3, before it is added to the UV" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="fire">
+                                        <canvas width="640" height="520" role="img" aria-label="A gently bent flame, which isn’t moving"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="graph" value="1"><input type="hidden" data-demo-input="strength" value="0.3"><input type="hidden" data-demo-input="speed" value="0"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build_over">
+                                    <h3>4. Scroll the noise</h3>
+                                    <p>Taking <strong>Time</strong> away from the noise’s UV scrolls it upwards. This one is slowed down. How could you control the speed and strength?</p>
+                                    {% include fire-graph.html step=4 label="Time goes into Y of a Vector 2, which is subtracted from the UV before it goes into the noise" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="fire">
+                                        <canvas width="640" height="520" role="img" aria-label="A flickering flame"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="graph" value="1"><input type="hidden" data-demo-input="strength" value="0.3"><input type="hidden" data-demo-input="speed" value="1.2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                     <section class="page_section complex_only" id="slide_task_fire" data-slide-label="Task 3" data-transition="wipe" data-code="task.Start(&quot;Creating Fire&quot;);">
                         <h2>Task 3: Create fire</h2>
                         <div class="lesson_split">
                             <div class="deck_piece">
+                                <p class="lesson_lead">Your turn now!</p>
                                 <ol class="lesson_numbers lesson_numbers_small">
                                     <li>Start with a texture of a <strong>flame</strong></li>
                                     <li>Offset its UV with <strong>noise</strong></li>
@@ -311,9 +520,28 @@ scripts:
 
                     <!-- ==================== Exercise 1 ==================== -->
 
+                    <section class="page_section exercise_materials exercise_1_only" id="exercise_materials_1">
+                        <h2>Exercise materials</h2>
+                        <div>
+                            <a class="exercise_material" href="/Assets/Textures/Lessons/Arrows.png" download><span>Arrows</span> <small>Download PNG texture</small></a>
+                            <a class="exercise_material" href="/Assets/Shaders/Lessons/Scrolling%20Texture.unitypackage" download><span>Finished example</span> <small>Download UNITYPACKAGE file</small></a>
+                        </div>
+                    </section>
+
                     <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
                         <p>
-                            You will need a texture that repeats, such as arrows, water or bricks.
+                            In this exercise you will make a texture scroll across an object, like the arrows on a conveyor belt or the water in a river.
+                            Nothing in your scene moves. Instead, the fragment shader changes where on the texture each fragment reads from.
+                        </p>
+                        <p>
+                            Start by getting the texture to show on a Quad. Once you can see it, you know your shader and material are working, and you can start on making it move.
+                        </p>
+                        <p>
+                            You can use the arrows above, or a texture of your own. Pick one that <strong>repeats</strong>, such as water or bricks, so that there is no visible seam as it scrolls.
+                            Textures with these properties are often also labeled '<strong>tileable</strong>'.
+                        </p>
+                        <p>
+                            There is also a finished example, but have a go yourself first. If you get stuck, open your project and choose <strong>Assets &gt; Import Package &gt; Custom Package</strong> to import it, then compare its graph with yours.
                         </p>
                     </section>
 
@@ -371,15 +599,34 @@ scripts:
 
                     <!-- ==================== Exercise 2 ==================== -->
 
+                    <section class="page_section exercise_materials exercise_2_only" id="exercise_materials_2">
+                        <h2>Exercise materials</h2>
+                        <div>
+                            <a class="exercise_material" href="/Assets/Textures/Lessons/Charlie.png" download><span>Charlie</span> <small>Download PNG texture</small></a>
+                            <a class="exercise_material" href="/Assets/Textures/Lessons/The%20Boss.png" download><span>The Boss</span> <small>Download PNG texture</small></a>
+                            <a class="exercise_material" href="/Assets/Shaders/Lessons/Texture%20Blend.unitypackage" download><span>Finished example</span> <small>Download UNITYPACKAGE file</small></a>
+                        </div>
+                    </section>
+
                     <section class="page_section exercise_intro exercise_2_only" id="exercise_intro_2">
                         <p>
-                            You will need two textures, such as grass and stone.
+                            In this exercise you will blend from one texture to another, and control how much of each you see with a property.
+                            Games use this all the time: snow building up on the ground, a wall getting damaged, or a character changing into something else.
+                        </p>
+                        <p>
+                            Get both textures sampled first, and connect them to Base Color one at a time to check that they work. Then bring them together with a <strong>Lerp</strong>.
+                        </p>
+                        <p>
+                            You can use the pictures of me and The Boss above, or any two textures of your own. Pictures of the same shape, with their subjects in the same place, blend best.
+                        </p>
+                        <p>
+                            There is also a finished example, but have a go yourself first. If you get stuck, open your project and choose <strong>Assets &gt; Import Package &gt; Custom Package</strong> to import it, then compare its graph with yours.
                         </p>
                     </section>
 
                     <section class="page_section exercise exercise_2_only" id="exercise_blend" data-partner="slide_task_blend">
                         <h2>Task 2: Blend two textures together</h2>
-                        <p class="exercise_goal"><strong>Goal:</strong> fade smoothly from one texture to another with a slider. <span data-exercise-count></span></p>
+                        <p class="exercise_goal"><strong>Goal:</strong> fade smoothly from one texture to another with a property. <span data-exercise-count></span></p>
                         <div class="exercise_body">
                             <div>
                                 {% include exercise-help.html %}
@@ -387,17 +634,17 @@ scripts:
                                     <li><label><input type="checkbox"> <span>Create a new shader graph, or duplicate the one from exercise 1</span></label></li>
                                     <li><label><input type="checkbox"> <span>Add two <strong>Texture 2D</strong> properties, and a <strong>Sample Texture 2D</strong> node for each</span></label></li>
                                     <li><label><input type="checkbox"> <span>Add a <strong>Lerp</strong> node. Connect one texture to <strong>A</strong>, and the other to <strong>B</strong></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Add a <strong>Float</strong> property called Blend, and connect it to <strong>T</strong></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Set the float’s mode to <strong>Slider</strong>, from 0 to 1</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Connect the Lerp to <strong>Base Color</strong>, save, and try the slider in the Inspector</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Add a <strong>Float</strong> property called Weight, and connect it to <strong>T</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Add a <strong>Clamp</strong> node between Weight and T, so that it stays between 0 and 1</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Connect the Lerp to <strong>Base Color</strong>, save, and try changing the Weight in the Inspector</span></label></li>
                                 </ol>
                                 <details class="lesson_hint">
                                     <summary>I only ever see one texture</summary>
-                                    <p>Check that the Blend property is connected to T, and that A and B have different textures.</p>
+                                    <p>Check that the Weight property reaches T, and that A and B have different textures.</p>
                                 </details>
                                 <details class="lesson_hint">
-                                    <summary>The colours look wrong at the ends of the slider</summary>
-                                    <p>Keep it between 0 and 1. A Lerp node carries on past both ends.</p>
+                                    <summary>The colours look wrong when Weight is below 0 or above 1</summary>
+                                    <p>A Lerp node carries on past both ends. Check that Weight goes through the Clamp node before T, with a Min of 0 and a Max of 1.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>Both of my textures are the same</summary>
@@ -406,14 +653,14 @@ scripts:
                             </div>
                             <figure class="exercise_target">
                                 <div class="lesson_demo" data-demo="blend">
-                                    <canvas width="640" height="520" role="img" aria-label="Grass blending into stone"></canvas>
-                                    <div class="lesson_sliders"><label>T <input type="range" data-demo-input="t" min="0" max="1" step="0.01" value="0.5"></label></div>
+                                    <canvas width="572" height="572" role="img" aria-label="Charlie blending into The Boss"></canvas>
+                                    <div class="lesson_sliders"><label>Weight <input type="range" data-demo-input="t" min="0" max="1" step="0.01" value="0.5"></label></div>
                                     <p class="lesson_readout" data-demo-output></p>
                                 </div>
                                 <figcaption>What you are aiming for</figcaption>
                             </figure>
                         </div>
-                        <p class="exercise_extend"><strong>Extend it:</strong> use a noise node for T, instead of the slider, so that stone shows through the grass in patches.</p>
+                        <p class="exercise_extend"><strong>Extend it:</strong> use a noise node for T, instead of Weight, so that one texture shows through the other in patches.</p>
                     </section>
 
                     <section class="page_section exercise exercise_2_only" id="exercise_check_2">
@@ -428,9 +675,24 @@ scripts:
 
                     <!-- ==================== Exercise 3 ==================== -->
 
+                    <section class="page_section exercise_materials exercise_3_only" id="exercise_materials_3">
+                        <h2>Exercise materials</h2>
+                        <div>
+                            <a class="exercise_material" href="/Assets/Textures/Lessons/Flame.png" download><span>Flame</span> <small>Download PNG texture</small></a>
+                            <a class="exercise_material" href="/Assets/Shaders/Lessons/Fire.unitypackage" download><span>Finished example</span> <small>Download UNITYPACKAGE file</small></a>
+                        </div>
+                    </section>
+
                     <section class="page_section exercise_intro exercise_3_only" id="exercise_intro_3">
                         <p>
-                            This puts exercise 1 together with noise. You will need a picture of a flame on a black or transparent background.
+                            In this exercise you will bring a still picture of a flame to life.
+                            It uses the same idea as exercise 1, where you changed the UV to move a texture, but this time <strong>noise</strong> decides how far each fragment moves. This makes the flame bend and flicker, instead of sliding.
+                        </p>
+                        <p>
+                            You can use the flame above, make your own or find one online. It will work best on a <strong>black</strong> or transparent background, with some space around the flame for it to move into. In its import settings, set the <strong>Wrap Mode</strong> to Clamp, so that the bottom of the flame doesn’t appear again at the top.
+                        </p>
+                        <p>
+                            There is also a finished example, but have a go yourself first. If you get stuck, open your project and choose <strong>Assets &gt; Import Package &gt; Custom Package</strong> to import it, then compare its graph with yours.
                         </p>
                     </section>
 
@@ -443,7 +705,7 @@ scripts:
                                 <ol class="exercise_steps">
                                     <li><label><input type="checkbox"> <span>Create an <strong>Unlit Shader Graph</strong> that samples your flame texture, on a <strong>Quad</strong></span></label></li>
                                     <li><label><input type="checkbox"> <span>Add a noise node, such as <strong>Gradient Noise</strong></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Scroll the noise upwards, by adding time to <strong>its</strong> UV, as in exercise 1</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Scroll the noise upwards, by subtracting time from <strong>its</strong> UV</span></label></li>
                                     <li><label><input type="checkbox"> <span><strong>Subtract</strong> 0.5 from the noise, so that it pushes both ways</span></label></li>
                                     <li><label><input type="checkbox"> <span><strong>Multiply</strong> it by a Float property called Strength</span></label></li>
                                     <li><label><input type="checkbox"> <span>Add the result to the UV of your <strong>flame</strong> texture</span></label></li>
@@ -483,7 +745,7 @@ scripts:
                         <p>Can you answer these without looking at the slides?</p>
                         <ol class="lesson_numbers lesson_numbers_small">
                             <li>Why does the flame bend smoothly, instead of breaking into dots?</li>
-                            <li>Which parts of exercises 1 and 2 could make the fire better?</li>
+                            <li>What is the difference between a lit and an unlit shader? Which one suits fire, and why?</li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task_fire" data-view-link="complex">Back to the slides</a>
                     </section>

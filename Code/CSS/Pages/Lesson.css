@@ -25,6 +25,10 @@
 /* A title too long for two lines at the usual size */
 #content_container_center #content_container .page_content .deck_title.is_long h1 { font-size: clamp(34px, min(6vw, 11vh), 104px); }
 
+/* A slide's title that is a whole sentence: small enough to stay on one line, except on a phone */
+.deck_on #content_container_center #content_container .page_content .page_section h2.is_long { font-size: clamp(28px, min(3.3vw, 5.6vh), 57px); }
+.deck_on #content_container_center #content_container .page_content .page_section h2.is_long.is_longer { font-size: clamp(26px, min(2.5vw, 5.6vh), 47px); }
+
 #content_container_center #content_container .page_content .page_section p.lesson_lead
 {
     max-width: 34em;
@@ -451,6 +455,9 @@
     }
 }
 
+/* In a meaning, which can have several of them, the box is wide enough to reach every word on the line */
+#content_container .page_content .lesson_terms dd.lesson_note .lesson_note_box { width: min(100%, 860px); @media (min-width: 801px) { bottom: calc(100% - 6px); } }
+
 /* ----- Live demos (Shader Demos.js) ----- */
 
 #content_container .page_content .lesson_demo
@@ -478,6 +485,7 @@
 #content_container .page_content .lesson_demo[data-demo="pixels"] canvas { max-height: 38vh; }        /* leaves room for all of its controls */
 #content_container .page_content .lesson_demo:is([data-demo="space"], [data-demo="transform"], [data-demo="arm"]) canvas { max-height: 32vh; }
 #content_container .page_content .lesson_demo[data-demo="transform"] canvas { max-height: 36vh; }
+@media (min-height: 761px) { #content_container .page_content .lesson_split .lesson_demo[data-demo="blend"] canvas { max-height: 40vh; } }
 
 #content_container .page_content .lesson_demo:has([data-demo-input="ik"]) canvas { cursor: crosshair; }
 
@@ -527,6 +535,31 @@
         border-color: var(--UI_chrome_line_colour);
         span { opacity: 1; }
     }
+}
+
+/* A video with a drawing over it, which can be turned off (Face Tracking.js) */
+#content_container .page_content .lesson_tracked
+{
+    position: relative;
+    width: fit-content;
+    margin: 0 auto;
+
+    video { display: block; width: auto; height: auto; max-width: 100%; max-height: 43vh; }
+}
+#content_container_center #content_container .page_content .lesson_demo .lesson_tracked canvas       /* always exactly over the video, on every size of screen */
+{
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    pointer-events: none;
+}
+#content_container .page_content .lesson_sliders .lesson_switch
+{
+    grid-template-columns: auto 1fr;
+    cursor: pointer;
+    input { width: 20px; height: 20px; }
 }
 
 /* See-through, so the page shows behind the picture. The controls under it keep their own background */
@@ -1042,6 +1075,8 @@ html[data-view="riddle"] { overflow: hidden; }
         img { display: block; width: 100%; height: auto; border-radius: 3px; }
     }
 
+    @media (min-width: 801px) { .lesson_note_box.is_first_line { bottom: calc(100% + 2px); } }       /* for a word on the first line of its paragraph */
+
     button:is(:hover, :focus) + .lesson_note_box,
     .lesson_note_box:is(:hover, :focus-within)
     {
@@ -1100,6 +1135,7 @@ html[data-view="riddle"] { overflow: hidden; }
     .deck_on #content_container_center #content_container .page_content .page_section .lesson_numbers li { padding-block: 1.1vh; }
     .deck_on #content_container_center #content_container .page_content .page_section .lesson_terms :is(dt, dd) { padding-block: 0.8vh; }
     .deck_on #content_container .page_content .lesson_pair :is(img, video) { max-height: 32vh; }
+    .deck_on #content_container .page_content .lesson_tracked video { max-height: 38vh; }
     .deck_on #content_container .page_content .lesson_pair:has(> div > h3 + .lesson_figure) { --tallest: 29vh; }
     .deck_on #content_container .page_content .lesson_sliders { gap: 0; padding: 6px 18px; }
     .deck_on #content_container .page_content .lesson_nodes { margin-top: 10px; }
@@ -1110,4 +1146,119 @@ html[data-view="riddle"] { overflow: hidden; }
         padding: 10px 18px;
         font-size: 17px;
     }
+}
+
+/* The poses of a walk: a short description under the pictures, two to a row on a phone */
+#content_container_center #content_container .page_content .page_section .lesson_poses
+{
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px 24px;
+    margin: 12px 0;
+    font-family: var(--font_body);
+
+    dt { margin: 0; color: var(--UI_hightlight_secondary_colour); font-family: var(--font_display, inherit); font-weight: 700; }
+    dd { margin: 2px 0 0; color: whitesmoke; line-height: 1.4; }
+
+    @media (max-width: 800px) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    @media (max-height: 760px) and (min-width: 801px)
+    {
+        margin: 6px 0;
+        font-size: 0.92em;
+        & + p { margin: 0; }
+    }
+}
+.deck_on #content_container .page_content .lesson_figure:has(+ .lesson_poses) img { @media (max-height: 760px) and (min-width: 801px) { max-height: 29vh; } }
+
+/* A shader graph that is built up step by step (_includes/crystal-graph.html), beside what it makes */
+#content_container .page_content .lesson_build
+{
+    display: grid;
+    grid-template: "graph words" auto "graph demo" 1fr / minmax(0, 1fr) minmax(0, 310px);
+    gap: 14px clamp(16px, 2vw, 32px);
+
+    > div:first-child { grid-area: words; }
+    > .lesson_graph_pan { grid-area: graph; min-width: 0; align-self: center; }
+    > .lesson_demo { grid-area: demo; }
+    h3 { margin: 0 0 8px; }
+    p { margin: 0; }
+    .lesson_demo canvas { max-height: 30vh; }
+
+    @media (max-height: 760px) and (min-width: 801px) { gap: 8px 24px; p { font-size: 0.88em; line-height: 1.35; } .lesson_graph { max-height: 47vh; } .lesson_demo canvas { max-height: 19vh; } }
+    @media (max-width: 800px) { grid-template: "words" "graph" "demo" / minmax(0, 1fr); .lesson_demo canvas { max-height: 22vh; } }
+}
+
+/* Room for a slider under the demo */
+#content_container .page_content .lesson_build > .lesson_demo:has([type="range"])
+{
+    canvas { max-height: 22vh; }
+    @media (max-height: 760px) and (min-width: 801px) { canvas { max-height: 14vh; } .lesson_readout { padding-block: 4px; } }
+}
+
+/* The column stays narrow on a wide screen, so its text can't keep growing */
+#content_container_center #content_container .page_content .page_section .lesson_build p.lesson_readout { padding-inline: 10px; font-size: 16px; }
+
+/* A wider graph takes the whole slide, with what it makes in its empty corner, like Unity's own Main Preview */
+#content_container .page_content .lesson_build_over
+{
+    position: relative;
+    width: min(100%, 143vh);
+    margin: 14px auto 0;
+
+    h3 { margin: 0 0 6px; }
+    p { max-width: none; margin: 0 0 12px; }
+    > .lesson_demo { position: absolute; right: 0.8%; bottom: 2.6%; width: 27%; canvas { width: 100%; max-height: none; } }
+
+    @media (max-height: 760px) and (min-width: 801px) { width: min(100%, 118vh); margin-top: 0; h3 { margin: 0; } p { margin: 0 -70px 6px 0; font-size: 0.85em; line-height: 1.35; } }
+    @media (max-width: 800px) { width: 100%; > .lesson_demo { position: static; width: fit-content; margin-top: 14px; canvas { max-height: 24vh; } } }
+}
+
+#content_container .page_content .lesson_build_over:has([data-demo="fire"]) > .lesson_demo { width: 17%; @media (max-width: 800px) { width: fit-content; } }
+
+/* On a phone the nodes would be too small to read, so the graph is scrolled sideways instead */
+@media (max-width: 800px)
+{
+    #content_container .page_content .lesson_graph_pan { overflow-x: auto; .lesson_graph { width: 660px; max-width: none; } }
+    #content_container .page_content .lesson_build_over .lesson_graph_pan .lesson_graph { width: 900px; }
+}
+
+#content_container .page_content .lesson_graph
+{
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 60vh;
+    background-color: #1c1c1c;
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+
+    text { fill: #d2d2d2; font-family: var(--font_body); font-size: 16px; }
+    .name { fill: whitesmoke; font-weight: 600; }
+    .end { text-anchor: end; }
+    .mid { text-anchor: middle; }
+    .is_key { fill: whitesmoke; font-weight: 600; }
+
+    .body { fill: #303030; stroke: #0f0f0f; }
+    .rule { stroke: #1a1a1a; }
+    .field { fill: #222; stroke: #4a4a4a; }
+    .link { stroke: #6a6a6a; }
+    .exposed { fill: #7ed957; }     /* the green dot on a property */
+    .is_new .body, .field.is_key { stroke: var(--UI_hightlight_secondary_colour); stroke-width: 2; }
+    .field.is_key { fill: #222; }
+
+    /* Unity's own colours, for one to four numbers */
+    .f1 { stroke: #84e4e7; }
+    .f2 { stroke: #9aef92; }
+    .f3 { stroke: #f6ff9a; }
+    .f4 { stroke: #fbcbf4; }
+    .ft { stroke: #ff8b8b; }       /* a texture */
+    .fs { stroke: #a0a0a0; }       /* a sampler */
+    .f2.is_on { fill: #9aef92; }
+    .f4.is_on { fill: #fbcbf4; }
+    .port { fill: #1c1c1c; stroke-width: 2; }
+    .f1.is_on { fill: #84e4e7; }
+    .f3.is_on { fill: #f6ff9a; }
+    .wire:nth-child(n) { fill: none; }
+    .wire { stroke-width: 2.5; opacity: 0.6; }
+    .wire.is_new { stroke-width: 4; opacity: 1; }
 }

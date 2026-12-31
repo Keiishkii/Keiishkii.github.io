@@ -1,0 +1,112 @@
+{%- comment -%}
+    A shader graph that blends two textures, drawn like Unity's own, for the fragment shader lesson (styles: .lesson_graph in Lesson.css).
+    step: how much of it has been built
+        1  one texture
+        2  two, added together
+        3  two, with a Lerp halfway between them
+        4  the Lerp's T is a property, called Weight
+        5  Weight is clamped between 0 and 1
+    label: what it shows, for screen readers
+    Nodes stay in the same places from step to step. See crystal-graph.html for the classes.
+{%- endcomment -%}
+{%- assign step = include.step -%}
+<div class="lesson_graph_pan" data-pan>
+<svg class="lesson_graph" viewBox="0 0 920 414" role="img" aria-label="{{ include.label }}">
+    {%- if step == 1 %}
+    <path class="wire f4 is_new" d="M296 62C530 62 530 142 764 142"/>
+    {%- endif %}
+    {%- if step > 1 %}
+    <path class="wire f4" d="M296 62C452.5 62 452.5 142 609 142"/>
+    <path class="wire f4{% if step == 2 %} is_new{% endif %}" d="M296 264C452.5 264 452.5 172 609 172"/>
+    <path class="wire f4{% if step == 2 %} is_new{% endif %}" d="M726 142H764"/>
+    {%- endif %}
+    {%- if step == 4 %}
+    <path class="wire f1 is_new" d="M431 314C520 314 520 202 609 202"/>
+    {%- endif %}
+    {%- if step == 5 %}
+    <path class="wire f1 is_new" d="M431 314H454"/>
+    <path class="wire f1 is_new" d="M584 314C596.5 314 596.5 202 609 202"/>
+    {%- endif %}
+    <g class="node{% if step == 1 %} is_new{% endif %}">
+        <rect class="body" x="105" y="10" width="185" height="192" rx="5"/><path class="rule" d="M105 42h185"/>
+        <text class="name" x="117" y="32">Sample Texture 2D</text>
+        <rect class="field" x="19" y="50" width="62" height="24" rx="3"/><text class="mid" x="50" y="67">Charlie</text><path class="link" d="M81 62h24"/>
+        <rect class="field" x="35" y="80" width="46" height="24" rx="3"/><text class="mid" x="58" y="97">UV0</text><path class="link" d="M81 92h24"/>
+        <text x="117" y="67">Texture(T2)</text><circle class="port ft" cx="105" cy="62" r="5"/>
+        <text x="117" y="97">UV(2)</text><circle class="port f2" cx="105" cy="92" r="5"/>
+        <text x="117" y="127">Sampler(SS)</text><circle class="port fs" cx="105" cy="122" r="5"/>
+        <text class="end" x="278" y="67">RGBA(4)</text><circle class="port f4 is_on" cx="290" cy="62" r="5"/>
+        <text class="end" x="278" y="97">R(1)</text><circle class="port f1" cx="290" cy="92" r="5"/>
+        <text class="end" x="278" y="127">G(1)</text><circle class="port f1" cx="290" cy="122" r="5"/>
+        <text class="end" x="278" y="157">B(1)</text><circle class="port f1" cx="290" cy="152" r="5"/>
+        <text class="end" x="278" y="187">A(1)</text><circle class="port f1" cx="290" cy="182" r="5"/>
+    </g>
+    {%- if step > 1 %}
+    <g class="node{% if step == 2 %} is_new{% endif %}">
+        <rect class="body" x="105" y="212" width="185" height="192" rx="5"/><path class="rule" d="M105 244h185"/>
+        <text class="name" x="117" y="234">Sample Texture 2D</text>
+        <rect class="field" x="19" y="252" width="62" height="24" rx="3"/><text class="mid" x="50" y="269">Boss</text><path class="link" d="M81 264h24"/>
+        <rect class="field" x="35" y="282" width="46" height="24" rx="3"/><text class="mid" x="58" y="299">UV0</text><path class="link" d="M81 294h24"/>
+        <text x="117" y="269">Texture(T2)</text><circle class="port ft" cx="105" cy="264" r="5"/>
+        <text x="117" y="299">UV(2)</text><circle class="port f2" cx="105" cy="294" r="5"/>
+        <text x="117" y="329">Sampler(SS)</text><circle class="port fs" cx="105" cy="324" r="5"/>
+        <text class="end" x="278" y="269">RGBA(4)</text><circle class="port f4 is_on" cx="290" cy="264" r="5"/>
+        <text class="end" x="278" y="299">R(1)</text><circle class="port f1" cx="290" cy="294" r="5"/>
+        <text class="end" x="278" y="329">G(1)</text><circle class="port f1" cx="290" cy="324" r="5"/>
+        <text class="end" x="278" y="359">B(1)</text><circle class="port f1" cx="290" cy="354" r="5"/>
+        <text class="end" x="278" y="389">A(1)</text><circle class="port f1" cx="290" cy="384" r="5"/>
+    </g>
+    {%- endif %}
+    {%- if step == 2 %}
+    <g class="node is_new">
+        <rect class="body" x="615" y="90" width="105" height="102" rx="5"/><path class="rule" d="M615 122h105"/>
+        <text class="name" x="627" y="112">Add</text>
+        <text x="627" y="147">A(4)</text><circle class="port f4 is_on" cx="615" cy="142" r="5"/>
+        <text x="627" y="177">B(4)</text><circle class="port f4 is_on" cx="615" cy="172" r="5"/>
+        <text class="end" x="708" y="147">Out(4)</text><circle class="port f4 is_on" cx="720" cy="142" r="5"/>
+    </g>
+    {%- endif %}
+    {%- if step == 3 %}
+    <g class="node is_new">
+        <rect class="body" x="615" y="90" width="105" height="132" rx="5"/><path class="rule" d="M615 122h105"/>
+        <text class="name" x="627" y="112">Lerp</text>
+        <rect class="field is_key" x="545" y="190" width="46" height="24" rx="3"/><text class="mid" x="568" y="207">0.5</text><path class="link" d="M591 202h24"/>
+        <text x="627" y="147">A(4)</text><circle class="port f4 is_on" cx="615" cy="142" r="5"/>
+        <text x="627" y="177">B(4)</text><circle class="port f4 is_on" cx="615" cy="172" r="5"/>
+        <text x="627" y="207">T(4)</text><circle class="port f4" cx="615" cy="202" r="5"/>
+        <text class="end" x="708" y="147">Out(4)</text><circle class="port f4 is_on" cx="720" cy="142" r="5"/>
+    </g>
+    {%- endif %}
+    {%- if step > 3 %}
+    <g class="node">
+        <rect class="body" x="615" y="90" width="105" height="132" rx="5"/><path class="rule" d="M615 122h105"/>
+        <text class="name" x="627" y="112">Lerp</text>
+        <text x="627" y="147">A(4)</text><circle class="port f4 is_on" cx="615" cy="142" r="5"/>
+        <text x="627" y="177">B(4)</text><circle class="port f4 is_on" cx="615" cy="172" r="5"/>
+        <text x="627" y="207">T(4)</text><circle class="port f4 is_on" cx="615" cy="202" r="5"/>
+        <text class="end" x="708" y="147">Out(4)</text><circle class="port f4 is_on" cx="720" cy="142" r="5"/>
+    </g>
+    <g class="node{% if step == 4 %} is_new{% endif %}">
+        <rect class="body" x="310" y="297" width="115" height="34" rx="17"/><circle class="exposed" cx="326" cy="314" r="4"/>
+        <text x="338" y="319">Weight(1)</text><circle class="port f1 is_on" cx="425" cy="314" r="5"/>
+    </g>
+    {%- endif %}
+    {%- if step == 5 %}
+    <g class="node is_new">
+        <rect class="body" x="460" y="262" width="118" height="132" rx="5"/><path class="rule" d="M460 294h118"/>
+        <text class="name" x="472" y="284">Clamp</text>
+        <rect class="field is_key" x="414" y="332" width="30" height="24" rx="3"/><text class="mid" x="429" y="349">0</text><path class="link" d="M444 344h16"/>
+        <rect class="field is_key" x="414" y="362" width="30" height="24" rx="3"/><text class="mid" x="429" y="379">1</text><path class="link" d="M444 374h16"/>
+        <text x="472" y="319">In(1)</text><circle class="port f1 is_on" cx="460" cy="314" r="5"/>
+        <text x="472" y="349">Min(1)</text><circle class="port f1" cx="460" cy="344" r="5"/>
+        <text x="472" y="379">Max(1)</text><circle class="port f1" cx="460" cy="374" r="5"/>
+        <text class="end" x="566" y="319">Out(1)</text><circle class="port f1 is_on" cx="578" cy="314" r="5"/>
+    </g>
+    {%- endif %}
+    <g class="node">
+        <rect class="body" x="770" y="90" width="140" height="72" rx="5"/><path class="rule" d="M770 122h140"/>
+        <text class="name" x="782" y="112">Fragment</text>
+        <text x="782" y="147">Base Color(3)</text><circle class="port f3 is_on" cx="770" cy="142" r="5"/>
+    </g>
+</svg>
+</div>

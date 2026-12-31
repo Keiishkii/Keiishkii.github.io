@@ -21,6 +21,7 @@ scripts:
   - /Code/Javascript/Riddle.js
   - /Code/Javascript/Blender%20Demos.js
   - /Code/Javascript/Shader%20Demos.js
+  - /Code/Javascript/Face%20Tracking.js
   - /Code/Javascript/Lesson%20Video.js
   - /Code/Javascript/Deck.js
 ---
@@ -40,7 +41,7 @@ scripts:
 
                     <section class="page_section deck_title complex_only" id="slide_title" data-slide-label="Start" data-code="lesson.Load(&quot;Introduction to Animation&quot;);">
                         <h1>Introduction to Animation</h1>
-                        <p>Animation, part 2: bringing a rig to life</p>
+                        <p>Animation, part 2: animating using forward kinematics</p>
                         <p class="deck_hint">Scroll, swipe or use the arrow keys to continue</p>
                         <button type="button" class="deck_arrow" aria-label="Next slide"></button>
                     </section>
@@ -48,11 +49,11 @@ scripts:
                     <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
                         <h2>Learning objectives</h2>
                         <ol class="lesson_numbers deck_piece">
-                            <li>Understand what a timeline is, and what key frames do</li>
-                            <li>Know the common ways to make the poses of an animation</li>
-                            <li>Know the difference between forward and inverse kinematics</li>
-                            <li>Understand in-betweening and interpolation</li>
-                            <li>Create a walk cycle in Blender</li>
+                            <li>To understand the terminology behind animation timelines</li>
+                            <li>To explore the different methods of producing key framed animations</li>
+                            <li>To understand the purpose of keyframes</li>
+                            <li>To understand why we apply in-between frames and how interpolation is used in animation</li>
+                            <li>To create a walk cycle in Blender</li>
                         </ol>
                     </section>
 
@@ -65,7 +66,7 @@ scripts:
                             <li><button type="button" aria-expanded="false">Why does the hand move when you turn the shoulder?</button><p>It is a <strong>child</strong> of the arm, so it follows its parent</p></li>
                             <li><button type="button" aria-expanded="false">What is a weight?</button><p>How much a vertex <strong>follows</strong> a bone</p></li>
                             <li><button type="button" aria-expanded="false">What does red mean in Weight Paint mode?</button><p>A weight of 1: it follows the bone <strong>completely</strong></p></li>
-                            <li><button type="button" aria-expanded="false">Which mode do you pose a rig in?</button><p><strong>Pose</strong> mode</p></li>
+                            <li><button type="button" aria-expanded="false">In Blender, which mode do you pose a rig in?</button><p><strong>Pose</strong> mode</p></li>
                         </ol>
                     </section>
 
@@ -76,8 +77,8 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <p class="lesson_lead">An animation is a set of <strong>still images</strong>, shown quickly enough to look like movement.</p>
-                                        <p>Each one is a <strong>frame</strong>: this walk only has 12 a second. A flipbook has one on every page, and Pivot Animator has a row of them along the top.</p>
-                                        <p>A <strong>timeline</strong> lays those frames out in order, so we can choose what happens and when.</p>
+                                        <p>Each one is called a <strong>frame</strong>: the walk cycle shown only has 12 frames per second.</p>
+                                        <p>A <strong>timeline</strong> is just the visual way of laying those frames out in chronological order.</p>
                                     </div>
                                     <figure class="lesson_figure is_square deck_piece">
                                         <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Walk%20Cycle.webp" src="/Assets/Videos/Lessons/Walk%20Cycle.mp4" width="640" height="640" aria-label="The Boss, a stocky man in a hat, walking on the spot"></video>
@@ -104,60 +105,284 @@ scripts:
                         </div>
                     </section>
 
+                    <section class="page_section complex_only" id="slide_by_hand" data-slide-label="Drawn by hand" data-transition="stack" data-code="foreach (var frame in film) Draw(frame);">
+                        <h2>Animating historically</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">The first animations had no shortcuts. Each frame was drawn frame by frame as a <strong>new drawing</strong> on individual sheets of paper.</p>
+                                        <p><em>Gertie the Dinosaur</em>, from 1914, took about 10,000 of them. Even the background had to be traced again onto every sheet.</p>
+                                        <p>This is the same way you would go about making a flip book, each page a separate drawing.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Animation/Gertie%20Drawings.webp" alt="Men beside stacks of paper as tall as their chests, all of them drawings for one cartoon" width="539" height="375" loading="lazy">
+                                        <figcaption>The drawings for <em>Gertie the Dinosaur</em>, Winsor McCay</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">Drawing frames by hand never went away. Studio Ghibli is famous for it.</p>
+                                        <p>Ghibli films usually show <strong>24 frames</strong> per second. For a two-hour film that is 172,800 frames. To save time some drawings are often shown for multiple frames.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Animation/Spirited%20Away.webp" alt="No-Face, a see-through black figure in a white mask, standing on a red bridge in Spirited Away" width="1280" height="692" loading="lazy">
+                                        <figcaption><em>Spirited Away</em>, © Studio Ghibli</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_cels" data-slide-label="Shortcuts" data-transition="push" data-code="frame = background + cel;">
+                        <h2>Finding shortcuts</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">Drawing everything over and over takes a lot of time, so studios began to separate frames out into <strong>layers</strong>.</p>
+                                        <p>Each drawing was traced onto a clear plastic sheet, called a <strong>cel</strong>, and painted. Everything around the character stayed see-through.</p>
+                                    </div>
+                                    <div class="lesson_pair deck_piece">
+                                        <figure class="lesson_figure">
+                                            <img src="/Assets/Images/Lessons/Animation/Bugs%20Bunny%20Drawing.webp" alt="A pencil drawing of Bugs Bunny, standing with a hand on his chest" width="500" height="860" loading="lazy">
+                                            <figcaption>The drawing</figcaption>
+                                        </figure>
+                                        <figure class="lesson_figure">
+                                            <img src="/Assets/Images/Lessons/Animation/Bugs%20Bunny%20Cel.webp" alt="The same drawing of Bugs Bunny, traced and painted, in front of a plain background" width="500" height="860" loading="lazy">
+                                            <figcaption>The painted cel. © Warner Bros.</figcaption>
+                                        </figure>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">The cels were then layered over a painted background, and photographed <strong>one frame at a time</strong>.</p>
+                                        <p>Looney Tunes were made this way:</p>
+                                        <ul>
+                                            <li>One background could last for a whole shot</li>
+                                            <li>Only the parts that moved had to be drawn again</li>
+                                            <li>Once drawn cels could also be used again for other shots, such as for a walk cycle</li>
+                                        </ul>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Animation/Looney%20Tunes%20Layers.webp" alt="Bugs Bunny leaning over Yosemite Sam in a Wild West town. The two of them are painted on a cel, and the town is a separate picture behind it" width="1280" height="948" loading="lazy">
+                                        <figcaption>Bugs Bunny and Yosemite Sam, on a cel over a background. © Warner Bros.</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_keyframes" data-slide-label="Storing changes" data-transition="wipe" data-code="timeline.AddKey(frame, rotation);">
+                        <h2>Storing the changes: key frames</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">Today, most digital animation no longer uses individual pictures for each frame. Instead, they store only <strong>what changes</strong>, and when.</p>
+                                        <p class="lesson_note"><button type="button" aria-describedby="miles_note">Miles</button> is a 3D model with a rig. To move his arm, the timeline only needs its new angle. He doesn’t have to be drawn again for each frame.
+                                            <span class="lesson_note_box is_first_line" id="miles_note">
+                                                <span>Much of the film animates its characters at only <strong>12 poses per second</strong>, each held for two frames as a stylistic choice.</span>
+                                                <span>The artists also would add hand drawn lines and other details over the 3D frames, to make it look more like a comic book.</span>
+                                            </span>
+                                        </p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Animation/Spider-Verse.webp" alt="Miles Morales in his black and red Spider-Man suit, swinging between the cars on a busy street at night" width="1280" height="720" loading="lazy">
+                                        <figcaption><em>Spider-Man: Into the Spider-Verse</em>, © Sony Pictures Animation</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">Each stored change is a <strong>key frame</strong>. It could be an object’s position, or the pose of a whole rig.</p>
+                                        <p>So that we don't have to track every vertex in a model, usually we store only the changes to its bones.</p>
+                                        <p>We also only set the poses that matter, the computer can then fill in the missing frames.</p>
+                                        <p>The pictures are ever made when the animation is then played back or finally rendered.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Rigging/Gauntlet%20Key%20Poses.webp" alt="Four poses of a robotic hand, each with its frame number: fingers spread out, an open hand, a fist, and pointing" width="1208" height="968" loading="lazy">
+                                        <figcaption>Four poses, from an animation with 265 frames</figcaption>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                     <section class="page_section complex_only" id="slide_ways" data-slide-label="Making the poses" data-transition="stack" data-code="timeline.AddKey(pose);">
                         <h2>How do we fill the timeline?</h2>
                         <dl class="lesson_terms deck_piece">
                             <dt>Forward kinematics</dt><dd>Turn each bone yourself, from the shoulder down to the hand</dd>
-                            <dt>Inverse kinematics</dt><dd>Move the hand, and let the computer work out the rest of the arm</dd>
-                            <dt>Motion capture</dt><dd>Record the movement of a real person</dd>
-                            <dt>Physics baking</dt><dd>Let a simulation move things, and save the result as key frames</dd>
+                            <dt>Inverse kinematics</dt><dd>Move the hand, and let the computer work up the arm backwards to pose the rest of the bones</dd>
+                            <dt>Motion capture</dt><dd>Record the real movement from an actor</dd>
+                            <dt>Physics baking</dt><dd>Let a simulation calculate your animation’s behaviour, and save the result as key frames</dd>
                         </dl>
                         <p>Most animations use more than one of these.</p>
                     </section>
 
                     <section class="page_section complex_only" id="slide_fk" data-slide-label="Forward kinematics" data-transition="push" data-code="shoulder.Rotate(angle);">
                         <h2>Forward kinematics</h2>
-                        <div class="lesson_split lesson_split_wide">
-                            <div class="deck_piece">
-                                <p class="lesson_lead">You choose the <strong>angles</strong>, and they decide where the hand ends up.</p>
-                                <p>It gives you full control, and natural arcs. It is good for swinging arms.</p>
-                                <p>But try to keep the hand in one place while you move the shoulder: you have to correct every other joint.</p>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">You work forwards down the shoulder to the hand modifying the <strong>angles</strong> of each bone.</p>
+                                        <p>It gives you full control, and natural arcs. It is good for swinging arms.</p>
+                                        <p>But trying to work backwards, keeping the hand in one place while you move the shoulder, causes you to have to correct every other bone.</p>
+                                    </div>
+                                    <div class="lesson_demo deck_piece" data-demo="arm">
+                                        <canvas width="760" height="520" role="img" aria-label="The Boss, see-through, with three bones inside his arm. The bones and the arm bend together as the sliders are moved"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="boss" value="1"><label>Shoulder <input type="range" data-demo-input="shoulder" min="-80" max="80" step="1" value="-25"></label><label>Elbow <input type="range" data-demo-input="elbow" min="0" max="140" step="1" value="60"></label><label>Wrist <input type="range" data-demo-input="wrist" min="-60" max="60" step="1" value="15"></label></div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="lesson_demo deck_piece" data-demo="arm">
-                                <canvas width="760" height="520" role="img" aria-label="An arm with three bones, which bends as the sliders are moved"></canvas>
-                                <div class="lesson_sliders"><label>Shoulder <input type="range" data-demo-input="shoulder" min="-80" max="80" step="1" value="-25"></label><label>Elbow <input type="range" data-demo-input="elbow" min="0" max="140" step="1" value="60"></label><label>Wrist <input type="range" data-demo-input="wrist" min="-60" max="60" step="1" value="15"></label></div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Swinging an arm</h3>
+                                        <p class="lesson_lead">Turning a bone moves everything after it in a <strong>curve</strong>, just like a real arm.</p>
+                                        <p>Here the shoulder leads, then the elbow follows, then the wrist. The orange trail is the path of the hand.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Arm%20Swing.webp" src="/Assets/Videos/Lessons/Arm%20Swing.mp4" width="1000" height="800" aria-label="The Boss walking, seen from the side. The bones of his arm are drawn over it, and a trail behind his hand shows that it swings in a smooth curve"></video>
+                                    </figure>
+                                </div>
                             </div>
                         </div>
                     </section>
 
                     <section class="page_section complex_only" id="slide_ik" data-slide-label="Inverse kinematics" data-transition="wipe" data-code="arm.Reach(target);">
                         <h2>Inverse kinematics</h2>
-                        <div class="lesson_split lesson_split_wide">
-                            <div class="deck_piece">
-                                <p class="lesson_lead">You choose where the <strong>hand</strong> goes, and the computer finds the angles.</p>
-                                <p>Move the pointer over the arm, and it will reach for it.</p>
-                                <p>It is good for anything that has to stay put, such as feet on the ground or a hand on a door. In Blender, it is a <strong>bone constraint</strong>.</p>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">You choose the <strong>target</strong> position for the end of your limb, and the computer finds the angles.</p>
+                                        <p>Moving the target will cause the computer to recalculate the rotations of the rest of the bones, working backwards up the <strong>chain</strong>.</p>
+                                        <p>It is good for anything that has to stay put, such as planting feet on the ground or a hand on a door. In Blender, this is done using <strong>bone constraints</strong>.</p>
+                                    </div>
+                                    <div class="lesson_demo deck_piece" data-demo="arm">
+                                        <canvas width="760" height="520" role="img" aria-label="The Boss, see-through, with three bones inside his arm. His hand reaches for the pointer, and his shoulder and elbow bend to suit"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="boss" value="1"><input type="hidden" data-demo-input="ik" value="1"></div>
+                                    </div>
+                                </div>
                             </div>
-                            <div class="lesson_demo deck_piece" data-demo="arm">
-                                <canvas width="760" height="520" role="img" aria-label="An arm that reaches for the pointer, bending its own shoulder and elbow"></canvas>
-                                <div class="lesson_sliders"><input type="hidden" data-demo-input="ik" value="1"></div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Planting the feet</h3>
+                                        <p class="lesson_lead">Each ring is a <strong>target</strong>, fixed to the ground. The foot stays on it while the body moves past.</p>
+                                        <p>The computer bends the hip and knee to suit. Without IK, feet often slide along the floor as a character walks.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Planted%20Feet.webp" src="/Assets/Videos/Lessons/Planted%20Feet.mp4" width="1000" height="800" aria-label="The Boss walking over a tiled floor. An orange ring marks where each foot lands, and the foot stays inside it until it lifts off again"></video>
+                                    </figure>
+                                </div>
                             </div>
                         </div>
                     </section>
 
-                    <section class="page_section complex_only" id="slide_capture" data-slide-label="Capture and physics" data-transition="cube" data-code="recorder.Start();">
-                        <h2>Recording movement</h2>
-                        <div class="lesson_split">
-                            <div class="deck_piece">
-                                <h3>Motion capture</h3>
-                                <p class="lesson_lead">Cameras or sensors follow an <strong>actor</strong>, and their movement is copied onto a rig.</p>
-                                <p>It looks very real, and is common in films and games. But it needs equipment, and the recording usually has to be cleaned up by an animator.</p>
+                    <section class="page_section complex_only" id="slide_capture" data-slide-label="Motion capture" data-transition="cube" data-code="recorder.Start();">
+                        <h2>Motion capture</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">Cameras or sensors follow an <strong>actor</strong>, and their movements are then recorded and then copied onto a rig.</p>
+                                        <p>This is very common in films and games. But it needs equipment, and an animator usually has to clean up the recording.</p>
+                                        <p>More recently video to animation software has been able to replicate this kind of tracking, but it also requires a lot of cleanup</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Animation/Planet%20Of%20The%20Apes.webp" alt="On the left, Andy Serkis in a grey capture suit, with a small camera held in front of his face. On the right, the same shot from the film, where he is Caesar the ape" width="1280" height="633" loading="lazy">
+                                        <figcaption>Andy Serkis as Caesar in <em>War for the Planet of the Apes</em>. © 20th Century Fox and Weta Digital</figcaption>
+                                    </figure>
+                                </div>
                             </div>
-                            <div class="deck_piece">
-                                <h3>Physics baking</h3>
-                                <p class="lesson_lead">The computer <strong>simulates</strong> cloth, hair or falling objects, and saves every frame.</p>
-                                <p>Once it is baked, it plays back the same way each time, without having to be worked out again.</p>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>Capturing a face</h3>
+                                        <p class="lesson_lead">Faces can be captured too. The computer follows <strong>points</strong> on the face, such as the brows, eyelids and lips.</p>
+                                        <p>The movement is then copied onto bones in the character’s face. This was filmed on my phone, using no additional special equipment.</p>
+                                    </div>
+                                    <div class="lesson_demo deck_piece" data-tracking="/Assets/Videos/Lessons/Face%20Capture.bin">
+                                        <div class="lesson_tracked">
+                                            <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Face%20Capture.webp" src="/Assets/Videos/Lessons/Face%20Capture.mp4" width="1152" height="768" aria-label="Side by side: Charlie smiles, frowns, snarls, laughs and raises an eyebrow, and The Boss copies each expression"></video>
+                                            <canvas width="1152" height="768" aria-hidden="true"></canvas>
+                                        </div>
+                                        <div class="lesson_sliders"><label class="lesson_switch"><input type="checkbox" data-tracking-show checked> Show the tracking</label></div>
+                                    </div>
+                                </div>
                             </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_physics" data-slide-label="Physics baking" data-transition="push" data-code="simulation.Bake();">
+                        <h2>Physics baking</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">Some things are too complicated to animate by hand. Instead, we can get the computer to <strong>simulate</strong> them.</p>
+                                        <p>Here, only the ball was animated, and only until it hits the wall. After which, gravity and physics collisions do the rest.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Physics%20Wall.webp" src="/Assets/Videos/Lessons/Physics%20Wall.mp4" width="1280" height="720" aria-label="A heavy black ball flies into a wall of orange bricks, which breaks apart and falls"></video>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead"><strong>Baking</strong> saves the result of the simulation for every frame.</p>
+                                        <p>It then plays back the same way each time, without having to be worked out again. This is often used for cloth, hair and fluids.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Physics%20Cloth.webp" src="/Assets/Videos/Lessons/Physics%20Cloth.mp4" width="1280" height="720" aria-label="A sheet of orange cloth falls over Blender’s monkey head, and settles into folds"></video>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_focus" data-slide-label="Our focus" data-transition="zoom" data-code="lesson.Use(ForwardKinematics);">
+                        <h2>What we will be using</h2>
+                        <p class="lesson_lead">For the purposes of this lesson, we will focus on <strong>forward kinematics</strong>.</p>
+                        <p>We will pose The Boss by rotating his bones, one at a time.</p>
+                        <p>IK is often used for posing a characters legs, but it takes extra setup requiring an IK rig.</p>
+                        <p>Whereas FK lets us start posing straight away.</p>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_poses" data-slide-label="Walk cycle poses" data-transition="push" data-code="foreach (var pose in step)">
+                        <h2>The four poses of a step</h2>
+                        <figure class="lesson_figure is_large deck_piece">
+                            <img src="/Assets/Images/Lessons/Animation/Walk%20Cycle%20Poses.webp" alt="The Boss in the four poses of a step, seen from the side: contact, down, passing and up. A dashed line shows his head dropping in the down pose, and rising highest in the up pose" width="1600" height="661" loading="lazy">
+                        </figure>
+                        <dl class="lesson_poses deck_piece">
+                            <div><dt>Contact</dt><dd>The front heel touches the ground, with the legs far apart</dd></div>
+                            <div><dt>Down</dt><dd>The front knee bends to take the weight. The body is at its lowest</dd></div>
+                            <div><dt>Passing</dt><dd>One leg holds the body up, while the other swings past it</dd></div>
+                            <div><dt>Up</dt><dd>The back foot pushes off its toes. The body is at its highest</dd></div>
+                        </dl>
+                        <p>Then the same four again, with the <strong>other</strong> leg in front.</p>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_improve" data-slide-label="Only the key poses" data-transition="stack" data-code="while (true) NextPose();">
+                        <h2>Playing back the poses</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">What could we do to <strong>improve</strong> this?</p>
+                                <p>Here is an 8 frame animation playing back the previously mentioned step poses, four for each foot.</p>
+                                <p>You can recognise the motion, but it looks choppy.</p>
+                            </div>
+                            <figure class="lesson_figure is_large deck_piece">
+                                <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Walk%20Key%20Poses.webp" src="/Assets/Videos/Lessons/Walk%20Key%20Poses.mp4" width="1000" height="800" aria-label="The Boss walking on the spot, jumping between eight poses with nothing in between. A row of eight diamonds below shows which pose is on screen"></video>
+                            </figure>
                         </div>
                     </section>
 
@@ -167,12 +392,12 @@ scripts:
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
-                                        <p class="lesson_lead">We don’t pose every frame. We pose the important ones, called <strong>key poses</strong>, and fill in the rest.</p>
+                                        <p class="lesson_lead">We don’t pose every frame. Instead, we pose only the important ones needed to convey the motion. These are called <strong>key poses</strong>.</p>
                                         <p>In drawn animation, a lead artist draws the key poses, and other artists draw the frames in between.</p>
-                                        <p>On a computer, it is done for us. Try changing how many there are.</p>
+                                        <p>On a computer, it is done for us, through a process called interpolation.</p>
                                     </div>
                                     <div class="lesson_demo deck_piece" data-demo="between">
-                                        <canvas width="760" height="520" role="img" aria-label="A stick figure jumping. Three key poses are bright, and the frames between them are faint. A timeline below shows which is which"></canvas>
+                                        <canvas width="760" height="520" role="img" aria-label="A stick figure crouching, jumping and landing. Its five key poses are yellow, and the frames between them are faint. A timeline below shows which is which"></canvas>
                                         <p class="lesson_readout" data-demo-output></p>
                                         <div class="lesson_sliders"><label>In-betweens <input type="range" data-demo-input="between" min="0" max="12" step="1" value="5"></label></div>
                                     </div>
@@ -187,6 +412,7 @@ scripts:
                                             <dt>Linear</dt><dd>Moves at one steady speed</dd>
                                             <dt>Bezier</dt><dd>Starts and ends gently. This is Blender’s default</dd>
                                         </dl>
+                                        <p>By default, Blender uses the Bezier interpolation method, but this can be changed inside the timeline.</p>
                                     </div>
                                     <div class="lesson_demo deck_piece" data-demo="between">
                                         <canvas width="760" height="520" role="img" aria-label="The same jumping stick figure, moving in the chosen way between its key poses"></canvas>
@@ -200,15 +426,24 @@ scripts:
                                     </div>
                                 </div>
                             </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <p class="lesson_lead">We can’t rely on interpolation alone. We often add our own <strong>in-betweens</strong>, or <strong>tweens</strong>, by hand.</p>
+                                        <p>The computer only knows how to get from one pose to the next. It doesn’t know how a body pushes off the ground.</p>
+                                        <p>Even with the same key poses, the tweens add to the animation, stretching the legs for take-off, and then reach for the ground before landing.</p>
+                                    </div>
+                                    <div class="lesson_demo deck_piece" data-demo="tweens">
+                                        <canvas width="760" height="520" role="img" aria-label="A stick figure crouching, jumping and landing. On the timeline below, key poses are yellow diamonds, manual in-betweens are blue rings, and interpolated frames are small dots"></canvas>
+                                        <p class="lesson_readout" data-demo-output></p>
+                                        <div class="lesson_choices" role="group" aria-label="In-betweens">
+                                            <button type="button" data-demo-choice="tweens" value="none" aria-pressed="false">Without tweens</button>
+                                            <button type="button" data-demo-choice="tweens" value="manual" aria-pressed="true">With tweens</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
-                    </section>
-
-                    <section class="page_section complex_only" id="slide_walk" data-slide-label="A walk cycle" data-transition="stack" data-code="while (true) Walk();">
-                        <h2>A walk in four poses</h2>
-                        <figure class="lesson_figure is_large deck_piece">
-                            <img src="/Assets/Images/Lessons/Animation/Walk%20Poses.webp" alt="Four poses of The Boss walking, seen from the side: legs passing, legs apart, legs passing, legs apart" width="1500" height="597" loading="lazy">
-                        </figure>
-                        <p>Two poses where the legs <strong>pass</strong> each other, and two where they are furthest <strong>apart</strong>. The second pair are mirror images of the first. If the last frame is the same as the first, it can <strong>loop</strong> forever.</p>
                     </section>
 
                     <section class="page_section complex_only" id="slide_task" data-slide-label="Task" data-transition="zoom" data-code="animation.Play();">
@@ -216,11 +451,11 @@ scripts:
                         <div class="lesson_split lesson_split_wide">
                             <div class="deck_piece">
                                 <p class="lesson_lead">Make The Boss <strong>walk</strong> on the spot.</p>
-                                <p>You will set the four key poses, and Blender will fill in the rest.</p>
+                                <p>You will set the key poses, four for each leg, and Blender will fill in the rest.</p>
                                 <a class="page_button" href="?view=exercise_1#exercise_walk" data-view-link="exercise_1">Open the exercise</a>
                             </div>
                             <figure class="lesson_figure is_square deck_piece">
-                                <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Walk%20Cycle.webp" src="/Assets/Videos/Lessons/Walk%20Cycle.mp4" width="640" height="640" aria-label="The Boss, a stocky man in a hat, walking on the spot"></video>
+                                <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Finished%20Walk.webp" src="/Assets/Videos/Lessons/Finished%20Walk.mp4" width="720" height="720" aria-label="The Boss, a stocky man in a hat, walking on the spot"></video>
                             </figure>
                         </div>
                     </section>
@@ -234,7 +469,7 @@ scripts:
                             <ul class="riddle_lines">
                                 <li>I have a <strong>face</strong>, but I cannot smile.</li>
                                 <li>I have <strong>hands</strong>, but I cannot clap.</li>
-                                <li>I can <strong>run</strong>, but I have no legs.</li>
+                                <li>I am constantly <strong>moving forward</strong>, but always end up where I started.</li>
                             </ul>
                             <div class="riddle_answer" aria-live="polite">
                                 <p data-riddle-answer hidden>A clock!</p>
@@ -250,6 +485,7 @@ scripts:
                         <h2>Exercise materials</h2>
                         <div>
                             <a class="exercise_material" href="https://www.mixamo.com/#/?page=1&amp;query=the+boss&amp;type=Character" target="_blank" rel="noopener noreferrer"><span>The Boss</span> <small>Download from Mixamo, free with an Adobe account</small></a>
+                            <a class="exercise_material" href="/Assets/Images/Lessons/Animation/Walk%20Cycle%20Poses.png" download><span>Walk cycle poses</span> <small>Download PNG image</small></a>
                         </div>
                     </section>
 
@@ -260,9 +496,6 @@ scripts:
                         <p>
                             If you didn’t finish, download him from Mixamo above, as <strong>FBX Binary</strong> in a <strong>T-pose</strong>, and import him into Blender. He comes with a skeleton of his own, so leave it in place. He also has a few key frames: in Pose mode, press <kbd>A</kbd>, then press <kbd>A</kbd> and <kbd>X</kbd> over the timeline to delete them before you start.
                         </p>
-                        <p>
-                            Left and right mean <strong>The Boss’s</strong> left and right, not yours.
-                        </p>
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_walk" data-partner="slide_task">
@@ -272,53 +505,41 @@ scripts:
                             <div>
                                 {% include exercise-help.html %}
                                 <ol class="exercise_steps">
-                                    <li><label><input type="checkbox"> <span>Open your rigged Boss. Select the armature, and press <kbd>Ctrl</kbd> + <kbd>Tab</kbd> for <strong>Pose</strong> mode</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select every bone, and choose <strong>Pose &gt; Clear Transform &gt; All</strong>. Then rotate the arms down to his sides</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Set the <strong>End</strong> frame of the timeline to <strong>80</strong>, and go to frame <strong>1</strong></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Pose 1: the <strong>left</strong> leg is straight, with its foot on the ground. The right knee is bent, and passing it</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select every bone, then <kbd>I</kbd> to insert a <strong>key frame</strong></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Go to frame <strong>21</strong>. Pose 2: the <strong>right</strong> heel lands in front, and the left foot is about to leave the ground behind. Insert a key frame for every bone</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Go to frame <strong>41</strong>. Pose 3: the opposite of pose 1. The <strong>right</strong> leg is straight, and the left is passing it. Insert a key frame</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Go to frame <strong>61</strong>. Pose 4: the opposite of pose 2. The <strong>left</strong> heel lands in front. Insert a key frame</span></label></li>
-                                    <li><label><input type="checkbox"> <span>In the timeline, select the key frames at frame 1, copy them with <kbd>Ctrl</kbd> + <kbd>C</kbd>, go to frame <strong>81</strong>, and paste them with <kbd>Ctrl</kbd> + <kbd>V</kbd></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>Space</kbd> to play it. The loop ends at frame 80, as frame 81 is the same as frame 1</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Open Blender and import the rigged model for The Boss. With the armature selected, go into <strong>Pose</strong> mode</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select every bone, and choose <strong>Pose &gt; Clear Transform &gt; All</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Look at the reference picture with the 4 key poses. After selecting frame 1 on the timeline, try to replicate the contact pose</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select every bone, then <kbd>I</kbd> to insert a <strong>key frame</strong> into the timeline</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Move forward a few frames, then create the poses for down, passing and up, adding key frames of every bone for each pose</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Next, repeat the process for the contact, down, passing and up poses for the second leg, moving along the timeline and adding key frames of every bone for each pose</span></label></li>
+                                    <li><label><input type="checkbox"> <span>In the timeline, select the key frames at frame 1, copy them with <kbd>Ctrl</kbd> + <kbd>C</kbd>, go to a frame after your final frame, and paste them with <kbd>Ctrl</kbd> + <kbd>V</kbd></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Now set the animation’s end frame to one before your copied pose, so the same pose isn’t shown twice. This will allow it to seamlessly loop</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <kbd>Space</kbd> to play it. As your animation ends, it will start back up in the same position as frame 1</span></label></li>
                                     <li><label><input type="checkbox"> <span>Save your file</span></label></li>
                                 </ol>
-                                <details class="lesson_hint">
-                                    <summary>Do I have to make poses 3 and 4 from scratch?</summary>
-                                    <p>No. Go to pose 1, select every bone, and choose Pose &gt; Copy Pose. Go to frame 41, and choose Pose &gt; Paste Pose Flipped. It needs the .L and .R names from the last lesson, so it won’t work on the skeleton that comes from Mixamo. Then do the same with pose 2, at frame 61.</p>
-                                </details>
                                 <details class="lesson_hint">
                                     <summary>My pose disappeared when I changed frame</summary>
                                     <p>It wasn’t saved as a key frame. Pose it again, select every bone, and press <kbd>I</kbd> before you move on.</p>
                                 </details>
                                 <details class="lesson_hint">
-                                    <summary>A leg spins the long way round</summary>
-                                    <p>Rotations can be stored in different ways, and some of them can take the long way between two poses. Keep the bones on Quaternion, which is Blender’s default, and add another key frame half way if you need to.</p>
-                                </details>
-                                <details class="lesson_hint">
                                     <summary>The feet slide or sink into the ground</summary>
-                                    <p>Lower the hips a little in poses 2 and 4, as the legs reach less far down when they are apart.</p>
+                                    <p>Lower the hips a little in the contact and down poses, as the legs reach less far down when they are apart.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>It looks like a robot</summary>
-                                    <p>Make the arms swing opposite to the legs, and let the hips rise in poses 1 and 3. Small changes help a lot.</p>
+                                    <p>Make the arms swing opposite to the legs, and let the hips rise in the passing and up poses. Small changes help a lot.</p>
                                 </details>
                             </div>
                             <figure class="exercise_target">
                                 <figure class="lesson_figure">
-                                    <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Walk%20Cycle.webp" src="/Assets/Videos/Lessons/Walk%20Cycle.mp4" width="640" height="640" aria-label="The Boss, a stocky man in a hat, walking on the spot"></video>
+                                    <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Finished%20Walk.webp" src="/Assets/Videos/Lessons/Finished%20Walk.mp4" width="720" height="720" aria-label="The Boss, a stocky man in a hat, walking on the spot"></video>
                                 </figure>
                                 <figure class="lesson_figure">
-                                    <img src="/Assets/Images/Lessons/Animation/Walk%20Poses.webp" alt="The four key poses of the walk, seen from the side" width="1500" height="597" loading="lazy">
+                                    <img src="/Assets/Images/Lessons/Animation/Walk%20Cycle%20Poses.webp" alt="The four poses of a step, seen from the side: contact, down, passing and up" width="1600" height="661" loading="lazy">
                                 </figure>
-                                <figure class="lesson_figure">
-                                    <img src="/Assets/Images/Lessons/Animation/Walk%20Timeline.webp" alt="Blender’s timeline, with evenly spaced columns of key frames" width="1700" height="374" loading="lazy">
-                                </figure>
-                                <figcaption>The finished walk, its four poses, and what its key frames look like in the timeline</figcaption>
+                                <figcaption>The finished walk, and the four poses of each step</figcaption>
                             </figure>
                         </div>
-                        <p class="exercise_extend"><strong>Extend it:</strong> add an in-between pose of your own where the walk looks weakest. Then try changing the timing: how would a tired, angry or sneaking character walk?</p>
+                        <p class="exercise_extend"><strong>Extend it:</strong> add manual in-between poses and try changing the timing of the key frames to make your walk cycle look more fluid. If you’re feeling extra confident, then try animating him doing something from scratch, like a dance or a jump.</p>
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
@@ -328,6 +549,7 @@ scripts:
                             <li>What is the difference between a key frame and an in-between?</li>
                             <li>When would inverse kinematics be more useful than forward?</li>
                             <li>Why does the last frame need to match the first?</li>
+                            <li>In which pose of a walk is the body at its lowest, and why?</li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
                     </section>

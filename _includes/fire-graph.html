@@ -1,0 +1,121 @@
+{%- comment -%}
+    A shader graph that bends a flame with noise, drawn like Unity's own, for the fragment shader lesson (styles: .lesson_graph in Lesson.css).
+    step: how much of it has been built
+        1  the flame is sampled
+        2  noise is added to its UV
+        3  the noise is centred on 0, and made weaker
+        4  the noise scrolls upwards
+    Some nodes are collapsed, as they can be in Unity: only the ports in use are shown.
+    The bottom right corner is left empty for the demo.
+    label: what it shows, for screen readers
+    Nodes stay in the same places from step to step. See crystal-graph.html for the classes.
+{%- endcomment -%}
+{%- assign step = include.step -%}
+<div class="lesson_graph_pan" data-pan>
+<svg class="lesson_graph" viewBox="0 0 1526 440" role="img" aria-label="{{ include.label }}">
+    <path class="wire f4{% if step == 1 %} is_new{% endif %}" d="M1357 62H1370"/>
+    {%- if step > 1 %}
+    <path class="wire f4{% if step == 2 %} is_new{% endif %}" d="M106 62H800C920 62 890 122 977 122"/>
+    <path class="wire f4{% if step == 2 %} is_new{% endif %}" d="M1099 122C1129.5 122 1129.5 92 1160 92"/>
+    {%- endif %}
+    {%- if step == 2 %}
+    <path class="wire f4 is_new" d="M106 62C275 62 275 172 444 172"/>
+    <path class="wire f1 is_new" d="M601 172C789 172 789 152 977 152"/>
+    {%- endif %}
+    {%- if step > 2 %}
+    <path class="wire f1{% if step == 3 %} is_new{% endif %}" d="M601 172H656"/>
+    <path class="wire f1{% if step == 3 %} is_new{% endif %}" d="M778 172H835"/>
+    <path class="wire f1{% if step == 3 %} is_new{% endif %}" d="M957 172C967 172 967 152 977 152"/>
+    {%- endif %}
+    {%- if step == 3 %}
+    <path class="wire f4" d="M106 62C275 62 275 172 444 172"/>
+    {%- endif %}
+    {%- if step == 4 %}
+    <path class="wire f4 is_new" d="M106 62C188 62 188 172 270 172"/>
+    <path class="wire f1 is_new" d="M106 242H126"/>
+    <path class="wire f2 is_new" d="M248 242C259 242 259 202 270 202"/>
+    <path class="wire f2 is_new" d="M392 172H444"/>
+    {%- endif %}
+    {%- if step > 1 %}
+    <g class="node{% if step == 2 %} is_new{% endif %}">
+        <rect class="body" x="10" y="10" width="90" height="72" rx="5"/><path class="rule" d="M10 42h90"/>
+        <text class="name" x="22" y="32">UV</text>
+        <text class="end" x="88" y="67">Out(4)</text><circle class="port f4 is_on" cx="100" cy="62" r="5"/>
+    </g>
+    <g class="node{% if step == 2 %} is_new{% endif %}">
+        <rect class="body" x="450" y="120" width="145" height="102" rx="5"/><path class="rule" d="M450 152h145"/>
+        <text class="name" x="462" y="142">Gradient Noise</text>
+        <rect class="field" x="406" y="190" width="28" height="24" rx="3"/><text class="mid" x="420" y="207">5</text><path class="link" d="M434 202h16"/>
+        <text x="462" y="177">UV(2)</text><circle class="port f2 is_on" cx="450" cy="172" r="5"/>
+        <text x="462" y="207">Scale(1)</text><circle class="port f1" cx="450" cy="202" r="5"/>
+        <text class="end" x="583" y="177">Out(1)</text><circle class="port f1 is_on" cx="595" cy="172" r="5"/>
+    </g>
+    <g class="node{% if step == 2 %} is_new{% endif %}">
+        <rect class="body" x="983" y="70" width="110" height="102" rx="5"/><path class="rule" d="M983 102h110"/>
+        <text class="name" x="995" y="92">Add</text>
+        <text x="995" y="127">A(4)</text><circle class="port f4 is_on" cx="983" cy="122" r="5"/>
+        <text x="995" y="157">B(4)</text><circle class="port f4 is_on" cx="983" cy="152" r="5"/>
+        <text class="end" x="1081" y="127">Out(4)</text><circle class="port f4 is_on" cx="1093" cy="122" r="5"/>
+    </g>
+    {%- endif %}
+    {%- if step > 2 %}
+    <g class="node{% if step == 3 %} is_new{% endif %}">
+        <rect class="body" x="662" y="120" width="110" height="102" rx="5"/><path class="rule" d="M662 152h110"/>
+        <text class="name" x="674" y="142">Subtract</text>
+        <rect class="field is_key" x="612" y="190" width="34" height="24" rx="3"/><text class="mid" x="629" y="207">0.5</text><path class="link" d="M646 202h16"/>
+        <text x="674" y="177">A(1)</text><circle class="port f1 is_on" cx="662" cy="172" r="5"/>
+        <text x="674" y="207">B(1)</text><circle class="port f1" cx="662" cy="202" r="5"/>
+        <text class="end" x="760" y="177">Out(1)</text><circle class="port f1 is_on" cx="772" cy="172" r="5"/>
+    </g>
+    <g class="node{% if step == 3 %} is_new{% endif %}">
+        <rect class="body" x="841" y="120" width="110" height="102" rx="5"/><path class="rule" d="M841 152h110"/>
+        <text class="name" x="853" y="142">Multiply</text>
+        <rect class="field is_key" x="791" y="190" width="34" height="24" rx="3"/><text class="mid" x="808" y="207">0.3</text><path class="link" d="M825 202h16"/>
+        <text x="853" y="177">A(1)</text><circle class="port f1 is_on" cx="841" cy="172" r="5"/>
+        <text x="853" y="207">B(1)</text><circle class="port f1" cx="841" cy="202" r="5"/>
+        <text class="end" x="939" y="177">Out(1)</text><circle class="port f1 is_on" cx="951" cy="172" r="5"/>
+    </g>
+    {%- endif %}
+    {%- if step == 4 %}
+    <g class="node is_new">
+        <rect class="body" x="10" y="190" width="90" height="72" rx="5"/><path class="rule" d="M10 222h90"/>
+        <text class="name" x="22" y="212">Time</text>
+        <text class="end" x="88" y="247">Time(1)</text><circle class="port f1 is_on" cx="100" cy="242" r="5"/>
+    </g>
+    <g class="node is_new">
+        <rect class="body" x="132" y="190" width="110" height="72" rx="5"/><path class="rule" d="M132 222h110"/>
+        <text class="name" x="144" y="212">Vector 2</text>
+        <text x="144" y="247">Y(1)</text><circle class="port f1 is_on" cx="132" cy="242" r="5"/>
+        <text class="end" x="230" y="247">Out(2)</text><circle class="port f2 is_on" cx="242" cy="242" r="5"/>
+    </g>
+    <g class="node is_new">
+        <rect class="body" x="276" y="120" width="110" height="102" rx="5"/><path class="rule" d="M276 152h110"/>
+        <text class="name" x="288" y="142">Subtract</text>
+        <text x="288" y="177">A(2)</text><circle class="port f2 is_on" cx="276" cy="172" r="5"/>
+        <text x="288" y="207">B(2)</text><circle class="port f2 is_on" cx="276" cy="202" r="5"/>
+        <text class="end" x="374" y="177">Out(2)</text><circle class="port f2 is_on" cx="386" cy="172" r="5"/>
+    </g>
+    {%- endif %}
+    <g class="node{% if step == 1 %} is_new{% endif %}">
+        <rect class="body" x="1166" y="10" width="185" height="192" rx="5"/><path class="rule" d="M1166 42h185"/>
+        <text class="name" x="1178" y="32">Sample Texture 2D</text>
+        <rect class="field" x="1104" y="50" width="50" height="24" rx="3"/><text class="mid" x="1129" y="67">Flame</text><path class="link" d="M1154 62h12"/>
+        {%- if step == 1 %}
+        <rect class="field" x="1096" y="80" width="46" height="24" rx="3"/><text class="mid" x="1119" y="97">UV0</text><path class="link" d="M1142 92h24"/>
+        {%- endif %}
+        <text x="1178" y="67">Texture(T2)</text><circle class="port ft" cx="1166" cy="62" r="5"/>
+        <text x="1178" y="97">UV(2)</text><circle class="port f2{% if step > 1 %} is_on{% endif %}" cx="1166" cy="92" r="5"/>
+        <text x="1178" y="127">Sampler(SS)</text><circle class="port fs" cx="1166" cy="122" r="5"/>
+        <text class="end" x="1339" y="67">RGBA(4)</text><circle class="port f4 is_on" cx="1351" cy="62" r="5"/>
+        <text class="end" x="1339" y="97">R(1)</text><circle class="port f1" cx="1351" cy="92" r="5"/>
+        <text class="end" x="1339" y="127">G(1)</text><circle class="port f1" cx="1351" cy="122" r="5"/>
+        <text class="end" x="1339" y="157">B(1)</text><circle class="port f1" cx="1351" cy="152" r="5"/>
+        <text class="end" x="1339" y="187">A(1)</text><circle class="port f1" cx="1351" cy="182" r="5"/>
+    </g>
+    <g class="node">
+        <rect class="body" x="1376" y="10" width="140" height="72" rx="5"/><path class="rule" d="M1376 42h140"/>
+        <text class="name" x="1388" y="32">Fragment</text>
+        <text x="1388" y="67">Base Color(3)</text><circle class="port f3 is_on" cx="1376" cy="62" r="5"/>
+    </g>
+</svg>
+</div>

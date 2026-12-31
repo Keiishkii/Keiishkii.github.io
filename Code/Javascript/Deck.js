@@ -583,7 +583,7 @@
 
         function onTouchStart(event) {
             touch = null;
-            if (!on || contentHidden() || event.touches.length !== 1 || !event.target.closest('.page_section') || event.target.closest('input')) { return; }
+            if (!on || contentHidden() || event.touches.length !== 1 || !event.target.closest('.page_section') || event.target.closest('input, [data-pan]')) { return; }     // [data-pan] scrolls sideways by itself
             touch = { x: event.touches[0].clientX, y: event.touches[0].clientY, down: canScroll(1), up: canScroll(-1) };
         }
 

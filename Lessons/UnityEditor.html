@@ -46,10 +46,10 @@ scripts:
                     <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
                         <h2>Learning objectives</h2>
                         <ol class="lesson_numbers deck_piece">
-                            <li>Find your way around the Unity editor</li>
-                            <li>Understand the words we use in Unity, such as scenes, game objects and components</li>
-                            <li>Move the editor’s camera, and place objects in a scene</li>
-                            <li>White box a simple 3D platformer</li>
+                            <li>To learn what the different parts of the Unity interface do, and be able to navigate around them</li>
+                            <li>To understand the terminology used for developing games in Unity</li>
+                            <li>To learn how to move the editor’s camera, and place objects into a Unity scene</li>
+                            <li>To create a 'White Boxed' level for a simple 3D platformer</li>
                         </ol>
                     </section>
 
@@ -59,7 +59,7 @@ scripts:
                             <li>Open <strong>Unity Hub</strong>, and sign in to your Unity account, or create one</li>
                             <li>Choose <strong>New project</strong></li>
                             <li>Pick the <strong>Universal 3D</strong> template, and give your project a name</li>
-                            <li>Choose <strong>Create project</strong>. The first time takes a few minutes</li>
+                            <li>Choose <strong>Create project</strong>. The first time launching can take a few minutes, so we will do this early before getting properly into the lesson</li>
                         </ol>
                     </section>
 
@@ -71,7 +71,7 @@ scripts:
                                     <div class="deck_piece">
                                         <p class="lesson_lead">The editor is made of <strong>windows</strong>, and each has its own job.</p>
                                         <p>Drag a window’s tab to move it. Yours may be laid out differently from this one.</p>
-                                        <p>Lost one? Look in the <strong>Window</strong> menu, or choose Window &gt; Layouts &gt; Default to put everything back.</p>
+                                        <p>If you end up losing or closing one, look in the <strong>Window</strong> menu, or choose Window &gt; Layouts &gt; Default to put everything back.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/Unity%20Editor/Interface.webp" alt="The Unity editor, with the Hierarchy on the left, the Scene in the middle, and the Project, Inspector and Game windows around it" width="1400" height="842" loading="lazy">
@@ -96,7 +96,6 @@ scripts:
                                         <h3>Hierarchy</h3>
                                         <p class="lesson_lead">Everything that is in the scene <strong>right now</strong>.</p>
                                         <p>SampleScene, at the top, is the open scene. Below it are its game objects.</p>
-                                        <p>Drag one object onto another to make it a <strong>child</strong>. It will then move with its parent.</p>
                                     </div>
                                     <figure class="lesson_figure deck_piece">
                                         <img src="/Assets/Images/Lessons/Unity%20Editor/Hierarchy.webp" alt="The Hierarchy window, listing a camera, a light, a volume and a game object inside SampleScene" width="495" height="686" loading="lazy">
@@ -108,8 +107,8 @@ scripts:
                                     <div class="deck_piece">
                                         <h3>Inspector</h3>
                                         <p class="lesson_lead">The <strong>details</strong> of whatever you have selected.</p>
-                                        <p>It lists an object’s components, and lets you change their settings. Select several objects to edit them all at once.</p>
-                                        <p>This object is empty, so all it has is a <strong>Transform</strong>: its position, rotation and scale.</p>
+                                        <p>It lists an object’s components, the behaviours of the object, and lets you change their properties.</p>
+                                        <p>This object is empty, so all it has is a <strong>Transform</strong> component: this describes its position, rotation and scale.</p>
                                     </div>
                                     <figure class="lesson_figure deck_piece">
                                         <img src="/Assets/Images/Lessons/Unity%20Editor/Inspector.webp" alt="The Inspector, showing the Transform of an empty game object" width="545" height="682" loading="lazy">
@@ -164,11 +163,20 @@ scripts:
                     </section>
 
                     <section class="page_section complex_only" id="slide_terms" data-slide-label="Terminology" data-transition="stack" data-code="GameObject cube;">
-                        <h2>The words we use</h2>
+                        <h2>Unity terminology</h2>
                         <dl class="lesson_terms deck_piece">
-                            <dt>Scene</dt><dd>A space that holds objects. It is often one level, or one menu</dd>
-                            <dt>Game object</dt><dd>Anything in a scene. Other engines may call them actors or nodes</dd>
-                            <dt>Component</dt><dd>A part that gives a game object an ability, such as being visible or falling</dd>
+                            <dt>Scene</dt><dd>A space that holds objects. It usually represents a level, or menu</dd>
+                            <dt>Game object</dt><dd class="lesson_note">Anything in a scene. Other engines may call them <button type="button" aria-describedby="actors_note">actors</button><span class="lesson_note_box" id="actors_note">
+                                    <span><strong>Unreal Engine:</strong> anything placed in the world is an actor. They work much like game objects, and also have components.</span>
+                                    <span>What Unity calls a scene, Unreal calls a <strong>level</strong>.</span>
+                                </span>, <button type="button" aria-describedby="nodes_note">nodes</button><span class="lesson_note_box" id="nodes_note">
+                                    <span><strong>Godot:</strong> everything is a node. Each type has its own job, such as showing a picture or playing a sound, so you join several together instead of adding components.</span>
+                                    <span>A group of nodes is saved as a <strong>scene</strong>, which could be a whole level, or just one character.</span>
+                                </span> or <button type="button" aria-describedby="instances_note">instances</button><span class="lesson_note_box" id="instances_note">
+                                    <span><strong>GameMaker:</strong> an object is only the template. Each copy of it in the game is an instance, and they are placed in <strong>rooms</strong> instead of scenes.</span>
+                                    <span><strong>Roblox:</strong> also calls everything an instance. The blocks you build with are called <strong>parts</strong>.</span>
+                                </span></dd>
+                            <dt>Component</dt><dd>A part that gives a game object some kind of behaviour, such as being visible, making sounds or falling</dd>
                             <dt>Primitive</dt><dd>A simple built-in shape, such as a cube, sphere or capsule</dd>
                             <dt>Gizmo</dt><dd>A drawing that only shows in the editor, such as the arrows for moving an object</dd>
                         </dl>
@@ -212,7 +220,7 @@ scripts:
                         <h2>What is white boxing?</h2>
                         <div class="lesson_split lesson_split_wide">
                             <div class="deck_piece">
-                                <p class="lesson_lead">Building a level out of <strong>simple shapes</strong> first, to test how it plays before anyone spends time on how it looks.</p>
+                                <p class="lesson_lead">Before building a level properly, we build it out of <strong>simple shapes</strong>, this is to test how it plays before anyone spends any time on how it looks.</p>
                                 <p>It is also called grey boxing, or a blockout.</p>
                                 <p>If a jump is too far, or a room is too small, it only takes a few seconds to fix. That isn’t true once it is full of finished art.</p>
                             </div>
@@ -265,11 +273,18 @@ scripts:
                     <section class="page_section exercise_materials exercise_1_only" id="exercise_materials_1">
                         <h2>Exercise materials</h2>
                         <div>
-                            <a class="exercise_material" href="https://unity.com/download" target="_blank" rel="noopener noreferrer"><span>Unity</span> <small>Get Unity Hub from unity.com</small></a>
+                            <a class="exercise_material" href="/Assets/Models/Lessons/Player.unitypackage" download><span>Player</span> <small>Download UNITYPACKAGE file</small></a>
+                            <a class="exercise_material" href="https://docs.unity3d.com/Manual/SceneViewNavigation.html" target="_blank" rel="noopener noreferrer"><span>Moving around the scene</span> <small>Unity manual</small></a>
+                            <a class="exercise_material" href="https://docs.unity3d.com/Manual/PositioningGameObjects.html" target="_blank" rel="noopener noreferrer"><span>Positioning game objects</span> <small>Unity manual</small></a>
+                            <a class="exercise_material" href="https://docs.unity3d.com/Manual/AssetPackagesImport.html" target="_blank" rel="noopener noreferrer"><span>Importing packages</span> <small>Unity manual</small></a>
                         </div>
                     </section>
 
                     <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
+                        <p>
+                            In this exercise you will design and build your own platformer level out of simple shapes.
+                            There is no right answer, so be creative: it could be set anywhere, and be as strange as you like.
+                        </p>
                         <p>
                             You will use this level again in the next two lessons, so remember to save it.
                         </p>
@@ -282,30 +297,29 @@ scripts:
                             <div>
                                 {% include exercise-help.html %}
                                 <ol class="exercise_steps">
-                                    <li><label><input type="checkbox"> <span>Create a new project from the <strong>Universal 3D</strong> template, or open one you have already made</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Sketch your level from above, on paper. Mark the <strong>start</strong>, the <strong>finish</strong> and the path between them</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Right click in the Hierarchy, and choose <strong>3D Object &gt; Cube</strong></span></label></li>
-                                    <li><label><input type="checkbox"> <span>In the Inspector, set its position to 0, 0, 0 and its scale to about <strong>8, 1, 8</strong>. This is where the player will start</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Rename it with <kbd>F2</kbd>, so you can find it later. For example: Start Platform</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Add a smaller cube for the first jump. Leave a gap of about <strong>2 to 3 metres</strong></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Duplicate it with <kbd>Ctrl</kbd> + <kbd>D</kbd>, and move the copies to make a path to the finish</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Raise some of the platforms, but by no more than about <strong>1.5 metres</strong> at a time</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Add something that marks the finish, such as a gate made from three cubes</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Make an empty object called <strong>Level</strong>, and drag your platforms onto it, to keep the Hierarchy tidy</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Fly along the path as if you were the player. Is it always clear where to go next?</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Save the scene with <kbd>Ctrl</kbd> + <kbd>S</kbd></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Decide on an <strong>idea</strong> for your level. Where is it set, and what is the player trying to reach?</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Sketch it on paper, with a <strong>start</strong>, a <strong>finish</strong> and at least one path between them</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Build it in Unity, using only <strong>primitives</strong>. Get the whole path in place before you add any detail</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Give it something <strong>interesting</strong>, such as a tricky jump, a choice of route or a secret to find</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Fly along the path as if you were the player, and change anything that is unclear or dull</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Populate your level with primitives representing different decorations, if your making a platforming section going through a city add some cubes to represent buildings.</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Name and organise your objects, then <strong>save</strong> your scene</span></label></li>
                                 </ol>
+                                <details class="lesson_hint">
+                                    <summary>I don’t know what to make</summary>
+                                    <p>Think of a game you have played or film you have seen. Why not base your level off of something from that?</p>
+                                </details>
                                 <details class="lesson_hint">
                                     <summary>I can’t find my cube</summary>
                                     <p>Select it in the Hierarchy, move the mouse over the Scene window, and press <kbd>F</kbd>.</p>
                                 </details>
                                 <details class="lesson_hint">
-                                    <summary>It is hard to line things up</summary>
-                                    <p>Hold <kbd>Ctrl</kbd> while you drag, to move in steps. You can also hold <kbd>V</kbd> and drag, to snap one corner to another.</p>
+                                    <summary>Is there a quicker way to build?</summary>
+                                    <p>Press <kbd>Ctrl</kbd> + <kbd>D</kbd> to duplicate an object. Hold <kbd>Ctrl</kbd> while you drag, to move in steps. You can also hold <kbd>V</kbd> and drag, to snap one corner to another.</p>
                                 </details>
                                 <details class="lesson_hint">
-                                    <summary>How big is a metre?</summary>
-                                    <p>A new cube is 1 metre on each side. The player will be 2 metres tall.</p>
+                                    <summary>How far apart should my platforms be?</summary>
+                                    <p>A new cube is 1 metre on each side, and the player will be 2 metres tall. Gaps of 2 to 3 metres, and steps up of no more than 1.5 metres, are a good place to start.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>My platforms change shape when I rotate them</summary>
@@ -316,10 +330,10 @@ scripts:
                                 <figure class="lesson_figure">
                                     <img src="/Assets/Images/Lessons/Unity%20Editor/White%20Box.webp" alt="A platformer level made only of plain boxes: large platforms, small ones to jump between, and two gates" width="1400" height="875" loading="lazy">
                                 </figure>
-                                <figcaption>An example. The green capsule shows the size of the player</figcaption>
+                                <figcaption>Just one example: yours can look completely different. The green capsule shows the size of the player</figcaption>
                             </figure>
                         </div>
-                        <p class="exercise_extend"><strong>Extend it:</strong> add a second path that is harder, but shorter. How will the player know that it is there?</p>
+                        <p class="exercise_extend"><strong>Extend it:</strong> at the top of the page is a unity package for the player character, we will eventually be brining them in. But if your ready now, why not have a look at importing them?</p>
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">

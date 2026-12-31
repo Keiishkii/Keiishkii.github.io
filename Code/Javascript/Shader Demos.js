@@ -22,8 +22,12 @@
  * Those for the Blender lessons are in Blender Demos.js, which has to be loaded first.
  *
  *   crystal    height, speed: floats up and down.  offset: moved by hand instead
- *   waves      height, scale, speed: a flat plane moved by noise, and coloured by it: the brighter, the higher
- *   noise      the noise itself, seen from above; with a readout, a point that samples it
+ *              drift: Time added as it is, so it never comes back (it starts again once out of sight). 1: to X, Y and Z.  2: to Y only
+ *   sine       height, speed: a sine wave, drawn by a point that goes around a circle; with a readout
+ *   waves      height, scale, speed: a flat plane moved by noise, and coloured by it: the brighter, the higher.
+ *              diagonal: 1 scrolls the noise both ways.  together: 1 moves the plane in one piece, with a sine and no noise
+ *   noise      the noise itself, seen from above; with a readout, a point that samples it.
+ *              data-demo-kind: white, gradient, simplex or voronoi, in place of simple noise.  output: distance or cells, for voronoi
  *   sample     a texture beside a sphere that wears it, with the same UV marked on both. The pointer moves it, on either; with a readout.
  *              data-demo-texture="<picture>" wears that picture, twice as wide as it is high, in place of the numbered squares
  *   unfold     unfold: a cube opened out flat, from 0 to 1
@@ -32,8 +36,9 @@
  *              all take on their colours at once, and stay. It runs again with each new shader or number of pixels. The pointer picks a pixel to follow; with a readout
  *   scroll     x, y: a texture that scrolls at that speed.  offsetX, offsetY: moved by hand instead
  *   lerp       t: a line between two values; with a readout
- *   blend      t: one texture turning into another
+ *   blend      t: one texture turning into another.  sway: 1 moves t by itself.  clamp: 1 keeps t between 0 and 1.  sum: 1 adds them together
  *   fire       strength, speed: a flame texture whose UVs are pushed around by noise.  transparent: hides the black
+ *              graph: 1 does just what the graph in the lesson does, with gradient noise.  middle: what is subtracted from that noise
  */
 (function () {
     'use strict';
@@ -47,7 +52,7 @@
     var WAITING = themeColour([28, 43, 36]).map(function (part) { return part / 255; });
     var WORKING = themeColour([64, 191, 143]).map(function (part) { return part / 255; });
 
-    var DEMOS = { crystal: crystal, waves: waves, noise: noisePicture, sample: sample, unfold: unfold, lit: lit, pixels: pixels, scroll: scroll, lerp: lerpGraph, blend: blend, fire: fire };
+    var DEMOS = { crystal: crystal, sine: sine, waves: waves, noise: noisePicture, sample: sample, unfold: unfold, lit: lit, pixels: pixels, scroll: scroll, lerp: lerpGraph, blend: blend, fire: fire };
 
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', init);
@@ -70,6 +75,7 @@
                 output: node.querySelector('[data-demo-output]'),
                 choices: Array.prototype.slice.call(node.querySelectorAll('[data-demo-choice]')),
                 texture: node.getAttribute('data-demo-texture'),
+                kind: node.getAttribute('data-demo-kind'),
                 pointer: null,
                 time: 0.8,          // a good-looking moment, for when it holds still
                 stale: true
@@ -278,12 +284,15 @@
         var byHand = demo.settings.offset !== undefined;
         var offset = byHand ? demo.settings.offset : Math.sin(demo.time * setting(demo, 'speed', 2)) * setting(demo, 'height', 0.4);
         var view = camera(width, height * 0.54, height * 0.235, 0.6, 0.32);
+        var drift = setting(demo, 'drift', 0);
+        if (drift) { offset = demo.time % 4.5; }
+        var across = drift === 1 ? offset : 0;
 
         ground(pen, view);
-        shadow(pen, view, offset);
+        shadow(pen, view, offset, across);
 
         // The vertex shader: the same amount is added to the y of every vertex
-        var moved = CRYSTAL.map(function (vertex) { return [vertex[0], vertex[1] + offset, vertex[2]]; });
+        var moved = CRYSTAL.map(function (vertex) { return [vertex[0] + across, vertex[1] + offset, vertex[2] + across]; });
         if (byHand && Math.abs(offset) > 0.02) { outline(pen, view, CRYSTAL); }
 
         moved.forEach(function (vertex) { dot(pen, view(vertex), 4, '#d7e0db'); });     // the faces cover the far ones
@@ -346,13 +355,66 @@
         }
     }
 
-    function shadow(pen, view, offset) {
-        var middle = view([0, -1.9, 0]);
-        var size = 70 - offset * 26;
+    function shadow(pen, view, offset, across) {
+        var middle = view([across || 0, -1.9, across || 0]);
+        var size = Math.max(0, 70 - offset * 26);
         pen.beginPath();
         pen.ellipse(middle[0], middle[1], size, size * 0.34, 0, 0, 6.2832);
         pen.fillStyle = 'rgba(0,0,0,0.55)';
         pen.fill();
+    }
+
+    /* ---------- sine ---------- */
+
+    function sine(pen, width, height, demo) {
+        var tall = setting(demo, 'height', 1);
+        var speed = setting(demo, 'speed', 1);
+        var middle = height * 0.5, unit = height * 0.3;        // unit: from 0 to 1
+        var circle = width * 0.215, start = width * 0.46, end = width * 0.98;
+        var second = (end - start) / 8;
+
+        // How far around the circle it is. Added up bit by bit, so that a new speed doesn't make it jump
+        demo.turn = (demo.turn || 0.8) + (demo.time - (demo.before === undefined ? demo.time : demo.before)) * speed;
+        demo.before = demo.time;
+        var value = Math.sin(demo.turn) * tall;
+
+        pen.font = '500 20px "IBM Plex Mono", monospace';
+        pen.textBaseline = 'middle';
+        pen.textAlign = 'right';
+        pen.lineWidth = 1;
+        [1, 0, -1].forEach(function (level) {
+            pen.strokeStyle = themeColour(level ? '#273a31' : '#a2c0b5');
+            line(pen, [start, middle - level * unit], [end, middle - level * unit]);
+            pen.fillStyle = '#d7e0db';
+            pen.fillText(String(level).replace('-', '\u2212'), start - 10, middle - level * unit);
+        });
+
+        pen.strokeStyle = themeColour('#a2c0b5');
+        pen.lineWidth = 2;
+        pen.beginPath();
+        pen.arc(circle, middle, unit * tall, 0, 6.2832);
+        pen.stroke();
+
+        // The wave: now is on the left, and the past moves away to the right
+        pen.strokeStyle = themeColour('#41c090');
+        pen.lineWidth = 5;
+        pen.beginPath();
+        for (var x = start; x <= end; x += 2) {
+            pen.lineTo(x, middle - Math.sin(demo.turn - (x - start) / second * speed) * tall * unit);
+        }
+        pen.stroke();
+
+        var point = [circle + Math.cos(demo.turn) * tall * unit, middle - value * unit];
+        pen.strokeStyle = '#f5f5f5';
+        pen.lineWidth = 2;
+        line(pen, [circle, middle], point);
+        pen.setLineDash([6, 7]);
+        line(pen, point, [start, point[1]]);
+        pen.setLineDash([]);
+        dot(pen, [circle, middle], 4, '#f5f5f5');
+        dot(pen, point, 10, '#f5f5f5');
+        dot(pen, [start, point[1]], 10, '#f5f5f5');
+        if (demo.output) { demo.output.textContent = 'Now: ' + value.toFixed(2).replace('-', '\u2212'); }
     }
 
     /* ---------- waves ---------- */
@@ -362,7 +424,9 @@
         var tall = setting(demo, 'height', 0.6);
         var scale = setting(demo, 'scale', 4);
         var drift = demo.time * setting(demo, 'speed', 0.6);
-        var view = camera(width, height * 0.52, width * 0.19, 0.62, 0.52);
+        var diagonal = setting(demo, 'diagonal', 0) * drift;
+        var together = setting(demo, 'together', 0);
+        var view = camera(width, height * 0.52, Math.min(width * 0.19, height * 0.24), 0.62, 0.52);
         var points = [];
         var x, z;
 
@@ -371,8 +435,9 @@
             for (x = 0; x <= count; x++) {
                 var u = x / count;
                 var v = z / count;
-                var value = noise(u * scale, v * scale + drift);
-                points.push({ at: view([(u - 0.5) * 3.4, (value - 0.5) * tall * 1.6, (v - 0.5) * 3.4]), value: value });
+                var value = together ? 0.5 : noise(u * scale + diagonal, v * scale + drift);
+                var up = together ? Math.sin(demo.time) : (value - 0.5) * tall * 1.6;
+                points.push({ at: view([(u - 0.5) * 3.4, up, (v - 0.5) * 3.4]), value: value });
             }
         }
 
@@ -398,8 +463,9 @@
 
     function noisePicture(pen, width, height, demo) {
         var scale = setting(demo, 'scale', 6);
-        pen.imageSmoothingEnabled = true;
-        pen.drawImage(texture(scale), 0, 0, width, height);
+        var kind = demo.kind === 'voronoi' && demo.settings.output === 'cells' ? 'cells' : demo.kind;
+        pen.imageSmoothingEnabled = kind !== 'white';
+        pen.drawImage(texture(scale, kind), 0, 0, width, height);
         if (!demo.output) { return; }
 
         // The sample point: under the pointer, or wandering on its own
@@ -418,21 +484,73 @@
         demo.output.textContent = 'UV (' + u.toFixed(2) + ', ' + v.toFixed(2) + ')  →  ' + noise(u * scale, (1 - v) * scale).toFixed(2);
     }
 
-    function texture(scale) {
-        if (pictures[scale]) { return pictures[scale]; }
-        var size = 160;
+    function texture(scale, kind) {
+        var name = (kind || '') + scale;
+        if (pictures[name]) { return pictures[name]; }
+        var size = kind && kind !== 'white' ? 260 : 160;
+        var value = NOISES[kind] || noise;
         var canvas = document.createElement('canvas');
         canvas.width = canvas.height = size;
         var pen = canvas.getContext('2d');
         var image = pen.createImageData(size, size);
         for (var i = 0; i < size * size; i++) {
-            var shade = noise((i % size) / size * scale, Math.floor(i / size) / size * scale) * 255;
+            var shade = value((i % size) / size * scale, Math.floor(i / size) / size * scale) * 255;
             image.data[i * 4] = image.data[i * 4 + 1] = image.data[i * 4 + 2] = shade;
             image.data[i * 4 + 3] = 255;
         }
         pen.putImageData(image, 0, 0);
-        pictures[scale] = canvas;
+        pictures[name] = canvas;
         return canvas;
+    }
+
+    // Other kinds of noise, each from 0 to 1
+    var NOISES = {
+        white: function (x, y) { return random(x * 97.3 + 1.7, y * 89.1 + 4.1); },
+
+        // A random direction at each corner of a square grid, blended together
+        gradient: function (x, y) {
+            var left = Math.floor(x), top = Math.floor(y);
+            var u = x - left, v = y - top;
+            var above = lerp(slope(left, top, u, v), slope(left + 1, top, u - 1, v), ease(u));
+            var below = lerp(slope(left, top + 1, u, v - 1), slope(left + 1, top + 1, u - 1, v - 1), ease(u));
+            return clamp(0.5 + lerp(above, below, ease(v)) * 0.75);
+        },
+
+        // The same idea, on a grid of triangles: only three corners to add up
+        simplex: function (x, y) {
+            var skew = (x + y) * (Math.sqrt(3) - 1) / 2;
+            var column = Math.floor(x + skew), row = Math.floor(y + skew);
+            var back = (3 - Math.sqrt(3)) / 6;
+            var u = x - column + (column + row) * back, v = y - row + (column + row) * back;
+            var right = u > v ? 1 : 0;
+            var total = [[0, 0], [right, 1 - right], [1, 1]].reduce(function (sum, corner) {
+                var across = u - corner[0] + (corner[0] + corner[1]) * back;
+                var down = v - corner[1] + (corner[0] + corner[1]) * back;
+                var near = Math.max(0, 0.5 - across * across - down * down);
+                return sum + near * near * near * near * slope(column + corner[0], row + corner[1], across, down);
+            }, 0);
+            return clamp(0.5 + total * 34);
+        },
+
+        voronoi: function (x, y) { return clamp(nearest(x, y)[0]); },
+        cells: function (x, y) { return nearest(x, y)[1]; }
+    };
+
+    function slope(column, row, across, down) {
+        var angle = random(column, row) * 6.2832;
+        return Math.cos(angle) * across + Math.sin(angle) * down;
+    }
+
+    // Voronoi: one random point in each square of a grid. How far the nearest is, and a shade for its cell
+    function nearest(x, y) {
+        var best = [9, 0];
+        for (var row = Math.floor(y) - 1; row <= Math.floor(y) + 1; row++) {
+            for (var column = Math.floor(x) - 1; column <= Math.floor(x) + 1; column++) {
+                var away = Math.hypot(column + random(column, row) - x, row + random(column + 37, row + 11) - y);
+                if (away < best[0]) { best = [away, random(column + 5, row + 71)]; }
+            }
+        }
+        return best;
     }
 
     /* ---------- sampling a texture ---------- */
@@ -1006,23 +1124,49 @@
         shade(pen, width, height, demo, 200, function (u, v) { return arrows(u + demo.offset[0], v + demo.offset[1]); });
     }
 
+    // Two pictures, cropped so that their eyes line up
+    var BLENDED = ['Charlie', 'Boss'].map(function (name) { return '/Assets/Images/Lessons/Fragment%20Shaders/Blend%20' + name + '.webp'; });
+
     function blend(pen, width, height, demo) {
-        var t = setting(demo, 't', 0.5);
-        demo.pairs = demo.pairs || [];       // the two textures don't change, so they are only worked out once
-        shade(pen, width, height, demo, 180, function (u, v, pixel) {
-            var pair = demo.pairs[pixel];
-            if (!pair) {
-                var blades = noise(u * 34, v * 9);
-                var ground = noise(u * 5 + 30, v * 5);
-                var cracks = clamp(Math.abs(noise(u * 6 + 8, v * 6 + 3) - 0.5) * 14);
-                pair = demo.pairs[pixel] = [
-                    lerpColour([0.04, 0.20, 0.12], [0.36, 0.78, 0.42], blades * 0.8 + ground * 0.3),
-                    lerpColour([0.10, 0.11, 0.12], lerpColour([0.36, 0.38, 0.40], [0.66, 0.68, 0.68], ground), 0.3 + 0.7 * cracks)
-                ];
-            }
-            return lerpColour(pair[0], pair[1], t);
-        });
-        if (demo.output) { demo.output.textContent = 'lerp(grass, stone, ' + t.toFixed(2) + ')'; }
+        var t = setting(demo, 'sway', 0) ? 0.5 - 0.5 * Math.cos(demo.time * 0.9) : setting(demo, 't', 0.5);
+        var sum = setting(demo, 'sum', 0);
+        if (setting(demo, 'clamp', 0)) { t = Math.min(1, Math.max(0, t)); }
+        if (!demo.pair) {
+            demo.pair = BLENDED.map(function (source) {
+                var picture = new Image();
+                picture.onload = function () { demo.stale = true; };
+                picture.src = source;
+                return picture;
+            });
+        }
+        if (demo.output) { demo.output.textContent = 'lerp(charlie, boss, ' + t.toFixed(2) + ')'; }
+        if (!demo.pair.every(function (picture) { return picture.complete && picture.naturalWidth; })) { return; }
+        if (t < 0 || t > 1) { overshoot(pen, demo, width, height, t); return; }
+
+        pen.drawImage(demo.pair[0], 0, 0, width, height);
+        pen.save();
+        if (sum) { pen.globalCompositeOperation = 'lighter'; } else { pen.globalAlpha = t; }
+        pen.drawImage(demo.pair[1], 0, 0, width, height);
+        pen.restore();
+    }
+
+    // What a Lerp gives when T is below 0 or above 1: it carries on in a straight line, past both of the colours
+    function overshoot(pen, demo, width, height, t) {
+        if (!demo.pixels) {
+            var canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            var spare = canvas.getContext('2d', { willReadFrequently: true });
+            demo.pixels = demo.pair.map(function (picture) {
+                spare.drawImage(picture, 0, 0, width, height);
+                return spare.getImageData(0, 0, width, height).data;
+            });
+        }
+        var from = demo.pixels[0], to = demo.pixels[1], image = pen.createImageData(width, height), out = image.data;
+        for (var i = 0; i < out.length; i++) {
+            out[i] = i % 4 === 3 ? 255 : from[i] + (to[i] - from[i]) * t;
+        }
+        pen.putImageData(image, 0, 0);
     }
 
     function lerpGraph(pen, width, height, demo) {
@@ -1081,9 +1225,11 @@
         var strength = setting(demo, 'strength', 0.35);
         var rise = demo.time * setting(demo, 'speed', 1.2);
         var transparent = setting(demo, 'transparent', 0);
+        var graph = setting(demo, 'graph', 0), middle = setting(demo, 'middle', 0.5);
         // The fragment shader: noise that moves upwards is added to the UV, then the flame is sampled there
         shade(pen, width, height, demo, 130, function (u, v) {
-            var push = (noise(u * 5, v * 5 - rise) - 0.5) * strength * Math.min(1, v * 2);     // the bottom holds still
+            var push = graph ? (NOISES.gradient(u * 5, v * 5 - rise) - middle) * strength
+                : (noise(u * 5, v * 5 - rise) - 0.5) * strength * Math.min(1, v * 2);     // the bottom holds still
             var colour = flame(u + push, v + push);
             if (!transparent) { return colour; }
             // The red channel makes a good alpha: black has none, so it disappears. Dividing by it keeps the edges bright

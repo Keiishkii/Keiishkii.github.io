@@ -1,0 +1,130 @@
+{%- comment -%}
+    The ocean waves' shader graph, drawn like Unity's own, for the vertex shader lesson (styles: .lesson_graph in Lesson.css).
+    step: how much of it has been built
+        1  the crystal's graph: Sine Time, in Y
+        2  noise, sampled at the UV, instead of the sine
+        3  Time added to the whole UV
+        4  Time added to V only
+    label: what it shows, for screen readers
+    Some nodes are collapsed, as they can be in Unity: only the ports in use are shown.
+    The bottom right corner is left empty for the demo. See crystal-graph.html for the classes.
+{%- endcomment -%}
+{%- assign step = include.step -%}
+<div class="lesson_graph_pan" data-pan>
+<svg class="lesson_graph" viewBox="0 0 1236 345" role="img" aria-label="{{ include.label }}">
+    <!-- Wires, underneath the nodes -->
+    <path class="wire f3" d="M921 62H954"/>
+    <path class="wire f3" d="M1071 62H1099"/>
+    <path class="wire f3" d="M786 267C870 267 870 92 954 92"/>
+    {%- if step == 1 %}
+    <path class="wire f1" d="M761 92C785 92 770 62 794 62"/>
+    {%- else %}
+    <path class="wire f1{% if step == 2 %} is_new{% endif %}" d="M761 62H794"/>
+    {%- endif %}
+    {%- if step == 2 %}
+    <path class="wire f4 is_new" d="M106 62H614"/>
+    {%- elsif step == 3 %}
+    <path class="wire f4 is_new" d="M106 62C190 62 180 142 269 142"/>
+    <path class="wire f1 is_new" d="M171 182C220 182 220 172 269 172"/>
+    <path class="wire f4 is_new" d="M386 142C500 142 500 62 614 62"/>
+    {%- elsif step == 4 %}
+    <path class="wire f4 is_new" d="M106 62H134"/>
+    <path class="wire f1 is_new" d="M241 62H419"/>
+    <path class="wire f1 is_new" d="M241 92C262 92 248 142 269 142"/>
+    <path class="wire f1" d="M171 182C220 182 220 172 269 172"/>
+    <path class="wire f1 is_new" d="M386 142C408 142 397 92 419 92"/>
+    <path class="wire f2 is_new" d="M541 62H614"/>
+    {%- endif %}
+
+    {%- if step == 1 %}
+    <g class="node">
+        <rect class="body" x="600" y="10" width="155" height="192" rx="5"/><path class="rule" d="M600 42h155"/>
+        <text class="name" x="612" y="32">Time</text>
+        <text class="end" x="743" y="67">Time(1)</text><circle class="port f1" cx="755" cy="62" r="5"/>
+        <text class="end is_key" x="743" y="97">Sine Time(1)</text><circle class="port f1 is_on" cx="755" cy="92" r="5"/>
+        <text class="end" x="743" y="127">Cosine Time(1)</text><circle class="port f1" cx="755" cy="122" r="5"/>
+        <text class="end" x="743" y="157">Delta Time(1)</text><circle class="port f1" cx="755" cy="152" r="5"/>
+        <text class="end" x="743" y="187">Smooth Delta(1)</text><circle class="port f1" cx="755" cy="182" r="5"/>
+    </g>
+    {%- else %}
+    <g class="node{% if step == 2 %} is_new{% endif %}">
+        <rect class="body" x="10" y="10" width="90" height="72" rx="5"/><path class="rule" d="M10 42h90"/>
+        <text class="name" x="22" y="32">UV</text>
+        <text class="end" x="88" y="67">Out(4)</text><circle class="port f4 is_on" cx="100" cy="62" r="5"/>
+    </g>
+    <g class="node{% if step == 2 %} is_new{% endif %}">
+        <rect class="body" x="620" y="10" width="135" height="102" rx="5"/><path class="rule" d="M620 42h135"/>
+        <text class="name" x="632" y="32">Simple Noise</text>
+        <rect class="field" x="562" y="80" width="34" height="24" rx="3"/><text class="mid" x="579" y="97">25</text><path class="link" d="M596 92h24"/>
+        <circle class="port f2 is_on" cx="620" cy="62" r="5"/><text x="632" y="67">UV(2)</text>
+        <circle class="port f1" cx="620" cy="92" r="5"/><text x="632" y="97">Scale(1)</text>
+        <text class="end" x="743" y="67">Out(1)</text><circle class="port f1 is_on" cx="755" cy="62" r="5"/>
+    </g>
+    {%- endif %}
+
+    {%- if step > 2 %}
+    <g class="node{% if step == 3 %} is_new{% endif %}">
+        <rect class="body" x="10" y="130" width="155" height="192" rx="5"/><path class="rule" d="M10 162h155"/>
+        <text class="name" x="22" y="152">Time</text>
+        <text class="end is_key" x="153" y="187">Time(1)</text><circle class="port f1 is_on" cx="165" cy="182" r="5"/>
+        <text class="end" x="153" y="217">Sine Time(1)</text><circle class="port f1" cx="165" cy="212" r="5"/>
+        <text class="end" x="153" y="247">Cosine Time(1)</text><circle class="port f1" cx="165" cy="242" r="5"/>
+        <text class="end" x="153" y="277">Delta Time(1)</text><circle class="port f1" cx="165" cy="272" r="5"/>
+        <text class="end" x="153" y="307">Smooth Delta(1)</text><circle class="port f1" cx="165" cy="302" r="5"/>
+    </g>
+    {%- comment -%} Add takes on the size of what it is given: four numbers for a UV, one for just V {%- endcomment -%}
+    {%- if step == 3 %}{% assign size = 4 %}{% else %}{% assign size = 1 %}{% endif %}
+    <g class="node{% if step == 3 %} is_new{% endif %}">
+        <rect class="body" x="275" y="90" width="105" height="102" rx="5"/><path class="rule" d="M275 122h105"/>
+        <text class="name" x="287" y="112">Add</text>
+        <circle class="port f{{ size }} is_on" cx="275" cy="142" r="5"/><text x="287" y="147">A({{ size }})</text>
+        <circle class="port f{{ size }} is_on" cx="275" cy="172" r="5"/><text x="287" y="177">B({{ size }})</text>
+        <text class="end" x="368" y="147">Out({{ size }})</text><circle class="port f{{ size }} is_on" cx="380" cy="142" r="5"/>
+    </g>
+    {%- endif %}
+
+    {%- if step == 4 %}
+    <g class="node is_new">
+        <rect class="body" x="140" y="10" width="95" height="102" rx="5"/><path class="rule" d="M140 42h95"/>
+        <text class="name" x="152" y="32">Split</text>
+        <circle class="port f4 is_on" cx="140" cy="62" r="5"/><text x="152" y="67">In(4)</text>
+        <text class="end" x="223" y="67">R(1)</text><circle class="port f1 is_on" cx="235" cy="62" r="5"/>
+        <text class="end" x="223" y="97">G(1)</text><circle class="port f1 is_on" cx="235" cy="92" r="5"/>
+    </g>
+    <g class="node is_new">
+        <rect class="body" x="425" y="10" width="110" height="102" rx="5"/><path class="rule" d="M425 42h110"/>
+        <text class="name" x="437" y="32">Combine</text>
+        <circle class="port f1 is_on" cx="425" cy="62" r="5"/><text x="437" y="67">R(1)</text>
+        <circle class="port f1 is_on" cx="425" cy="92" r="5"/><text x="437" y="97">G(1)</text>
+        <text class="end" x="523" y="67">RG(2)</text><circle class="port f2 is_on" cx="535" cy="62" r="5"/>
+    </g>
+    {%- endif %}
+
+    <g class="node">
+        <rect class="body" x="800" y="10" width="115" height="72" rx="5"/><path class="rule" d="M800 42h115"/>
+        <text class="name" x="812" y="32">Vector 3</text>
+        <circle class="port f1 is_on" cx="800" cy="62" r="5"/><text x="812" y="67">Y(1)</text>
+        <text class="end" x="903" y="67">Out(3)</text><circle class="port f3 is_on" cx="915" cy="62" r="5"/>
+    </g>
+    <g class="node">
+        <rect class="body" x="625" y="215" width="155" height="106" rx="5"/><path class="rule" d="M625 247h155M625 285h155"/>
+        <text class="name" x="637" y="237">Position</text>
+        <text class="end" x="768" y="272">Out(3)</text><circle class="port f3 is_on" cx="780" cy="267" r="5"/>
+        <text x="637" y="308">Space</text><rect class="field" x="692" y="291" width="78" height="24" rx="3"/><text class="mid" x="731" y="308">Object</text>
+    </g>
+    <g class="node">
+        <rect class="body" x="960" y="10" width="105" height="102" rx="5"/><path class="rule" d="M960 42h105"/>
+        <text class="name" x="972" y="32">Add</text>
+        <circle class="port f3 is_on" cx="960" cy="62" r="5"/><text x="972" y="67">A(3)</text>
+        <circle class="port f3 is_on" cx="960" cy="92" r="5"/><text x="972" y="97">B(3)</text>
+        <text class="end" x="1053" y="67">Out(3)</text><circle class="port f3 is_on" cx="1065" cy="62" r="5"/>
+    </g>
+    <g class="node">
+        <rect class="body" x="1105" y="10" width="121" height="132" rx="5"/><path class="rule" d="M1105 42h121"/>
+        <text class="name" x="1117" y="32">Vertex</text>
+        <circle class="port f3 is_on" cx="1105" cy="62" r="5"/><text x="1117" y="67">Position(3)</text>
+        <circle class="port f3" cx="1105" cy="92" r="5"/><text x="1117" y="97">Normal(3)</text>
+        <circle class="port f3" cx="1105" cy="122" r="5"/><text x="1117" y="127">Tangent(3)</text>
+    </g>
+</svg>
+</div>

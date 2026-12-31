@@ -18,6 +18,7 @@ styles:
   - /Code/CSS/Pages/Lesson.css
 scripts:
   - /Code/Javascript/Shader%20Demos.js
+  - /Code/Javascript/Lesson%20Questions.js
   - /Code/Javascript/Exercises.js
   - /Code/Javascript/Deck Panel.js
   - /Code/Javascript/Riddle.js
@@ -47,26 +48,26 @@ scripts:
                         <button type="button" class="deck_arrow" aria-label="Next slide"></button>
                     </section>
 
-                    <section class="page_section complex_only" id="slide_recap" data-slide-label="Last week" data-transition="push" data-code="lesson.Recap();">
-                        <h2>Last lesson we looked at</h2>
-                        <p class="lesson_lead">How the vertex shader can be used to make:</p>
-                        <ul class="lesson_tiles deck_piece">
-                            <li>Ocean waves</li>
-                            <li>Moving trees</li>
-                            <li>Grass</li>
-                            <li>Simple biological animations</li>
-                            <li>Cloth animations</li>
-                            <li>Geometry and face manipulation</li>
-                        </ul>
-                    </section>
-
                     <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
                         <h2>Learning objectives</h2>
                         <ol class="lesson_numbers deck_piece">
-                            <li>Remind ourselves of shader terminology and how it is used</li>
-                            <li>Create our own vertex shaders and apply them to materials</li>
-                            <li>Create a vertex shader for a simple floating crystal</li>
-                            <li>Create a vertex shader for ocean waves</li>
+                            <li>To refresh our understanding of shader terminology</li>
+                            <li>To learn how to create our own vertex shaders and apply them using materials</li>
+                            <li>To create a vertex shader for a simple floating crystal</li>
+                            <li>To create a vertex shader for ocean waves</li>
+                        </ol>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_questions" data-slide-label="Before that" data-transition="cube" data-code="foreach (var question in recap)">
+                        <h2>But before that…</h2>
+                        <p class="deck_piece">What do you remember about shaders? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_questions deck_piece">
+                            <li><button type="button" aria-expanded="false">What is a shader?</button><p>A small <strong>program</strong> that runs on the GPU</p></li>
+                            <li><button type="button" aria-expanded="false">Why are GPUs good at running shaders?</button><p>GPUs are extremely fast at processing mathematical calculations, and they do so <strong>in parallel</strong></p></li>
+                            <li><button type="button" aria-expanded="false">What does a vertex shader do?</button><p>It runs on each <strong>vertex</strong>, and can be used to move or change the shape of geometry</p></li>
+                            <li><button type="button" aria-expanded="false">What does a fragment shader do?</button><p>It works out the <strong>colour</strong> of each fragment</p></li>
+                            <li><button type="button" aria-expanded="false">Roughly, what is a fragment?</button><p>A piece of a triangle, usually the size of <strong>one pixel</strong></p></li>
+                            <li><button type="button" aria-expanded="false">What does rasterization do?</button><p>It converts 3D models, vector graphics and text into a grid of <strong>pixels</strong></p></li>
                         </ol>
                     </section>
 
@@ -170,12 +171,20 @@ scripts:
                         </div>
                     </section>
 
+                    <section class="page_section complex_only" id="slide_which_space" data-slide-label="Which space?" data-transition="push" data-code="vertexShader.space == ?">
+                        <h2>The vertex shader</h2>
+                        <div class="lesson_ask">
+                            <p class="lesson_big deck_piece">What <strong>space</strong> does the vertex shader operate within?</p>
+                        </div>
+                    </section>
+
                     <section class="page_section complex_only" id="slide_object_space" data-slide-label="Object space" data-transition="zoom" data-code="float3 position = IN.positionOS;">
                         <h2>Object space</h2>
                         <div class="lesson_split">
                             <div class="deck_piece">
-                                <p class="lesson_lead">The position of vertices relative to the object’s own <strong>origin</strong>, or pivot.</p>
-                                <p>Here, the white point is the pivot. Every vertex is measured from it, wherever the object is in the world.</p>
+                                <p class="lesson_lead">The vertex shader starts in object space where objects are relative to their own <strong>origins</strong>, or pivots.</p>
+                                <p>By the end of the vertex shader the vertices will end in clip space.</p>
+                                <p> For our use case within the Unity shader graph, we will just worry about object space.</p>
                             </div>
                             <div class="lesson_demo lesson_demo_plain deck_piece" data-demo="crystal">
                                 <canvas width="640" height="520" role="img" aria-label="A crystal with its pivot and axes marked at the centre"></canvas>
@@ -188,8 +197,9 @@ scripts:
                         <h2>Modifying the object space</h2>
                         <div class="lesson_split">
                             <div class="deck_piece">
-                                <p class="lesson_lead">We can change where an object is drawn by doing <strong>maths on its position</strong> before it is rendered.</p>
-                                <p>For example, adding or subtracting. The pivot stays put: only the vertices move.</p>
+                                <p class="lesson_lead">In a vertex shader, we can change where an object is drawn by doing <strong>mathematical operations on its position</strong> before it is rendered.</p>
+                                <p>For example, adding or subtracting from the vertex’s object space position, and then outputting the result. The pivot will stay the same, but the vertices move.</p>
+                                <p>As you explore further into shaders, you will realise how most effects are built up of these simple mathematical operations.</p>
                                 <div class="lesson_nodes" role="img" aria-label="Position in object space, plus an offset, goes to the vertex position">
                                     <span>Position<small>Object space</small></span><b>+</b><span>Offset<small>X 0, Y ?, Z 0</small></span><b>→</b><span class="is_output">Vertex<small>Position</small></span>
                                 </div>
@@ -201,14 +211,109 @@ scripts:
                         </div>
                     </section>
 
+                    <section class="page_section complex_only" id="slide_sine" data-slide-label="Sine waves" data-transition="stack" data-code="Mathf.Sin(Time.time);">
+                        <h2>What is a sine wave?</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">One such operation is the sine wave, a smooth wave that goes up and down between <strong>-1</strong> and <strong>1</strong>, forever.</p>
+                                <p>You might remember using sine waves in maths, when using the <strong>sin</strong> function on a calculator.</p>
+                                <p>Picture a point spinning around a circle forever: the sine is how high up it is.</p>
+                            </div>
+                            <div class="lesson_demo deck_piece" data-demo="sine">
+                                <canvas width="820" height="460" role="img" aria-label="A point going around a circle. Its height draws a sine wave, between -1 and 1"></canvas>
+                                <p class="lesson_readout" data-demo-output></p>
+                                <div class="lesson_sliders"><label>Height <input type="range" data-demo-input="height" min="0.2" max="1.2" step="0.1" value="1"></label><label>Speed <input type="range" data-demo-input="speed" min="0.5" max="4" step="0.5" value="1"></label></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_crystal" data-slide-label="A floating crystal" data-transition="zoom" data-code='lesson.Begin("Floating Crystal");'>
+                        <h2 class="is_long">Let’s look at making a floating crystal shader</h2>
+                        <div class="lesson_demo lesson_demo_plain deck_piece" data-demo="crystal">
+                            <canvas width="640" height="520" role="img" aria-label="A crystal floating up and down"></canvas>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_build" data-slide-label="Building the graph" data-transition="push" data-code="graph.Connect(node);">
+                        <h2>Building the shader graph</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>1. Start with the position</h3>
+                                        <p>The <strong>Position</strong> node gives each vertex its place in object space. Plugged straight in, nothing changes.</p>
+                                    </div>
+                                    {% include crystal-graph.html step=1 label="The Position node, set to Object space, connected to Position in the Vertex block" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="crystal">
+                                        <canvas width="640" height="640" role="img" aria-label="A crystal that isn’t moving"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="offset" value="0"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>2. Add an offset</h3>
+                                        <p>An <strong>Add</strong> node puts 0.5 on the Y of every vertex. The crystal is drawn higher, but it stays there.</p>
+                                    </div>
+                                    {% include crystal-graph.html step=2 label="Position and a Vector 3 of 0, 0.5, 0 go into an Add node, which goes to the vertex position" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="crystal">
+                                        <canvas width="640" height="640" role="img" aria-label="The crystal, drawn half a unit above where it was"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="offset" value="0.5"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>3. Add the time instead</h3>
+                                        <p><strong>Time</strong> counts up in seconds, so now the crystal moves. What has gone wrong?</p>
+                                    </div>
+                                    {% include crystal-graph.html step=3 label="Position and Time go into an Add node, which goes to the vertex position" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="crystal">
+                                        <canvas width="640" height="640" role="img" aria-label="The crystal flying away diagonally"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="drift" value="1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>4. Only change the Y</h3>
+                                        <p>A single number is added to X, Y <em>and</em> Z. A <strong>Vector 3</strong> lets us put it in just Y. How do we make it come back?</p>
+                                    </div>
+                                    {% include crystal-graph.html step=4 label="Time goes into Y of a Vector 3 node. Its output is added to Position, and goes to the vertex position" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="crystal">
+                                        <canvas width="640" height="640" role="img" aria-label="The crystal flying straight up"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="drift" value="2"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build">
+                                    <div>
+                                        <h3>5. Use the sine</h3>
+                                        <p><strong>Sine Time</strong> goes smoothly between -1 and 1, over and over. Our crystal floats!</p>
+                                    </div>
+                                    {% include crystal-graph.html step=5 label="Sine Time goes into Y of a Vector 3 node. Its output is added to Position, and goes to the vertex position" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="crystal">
+                                        <canvas width="640" height="640" role="img" aria-label="The crystal floating up and down"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="height" value="1"><input type="hidden" data-demo-input="speed" value="1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                     <section class="page_section complex_only" id="slide_task_crystal" data-slide-label="Task 1" data-transition="wipe" data-code='task.Start("Create A Floating Crystal");'>
                         <h2>Task 1: Create a floating crystal</h2>
                         <div class="lesson_split">
                             <div class="deck_piece">
+                                <p class="lesson_lead">Your turn now!</p>
                                 <ol class="lesson_numbers lesson_numbers_small">
                                     <li>Use the Unity Shader Graph to create a floating crystal</li>
                                     <li>Use the provided crystal mesh, and make it float up and down using <strong>only the vertex shader</strong></li>
-                                    <li>Do this by adding the <strong>time</strong> input to the vertex position in object space</li>
+                                    <li>Do this by adding <strong>Sine Time</strong> to the vertex position in object space</li>
                                 </ol>
                                 <a class="page_button" href="?view=exercise_1#exercise_crystal" data-view-link="exercise_1">Open exercise 1</a>
                             </div>
@@ -224,11 +329,87 @@ scripts:
                         <div class="lesson_split">
                             <div class="deck_piece">
                                 <p class="lesson_lead">Texture maps, made <strong>by hand</strong> or <strong>procedurally</strong>, that can offset or modify values in different ways.</p>
-                                <p>Black is 0 and white is 1. The values are random, but neighbours are similar, so it looks natural rather than like static.</p>
+                                <p>Black is 0 and white is 1. The values are random, but neighbours are usually similar, so it looks natural rather than like static.</p>
                             </div>
                             <div class="lesson_demo lesson_demo_square deck_piece" data-demo="noise">
                                 <canvas width="520" height="520" role="img" aria-label="A cloudy black and white noise texture, with a slider for its scale"></canvas>
                                 <div class="lesson_sliders"><label>Scale <input type="range" data-demo-input="scale" min="2" max="16" step="1" value="6"></label></div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_noise_types" data-slide-label="Types of noise" data-transition="push" data-code="noise = types.Next();">
+                        <h2>Types of noise</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split">
+                                    <div class="deck_piece">
+                                        <h3>White noise</h3>
+                                        <p class="page_meta">Just static</p>
+                                        <p class="lesson_lead">Every pixel is <strong>completely random</strong>, with nothing in common with its neighbours.</p>
+                                        <p>Good for film grain, sparkles and scattering things.</p>
+                                    </div>
+                                    <div class="lesson_demo lesson_demo_square deck_piece" data-demo="noise" data-demo-kind="white">
+                                        <canvas width="520" height="520" role="img" aria-label="Black and white static"></canvas>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split">
+                                    <div class="deck_piece">
+                                        <h3>Simple noise</h3>
+                                        <p class="page_meta">Also called value noise. Unity’s <strong>Simple Noise</strong> node</p>
+                                        <p class="lesson_lead">Random values on a grid, <strong>blended</strong> smoothly into each other.</p>
+                                        <p>It is quick to work out, but can look a little blocky. Good for clouds, dirt and our waves.</p>
+                                    </div>
+                                    <div class="lesson_demo lesson_demo_square deck_piece" data-demo="noise">
+                                        <canvas width="520" height="520" role="img" aria-label="Soft, cloudy noise"></canvas>
+                                        <div class="lesson_sliders"><label>Scale <input type="range" data-demo-input="scale" min="2" max="16" step="1" value="6"></label></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split">
+                                    <div class="deck_piece">
+                                        <h3>Gradient noise</h3>
+                                        <p class="page_meta">The best known is Perlin noise. Unity’s <strong>Gradient Noise</strong> node</p>
+                                        <p class="lesson_lead">Random <strong>directions</strong> on a grid, rather than values, which gives smooth, even blobs.</p>
+                                        <p>Good for hills, smoke and water. Ken Perlin came up with it in the 1980s, after working on the film Tron.</p>
+                                    </div>
+                                    <div class="lesson_demo lesson_demo_square deck_piece" data-demo="noise" data-demo-kind="gradient">
+                                        <canvas width="520" height="520" role="img" aria-label="Smooth, evenly sized blobs"></canvas>
+                                        <div class="lesson_sliders"><label>Scale <input type="range" data-demo-input="scale" min="2" max="16" step="1" value="8"></label></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split">
+                                    <div class="deck_piece">
+                                        <h3>Simplex noise</h3>
+                                        <p class="page_meta">Not built into Shader Graph</p>
+                                        <p class="lesson_lead">Ken Perlin’s later version, made with <strong>triangles</strong> instead of squares.</p>
+                                        <p>It is harder to spot the grid, and faster in 3D and above. Good for the same things as gradient noise.</p>
+                                    </div>
+                                    <div class="lesson_demo lesson_demo_square deck_piece" data-demo="noise" data-demo-kind="simplex">
+                                        <canvas width="520" height="520" role="img" aria-label="Smooth blobs, which don’t line up with a grid"></canvas>
+                                        <div class="lesson_sliders"><label>Scale <input type="range" data-demo-input="scale" min="2" max="16" step="1" value="5"></label></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split">
+                                    <div class="deck_piece">
+                                        <h3>Voronoi noise</h3>
+                                        <p class="page_meta">Also called Worley or cellular noise. Unity’s <strong>Voronoi</strong> node</p>
+                                        <p class="lesson_lead">Points are scattered about, and each pixel is shaded by how far it is from the <strong>nearest</strong> one.</p>
+                                        <p>Good for scales, cracks, cells, stone and light rippling under water.</p>
+                                    </div>
+                                    <div class="lesson_demo lesson_demo_square deck_piece" data-demo="noise" data-demo-kind="voronoi">
+                                        <canvas width="520" height="520" role="img" aria-label="Rounded cells, dark in the middle and bright at the edges"></canvas>
+                                        <div class="lesson_choices" role="group" aria-label="Output"><button type="button" data-demo-choice="output" value="distance" aria-pressed="true">Distance</button><button type="button" data-demo-choice="output" value="cells" aria-pressed="false">Cells</button></div>
+                                        <div class="lesson_sliders"><label>Scale <input type="range" data-demo-input="scale" min="2" max="16" step="1" value="6"></label></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </section>
@@ -238,7 +419,7 @@ scripts:
                         <div class="lesson_split">
                             <div class="deck_piece">
                                 <ol class="lesson_numbers lesson_numbers_small">
-                                    <li>Sample our own texture with a <strong>Sample Texture</strong> node, or use one of the <strong>noise</strong> nodes</li>
+                                    <li>Sampling noise is done in the exact same way as textures. To do this we can use the <strong>Sample Texture</strong> node, or for built-in noise one of the <strong>noise</strong> nodes</li>
                                     <li>Give it a <strong>coordinate</strong>, like the UV coordinate for a texture</li>
                                     <li>It gives back the value of the noise at that point</li>
                                 </ol>
@@ -268,10 +449,68 @@ scripts:
                         </div>
                     </section>
 
+                    <section class="page_section complex_only" id="slide_waves" data-slide-label="Ocean waves" data-transition="zoom" data-code='lesson.Begin("Ocean Waves");'>
+                        <h2 class="is_long">Let’s look at how to build a shader for ocean waves</h2>
+                        <div class="lesson_demo lesson_demo_plain deck_piece" data-demo="waves">
+                            <canvas width="640" height="520" role="img" aria-label="A plane moving like the surface of the sea"></canvas>
+                        </div>
+                    </section>
+
+                    <section class="page_section complex_only" id="slide_build_waves" data-slide-label="Building the waves" data-transition="push" data-code="graph.Connect(noise);">
+                        <h2>Building the waves</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_build_over">
+                                    <h3>1. Start from the crystal</h3>
+                                    <p>The same graph, on a plane. Every vertex is given the <strong>same</strong> number, so it all moves as one piece. How could each vertex get its own?</p>
+                                    {% include waves-graph.html step=1 label="The crystal’s graph: Sine Time goes into Y of a Vector 3 node, is added to Position, and goes to the vertex position" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="waves">
+                                        <canvas width="640" height="345" role="img" aria-label="A flat plane, moving up and down in one piece"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="together" value="1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build_over">
+                                    <h3>2. Swap the sine for noise</h3>
+                                    <p>Each vertex samples the <strong>noise</strong> at its own <strong>UV</strong>, so each gets a different height. But how do we make it move?</p>
+                                    {% include waves-graph.html step=2 label="UV goes into a Simple Noise node with a scale of 25. Its output replaces Sine Time" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="waves">
+                                        <canvas width="640" height="345" role="img" aria-label="A plane with hills and dips, which isn’t moving"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="scale" value="6"><input type="hidden" data-demo-input="speed" value="0"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build_over">
+                                    <h3>3. Add the time to the UV</h3>
+                                    <p>Adding <strong>Time</strong> shifts the place we sample, so the waves travel. It is added to both U and V, so they go diagonally.</p>
+                                    {% include waves-graph.html step=3 label="UV and Time go into an Add node, which goes into the UV of Simple Noise" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="waves">
+                                        <canvas width="640" height="345" role="img" aria-label="Waves travelling diagonally across the plane"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="scale" value="6"><input type="hidden" data-demo-input="speed" value="0.8"><input type="hidden" data-demo-input="diagonal" value="1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_build_over">
+                                    <h3>4. Only scroll one way</h3>
+                                    <p><strong>Split</strong> and <strong>Combine</strong> let us add Time to just V. This one is slowed down: yours will race past. How could you control that?</p>
+                                    {% include waves-graph.html step=4 label="UV is split. Time is added to its G, and Combine joins that with R again, to go into the UV of Simple Noise" %}
+                                    <div class="lesson_demo lesson_demo_plain" data-demo="waves">
+                                        <canvas width="640" height="345" role="img" aria-label="Waves travelling straight across the plane"></canvas>
+                                        <div class="lesson_sliders"><input type="hidden" data-demo-input="scale" value="6"><input type="hidden" data-demo-input="speed" value="0.8"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                     <section class="page_section complex_only" id="slide_task_waves" data-slide-label="Task 2" data-transition="wipe" data-code='task.Start("Create Some Waves");'>
                         <h2>Task 2: Create some waves</h2>
                         <div class="lesson_split">
                             <div class="deck_piece">
+                                <p class="lesson_lead">Your turn now!</p>
                                 <ol class="lesson_numbers lesson_numbers_small">
                                     <li>Start from your floating crystal shader</li>
                                     <li>Change it so that different parts of the model move by <strong>different amounts</strong></li>
@@ -312,12 +551,21 @@ scripts:
                         <h2>Exercise materials</h2>
                         <div>
                             <a class="exercise_material" href="/Assets/Models/Lessons/Crystal.obj" download><span>Crystal</span> <small>Download OBJ file</small></a>
+                            <a class="exercise_material" href="/Assets/Shaders/Lessons/Floating%20Crystal.unitypackage" download><span>Finished example</span> <small>Download UNITYPACKAGE file</small></a>
                         </div>
                     </section>
 
                     <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
                         <p>
-                            Do the warm-up first, then the crystal.
+                            In this exercise you will learn how to build up a simple vertex shader for running a simple animation on a piece of geometry.
+                            First to make sure your shader is working, try creating a new shader graph and assigning a colour to it. Then create a material based on the shader and apply it to an object.
+                            Once the colour is shown, you know your shader is applied, and you can start on the animation.
+                        </p>
+                        <p>
+                            You can use the crystal above, or any model of your own.
+                        </p>
+                        <p>
+                            There is also a finished example, but have a go yourself first. If you get stuck, open your project and choose <strong>Assets &gt; Import Package &gt; Custom Package</strong> to import it, then compare its graph with yours.
                         </p>
                     </section>
 
@@ -327,11 +575,11 @@ scripts:
                         {% include exercise-help.html %}
                         <ol class="exercise_steps">
                             <li><label><input type="checkbox"> <span>Create a new <strong>Lit Shader Graph</strong> and open it</span></label></li>
-                            <li><label><input type="checkbox"> <span>In the Blackboard, add a <strong>Color</strong> property and a <strong>Float</strong> property</span></label></li>
-                            <li><label><input type="checkbox"> <span>Connect the colour to <strong>Base Color</strong>, and the float to <strong>Smoothness</strong></span></label></li>
+                            <li><label><input type="checkbox"> <span>In the Blackboard, add a <strong>Color</strong> property</span></label></li>
+                            <li><label><input type="checkbox"> <span>Connect the colour to <strong>Base Color</strong></span></label></li>
                             <li><label><input type="checkbox"> <span>Press <strong>Save Asset</strong></span></label></li>
                             <li><label><input type="checkbox"> <span>Make a material that uses your shader, and put it on an object</span></label></li>
-                            <li><label><input type="checkbox"> <span>Change both properties in the Inspector, and watch the object update</span></label></li>
+                            <li><label><input type="checkbox"> <span>Change the colour property in the Inspector, and watch the object update</span></label></li>
                         </ol>
                         <details class="lesson_hint">
                             <summary>My properties aren’t in the Inspector</summary>
@@ -348,18 +596,17 @@ scripts:
                             <li><label><input type="checkbox"> <span>Put the provided crystal mesh in your scene, with a material made from a new shader graph</span></label></li>
                             <li><label><input type="checkbox"> <span>Add a <strong>Position</strong> node, set to <strong>Object</strong> space</span></label></li>
                             <li><label><input type="checkbox"> <span>Add a <strong>Time</strong> node</span></label></li>
-                            <li><label><input type="checkbox"> <span>Turn time into an offset that goes up and down</span></label></li>
+                            <li><label><input type="checkbox"> <span>Using the Sine Time output from the time node, create an offset that goes up and down</span></label></li>
                             <li><label><input type="checkbox"> <span>Add the offset to the <strong>Y</strong> of the position only</span></label></li>
                             <li><label><input type="checkbox"> <span>Connect the result to <strong>Position</strong> in the Vertex block, then save</span></label></li>
-                            <li><label><input type="checkbox"> <span>Add <strong>Height</strong> and <strong>Speed</strong> properties, so each crystal can be different</span></label></li>
                                 </ol>
                         <details class="lesson_hint">
                             <summary>It flies away and never comes back</summary>
-                            <p>Time only ever gets bigger. Which output of the Time node goes up and down instead?</p>
+                            <p>Time only ever gets bigger. Check you are using the Sine Time output of the Time node.</p>
                         </details>
                         <details class="lesson_hint">
                             <summary>It moves diagonally</summary>
-                            <p>Adding a single number to a position adds it to X, Y and Z. Use a Combine node to put your offset in Y (the G input) and leave the others at 0.</p>
+                            <p>Adding a single number to a position adds it to X, Y and Z. Use a Vector 3 node to put your offset in Y, and leave the others at 0.</p>
                         </details>
                         <details class="lesson_hint">
                             <summary>It moves too far, or too fast</summary>
@@ -373,7 +620,7 @@ scripts:
                                 <figcaption>What you are aiming for</figcaption>
                             </figure>
                         </div>
-                        <p class="exercise_extend"><strong>Extend it:</strong> place three crystals together. Can you make each one float at a different time?</p>
+                        <p class="exercise_extend"><strong>Extend it:</strong> try adding some additional properties to the shader graph, and see if you can use these to modify the hovering speed and distance of the crystal.</p>
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
@@ -392,12 +639,23 @@ scripts:
                         <h2>Exercise materials</h2>
                         <div>
                             <a class="exercise_material" href="/Assets/Models/Lessons/Wave%20Plane.obj" download><span>Wave plane</span> <small>Download OBJ file</small></a>
+                            <a class="exercise_material" href="/Assets/Shaders/Lessons/Ocean%20Waves.unitypackage" download><span>Finished example</span> <small>Download UNITYPACKAGE file</small></a>
                         </div>
                     </section>
 
                     <section class="page_section exercise_intro exercise_2_only" id="exercise_intro_2">
                         <p>
-                            This builds on your crystal shader from exercise 1.
+                            In this exercise you will turn a flat plane into a moving sea. This builds on your crystal shader from exercise 1.
+                            Every vertex in the crystal moved by the same amount, so it moved as one piece. This time each vertex will read its own value from some <strong>noise</strong>, so they all move by different amounts and make waves.
+                        </p>
+                        <p>
+                            Get the noise to change the shape of the plane first, while it is still. Once you can see some hills, start making them move.
+                        </p>
+                        <p>
+                            You can use the wave plane above, or a model of your own. It needs plenty of vertices, as a shader can only move the ones that are already there.
+                        </p>
+                        <p>
+                            There is also a finished example, but have a go yourself first. If you get stuck, open your project and choose <strong>Assets &gt; Import Package &gt; Custom Package</strong> to import it, then compare its graph with yours. Its waves are fast, as slowing them down is left for you in <strong>Extend it</strong>.
                         </p>
                     </section>
 
@@ -413,19 +671,23 @@ scripts:
                             <li><label><input type="checkbox"> <span>Give the noise the plane’s <strong>UV</strong>, so each vertex samples a different place</span></label></li>
                             <li><label><input type="checkbox"> <span>Add the noise to the <strong>Y</strong> of the position, as before</span></label></li>
                             <li><label><input type="checkbox"> <span>Add <strong>Time</strong> to the UV before sampling, so that the waves travel</span></label></li>
-                            <li><label><input type="checkbox"> <span>Add properties for the wave <strong>Height</strong>, <strong>Scale</strong> and <strong>Speed</strong></span></label></li>
+                            <li><label><input type="checkbox"> <span>Use <strong>Split</strong> before adding to the UV coordinate, to only add to its <strong>V</strong> (the G output), and <strong>Combine</strong> to merge them again, so that the wave only moves along one direction of the noise texture.</span></label></li>
                                 </ol>
                         <details class="lesson_hint">
                             <summary>The whole plane moves up and down together</summary>
-                            <p>Every vertex is getting the same value. Check that the UV is connected to the noise node.</p>
+                            <p>Every vertex is getting the same value. Check that the noise is what you are adding to the position, and that Sine Time is no longer connected.</p>
                         </details>
                         <details class="lesson_hint">
                             <summary>The waves look blocky</summary>
-                            <p>A shader can only move vertices that exist. Unity’s own Plane only has 11 by 11 of them. The wave plane has 27 by 27.</p>
+                            <p>A shader can only move vertices that exist. Unity’s own Plane only has 11 by 11 of them. The wave plane attached at the top of the page has 27 by 27.</p>
                         </details>
                         <details class="lesson_hint">
                             <summary>The waves don’t move</summary>
                             <p>The noise is always sampled in the same place. Add Time to one part of the UV: Split it, Add to one channel, then Combine it again.</p>
+                        </details>
+                        <details class="lesson_hint">
+                            <summary>The lighting on my waves looks wrong</summary>
+                            <p>You haven’t done anything wrong. Lighting uses the model’s normals, and we have only moved its vertices, so it is still lit as if it were flat. You don’t need to worry about this for now.</p>
                         </details>
                         <details class="lesson_hint">
                             <summary>I want to use my own noise texture</summary>
@@ -439,7 +701,7 @@ scripts:
                                 <figcaption>What you are aiming for</figcaption>
                             </figure>
                         </div>
-                        <p class="exercise_extend"><strong>Extend it:</strong> add a second layer of noise, with a different scale, moving in another direction.</p>
+                        <p class="exercise_extend"><strong>Extend it:</strong> Add properties for the wave <strong>Height</strong>, <strong>Scale</strong> and <strong>Speed</strong>. Try using your speed property to slow the waves’ movement down.</p>
                     </section>
 
                     <section class="page_section exercise exercise_2_only" id="exercise_check_2">

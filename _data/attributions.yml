@@ -150,8 +150,38 @@
     - title: The Boss
       author: Adobe Mixamo
       source: "https://www.mixamo.com/#/?page=1&query=the+boss&type=Character"
-      changes: Animated and rendered in Blender, for the walk cycle
+      changes: Animated and rendered in Blender, for the walk cycle. Bones added to his face for the motion capture example
       image: /Assets/Images/Lessons/Animation/Walk%20Poses.webp
+    - title: "Gertie the Dinosaur, stacks of drawings"
+      author: "Winsor McCay, 1914"
+      source: https://commons.wikimedia.org/wiki/File:Gertie_stacks_of_drawings.jpg
+      changes: Cropped and converted to WebP
+      image: /Assets/Images/Lessons/Animation/Gertie%20Drawings.webp
+    - title: "Spirited Away"
+      author: "© Studio Ghibli"
+      source: https://www.ghibli.jp/works/chihiro/
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Animation/Spirited%20Away.webp
+    - title: "Bugs Bunny, a production cel and its drawing"
+      author: "© Warner Bros., from a listing by Choice Fine Art on 1stDibs"
+      source: https://www.1stdibs.com/art/more-art/friz-freleng-looney-tunes-original-production-cel-matching-drawing-bugs-bunny/id-a_11927912
+      changes: Cropped and converted to WebP
+      image: /Assets/Images/Lessons/Animation/Bugs%20Bunny%20Cel.webp
+    - title: "Bugs Bunny and Yosemite Sam, a production cel"
+      author: "© Warner Bros., from a listing by Choice Fine Art on 1stDibs"
+      source: https://www.1stdibs.com/art/more-art/looney-tunes-studio-artists-looney-tunes-original-production-cel-bugs-bunny-yosemite-sam/id-a_12101392
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Animation/Looney%20Tunes%20Layers.webp
+    - title: "War for the Planet of the Apes, behind the scenes"
+      author: © 20th Century Fox and Weta Digital, from GeekWire
+      source: https://www.geekwire.com/2017/wetas-wizards-put-humanity-fur-planet-apes-characters/
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Animation/Planet%20Of%20The%20Apes.webp
+    - title: "Spider-Man: Into the Spider-Verse"
+      author: © Sony Pictures Animation, from The Movie Database
+      source: https://www.themoviedb.org/movie/324857-spider-man-into-the-spider-verse/images/backdrops
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Animation/Spider-Verse.webp
 
 - key: shaders
   page: Introduction to Shaders
@@ -206,3 +236,13 @@
       licence_url: https://creativecommons.org/licenses/by/4.0/
       changes: Resized and converted to WebP
       image: /Assets/Images/Lessons/Shaders/Character%20Sketches.webp
+
+- key: fragment_shaders
+  page: Creating Fragment Shader Graphs
+  url: /Lessons/FragmentShaderGraphs
+  items:
+    - title: The Boss
+      author: Adobe Mixamo
+      source: "https://www.mixamo.com/#/?page=1&query=the+boss&type=Character"
+      changes: Rendered in Blender, and cropped for the blending example
+      image: /Assets/Images/Lessons/Fragment%20Shaders/Blend%20Boss.webp
