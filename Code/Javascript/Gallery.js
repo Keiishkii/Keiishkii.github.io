@@ -15,6 +15,14 @@
  *   data-model="<address, without .glb>"  data-model-view="<yaw> <pitch> <distance> <glow> <exposure>"
  * If the browser cannot show it, the image stays.
  *
+ * Or a storyboard: moves drawn frame by frame, which play in place of its image:
+ *   data-storyboard="[{ name, frames, text }, ...]"  data-storyboard-folder="<folder of the moves>"  data-text="<about it>"
+ * The frames of a move are side by side in one picture, <folder>/<name>.webp
+ *
+ * And a link to a related piece in another gallery:
+ *   data-link="<address>"  data-link-text="<what it says>"
+ * An address that ends with # and the id of a tile opens the viewer at that tile.
+ *
  * With reduced motion, everything works the same without the zoom and slide animations.
  */
 (function () {
@@ -24,7 +32,14 @@
         tileSize: { min: 160, max: 440 },   // px, at the slider's ends
         zoomMs: 380,                        // tile <-> viewer zoom
         slideMs: 160,                       // previous / next slide
-        fadeMs: 300                         // viewer background fade (matches Gallery.css)
+        fadeMs: 300,                        // viewer background fade (matches Gallery.css)
+        storyboard: {
+            frameMs: 220,                   // how long each frame stays up
+            longFrameMs: 140,               // the same, for moves of at least longFrames frames
+            longFrames: 7,
+            firstMs: 160,                   // added to the first frame
+            lastMs: 600                     // the last frame, before the move starts again
+        }
     };
 
     var reducedMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -52,6 +67,7 @@
         var viewer = buildViewer(tiles);
         tiles.forEach(function (tile, index) {
             tile.addEventListener('click', function () { viewer.open(index); });
+            if (tile.id && window.location.hash === '#' + tile.id) { viewer.open(index); }
         });
     }
 
@@ -103,6 +119,162 @@
         return node;
     }
 
+    /* ---------- storyboards ---------- */
+
+    // The player for a weapon's moves: a button for each, the move playing, and its frames to step through.
+    function buildStoryboard() {
+        var root = element('div', 'gallery_storyboard');
+        var list = element('div', 'gallery_storyboard_moves');
+        var picture = element('div', 'gallery_storyboard_picture');
+        var about = element('div', 'gallery_storyboard_about');
+        var name = element('h3', 'gallery_storyboard_name');
+        var text = element('p', 'gallery_storyboard_text');
+        var playButton = element('button', 'gallery_storyboard_play');
+        var strip = element('div', 'gallery_storyboard_frames');
+
+        list.setAttribute('role', 'group');
+        list.setAttribute('aria-label', 'Moves');
+        strip.setAttribute('role', 'group');
+        strip.setAttribute('aria-label', 'Frames');
+        picture.setAttribute('role', 'img');
+        playButton.type = 'button';
+        about.appendChild(name);
+        about.appendChild(text);
+        about.appendChild(playButton);
+        [list, picture, about, strip].forEach(function (part) { root.appendChild(part); });
+
+        var move = null;        // the move on show, or null for the drawing of the weapon
+        var frame = 0;
+        var playing = false;
+        var timer = null;
+
+        playButton.addEventListener('click', function () { setPlaying(!playing); });
+
+        // The arrow keys step through the frames while one of them has the focus, instead of changing the piece
+        strip.addEventListener('keydown', function (event) {
+            var direction = event.key === 'ArrowLeft' ? -1 : event.key === 'ArrowRight' ? 1 : 0;
+            if (!direction || !move) { return; }
+            event.stopPropagation();
+            event.preventDefault();
+            setPlaying(false);
+            showFrame((frame + direction + move.frames) % move.frames);
+            strip.children[frame].focus();
+        });
+
+        function address(folder, item) {
+            return 'url("' + encodeURI(folder + '/' + item.name + '.webp') + '")';
+        }
+
+        // Shows one frame out of the picture that holds them all
+        function placeFrame(node, source, index, frames) {
+            node.style.backgroundImage = source;
+            node.style.backgroundSize = frames * 100 + '% 100%';
+            node.style.backgroundPosition = (frames > 1 ? index / (frames - 1) * 100 : 0) + '% 0';
+        }
+
+        function showFrame(index) {
+            frame = index;
+            placeFrame(picture, move.source, frame, move.frames);
+            Array.prototype.forEach.call(strip.children, function (button, i) {
+                if (i === frame) { button.setAttribute('aria-current', 'true'); } else { button.removeAttribute('aria-current'); }
+            });
+        }
+
+        function setPlaying(on) {
+            clearTimeout(timer);
+            playing = on;
+            playButton.textContent = on ? 'Pause' : 'Play';
+            if (on) { queue(); }
+        }
+
+        function queue() {
+            var times = CONFIG.storyboard;
+            var wait = move.frames >= times.longFrames ? times.longFrameMs : times.frameMs;
+            if (frame === 0) { wait += times.firstMs; }
+            if (frame === move.frames - 1) { wait = times.lastMs; }
+            timer = setTimeout(function () {
+                showFrame((frame + 1) % move.frames);
+                queue();
+            }, wait);
+        }
+
+        function select(button) {
+            Array.prototype.forEach.call(list.children, function (other) {
+                other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+            });
+        }
+
+        function showMove(item, button) {
+            stop();
+            move = item;
+            select(button);
+            name.textContent = item.name;
+            text.textContent = item.text;
+            picture.classList.remove('is_drawing');
+            picture.setAttribute('aria-label', 'Storyboard: ' + item.name + '. ' + item.text);
+
+            strip.textContent = '';
+            strip.classList.toggle('is_long', item.frames > 10);
+            for (var i = 0; item.frames > 1 && i < item.frames; i++) { strip.appendChild(frameButton(i)); }
+            playButton.hidden = item.frames < 2;
+            showFrame(0);
+            if (item.frames > 1) { setPlaying(!reducedMotion); }
+        }
+
+        function frameButton(index) {
+            var button = element('button', 'gallery_storyboard_frame');
+            button.type = 'button';
+            button.setAttribute('aria-label', 'Frame ' + (index + 1));
+            placeFrame(button, move.source, index, move.frames);
+            button.addEventListener('click', function () {
+                setPlaying(false);
+                showFrame(index);
+            });
+            return button;
+        }
+
+        // The weapon itself, instead of one of its moves
+        function showDrawing(tile, button) {
+            stop();
+            move = null;
+            select(button);
+            name.textContent = tile.getAttribute('data-title');
+            text.textContent = tile.getAttribute('data-text') || '';
+            strip.textContent = '';
+            playButton.hidden = true;
+            picture.classList.add('is_drawing');
+            picture.setAttribute('aria-label', tile.querySelector('img').alt);
+            picture.style.backgroundImage = 'url("' + encodeURI(tile.getAttribute('data-src')) + '")';
+            picture.style.backgroundSize = picture.style.backgroundPosition = '';
+        }
+
+        function addButton(label, action) {
+            var button = element('button', '', label);
+            button.type = 'button';
+            button.addEventListener('click', function () { action(button); });
+            list.appendChild(button);
+            return button;
+        }
+
+        function show(tile) {
+            var folder = tile.getAttribute('data-storyboard-folder');
+            list.textContent = '';
+            JSON.parse(tile.getAttribute('data-storyboard')).forEach(function (item) {
+                item.source = address(folder, item);
+                addButton(item.name, function (button) { showMove(item, button); });
+            });
+            addButton('Weapon design', function (button) { showDrawing(tile, button); });
+            list.firstChild.click();
+        }
+
+        function stop() {
+            clearTimeout(timer);
+            playing = false;
+        }
+
+        return { root: root, show: show, stop: stop };
+    }
+
     function buildViewer(tiles) {
         var dialog = element('dialog', 'gallery_viewer');
         dialog.setAttribute('aria-label', 'Image viewer');
@@ -138,6 +310,9 @@
         controls.appendChild(count);
         controls.appendChild(nextButton);
         controls.appendChild(resetButton);
+        var link = element('a', 'gallery_viewer_link');
+        link.hidden = true;
+        controls.appendChild(link);
 
         dialog.appendChild(closeButton);
         dialog.appendChild(frame);
@@ -149,8 +324,9 @@
 
         var models;           // the 3D viewer, made the first time that it is needed. null if there cannot be one
         var canvas = null;
+        var storyboard = null;      // the player for storyboards, made the first time that it is needed
 
-        if (tiles.length < 2) { controls.hidden = true; }
+        if (tiles.length < 2) { prevButton.hidden = count.hidden = nextButton.hidden = true; }
         resetButton.addEventListener('click', function () { if (models) { models.reset(); } });
 
         closeButton.addEventListener('click', close);
@@ -184,8 +360,25 @@
             series.textContent = tile.getAttribute('data-series') || '';
             count.textContent = (current + 1) + ' / ' + tiles.length;
             showModel(tile);
+            showStoryboard(tile);
+            link.hidden = !tile.getAttribute('data-link');
+            link.href = tile.getAttribute('data-link') || '';
+            link.textContent = tile.getAttribute('data-link-text') || '';
 
             return image.decode ? image.decode().catch(function () {}) : Promise.resolve();
+        }
+
+        // Plays the tile's storyboard in place of the image, if it has one
+        function showStoryboard(tile) {
+            var has = tile.hasAttribute('data-storyboard');
+            frame.classList.toggle('has_storyboard', has);
+            if (storyboard) { storyboard.stop(); }
+            if (!has) { return; }
+            if (!storyboard) {
+                storyboard = buildStoryboard();
+                stage.appendChild(storyboard.root);
+            }
+            storyboard.show(tile);
         }
 
         // Loads the tile's 3D model, if it has one, and fades it in over the image
@@ -264,6 +457,11 @@
             var done = function () {
                 dialog.close();
                 if (models) { models.stop(); }
+                if (storyboard) { storyboard.stop(); }
+                // so that reloading the page does not open the piece again
+                if (tiles.some(function (other) { return other.id && window.location.hash === '#' + other.id; })) {
+                    window.history.replaceState(null, '', window.location.pathname + window.location.search);
+                }
                 busy = false;
                 tile.focus({ preventScroll: true });
             };

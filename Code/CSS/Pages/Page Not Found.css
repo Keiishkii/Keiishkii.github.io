@@ -99,8 +99,6 @@
 
 #content_container .page_content .not_found_links .page_button::after
 {
-    content: '→';
-    color: var(--UI_chrome_accent_colour);
     transition: transform 0.2s ease;
 }
 

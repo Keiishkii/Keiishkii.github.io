@@ -1,0 +1,140 @@
+# The concept art gallery (ConceptArt.html), in order.
+#   name     the title, and the name of its files: <folder>/<name>.webp, and the same in <folder>/Thumbnails
+#   file     the name of its files, when that is not the title (optional)
+#   series   what it was made for
+#   alt      describes the picture for people who cannot see it
+#   size     the size of the thumbnail (600 x 600 if it is left out)
+#   model    the piece in the 3D gallery that was made from it, which it links to (optional)
+#   text     for a weapon: what it is, in a sentence or two
+#   moves    for a weapon: its storyboards. Each has a name, how many frames it has, and what happens in it.
+#            Its frames are side by side in one picture: <folder>/Storyboards/<weapon>/<move>.webp
+
+characters:
+  folder: /Assets/Images/Gallery Images/Concept Art
+  pieces:
+    - name: Armour
+      file: Celestial Armour
+      series: Celestial Mechanism
+      alt: "Celestial Mechanism concept art: armour design"
+    - name: Gateway
+      file: Celestial Gateway
+      series: Celestial Mechanism
+      alt: "Celestial Mechanism concept art: a gateway"
+      size: [600, 344]
+    - name: Eia
+      series: Celestial Mechanism
+      alt: "Celestial Mechanism character art: Eia"
+    - name: Gauntlet
+      series: Celestial Mechanism
+      alt: "Celestial Mechanism concept art: a mechanical gauntlet with folding claws, drawn from the side and the front, and in its combat and non-combat forms"
+      model: Gauntlet
+    - name: Fire Giant
+      series: Celestial Mechanism
+      alt: "Celestial Mechanism creature art: a hulking giant towering over a person, with studies of its head and fanged mouth"
+    - name: Bob the Ghost
+      file: Ghost
+      series: Morph
+      alt: "Morph character art: Bob the Ghost"
+    - name: Theta Shell
+      series: Static Void
+      alt: "Static Void concept art: the Theta Shell"
+      size: [483, 604]
+
+weapons:
+  folder: /Assets/Images/Gallery Images/Concept Art/Game Studio Project
+  pieces:
+    - name: Grapple Shot
+      series: Game Studio Project
+      alt: A wrist-mounted grappling hook, drawn closed, and with its spike fired out on a cord
+      model: Grapple Shot
+      text: The long-range weapon. It hits only what is straight ahead, and can pull enemies in, or the player to them.
+      moves:
+        - { name: Piercing Shot, frames: 14, text: "Standing: swings the gauntlet round and fires it forwards, hitting the first enemy in its path." }
+        - { name: Extended Tether, frames: 17, text: "Running: the shot latches onto an enemy and pulls them in, ready for a kick." }
+        - { name: Whipcrack, frames: 5, text: "In the air: fires upwards, then pulls the cord down like a whip." }
+        - { name: Grapple, frames: 4, text: "Special: fires at an enemy and pulls the player through the air towards them." }
+    - name: Sword
+      series: Game Studio Project
+      alt: Two crossed swords, with lightning around the blade of one
+      text: The starting weapon. It carries lightning, and is a reliable choice in most fights.
+      moves:
+        - { name: Slash, frames: 4, text: "Standing: up to three quick slashes from side to side." }
+        - { name: Sliding Slash, frames: 4, text: "Running: drops into a short slide, then swings the sword upwards." }
+        - { name: Thunder Strike, frames: 3, text: "In the air: calls down lightning and drives it into the ground." }
+        - { name: Double Jump, frames: 3, text: "Special: rides a bolt of lightning for a second jump in the air." }
+    - name: Shield
+      series: Game Studio Project
+      alt: A dark shield, drawn from the side to show its straps, and from the front
+      text: The defensive weapon. It does no damage itself, but knocks enemies back, and into hazards.
+      moves:
+        - { name: Block, frames: 3, text: "Standing: raises the shield to stop attacks from the front." }
+        - { name: Charge, frames: 6, text: "Running: charges forwards behind the shield, pushing enemies aside." }
+        - { name: Shockwave, frames: 4, text: "In the air: strikes the shield, and the ringing pushes nearby enemies back." }
+        - { name: Shield Slide, frames: 4, text: "Special: throws the shield underfoot and rides it down slopes and rails." }
+    - name: Scythe
+      series: Game Studio Project
+      alt: A scythe with a dark handle, and dark orbs drifting around its blade
+      model: Scythe
+      text: Made for groups. It has a wide reach and heals the player on a kill, but each swing is slow to recover from.
+      moves:
+        - { name: Jab, frames: 4, text: "Standing: lunges forwards and stabs with the scythe." }
+        - { name: Lesser Slash, frames: 4, text: "Running: a wide swing across, then back again." }
+        - { name: Greater Slash, frames: 6, text: "In the air: the same two swings, then a third straight down." }
+        - { name: Zipline, frames: 3, text: "Special: hooks the scythe over a zipline and slides down it." }
+    - name: Staff
+      series: Game Studio Project
+      alt: A bamboo staff with a single leaf
+      text: Low damage, but very fast. Its attacks chain together, and knock projectiles back.
+      moves:
+        - { name: Continuous Strikes, frames: 4, text: "Standing: a quick chain of swings that can send projectiles back." }
+        - { name: Running Strike, frames: 4, text: "Running: the same swings, without slowing down." }
+        - { name: Downward Strike, frames: 2, text: "In the air: slams the staff into the ground." }
+        - { name: Hover, frames: 2, text: "Special: spins the staff overhead like a helicopter blade, to fall slowly." }
+    - name: Daggers
+      series: Game Studio Project
+      alt: A pair of curved daggers with wrapped handles
+      text: The highest damage and the shortest reach, for taking down one tough enemy up close.
+      moves:
+        - { name: Hack and Slash, frames: 4, text: "Standing: cuts across and away from the chest, again and again." }
+        - { name: Lunge, frames: 2, text: "Running: spins forwards through the air, blades first." }
+        - { name: Killer Top, frames: 2, text: "In the air: raises both daggers and crashes down with them." }
+        - { name: Wall Running, frames: 1, text: "Special: runs along a wall to reach skips and shortcuts." }
+
+enemies:
+  folder: /Assets/Images/Gallery Images/Concept Art/Game Studio Project
+  pieces:
+    - name: Dizzy Charger
+      series: Game Studio Project
+      alt: A spinning top with eyes and ribbons, drawn at rest, and spinning with its ribbons flung out
+    - name: Domino
+      series: Game Studio Project
+      alt: A domino with eyes, arms and legs, drawn standing calmly, and toppling over with a worried mouth
+      model: Domino
+    - name: Shrew Caravan
+      series: Game Studio Project
+      alt: A line of toy shrews on wheels, each holding the tail of the one in front
+      model: Shrew Caravan
+    - name: Lobuzz
+      series: Game Studio Project
+      alt: A smiling ball of modelling clay with googly eyes and four paper wings
+    - name: Boomerang
+      series: Game Studio Project
+      alt: A patterned boomerang with narrowed eyes, standing on one end
+      model: Boomerang
+    - name: Catapult
+      series: Game Studio Project
+      alt: A catapult with eyes, built from sticks and a wooden spoon
+
+levels:
+  folder: /Assets/Images/Gallery Images/Concept Art/Game Studio Project
+  pieces:
+    - name: Pencil Fort Arena
+      series: Game Studio Project
+      alt: An arena walled with giant pencils and guarded by a domino and spinning tops, with arrows showing a way in through the gate and another over the wall
+    - name: Traps
+      series: Game Studio Project
+      alt: "Three traps: spikes that rise from the floor, a spring, and a trapdoor"
+    - name: Zipline Camera Path
+      series: Game Studio Project
+      alt: A zipline running from a wooden frame to a cliff, with four camera positions joined by a dashed line
+      model: Zipline Frame

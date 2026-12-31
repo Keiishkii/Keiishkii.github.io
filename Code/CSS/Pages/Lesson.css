@@ -866,7 +866,7 @@ html[data-view="riddle"] { overflow: hidden; }
 #content_container .page_content .page_section.exercise_materials + .exercise_intro { margin-top: 28px; }
 
 /* The files and links for the exercise: a dark tray at the top of the sheet. Files to download are filled in, with a solid
-   green icon; links to other websites are only outlined, with a plain one */
+   green icon; links to other websites are only outlined, with a plain one (.exercise_material, in Components.css) */
 #content_container .page_content .page_section.exercise_materials
 {
     padding: 20px 24px 24px;
@@ -877,58 +877,6 @@ html[data-view="riddle"] { overflow: hidden; }
 
     h2 { margin-top: 0; }
     > div { display: flex; flex-wrap: wrap; gap: 14px; }
-}
-
-#content_container .page_content .exercise_material
-{
-    display: grid;
-    grid-template-columns: 44px auto;
-    column-gap: 14px;
-    align-items: center;
-    box-sizing: border-box;
-    min-height: 58px;
-    padding-right: 20px;
-    overflow: hidden;
-    border: 1px dashed var(--UI_chrome_edge_colour);
-    border-radius: 5px;
-    color: whitesmoke;
-    font-family: var(--font_display);
-    text-decoration: none;
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-
-    &::before       /* the tile behind the icon */
-    {
-        content: "";
-        grid-area: 1 / 1 / 3 / 2;
-        align-self: stretch;
-        background-color: transparent;
-    }
-
-    &::after        /* the icon */
-    {
-        content: "";
-        grid-area: 1 / 1 / 3 / 2;
-        justify-self: center;
-        width: 22px;
-        height: 22px;
-        background-color: var(--UI_chrome_text_colour);
-        mask: url("/Assets/Images/Icons/External%20Link.svg") center / contain no-repeat;
-    }
-
-    span { grid-area: 1 / 2; align-self: end; font-size: var(--font_size_md); font-weight: 500; line-height: 1.3; }
-    small { grid-area: 2 / 2; align-self: start; color: var(--UI_chrome_text_colour); font-family: var(--font_mono); font-size: var(--font_size_xs); line-height: 1.4; }
-
-    &[download]
-    {
-        background-color: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 15%, var(--UI_chrome_back_colour));
-        border: 1px solid var(--UI_hightlight_secondary_colour);
-        &::before { background-color: var(--UI_hightlight_secondary_colour); }
-        &::after { background-color: var(--UI_chrome_back_colour); mask-image: url("/Assets/Images/Icons/Download.svg"); }
-    }
-
-    &:hover, &:focus-visible { background-color: var(--UI_chrome_hover_colour); border-color: var(--UI_chrome_text_colour); }
-    &[download]:is(:hover, :focus-visible) { background-color: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 27%, var(--UI_chrome_back_colour)); border-color: var(--UI_hightlight_secondary_colour); }
-    &:focus-visible { outline: 2px solid var(--UI_hightlight_secondary_colour); outline-offset: 3px; }
 }
 
 #content_container .page_content .exercise_goal
@@ -1087,6 +1035,9 @@ html[data-view="riddle"] { overflow: hidden; }
 
     @media (max-width: 800px) { .lesson_note_box { top: 100%; bottom: auto; width: 100%; } }      /* under it, where the slide can scroll */
 }
+
+/* In an exercise step, the box is as wide as the step */
+#content_container .page_content .exercise_steps .lesson_note { display: block; .lesson_note_box { width: 100%; } }
 
 #content_container .page_content .exercise_extend { margin-top: 28px; }
 

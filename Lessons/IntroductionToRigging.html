@@ -317,6 +317,10 @@ scripts:
                         </div>
                     </section>
 
+                    <section class="page_section deck_title is_long complex_only" id="slide_question" data-slide-label="How does it move?" data-transition="zoom" data-code="mesh.Follow(rig); // but how?">
+                        <h1>But how does the mesh know to move with the rig?</h1>
+                    </section>
+
                     <section class="page_section complex_only" id="slide_points" data-slide-label="Moving points" data-transition="cube" data-code="v = M * v;">
                         <h2>Moving points in space</h2>
                         <div class="lesson_split lesson_split_wide">
@@ -423,12 +427,102 @@ scripts:
                         </div>
                     </section>
 
+                    <section class="page_section complex_only" id="slide_build" data-slide-label="Building a rig" data-transition="push" data-code="armature.Extrude(bone);">
+                        <h2>Building a character rig</h2>
+                        <div data-steps>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>1. Start with one bone</h3>
+                                        <p class="lesson_lead">A new <strong>armature</strong> has a single bone. We place it at the <strong>hips</strong>, inside the mesh.</p>
+                                        <p>This is the <strong>root</strong>. Every other bone will follow it.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Rigging/First%20Bone.webp" alt="The Boss, see-through, with a single bone at his hips" width="1000" height="900" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>2. Build up the spine</h3>
+                                        <p class="lesson_lead">In Edit mode, select the top of the bone and press <kbd>E</kbd> to <strong>extrude</strong> a new one out of it.</p>
+                                        <p>Each new bone is a <strong>child</strong> of the one it came from. If the spine bends, the head goes with it.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Rig%20Spine.webp" src="/Assets/Videos/Lessons/Rig%20Spine.mp4" width="1000" height="900" aria-label="Bones growing up from the hips, one at a time: spine, chest, neck and head"></video>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>3. Add the arms</h3>
+                                        <p class="lesson_lead">Both arms start from the top of the <strong>chest</strong>, and work outwards to the hands.</p>
+                                        <p>Put the end of each bone where the body <strong>bends</strong>, such as at the elbow and the wrist.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Rig%20Arms.webp" src="/Assets/Videos/Lessons/Rig%20Arms.mp4" width="1000" height="900" aria-label="Two arms growing out from the top of the chest: shoulder, upper arm, forearm and hand"></video>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>4. Add the legs</h3>
+                                        <p class="lesson_lead">The legs are pulled from the <strong>bottom</strong> of the hips, and work down to the feet.</p>
+                                        <p>But when we move the hips, the legs stay behind. What has gone wrong?</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Rig%20Loose%20Legs.webp" src="/Assets/Videos/Lessons/Rig%20Loose%20Legs.mp4" width="1000" height="900" aria-label="Two legs growing down from the hips. The hips then move to one side with the upper body, and the legs, now red, are left behind"></video>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>5. Attach the legs</h3>
+                                        <p class="lesson_lead">Bones pulled from the bottom of another bone have <strong>no parent</strong>, so nothing tells them to move.</p>
+                                        <p>Select the first bone of each leg, then the hips <strong>last</strong>. Press <kbd>Ctrl</kbd> + <kbd>P</kbd>, and choose <strong>Keep Offset</strong>.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Rig%20Attached%20Legs.webp" src="/Assets/Videos/Lessons/Rig%20Attached%20Legs.mp4" width="1000" height="900" aria-label="The hips move to one side again, and this time the legs move with them"></video>
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>6. Bind the mesh</h3>
+                                        <p class="lesson_lead">In <strong>Object</strong> mode, select all of the meshes, then hold <kbd>Shift</kbd> and select the armature <strong>last</strong>.</p>
+                                        <p>Press <kbd>Ctrl</kbd> + <kbd>P</kbd>, and choose <strong>With Automatic Weights</strong>. Blender makes the armature the parent, and works out which bones each vertex should follow.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <img src="/Assets/Images/Lessons/Rigging/Automatic%20Weights.webp" alt="The Boss and his skeleton selected in Blender, with the Set Parent To menu open and the pointer on With Automatic Weights" width="1151" height="645" loading="lazy">
+                                    </figure>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="lesson_split lesson_split_wide">
+                                    <div class="deck_piece">
+                                        <h3>7. Pose him</h3>
+                                        <p class="lesson_lead">Select only the armature, and change to <strong>Pose</strong> mode. Now when a bone turns, The Boss moves with it!</p>
+                                        <p>Rotate a few bones with <kbd>R</kbd> to test them. If a part follows the wrong bone, fix it with <strong>weight painting</strong>.</p>
+                                    </div>
+                                    <figure class="lesson_figure is_large deck_piece">
+                                        <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Rig%20Bound.webp" src="/Assets/Videos/Lessons/Rig%20Bound.mp4" width="1000" height="900" aria-label="The Boss in full colour, raising an arm and a leg as his bones turn"></video>
+                                    </figure>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
                     <section class="page_section complex_only" id="slide_task" data-slide-label="Task" data-transition="zoom" data-code="character.Parent(armature);">
                         <h2>Task: rig a character</h2>
                         <div class="lesson_split lesson_split_wide">
                             <div class="deck_piece">
                                 <p class="lesson_lead">Give The Boss a <strong>skeleton</strong>, and pose him.</p>
-                                <p>You will build half of the skeleton, let Blender mirror it, and bind the mesh with automatic weights.</p>
+                                <p>You will build a skeleton that fits inside him, and bind the mesh to it with automatic weights.</p>
                                 <p>Keep your file: you will animate it in the next lesson.</p>
                                 <a class="page_button" href="?view=exercise_1#exercise_rig" data-view-link="exercise_1">Open the exercise</a>
                             </div>
@@ -488,8 +582,8 @@ scripts:
 
                                     <li><label><input type="checkbox"> <span>Add a new <strong>armature</strong> to the scene</span></label></li>
                                     <li><label><input type="checkbox"> <span>Go into edit mode and start extruding your <strong>armature</strong> you can do this by selecting the bone and pressing <kbd>E</kbd></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Build up your characters skeleton, working up through the spine, adding a head, arms and legs</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Name each bone in the Bone tab of the Properties editor, or by pressing <kbd>F2</kbd>. Good naming practice is to end any bones that fall on the left or right side of the body with names on this side with the suffex <strong>.L</strong> or <strong>.R</strong>, such as <strong>Upper Arm.L</strong>. This will be important for mirroring your armature on symmetrical models.</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Build up your character’s skeleton, working up through the spine, adding a head, arms and legs. Bones pulled from the bottom of the hips won’t be attached to them. Select the first bone of each leg, then the hips <strong>last</strong>, press <kbd>Ctrl</kbd> + <kbd>P</kbd> and choose <strong>Keep Offset</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span class="lesson_note">Name each bone in the Bone tab of the Properties editor, or by pressing <kbd>F2</kbd>. It is good practice to end the names of any bones on the left or right side of the body with <strong>.L</strong> or <strong>.R</strong>, such as <strong>Upper Arm.L</strong>. This makes it easy to tell the two sides apart when you come to animate, and is important for <button type="button" aria-describedby="mirroring_note">mirroring</button><span class="lesson_note_box" id="mirroring_note"><span>Blender reads <strong>.L</strong> and <strong>.R</strong> to know which side a bone is on. This lets it copy the bones from one side of a symmetrical model to the other, and rename them for you. You can try it in the Extend task.</span></span></span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <kbd>Numpad 3</kbd> to look from the <strong>side</strong>. Use <kbd>G</kbd> <kbd>Y</kbd> to move any joints that aren’t inside the mesh</span></label></li>
                                     <li><label><input type="checkbox"> <span>Go back to Object mode. Select every <strong>mesh</strong> first, then hold <kbd>Shift</kbd> and select the <strong>armature last</strong>, you should see it coloured a lighter orange in the <strong>Outliner</strong>.</span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <kbd>Ctrl</kbd> + <kbd>P</kbd>, and choose <strong>With Automatic Weights</strong>. In the Outliner, the meshes should now be inside the armature</span></label></li>
@@ -526,15 +620,15 @@ scripts:
                                     <img src="/Assets/Images/Lessons/Rigging/Mesh%20And%20Skeleton.webp" alt="The Boss beside his finished skeleton, with bones for his spine, head, arms and legs" width="1400" height="840" loading="lazy">
                                 </figure>
                                 <figure class="lesson_figure">
-                                    <img src="/Assets/Images/Lessons/Rigging/Half%20A%20Skeleton.webp" alt="The Boss in wireframe, with bones for the spine and for one side of its body" width="1179" height="739" loading="lazy">
+                                    <img src="/Assets/Images/Lessons/Rigging/Half%20A%20Skeleton.webp" alt="The Boss in wireframe, with the finished skeleton inside him" width="1179" height="739" loading="lazy">
                                 </figure>
                                 <figure class="lesson_figure">
                                     <img src="/Assets/Images/Lessons/Rigging/Automatic%20Weights.webp" alt="The menu that Ctrl and P opens, with the pointer on With Automatic Weights" width="1151" height="645" loading="lazy">
                                 </figure>
-                                <figcaption>The finished skeleton. Below it, half a skeleton before Symmetrize, and the menu for binding it to the mesh</figcaption>
+                                <figcaption>The finished skeleton. Below it, the skeleton inside the mesh, and the menu for binding the two together</figcaption>
                             </figure>
                         </div>
-                        <p class="exercise_extend"><strong>Extend it:</strong> Remove your armature again and this time only make half of it. Name the bones with the .L suffix (or .R if they are on the right side) and then select everything and click symterize under the Armature tab.</p>
+                        <p class="exercise_extend"><strong>Extend it:</strong> Remove your armature again and this time only make half of it. Name the bones with the .L suffix (or .R if they are on the right side) and then select everything and click Symmetrize under the Armature tab.</p>
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">

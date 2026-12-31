@@ -72,6 +72,9 @@
     padding: 0;
 }
 
+/* A heading over the next gallery on the page */
+#content_container .page_content .gallery_grid + h3 { margin-top: 44px; }
+
 /* ----- Tiles: shaped like the page cards ----- */
 
 #content_container .page_content .gallery_tile
@@ -364,6 +367,180 @@ html:has(.gallery_viewer[open])
     .gallery_viewer_model { transition: none; }
 }
 
+/* ----- Storyboards: the moves, the one playing, what it is, and its frames underneath ----- */
+
+.gallery_storyboard { display: none; }
+.has_storyboard .gallery_storyboard { display: grid; }
+.has_storyboard .gallery_viewer_image { display: none; }
+
+.gallery_storyboard
+{
+    --picture_size: min(500px, calc(100vh - 330px));
+
+    grid-template-columns: 190px var(--picture_size) 230px;
+    grid-template-areas: "moves picture about" "frames frames frames";
+    gap: 18px;
+    box-sizing: border-box;
+    padding: 18px;
+}
+
+.gallery_storyboard_moves
+{
+    grid-area: moves;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.gallery_viewer .gallery_storyboard_moves button { text-align: left; }
+.gallery_viewer .gallery_storyboard_moves button:last-child { margin-top: 12px; }     /* the weapon, apart from its moves */
+
+.gallery_viewer .gallery_storyboard_moves button[aria-pressed="true"]
+{
+    color: whitesmoke;
+    background-color: var(--UI_chrome_hover_colour);
+    border-color: var(--UI_chrome_accent_colour);
+}
+
+.gallery_storyboard_picture
+{
+    grid-area: picture;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+
+    background: white no-repeat;
+    border-radius: 3px;
+}
+
+.gallery_storyboard_picture.is_drawing
+{
+    background-position: center;
+    background-size: contain;
+}
+
+.gallery_storyboard_about { grid-area: about; }
+
+.gallery_storyboard_name
+{
+    margin: 0 0 8px 0;
+    color: whitesmoke;
+    font-family: var(--font_display);
+    font-size: var(--font_size_lg);
+    font-weight: 500;
+}
+
+.gallery_storyboard_text
+{
+    margin: 0 0 16px 0;
+    font-family: var(--font_body);
+    font-size: var(--font_size_md);
+    line-height: 1.5;
+}
+
+.gallery_viewer .gallery_storyboard_play { min-width: 90px; }
+
+.gallery_storyboard_frames
+{
+    --frame_size: 76px;
+
+    grid-area: frames;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    min-height: 76px;       /* the same for every move, so that the viewer does not change size */
+}
+
+.gallery_storyboard_frames.is_long { --frame_size: 50px; }
+
+.gallery_viewer .gallery_storyboard_frame
+{
+    flex: 0 1 var(--frame_size);        /* narrower when there are too many for the row */
+    align-self: flex-start;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    padding: 0;
+
+    background-color: white;
+    background-repeat: no-repeat;
+    border: 2px solid transparent;
+    border-radius: 3px;
+    background-clip: padding-box;
+    background-origin: padding-box;
+    opacity: 0.65;
+}
+
+.gallery_viewer .gallery_storyboard_frame:hover,
+.gallery_viewer .gallery_storyboard_frame:focus-visible { opacity: 1; background-color: white; }
+
+.gallery_viewer .gallery_storyboard_frame[aria-current]
+{
+    border-color: var(--UI_chrome_accent_colour);
+    opacity: 1;
+}
+
+/* On a narrow screen, everything goes in one column */
+@media (max-width: 1080px)
+{
+    .gallery_viewer:has(.has_storyboard)
+    {
+        box-sizing: border-box;
+        justify-content: flex-start;
+        padding-top: 62px;          /* clear of the close button */
+        gap: 12px;
+    }
+
+    .gallery_storyboard
+    {
+        --picture_size: clamp(180px, calc(100vh - 600px), 500px);
+
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "moves" "picture" "about" "frames";
+        gap: 12px;
+        width: 90vw;
+        max-height: calc(100vh - 215px);
+        padding: 12px;
+        overflow-y: auto;
+    }
+
+    .gallery_storyboard_moves
+    {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .gallery_viewer .gallery_storyboard_moves button
+    {
+        padding: 7px 9px;
+        font-size: var(--font_size_xs);
+    }
+
+    .gallery_viewer .gallery_storyboard_moves button:last-child { margin-top: 0; }
+
+    .gallery_storyboard_picture
+    {
+        width: min(100%, var(--picture_size));
+        margin: 0 auto;
+    }
+
+    /* Play sits next to the name */
+    .gallery_storyboard_about
+    {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
+        gap: 6px 12px;
+    }
+
+    .gallery_storyboard_name { margin: 0; }
+    .gallery_storyboard_text { grid-area: 2 / 1 / 3 / 3; margin: 0; }
+    .gallery_viewer .gallery_storyboard_play { grid-area: 1 / 2; padding: 5px 10px; }
+
+    .gallery_storyboard_frames { --frame_size: 56px; flex-wrap: wrap; min-height: 56px; }
+    .gallery_storyboard_frames.is_long { --frame_size: 38px; }
+    .gallery_viewer .gallery_storyboard_frame { flex-shrink: 0; }
+}
+
 /* Controls under the image */
 .gallery_viewer_controls
 {
@@ -374,7 +551,8 @@ html:has(.gallery_viewer[open])
     gap: 12px;
 }
 
-.gallery_viewer button
+.gallery_viewer button,
+.gallery_viewer_link
 {
     white-space: nowrap;
     min-width: 44px;
@@ -392,8 +570,15 @@ html:has(.gallery_viewer[open])
     transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
+.gallery_viewer [hidden] { display: none; }
+
+.gallery_viewer_link { text-decoration: none; }
+.gallery_viewer_link::after { content: " →"; }
+
 .gallery_viewer button:hover,
-.gallery_viewer button:focus-visible
+.gallery_viewer button:focus-visible,
+.gallery_viewer_link:hover,
+.gallery_viewer_link:focus-visible
 {
     color: whitesmoke;
     background-color: var(--UI_chrome_hover_colour);

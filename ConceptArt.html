@@ -2,7 +2,7 @@
 layout: default
 title: Concept Art
 permalink: /ConceptArt
-description: "Character and concept artwork by Charlie Lloyd-Buckingham."
+description: "Character and concept artwork, and animation storyboards, by Charlie Lloyd-Buckingham."
 image: /Assets/Images/Gallery%20Images/Concept%20Art/Celestial%20Armour.jpg
 redirect_from:
   - /Code/HTML/Pages/ConceptArt.html
@@ -24,41 +24,34 @@ scripts:
             <section class="content">
                 <article class="page_content page_roomy">
 
+                    {%- assign art = site.data.concept_art %}
+                    {%- assign count = art.characters.pieces.size | plus: art.weapons.pieces.size | plus: art.enemies.pieces.size | plus: art.levels.pieces.size %}
+                    <!-- The pieces are listed in _data/concept_art.yml -->
                     <section class="page_section" id="section_gallery">
-                        <p>Character and concept artwork. Select a piece to view it full size, and use the arrow keys to move between pieces.</p>
+                        <p>Character and concept artwork, and storyboards for game animations. Select a piece to view it full size, and use the arrow keys to move between pieces.</p>
 
                         <div class="gallery_toolbar">
                             <label for="gallery_size">Tile size</label>
                             <input type="range" id="gallery_size" min="0" max="100" value="40" data-gallery-size>
-                            <span class="gallery_count">6 pieces</span>
+                            <span class="gallery_count">{{ count }} pieces</span>
                         </div>
 
-                        <ul class="gallery_grid" data-gallery aria-label="Concept Art">
-                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Concept Art/Celestial Armour.webp" data-title="Armour" data-series="Celestial Mechanism">
-                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Concept Art/Thumbnails/Celestial Armour.webp" alt="Celestial Mechanism concept art: armour design" loading="lazy" width="600" height="600"></span>
-                            <span class="gallery_tile_caption"><span class="gallery_tile_series">Celestial Mechanism</span><span class="gallery_tile_title">Armour</span></span>
-                        </button></li>
-                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Concept Art/Celestial Gateway.webp" data-title="Gateway" data-series="Celestial Mechanism">
-                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Concept Art/Thumbnails/Celestial Gateway.webp" alt="Celestial Mechanism concept art: a gateway" loading="lazy" width="600" height="344"></span>
-                            <span class="gallery_tile_caption"><span class="gallery_tile_series">Celestial Mechanism</span><span class="gallery_tile_title">Gateway</span></span>
-                        </button></li>
-                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Concept Art/Eia.webp" data-title="Eia" data-series="Celestial Mechanism">
-                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Concept Art/Thumbnails/Eia.webp" alt="Celestial Mechanism character art: Eia" loading="lazy" width="600" height="455"></span>
-                            <span class="gallery_tile_caption"><span class="gallery_tile_series">Celestial Mechanism</span><span class="gallery_tile_title">Eia</span></span>
-                        </button></li>
-                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Concept Art/Gauntlet.webp" data-title="Gauntlet" data-series="Celestial Mechanism">
-                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Concept Art/Thumbnails/Gauntlet.webp" alt="Celestial Mechanism concept art: a gauntlet" loading="lazy" width="600" height="531"></span>
-                            <span class="gallery_tile_caption"><span class="gallery_tile_series">Celestial Mechanism</span><span class="gallery_tile_title">Gauntlet</span></span>
-                        </button></li>
-                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Concept Art/Ghost.webp" data-title="Bob the Ghost" data-series="Morph">
-                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Concept Art/Thumbnails/Ghost.webp" alt="Morph character art: Bob the Ghost" loading="lazy" width="600" height="600"></span>
-                            <span class="gallery_tile_caption"><span class="gallery_tile_series">Morph</span><span class="gallery_tile_title">Bob the Ghost</span></span>
-                        </button></li>
-                        <li><button class="gallery_tile" type="button" data-src="/Assets/Images/Gallery Images/Concept Art/Theta Shell.webp" data-title="Theta Shell" data-series="Static Void">
-                            <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Concept Art/Thumbnails/Theta Shell.webp" alt="Static Void concept art: the Theta Shell" loading="lazy" width="483" height="604"></span>
-                            <span class="gallery_tile_caption"><span class="gallery_tile_series">Static Void</span><span class="gallery_tile_title">Theta Shell</span></span>
-                        </button></li>
-                        </ul>
+                        {% include gallery-tiles.html group=art.characters label="Characters and designs" %}
+                    </section>
+
+                    <section class="page_section" id="section_game_studio">
+                        <h2>Game Studio Project</h2>
+                        <p>Concept work for a university group project: a fast 3D platformer, where the enemies are toys and craft supplies come to life. We designed the game as a team, and the artwork here is mine.</p>
+
+                        <h3>Weapon Storyboards</h3>
+                        <p>Each weapon has four moves, drawn frame by frame to plan its animations. Select a weapon to see them play.</p>
+                        {% include gallery-tiles.html group=art.weapons label="Weapon storyboards" %}
+
+                        <h3>Enemies</h3>
+                        {% include gallery-tiles.html group=art.enemies label="Enemies" %}
+
+                        <h3>Levels</h3>
+                        {% include gallery-tiles.html group=art.levels label="Levels" %}
                     </section>
 
                     <!-- Licence -->
@@ -72,7 +65,7 @@ scripts:
                         <h2>More Galleries</h2>
                         <div class="page_links">
                             <a class="page_button" href="/Renders">3D models and renders</a>
-                            <a class="page_button" href="/">Back to my profile</a>
+                            <a class="page_button is_back" href="/">Back to my profile</a>
                         </div>
                     </section>
 

@@ -2,6 +2,7 @@
 #   name     also the name of its files: Assets/Images/Gallery Images/Renders/<name>.webp, the same in Thumbnails,
 #            and, for a model that can be turned, Assets/Models/Gallery/<name>.glb with its pictures
 #   series   what it was made for (optional)
+#   concept  the piece in the concept art gallery that it was made from, which it links to (optional)
 #   alt      describes the picture for people who cannot see it
 #   size     the size of the thumbnail
 #   model    only for a model that can be turned. The view that its render was made from: yaw and pitch are in degrees,
@@ -15,6 +16,7 @@
 
 - name: Gauntlet
   series: Celestial Mechanism
+  concept: Gauntlet
   alt: A bronze mechanical gauntlet with five jointed claws around a round core, an engraved ring, and a curved plate over the wrist
   size: [600, 600]
   model: { yaw: -58, pitch: 20, distance: 1, glow: 0, exposure: 1.19 }
@@ -39,36 +41,42 @@
 
 - name: Grapple Shot
   series: Game Studio Project
+  concept: Grapple Shot
   alt: A wrist-mounted grappling hook with wing-like plates, a blue gem and a blue spike
   size: [600, 600]
   model: { yaw: 52, pitch: 24, distance: 1, glow: 0.5 }
 
 - name: Scythe
   series: Game Studio Project
+  concept: Scythe
   alt: A scythe with a jagged steel blade, a dark handle and red grips joined by springs
   size: [600, 600]
   model: { yaw: 18, pitch: 6, distance: 1, glow: 0, exposure: 1.19 }
 
 - name: Shrew Caravan
   series: Game Studio Project
+  concept: Shrew Caravan
   alt: A toy shrew on wheels, with wide eyes, a round black nose and a long tail
   size: [600, 600]
   model: { yaw: 38, pitch: 20, distance: 1.05, glow: 0 }
 
 - name: Domino
   series: Game Studio Project
+  concept: Domino
   alt: A worried domino with eyes, a wobbly mouth, and small black hands and feet
   size: [600, 600]
   model: { yaw: 28, pitch: 8, distance: 1.08, glow: 0 }
 
 - name: Boomerang
   series: Game Studio Project
+  concept: Boomerang
   alt: A brown boomerang painted with yellow curves and dots
   size: [600, 600]
   model: { yaw: 14, pitch: 12, distance: 1.08, glow: 0 }
 
 - name: Zipline Frame
   series: Game Studio Project
+  concept: Zipline Camera Path
   alt: Two wooden posts on stone feet, holding up a zipline reel with a green sign
   size: [600, 600]
   model: { yaw: 40, pitch: 14, distance: 1, glow: 0 }
