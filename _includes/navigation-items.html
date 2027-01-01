@@ -4,10 +4,6 @@
     "from" names a file in _data whose entries are put in its place. Entries with a level are lessons, and are numbered.
 {%- endcomment -%}
 {%- for item in include.items -%}
-{%- if item.optional -%}
-{%- assign found = site.pages | where: "url", item.url -%}
-{%- if found.size == 0 -%}{%- continue -%}{%- endif -%}
-{%- endif -%}
 {%- if item.from -%}
 {%- assign entries = site.data[item.from] -%}
 {% include navigation-items.html items=entries %}

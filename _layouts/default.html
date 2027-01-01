@@ -29,7 +29,9 @@
 {%- assign canonical = page.url | absolute_url -%}
 {%- if page.view_modes -%}
     {%- if page.view_modes.first -%}{%- assign views = page.view_modes -%}{%- else -%}{%- assign views = site.data.view_modes -%}{%- endif -%}
-{%- endif %}
+{%- endif -%}
+{%- comment -%} The to-do list is only on my own computer: Git ignores it, and it is never part of the published site {%- endcomment -%}
+{%- if jekyll.environment != "production" -%}{%- assign todo = site.pages | where: "url", "/Todo" | first -%}{%- endif %}
 <html lang = "en"{% if page.theme %} data-theme = "{{ page.theme }}"{% endif %}{% if page.view_modes %} data-view = "{{ views.first.key }}" data-views = "{{ views | map: 'key' | join: ' ' }}"{% endif %}>
 <head>
     <!--#region [ Page Meta ]  -->
@@ -85,6 +87,9 @@
     <link rel = "stylesheet" href = "/Code/CSS/General/Bars%20Toggle.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Content%20Base.css">
     <link rel = "stylesheet" href = "/Code/CSS/General/Components.css">
+    {%- if todo %}
+    <link rel = "stylesheet" href = "/Code/CSS/Pages/Todo.css">
+    {%- endif %}
     {%- for style in page.styles %}
     <link rel = "stylesheet" href = "{{ style }}">
     {%- endfor %}
@@ -119,6 +124,9 @@
 {% if page.view_modes and views.size > 1 or page.view_modes == true %}{% include viewing-mode.html %}{% endif %}
 {% include background.html %}
 <footer>{% include footer.html %}</footer>
+{%- if todo and page.url != todo.url %}
+<a id = "todo_button" href = "{{ todo.url }}">To Do</a>
+{%- endif %}
 <!--#endregion [ Default Layout ] -->
 
 {{ content }}

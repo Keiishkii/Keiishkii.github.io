@@ -1,7 +1,7 @@
 /* Bars Toggle.js  (markup: the last button in _includes/footer.html, styles: Bars Toggle.css)
  *
  * The button in the bottom right corner hides the title bar, navigation, view switch and footer, so that nothing is
- * in the way of a presentation. The same button brings them back, as does Esc, or / for the search.
+ * in the way of a presentation. The page itself doesn't move. The same button brings them back, as does Esc, or / for the search.
  * Every page opens with them showing.
  *
  * While hidden, <html> has the class bars_hidden. A presentation's own controls (Deck.js) stay.
@@ -48,8 +48,6 @@
             button.setAttribute('aria-pressed', hidden ? 'true' : 'false');
             button.title = hidden ? 'Show the menu and footer (Esc)' : 'Hide the menu and footer';
             Array.prototype.forEach.call(document.querySelectorAll(BARS), function (node) { node.inert = hidden; });
-            // Slides have a different amount of room now: whatever measures them (Deck Panel.js, Riddle.js) does so again
-            window.dispatchEvent(new Event('resize'));
         }
     }
 })();

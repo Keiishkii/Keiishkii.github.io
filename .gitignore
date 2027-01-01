@@ -12,3 +12,5 @@ vendor/
 /Todo.md
 /_layouts/todo.html
 /Code/CSS/Pages/Todo.css
+/Code/Javascript/Todo.js
+/_plugins/todo.rb

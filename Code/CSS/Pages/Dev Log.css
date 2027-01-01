@@ -54,6 +54,7 @@
     margin: 28px 0 48px;
 
     h2 { margin-top: 52px; font-size: var(--font_size_xl); }
+    .page_figure.is_small { max-width: 520px; margin-inline: auto; }
 
     pre
     {
@@ -69,6 +70,15 @@
 
     code { color: whitesmoke; font-family: var(--font_mono); font-size: var(--font_size_sm); letter-spacing: 0; }
     :is(p, li) > code { padding: 1px 6px; background-color: var(--UI_chrome_front_colour); border: 1px solid var(--UI_chrome_line_colour); border-radius: 3px; }
+
+    /* Colours for code, as in the code window. Jekyll marks each part with these short names (Rouge) */
+    .highlight
+    {
+        :is(.c, .c1, .cm, .cs, .cp) { color: #6c7a73; font-style: italic; }             /* comments */
+        :is(.k, .kd, .kt, .kc, .kn, .kr, .kp, .ow) { color: #7fb5d6; }                  /* keywords */
+        :is(.nc, .nf, .nb, .fm, .nn, .na, .nt) { color: var(--UI_chrome_accent_colour); }   /* types and functions */
+        :is(.s, .s1, .s2, .sb, .sc, .se, .si, .m, .mi, .mf, .mh, .il) { color: #d4b483; }   /* text and numbers */
+    }
 }
 
 /* ----- The renderer ----- */
@@ -130,11 +140,17 @@
         font-family: var(--font_mono);
         font-size: var(--font_size_md);
 
+        transition: border-color 0.2s ease, background-color 0.2s ease;
+
+        &:hover { background-color: var(--UI_chrome_hover_colour); border-color: var(--UI_chrome_accent_colour); }
         &:focus { outline: none; border-color: var(--UI_hightlight_secondary_colour); }
         &[aria-invalid] { border-color: #d98a5b; }
     }
 
     input[type="range"] { width: 100%; min-width: 0; height: 24px; margin: 0; color-scheme: dark; accent-color: var(--UI_hightlight_secondary_colour); cursor: pointer; }
+    label { transition: color 0.2s ease; }
+    label:hover { color: whitesmoke; }
+    label:hover input[type="range"] { accent-color: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 55%, white); }
     output { text-align: right; }
 }
 
@@ -149,8 +165,9 @@
 #content_container .page_content .parametric_presets { border-bottom: 1px solid var(--UI_chrome_line_colour); }
 #content_container .page_content .parametric_buttons { padding-bottom: 16px; }
 
-/* Room is kept for it, so nothing moves while an equation is being typed */
-#content_container .page_content .parametric_message { min-height: 1.5em; margin: 0; padding: 8px 16px 0; color: #eba67d; font-size: var(--font_size_sm); line-height: 1.5; }
+/* Only for browsers that can't draw it at all */
+#content_container .page_content .parametric_message:empty { display: none; }
+#content_container .page_content .parametric_message { margin: 0; padding: 16px; color: #eba67d; font-size: var(--font_size_sm); line-height: 1.5; }
 
 #content_container .page_content .parametric_equations
 {

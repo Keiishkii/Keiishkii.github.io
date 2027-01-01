@@ -101,7 +101,7 @@
         if (event.defaultPrevented || document.documentElement.classList.contains('content_hidden')) { return; }
 
         // Switching the viewing mode, or hiding the page, leaves an open card open, so the page keeps its place.
-        if (event.target.closest('#viewing_mode_toggle, #content_toggle') || inDeck(event.target)) { return; }
+        if (event.target.closest('#viewing_mode_toggle, #content_toggle, #bars_toggle') || inDeck(event.target)) { return; }
 
         var card = event.target.closest('.page_card');
 

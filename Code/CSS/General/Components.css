@@ -29,18 +29,14 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference)
 {
-    #content_container .page_content .page_card:hover
+    /* Only cards that open when clicked (Page Cards.js) lift and turn green, and not as slides, where they are already open.
+       :where keeps this from outranking .is_active */
+    #content_container .page_content .page_card:where(:has(.page_more)):where(html:not(.deck_on) *):hover
     {
         position: relative;
         z-index: 2;
 
         transform: translateY(-4px) scale(1.015);
-        box-shadow: 0 8px 25px black;
-    }
-
-    /* Green means it can be clicked: only cards that open (Page Cards.js). :where keeps this from outranking .is_active */
-    #content_container .page_content .page_card:where(:has(.page_more)):hover
-    {
         border-color: var(--UI_chrome_accent_colour);
         box-shadow: 0 8px 25px black, 0 0 12px color-mix(in srgb, var(--UI_chrome_accent_colour) 26.7%, transparent);
     }
@@ -57,8 +53,8 @@
     transition: transform 0.4s ease, filter 0.4s ease;
 }
 
-/* Images are muted and fade into the card until hovered, so four screenshots side by side
-   don't overpower the text. Touch screens (no hover) keep full colour. */
+/* On cards that open, images are muted until hovered, so four screenshots side by side don't overpower the text.
+   Cards that can't be clicked, and touch screens (no hover), keep full colour. */
 #content_container .page_content .page_card .page_image::after
 {
     background: linear-gradient(to bottom, transparent 45%, #000000B3 100%);
@@ -66,12 +62,12 @@
 
 @media (hover: hover)
 {
-    #content_container .page_content .page_card .page_card_image
+    #content_container .page_content .page_card:where(:has(.page_more)) .page_card_image
     {
         filter: saturate(0.55) brightness(0.8);
     }
 
-    #content_container .page_content .page_card:hover .page_card_image
+    #content_container .page_content .page_card:where(:has(.page_more)):hover .page_card_image
     {
         filter: none;
     }
@@ -79,7 +75,7 @@
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference)
 {
-    #content_container .page_content .page_card:hover .page_card_image
+    #content_container .page_content .page_card:where(:has(.page_more)):where(html:not(.deck_on) *):hover .page_card_image
     {
         transform: scale(1.05);
     }
@@ -1017,24 +1013,6 @@
 
     border: 7px solid transparent;
     border-top-color: var(--UI_chrome_accent_colour);
-}
-
-/* ----- Dimmed figures: <article class="page_content page_dim_images"> ----- */
-/* Figure images are muted like card images until hovered, for pages with bright screenshots.
-   Touch screens (no hover) keep full colour. */
-
-@media (hover: hover)
-{
-    #content_container .page_content.page_dim_images .page_figure img
-    {
-        filter: saturate(0.55) brightness(0.8);
-        transition: filter 0.4s ease;
-    }
-
-    #content_container .page_content.page_dim_images .page_figure:hover img
-    {
-        filter: none;
-    }
 }
 
 /* ----- Video: a 16:9 embed ----- */

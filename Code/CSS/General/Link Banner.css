@@ -6,7 +6,10 @@
     --button_count: 6;
     --height: 52px;
     --border_width: 6px;
-    --button_width: 44px;       /* button (36px) plus the gap between buttons */
+    --button_gap: 8px;
+    --button_width: calc(36px + var(--button_gap));
+    --divider_width: 9px;      /* the space for the line between the links and the site's own buttons */
+    --buttons_width: calc(var(--button_width) * var(--button_count) + var(--divider_width));
 }
 
 #page_footer_container
@@ -38,8 +41,8 @@
     clip-path: polygon(
         0% 100%,
         0% calc(100% - calc(2 * var(--border_width))),
-        calc(100% - 30px - var(--button_width) * var(--button_count)) calc(100% - calc(2 * var(--border_width))),
-        calc(100% - 16px - var(--button_width) * var(--button_count)) 0%,
+        calc(100% - 30px - var(--buttons_width)) calc(100% - calc(2 * var(--border_width))),
+        calc(100% - 16px - var(--buttons_width)) 0%,
         100% 0%,
         100% 100%);
 }
@@ -54,8 +57,8 @@
     clip-path: polygon(
         0% 100%,
         0% calc(100% - var(--border_width)),
-        calc(100% - 22px - var(--button_width) * var(--button_count)) calc(100% - var(--border_width)),
-        calc(100% - 8px - var(--button_width) * var(--button_count)) var(--border_width),
+        calc(100% - 22px - var(--buttons_width)) calc(100% - var(--border_width)),
+        calc(100% - 8px - var(--buttons_width)) var(--border_width),
         100% var(--border_width),
         100% 100%);
 }
@@ -67,7 +70,7 @@
     bottom: 8px;
 
     display: flex;
-    gap: 8px;
+    gap: var(--button_gap);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -134,4 +137,28 @@
 #page_footer .footer_link_button:focus-visible .footer_button_icon
 {
     opacity: 1;
+}
+
+/* The site's own buttons (the licence, and hiding the bars) come after a thin line, to set them apart from the links */
+#page_footer .footer_site_first
+{
+    position: relative;
+    margin-left: var(--divider_width);
+}
+
+#page_footer .footer_site_first::before
+{
+    content: "";
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: calc((var(--divider_width) + var(--button_gap) + 1px) / -2);
+    width: 1px;
+    background-color: var(--UI_chrome_line_colour);
+}
+
+/* Phones: closer together, to leave room for the slide controls */
+@media (max-width: 480px)
+{
+    :root { --button_gap: 3px; --divider_width: 8px; }
 }

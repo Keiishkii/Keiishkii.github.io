@@ -11,7 +11,7 @@
     svg { flex: none; width: 18px; height: 18px; pointer-events: none; }
 }
 
-#navigation_search:hover .navigation_banner_content { color: whitesmoke; }
+#navigation_search:hover .navigation_banner_content { color: whitesmoke; background-color: var(--UI_chrome_hover_colour); }
 
 #navigation_search:focus-within .navigation_banner_content
 {

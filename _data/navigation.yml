@@ -2,7 +2,6 @@
 # Each group is a tab; "items" are its dropdown entries. An entry has a url, or "children" for a sub-menu,
 # whose entries can have children of their own.
 # "from" puts in the entries of another file in _data, which numbers its lessons.
-# "optional" leaves an entry out if its page isn't there, as with one that Git ignores.
 # Addresses have no ".html": GitHub Pages finds the file. Each entry is its own page: a role's "Overview"
 # is the page for the role as a whole, and each of its projects has a page of its own.
 
@@ -19,9 +18,6 @@
           url: /Dissertation
     - label: Dev Log
       url: /DevLog
-    - label: To Do
-      url: /Todo
-      optional: true
 
 - key: Work
   label: Work

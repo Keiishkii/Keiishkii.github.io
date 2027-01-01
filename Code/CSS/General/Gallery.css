@@ -51,6 +51,11 @@
     cursor: pointer;
 }
 
+#content_container .page_content .gallery_toolbar label { transition: color 0.2s ease; }
+#content_container .page_content .gallery_toolbar:has(:is(label, input):hover) label { color: whitesmoke; }
+#content_container .page_content .gallery_toolbar:has(label:hover) input,
+#content_container .page_content .gallery_toolbar input[type="range"]:hover { accent-color: color-mix(in srgb, var(--UI_chrome_accent_colour) 55%, white); }
+
 /* ----- Grid: as many columns of --gallery_tile_size as fit ----- */
 
 #content_container .page_content .gallery_grid

@@ -1,6 +1,6 @@
 /* Bars Toggle.css
    Hiding the title bar, navigation, view switch and footer, such as for presenting (Bars Toggle.js, which also makes
-   them inert). The button that does it stays in the corner, faint until it is pointed at. */
+   them inert). Only how they look changes: nothing on the page moves. The button that does it stays in the corner, faint until it is pointed at. */
 
 #page_footer #bars_toggle
 {
@@ -12,18 +12,16 @@
 
 @media screen
 {
-    #title_banner, #navigation_banner_container, #viewing_mode_banner_container { transition: transform 0.35s ease, opacity 0.45s ease, visibility 0s; }
+    #title_banner, #navigation_banner_container, #viewing_mode_banner_container { transition: opacity 0.35s ease, visibility 0s; }
     #page_footer_background, #page_footer_foreground, #footer_link_button_list li { transition: opacity 0.35s ease, visibility 0s; }
 
     .bars_hidden
     {
-        --header_clearance: 40px;       /* the page moves up into the space */
-
         :is(#title_banner, #navigation_banner_container, #viewing_mode_banner_container)
         {
-            transform: translateY(-170px);
+            opacity: 0;
             visibility: hidden;
-            transition-delay: 0s, 0s, 0.35s;
+            transition-delay: 0s, 0.35s;
         }
 
         :is(#page_footer_background, #page_footer_foreground, #footer_link_button_list li:not(:has(#bars_toggle)))
