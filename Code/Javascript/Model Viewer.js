@@ -4,6 +4,8 @@
  *
  *   var viewer = window.ModelViewer(canvas);     // null if the browser cannot draw in 3D
  *   viewer.show('/Assets/Models/Gallery/Scythe', { yaw: 18, pitch: 6, distance: 1, glow: 0 });   // a promise
+ *                        // it gives { triangles }, or false. options.version is added to the files' addresses
+ *   viewer.wireframe(true);      // shows the model's triangles in place of its textures. Stays on for the next model
  *   viewer.reset();      // back to the first view
  *   viewer.stop();       // nothing is drawn until the next show()
  *
@@ -112,6 +114,19 @@
         '}'
     ].join('\n').replace(/SCALE/g, '0.62');         // Blender\'s watts to brightness
 
+    // The wireframe: a plain grey model, then its edges in the page's accent colour
+    var WIRE_FRAGMENT = [
+        '#version 300 es',
+        'precision highp float;',
+        'in vec3 at; in vec3 facing; in vec2 map;',
+        'uniform vec3 eye; uniform vec4 line;',                 // line: the colour of the edges, or 0 for the grey model
+        'out vec4 pixel;',
+        'void main() {',
+        '    float light = abs(dot(normalize(facing), normalize(eye - at)));',
+        '    pixel = line.a > 0.0 ? line : vec4(vec3(0.05, 0.06, 0.058) + 0.13 * light, 1.0);',
+        '}'
+    ].join('\n');
+
     // The dark studio behind the model
     var BACK_VERTEX = '#version 300 es\nout vec2 at; void main() { at = vec2((gl_VertexID << 1) & 2, gl_VertexID & 2) * 2.0 - 1.0; gl_Position = vec4(at, 0.9999, 1.0); }';
     var BACK_FRAGMENT = [
@@ -174,13 +189,31 @@
         };
     }
 
+    // Each edge of the triangles once, as pairs of points. Points in the same place count as one: the file has
+    // a copy of a point for each side of a seam
+    function findEdges(points, indices) {
+        var places = new Map(), same = new Uint32Array(points.length / 3), i;
+        for (i = 0; i < same.length; i++) {
+            var key = points[i * 3] + ' ' + points[i * 3 + 1] + ' ' + points[i * 3 + 2];
+            if (!places.has(key)) { places.set(key, i); }
+            same[i] = places.get(key);
+        }
+        var found = new Set(), pairs = [];
+        for (i = 0; i < indices.length; i++) {
+            var a = same[indices[i]], b = same[indices[i % 3 === 2 ? i - 2 : i + 1]];
+            var edge = Math.min(a, b) * same.length + Math.max(a, b);
+            if (a !== b && !found.has(edge)) { found.add(edge); pairs.push(a, b); }
+        }
+        return new Uint32Array(pairs);
+    }
+
     /* ---------- the viewer ---------- */
 
     window.ModelViewer = function (canvas) {
         var gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
         if (!gl) { return null; }
 
-        var paint, back, places = {}, empty;
+        var paint, back, wire, places = {}, wirePlaces = {}, empty, wired = false;
         var models = {};                // by address, so that going back to one is instant
         var model = null, first = null, asked = 0;
         var view = { yaw: 0, pitch: 0, distance: 1 }, goal = { yaw: 0, pitch: 0, distance: 1 };
@@ -195,6 +228,8 @@
             ['view', 'projection', 'eye', 'rig', 'glow', 'exposure', 'colourMap', 'surfaceMap', 'glowMap'].forEach(function (name) {
                 places[name] = gl.getUniformLocation(paint, name);
             });
+            wire = program(gl, VERTEX, WIRE_FRAGMENT);
+            ['view', 'projection', 'eye', 'line'].forEach(function (name) { wirePlaces[name] = gl.getUniformLocation(wire, name); });
             empty = gl.createVertexArray();
             gl.enable(gl.DEPTH_TEST);
             gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
@@ -213,17 +248,17 @@
             return made;
         }
 
-        function load(address, glowing) {
+        function load(address, glowing, version) {
             if (models[address]) { return models[address]; }
-            var path = address.split('/').map(encodeURIComponent).join('/');
+            var path = address.split('/').map(encodeURIComponent).join('/'), end = version ? '?v=' + version : '';
             models[address] = Promise.all([
-                fetch(path + '.glb').then(function (reply) {
+                fetch(path + '.glb' + end).then(function (reply) {
                     if (!reply.ok) { throw new Error('Could not load ' + address); }
                     return reply.arrayBuffer();
                 }),
-                picture(path + '%20-%20Colour.webp'),
-                picture(path + '%20-%20Surface.webp'),
-                glowing ? picture(path + '%20-%20Glow.webp') : null
+                picture(path + '%20-%20Colour.webp' + end),
+                picture(path + '%20-%20Surface.webp' + end),
+                glowing ? picture(path + '%20-%20Glow.webp' + end) : null
             ]).then(function (parts) {
                 var mesh = readMesh(parts[0]);
                 var made = { array: gl.createVertexArray(), count: mesh.indices.length };
@@ -238,6 +273,8 @@
                 gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, mesh.indices, gl.STATIC_DRAW);
                 gl.bindVertexArray(null);
                 made.type = mesh.indices instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
+                made.mesh = mesh;
+                made.about = { triangles: mesh.indices.length / 3 };
                 made.maps = parts.slice(1).map(function (image) { return image ? texture(image) : null; });
                 return made;
             });
@@ -267,10 +304,12 @@
             var away = view.distance / Math.sin(VIEW / 2);
             var near = 0.05, far = away + 3, zoom = 1 / Math.tan(VIEW / 2), shape = width / height;
             if (shape < 1) { zoom *= shape; }
-            gl.useProgram(paint);
-            gl.uniformMatrix4fv(places.view, false, [cy, -sy * sp, sy * cp, 0, 0, cp, sp, 0, -sy, -cy * sp, cy * cp, 0, 0, 0, -away, 1]);
-            gl.uniformMatrix4fv(places.projection, false, [zoom / shape, 0, 0, 0, 0, zoom, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0]);
-            gl.uniform3f(places.eye, sy * cp * away, sp * away, cy * cp * away);
+            var at = wired ? wirePlaces : places;
+            gl.useProgram(wired ? wire : paint);
+            gl.uniformMatrix4fv(at.view, false, [cy, -sy * sp, sy * cp, 0, 0, cp, sp, 0, -sy, -cy * sp, cy * cp, 0, 0, 0, -away, 1]);
+            gl.uniformMatrix4fv(at.projection, false, [zoom / shape, 0, 0, 0, 0, zoom, 0, 0, 0, 0, (far + near) / (near - far), -1, 0, 0, 2 * far * near / (near - far), 0]);
+            gl.uniform3f(at.eye, sy * cp * away, sp * away, cy * cp * away);
+            if (wired) { drawWireframe(); return; }
             gl.uniformMatrix3fv(places.rig, false, [cy, 0, -sy, 0, 1, 0, sy, 0, cy]);
             gl.uniform1f(places.glow, model.maps[2] ? first.glow : 0);
             gl.uniform1f(places.exposure, first.exposure || 1);
@@ -284,6 +323,42 @@
             gl.drawElements(gl.TRIANGLES, model.count, model.type, 0);
             gl.bindVertexArray(null);
             gl.disable(gl.SAMPLE_ALPHA_TO_COVERAGE);
+        }
+
+        function drawWireframe() {
+            if (!model.edges) {         // made the first time that they are needed
+                var pairs = findEdges(model.mesh.attributes[0], model.mesh.indices);
+                model.edges = { array: gl.createVertexArray(), count: pairs.length };
+                gl.bindVertexArray(model.edges.array);
+                gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+                gl.bufferData(gl.ARRAY_BUFFER, model.mesh.attributes[0], gl.STATIC_DRAW);
+                gl.enableVertexAttribArray(0);
+                gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+                gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+                gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, pairs, gl.STATIC_DRAW);
+            }
+            // The grey model is pushed back a little, so that it only hides the edges behind it
+            gl.enable(gl.POLYGON_OFFSET_FILL);
+            gl.polygonOffset(1, 2);
+            gl.uniform4f(wirePlaces.line, 0, 0, 0, 0);
+            gl.bindVertexArray(model.array);
+            gl.drawElements(gl.TRIANGLES, model.count, model.type, 0);
+            gl.disable(gl.POLYGON_OFFSET_FILL);
+
+            gl.enable(gl.BLEND);
+            gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+            gl.depthMask(false);
+            gl.uniform4f(wirePlaces.line, 0.45, 0.9, 0.72, 0.6);
+            gl.bindVertexArray(model.edges.array);
+            gl.drawElements(gl.LINES, model.edges.count, gl.UNSIGNED_INT, 0);
+            gl.depthMask(true);
+            gl.disable(gl.BLEND);
+            gl.bindVertexArray(null);
+        }
+
+        function wireframe(on) {
+            wired = on;
+            wake();
         }
 
         function step(time) {
@@ -394,7 +469,7 @@
         function show(address, options) {
             var mine = ++asked;
             model = null;
-            return load(address, options.glow > 0).then(function (loaded) {
+            return load(address, options.glow > 0, options.version).then(function (loaded) {
                 if (mine !== asked) { return false; }          // another one was asked for in the meantime
                 first = {
                     address: address, options: options, yaw: options.yaw * RADIANS, pitch: options.pitch * RADIANS,
@@ -405,7 +480,7 @@
                 touched = !!(still && still.matches);
                 draw();
                 wake();
-                return true;
+                return loaded.about;
             });
         }
 
@@ -416,6 +491,6 @@
             if (frame) { cancelAnimationFrame(frame); frame = 0; }
         }
 
-        return { show: show, stop: stop, reset: reset };
+        return { show: show, stop: stop, reset: reset, wireframe: wireframe };
     };
 })();

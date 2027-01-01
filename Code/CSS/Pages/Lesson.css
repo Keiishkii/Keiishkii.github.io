@@ -749,6 +749,25 @@
     text { fill: var(--UI_chrome_text_colour); font: 13px var(--font_mono); }
 }
 
+/* A pixel's weights on a triangle, and the same place on its UV map */
+#content_container .page_content .lesson_weights
+{
+    display: block;
+    width: 100%;
+    max-height: 44vh;
+    margin-block: 14px;
+
+    .shade { fill: #050505; fill-opacity: 0.45; }
+    .edge { fill: none; stroke: whitesmoke; stroke-width: 2.5; stroke-linejoin: round; }
+    .link { stroke: whitesmoke; stroke-width: 2; stroke-dasharray: 5 6; }
+    .corner { fill: whitesmoke; }
+    .pixel { fill: #050505; stroke: whitesmoke; stroke-width: 3; }
+    .arrow { fill: none; stroke: var(--UI_chrome_text_colour); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+    text { fill: whitesmoke; font: 600 16px var(--font_mono); paint-order: stroke; stroke: #050505; stroke-width: 4px; stroke-linejoin: round; }
+    .name { font: 17px var(--font_display); }
+    @media (max-width: 800px) { text { font-size: 25px; } .name { font-size: 27px; } }
+}
+
 /* ==========================================================================
    Riddle (Riddle.js): a starter for the board, laid out like a slide. The words are beside a picture made of dots.
    ========================================================================== */
@@ -1148,6 +1167,7 @@ html[data-view="riddle"] { overflow: hidden; }
     .deck_on #content_container .page_content .lesson_figure :is(img, video) { max-height: 34vh; }
     .deck_on #content_container .page_content [data-steps] .lesson_figure :is(img, video) { max-height: 20vh; }
     .deck_on #content_container .page_content .lesson_pipeline { max-height: 19vh; }
+    .deck_on #content_container .page_content .lesson_weights { max-height: 38vh; }
     .deck_on #content_container_center #content_container .page_content .page_section .lesson_numbers li { padding-block: 1.1vh; }
     .deck_on #content_container_center #content_container .page_content .page_section .lesson_terms :is(dt, dd) { padding-block: 0.8vh; }
     .deck_on #content_container .page_content .lesson_pair :is(img, video) { max-height: 32vh; }

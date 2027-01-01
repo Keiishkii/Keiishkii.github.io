@@ -13,6 +13,8 @@
  *
  * A tile can also have a 3D model, which takes the place of its image once it has loaded (Model Viewer.js):
  *   data-model="<address, without .glb>"  data-model-view="<yaw> <pitch> <distance> <glow> <exposure>"
+ * Under it are its number of triangles, and a button shows its wireframe.
+ * data-model-version goes on the end of its files' addresses, so that browsers fetch a changed model instead of a saved copy.
  * If the browser cannot show it, the image stays.
  *
  * Or a storyboard: moves drawn frame by frame, which play in place of its image:
@@ -306,6 +308,8 @@
         frame.appendChild(bar);
         frame.appendChild(views);
         frame.appendChild(stage);
+        var details = element('div', 'gallery_viewer_details');      // what the 3D model is made of
+        frame.appendChild(details);
 
         var controls = element('div', 'gallery_viewer_controls');
         var prevButton = element('button', '', '← Previous');
@@ -314,9 +318,14 @@
         var resetButton = element('button', 'gallery_viewer_reset', 'Reset view');
         prevButton.type = nextButton.type = resetButton.type = 'button';
         resetButton.hidden = true;
+        var wireButton = element('button', 'gallery_viewer_wireframe', 'Wireframe');
+        wireButton.type = 'button';
+        wireButton.hidden = true;
+        wireButton.setAttribute('aria-pressed', 'false');
         controls.appendChild(prevButton);
         controls.appendChild(count);
         controls.appendChild(nextButton);
+        controls.appendChild(wireButton);
         controls.appendChild(resetButton);
         var link = element('a', 'gallery_viewer_link');
         link.hidden = true;
@@ -336,6 +345,12 @@
 
         if (tiles.length < 2) { prevButton.hidden = count.hidden = nextButton.hidden = true; }
         resetButton.addEventListener('click', function () { if (models) { models.reset(); } });
+
+        wireButton.addEventListener('click', function () {
+            var on = wireButton.getAttribute('aria-pressed') !== 'true';
+            wireButton.setAttribute('aria-pressed', on ? 'true' : 'false');
+            if (models) { models.wireframe(on); }
+        });
 
         closeButton.addEventListener('click', close);
         prevButton.addEventListener('click', function () { step(-1); });
@@ -417,7 +432,8 @@
             var address = tile.getAttribute('data-model');
             stage.classList.remove('has_model');
             stage.classList.toggle('is_square', !!address);
-            resetButton.hidden = true;
+            resetButton.hidden = wireButton.hidden = true;
+            details.textContent = '';
             message.textContent = '';
             if (models) { models.stop(); }
             if (!address || !window.ModelViewer) { return; }
@@ -435,11 +451,12 @@
             var view = (tile.getAttribute('data-model-view') || '').split(' ').map(Number);
             canvas.setAttribute('aria-label', image.alt + '. A 3D model: turn it with the arrow keys, and zoom with + and -');
             message.textContent = 'Loading 3D…';
-            models.show(address, { yaw: view[0] || 0, pitch: view[1] || 0, distance: view[2] || 1, glow: view[3] || 0, exposure: view[4] || 1 })
+            models.show(address, { yaw: view[0] || 0, pitch: view[1] || 0, distance: view[2] || 1, glow: view[3] || 0, exposure: view[4] || 1, version: tile.getAttribute('data-model-version') })
                 .then(function (shown) {
                     if (!shown) { return; }         // another piece was opened first
                     stage.classList.add('has_model');
-                    resetButton.hidden = false;
+                    resetButton.hidden = wireButton.hidden = false;
+                    details.textContent = shown.triangles.toLocaleString('en-GB') + ' triangles';
                     message.textContent = 'Drag to turn';
                 }, function () {
                     if (tiles[current] === tile) { message.textContent = '3D model unavailable'; }

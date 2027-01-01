@@ -26,7 +26,7 @@ scripts:
                 <article class="page_content page_roomy">
 
                     <section class="page_section" id="section_gallery">
-                        <p>3D models and renders, from game projects and practice. Select a piece to view it full size. The ones marked <strong>3D</strong> are the models themselves: drag to turn them around, and scroll or pinch to zoom. They are free to use in education: see the <a href="#section_licence">licence</a>.</p>
+                        <p>3D models and renders, from game projects and practice. Select a piece to view it full size. The ones marked <strong>3D</strong> are the models themselves: drag to turn them around, and scroll or pinch to zoom. You can also see their wireframes. They are free to use in education: see the <a href="#section_licence">licence</a>.</p>
 
                         <div class="gallery_toolbar">
                             <label for="gallery_size">Tile size</label>
@@ -42,7 +42,7 @@ scripts:
                         {%- assign version = file.modified_time | date: "%s" %}
                         <li><button class="gallery_tile" type="button" id="{{ piece.name | slugify }}" data-src="{{ picture }}?v={{ version }}" data-title="{{ piece.name }}" data-series="{{ piece.series }}"
                             {%- if piece.concept %} data-link="/ConceptArt#{{ piece.concept | slugify }}" data-link-text="See the concept art"{% endif %}
-                            {%- if piece.model %} data-model="/Assets/Models/Gallery/{{ piece.name }}" data-model-view="{{ piece.model.yaw }} {{ piece.model.pitch }} {{ piece.model.distance }} {{ piece.model.glow }} {{ piece.model.exposure | default: 1 }}"{% endif %}>
+                            {%- if piece.model %}{% assign model_path = "/Assets/Models/Gallery/" | append: piece.name | append: ".glb" %}{% assign model_file = site.static_files | where: "path", model_path | first %} data-model="/Assets/Models/Gallery/{{ piece.name }}" data-model-version="{{ model_file.modified_time | date: "%s" }}" data-model-view="{{ piece.model.yaw }} {{ piece.model.pitch }} {{ piece.model.distance }} {{ piece.model.glow }} {{ piece.model.exposure | default: 1 }}"{% endif %}>
                             <span class="gallery_tile_image"><img src="/Assets/Images/Gallery Images/Renders/Thumbnails/{{ piece.name }}.webp?v={{ version }}" alt="{{ piece.alt | escape }}" loading="lazy" width="{{ piece.size[0] }}" height="{{ piece.size[1] }}">
                                 {%- if piece.model %}<span class="gallery_tile_badge">3D</span>{% endif %}</span>
                             <span class="gallery_tile_caption">{% if piece.series %}<span class="gallery_tile_series">{{ piece.series }}</span>{% endif %}<span class="gallery_tile_title">{{ piece.name }}</span></span>

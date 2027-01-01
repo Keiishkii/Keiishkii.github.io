@@ -325,8 +325,30 @@ html:has(.gallery_viewer[open])
 .gallery_viewer_stage.is_square,
 .gallery_viewer_stage.is_square .gallery_viewer_image
 {
-    width: min(90vw, calc(100vh - 170px), 1400px);
+    width: min(90vw, calc(100vh - 210px), 1400px);
     aspect-ratio: 1 / 1;
+}
+
+/* Under a 3D model: its number of triangles. There from the start, so that nothing moves when it loads */
+.gallery_viewer_details { display: none; }
+
+.gallery_viewer_stage.is_square + .gallery_viewer_details
+{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 4px 20px;
+    box-sizing: border-box;
+    width: 0;
+    min-width: 100%;            /* as wide as the model, and no wider */
+    min-height: 40px;
+    padding: 9px 14px;
+
+    border-top: 1px solid var(--UI_chrome_line_colour);
+    color: var(--UI_chrome_text_colour);
+    font-family: var(--font_mono);
+    font-size: var(--font_size_xs);
+    line-height: 20px;
 }
 
 .gallery_viewer_model
@@ -449,7 +471,8 @@ html:has(.gallery_viewer[open])
 .gallery_viewer .gallery_storyboard_moves button:last-child { margin-top: 12px; }     /* the weapon, apart from its moves */
 
 .gallery_viewer .gallery_storyboard_moves button[aria-pressed="true"],
-.gallery_viewer .gallery_viewer_views button[aria-pressed="true"]
+.gallery_viewer .gallery_viewer_views button[aria-pressed="true"],
+.gallery_viewer .gallery_viewer_wireframe[aria-pressed="true"]
 {
     color: whitesmoke;
     background-color: var(--UI_chrome_hover_colour);
