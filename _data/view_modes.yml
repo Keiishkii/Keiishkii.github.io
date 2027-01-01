@@ -3,6 +3,6 @@
 # The keys are fixed (simple, complex, riddle, exercise_1 to exercise_4: see Viewing Modes.css); the labels can be anything.
 # Add a "short" label for phones if the full ones don't fit.
 - key: simple
-  label: Simple
+  label: Page
 - key: complex
-  label: Complex
+  label: Slides

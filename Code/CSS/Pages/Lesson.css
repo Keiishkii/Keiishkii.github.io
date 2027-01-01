@@ -499,6 +499,18 @@
 #content_container .page_content .lesson_terms dt.lesson_note button:is(:hover, :focus-visible) { color: whitesmoke; }        /* these words are already in the highlight colour */
 #content_container .page_content .lesson_terms dd.lesson_note .lesson_note_box { width: min(100%, 860px); @media (min-width: 801px) { bottom: calc(100% - 6px); } }
 
+/* ----- Code on a slide (Code Window.css) ----- */
+
+#content_container .page_content .page_section .page_code
+{
+    + .page_code { margin-top: 14px; }
+    pre { padding-block: 8px; }
+
+    /* The blue theme's own colour is too close to the keywords */
+    .tok_type { color: #6fcfb5; }
+    .tok_fn { color: #dcd9a3; }
+}
+
 /* ----- Live demos (Shader Demos.js) ----- */
 
 #content_container .page_content .lesson_demo

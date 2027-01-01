@@ -183,6 +183,21 @@
       changes: Resized and converted to WebP
       image: /Assets/Images/Lessons/Animation/Spider-Verse.webp
 
+- key: unity_editor
+  page: Introduction to the Unity Editor
+  url: /Lessons/UnityEditor
+  items:
+    - title: "The Last of Us Part II, aquarium white box"
+      author: © Naughty Dog. Shared by Anthony Vaccaro
+      source: https://80.lv/articles/a-glimpse-at-level-design-in-the-last-of-us-part-ii
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Unity%20Editor/Aquarium%20White%20Box.webp
+    - title: "The Last of Us Part II, finished aquarium"
+      author: © Naughty Dog. Shared by Anthony Vaccaro
+      source: https://80.lv/articles/a-glimpse-at-level-design-in-the-last-of-us-part-ii
+      changes: Resized and converted to WebP
+      image: /Assets/Images/Lessons/Unity%20Editor/Aquarium%20Final.webp
+
 - key: shaders
   page: Introduction to Shaders
   url: /Lessons/IntroductionToShaders

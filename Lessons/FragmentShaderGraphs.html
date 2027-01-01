@@ -134,6 +134,21 @@ scripts:
                         </div>
                     </section>
 
+                    <section class="page_section complex_only" id="slide_depth_control" data-slide-label="Controlling depth" data-transition="push" data-code="ZTest Greater">
+                        <h2>Can we control this?</h2>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">Yes! Normally, a fragment isn’t drawn if something is <strong>in front of it</strong>. A shader can change that rule.</p>
+                                <p>Games such as Overwatch use this to show you teammates through walls.</p>
+                                <p>In Shader Graph, the setting is called <strong>Depth Test</strong>. You won’t need it today, but it’s there if you want to explore.</p>
+                            </div>
+                            <figure class="lesson_figure is_large deck_piece">
+                                <img src="/Assets/Images/Lessons/Fragment%20Shaders/Outline%20Through%20Wall.webp" alt="The same character behind a wall twice. On the left the wall hides most of them. On the right a glowing outline shows their whole shape through the wall" width="1012" height="560" loading="lazy">
+                                <figcaption>Left: the usual rule. Right: an outline that ignores the wall</figcaption>
+                            </figure>
+                        </div>
+                    </section>
+
                     <!-- Part 1: scrolling -->
                     <section class="page_section complex_only" id="slide_sampling" data-slide-label="Sampling" data-transition="wipe" data-code="lesson.Begin(&quot;Scrolling Textures&quot;);">
                         <h2>Sampling a texture</h2>
@@ -468,7 +483,7 @@ scripts:
                             <div>
                                 <div class="lesson_build_over">
                                     <h3>4. Scroll the noise</h3>
-                                    <p>Taking <strong>Time</strong> away from the noise’s UV scrolls it upwards. This one is slowed down. How could you control the speed and strength?</p>
+                                    <p>Subtracting <strong>Time</strong> from the noise’s UV scrolls it upwards. This one is slowed down. How could you control the speed and strength?</p>
                                     {% include fire-graph.html step=4 label="Time goes into Y of a Vector 2, which is subtracted from the UV before it goes into the noise" %}
                                     <div class="lesson_demo lesson_demo_plain" data-demo="fire">
                                         <canvas width="640" height="520" role="img" aria-label="A flickering flame"></canvas>
@@ -724,6 +739,7 @@ scripts:
                                 {% include exercise-help.html %}
                                 <ol class="exercise_steps">
                                     <li><label><input type="checkbox"> <span>Create an <strong>Unlit Shader Graph</strong> that samples your flame texture, on a <strong>Quad</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>In the Graph Settings, set the Surface Type to <strong>Transparent</strong>, then connect the alpha (A) of your flame to the <strong>Alpha</strong> of the Fragment</span></label></li>
                                     <li><label><input type="checkbox"> <span>Add a noise node, such as <strong>Gradient Noise</strong></span></label></li>
                                     <li><label><input type="checkbox"> <span>Scroll the noise upwards, by subtracting time from <strong>its</strong> UV</span></label></li>
                                     <li><label><input type="checkbox"> <span><strong>Subtract</strong> 0.5 from the noise, so that it pushes both ways</span></label></li>
@@ -745,7 +761,7 @@ scripts:
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>There is a black square around my flame</summary>
-                                    <p>In the Graph Settings, set the Surface Type to <strong>Transparent</strong>. Then connect the alpha (A) of your flame to the <strong>Alpha</strong> of the Fragment. If the picture has no alpha, use its red channel (R) instead: black has no red in it, so it disappears. Tick Transparent on the example to see the difference.</p>
+                                    <p>Check that the Surface Type is set to Transparent, and that something is connected to the Alpha of the Fragment. If the picture has no alpha, use its red channel (R) instead: black has no red in it, so it disappears. Tick Transparent on the example to see the difference.</p>
                                 </details>
                             </div>
                             <figure class="exercise_target">

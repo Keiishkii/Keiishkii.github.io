@@ -1,8 +1,8 @@
 ---
 layout: post
-title: Drawing the Background
-permalink: /Posts/DrawingTheBackground
-description: "The picture behind every page of this site is a graph, and it started out as a butterfly."
+title: My First Program
+permalink: /Posts/MyFirstProgram
+description: "How I started programming, and the discovery that made me want to learn more."
 image: /Assets/Images/Dev%20Log/Drawing%20The%20Background.webp
 image_alt: "A glowing, symmetrical shape made of thousands of dots, with tall spikes above and folded wings below"
 tags: [Maths, Java, WebGL, Shaders]
@@ -11,8 +11,6 @@ styles:
 scripts:
   - /Code/Javascript/Parametric%20Renderer.js
 ---
-
-The picture behind every page of this site is a graph I made in 2015, by breaking a butterfly.
 
 I first started properly getting into programming in 2015, with Java. 
 While I had had previous experience programming in C# from school, it hadn't really clicked for me until then.

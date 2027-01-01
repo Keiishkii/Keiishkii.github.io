@@ -505,11 +505,11 @@ scripts:
                             <div>
                                 {% include exercise-help.html %}
                                 <ol class="exercise_steps">
-                                    <li><label><input type="checkbox"> <span>Open Blender and import the rigged model for The Boss. With the armature selected, go into <strong>Pose</strong> mode</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Open the file you saved in the last lesson, with The Boss and his rig. With the armature selected, go into <strong>Pose</strong> mode</span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select every bone, and choose <strong>Pose &gt; Clear Transform &gt; All</strong></span></label></li>
-                                    <li><label><input type="checkbox"> <span>Look at the reference picture with the 4 key poses. After selecting frame 1 on the timeline, try to replicate the contact pose</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <kbd>Numpad 3</kbd> to look from the <strong>side</strong>, and look at the reference picture with the 4 key poses. After selecting frame 1 on the timeline, try to replicate the contact pose</span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select every bone, then <kbd>I</kbd> to insert a <strong>key frame</strong> into the timeline</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Move forward a few frames, then create the poses for down, passing and up, adding key frames of every bone for each pose</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Move forward a few frames, then create the poses for down, passing and up, adding key frames of every bone for each pose. The hips go up and down, so move them with <kbd>G</kbd> as well as rotating them</span></label></li>
                                     <li><label><input type="checkbox"> <span>Next, repeat the process for the contact, down, passing and up poses for the second leg, moving along the timeline and adding key frames of every bone for each pose</span></label></li>
                                     <li><label><input type="checkbox"> <span>In the timeline, select the key frames at frame 1, copy them with <kbd>Ctrl</kbd> + <kbd>C</kbd>, go to a frame after your final frame, and paste them with <kbd>Ctrl</kbd> + <kbd>V</kbd></span></label></li>
                                     <li><label><input type="checkbox"> <span>Now set the animation’s end frame to one before your copied pose, so the same pose isn’t shown twice. This will allow it to seamlessly loop</span></label></li>
@@ -523,6 +523,10 @@ scripts:
                                 <details class="lesson_hint">
                                     <summary>The feet slide or sink into the ground</summary>
                                     <p>Lower the hips a little in the contact and down poses, as the legs reach less far down when they are apart.</p>
+                                </details>
+                                <details class="lesson_hint">
+                                    <summary>Is there a quicker way to do the second leg?</summary>
+                                    <p>If your bones’ names end in .L and .R, yes. Go to the frame of a pose you have made, select every bone, and press <kbd>Ctrl</kbd> + <kbd>C</kbd> with the mouse over the 3D viewport. Go to the new frame, press <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> to paste it flipped, then <kbd>I</kbd> to add the key frame.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>It looks like a robot</summary>

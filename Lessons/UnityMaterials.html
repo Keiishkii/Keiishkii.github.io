@@ -73,7 +73,8 @@ scripts:
                                 <p>In Unity, materials are a type of <strong>asset</strong>, so many objects can share them. Changing the original material affects everything using it.</p>
                             </div>
                             <figure class="lesson_figure deck_piece">
-                                <img src="/Assets/Images/Lessons/Unity%20Materials/New%20Material.webp" alt="A new material in the Inspector, with Base Map underlined in red" width="442" height="487" loading="lazy">
+                                <img src="/Assets/Images/Lessons/Unity%20Materials/Four%20Materials.webp" alt="Four balls of the same shape, each with a different material: plain blue, shiny red, gold metal, and a green grid texture" width="1000" height="1000" loading="lazy">
+                                <figcaption>The same ball, with four different materials</figcaption>
                             </figure>
                         </div>
                     </section>
@@ -137,7 +138,7 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <p class="lesson_lead">The mesh’s <strong>UV coordinates</strong> decide where each part of the texture goes.</p>
-                                        <p>Unity’s primitives already have them. For your own models, unwrap them in Blender first.</p>
+                                        <p>Unity’s primitives already have them. Most models you download do too. If you make your own, unwrap them first.</p>
                                         <p><strong>Tiling</strong> repeats the texture. Raise it if the texture looks stretched on a large platform.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
@@ -166,7 +167,7 @@ scripts:
                             <div class="deck_piece">
                                 <p class="lesson_lead">Take your white box, and give it <strong>colour</strong>.</p>
                                 <p>Use materials to show the player what is safe, what is dangerous, and where to go.</p>
-                                <p>Then have a go at replacing some of the boxes with <strong>3D models</strong>, from Blender or the Asset Store.</p>
+                                <p>Then have a go at replacing some of the boxes with <strong>3D models</strong>, from the Asset Store or ones you have made.</p>
                                 <a class="page_button" href="?view=exercise_1#exercise_polish" data-view-link="exercise_1">Open the exercise</a>
                             </div>
                             <figure class="lesson_figure is_large deck_piece">
@@ -226,7 +227,7 @@ scripts:
                                     <li><label><input type="checkbox"> <span>Drag the <strong>prototype grid</strong> into your project, and use it as the Base Map of a new material</span></label></li>
                                     <li><label><input type="checkbox"> <span>Put that material on a large platform, and change its <strong>Tiling</strong> until the squares look right</span></label></li>
                                     <li><label><input type="checkbox"> <span>Make the finish <strong>glow</strong>: tick Emission on its material, and choose a colour</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Import some <strong>3D models</strong>. Use your own from Blender, exported as FBX, or find some free ones</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Import some <strong>3D models</strong>. Find some free ones, or use your own, exported as FBX</span></label></li>
                                     <li><label><input type="checkbox"> <span>Swap some of your boxes for models, and check they have <strong>colliders</strong> if the player should stand on them</span></label></li>
                                     <li><label><input type="checkbox"> <span>Play it through again. Is it easier to see where to go?</span></label></li>
                                     <li><label><input type="checkbox"> <span>Save the scene</span></label></li>
@@ -248,8 +249,8 @@ scripts:
                                     <p>Models don’t always come with a collider. Select it, choose Add Component, and add a Box Collider or a Mesh Collider.</p>
                                 </details>
                                 <details class="lesson_hint">
-                                    <summary>My Blender model is the wrong size</summary>
-                                    <p>You can scale it in Unity, or if you would prefer select the model in Blender and press <kbd>S</kbd> to scale it, then export it again.</p>
+                                    <summary>My model is the wrong size</summary>
+                                    <p>Change its Scale in Unity. If you made the model yourself, you can also scale it in the program you made it in, then export it again.</p>
                                 </details>
                             </div>
                             <figure class="exercise_target">

@@ -12,6 +12,7 @@ view_modes:
   - { key: riddle, label: Riddle }
   - { key: exercise_1, label: Exercise }
 styles:
+  - /Code/CSS/General/Code%20Window.css
   - /Code/CSS/General/Deck.css
   - /Code/CSS/Pages/Lesson.css
 scripts:
@@ -220,6 +221,23 @@ scripts:
                                     </dl>
                                 </div>
                             </div>
+                            <div>
+                                <h3>The code behind Jump Height</h3>
+                                <p class="lesson_lead">The first part is the <strong>setting</strong>. The second uses it to jump.</p>
+
+                                <figure class="page_code deck_piece" aria-label="The line of the Player Controller script that makes the Jump Height setting">
+                                    <figcaption class="page_code_title"><span>PlayerController.cs</span><span>C#</span></figcaption>
+                                    <pre><code class="code_lines"><span class="code_line">[<span class="tok_type">Range</span>(<span class="tok_num">0f</span>, <span class="tok_num">10f</span>)] <span class="tok_kw">public float</span> jumpHeight = <span class="tok_num">2f</span>;</span></code></pre>
+                                </figure>
+
+                                <figure class="page_code deck_piece" aria-label="The part of the Player Controller script that makes the player jump">
+                                    <figcaption class="page_code_title"><span>PlayerController.cs</span><span>C#</span></figcaption>
+                                    <pre><code class="code_lines"><span class="code_line"><span class="tok_kw">if</span> (jumpButtonPressed &amp;&amp; <span class="tok_fn">IsOnGround</span>())</span>
+<span class="code_line">{</span>
+<span class="code_line">    velocity.y = <span class="tok_type">Mathf</span>.<span class="tok_fn">Sqrt</span>(<span class="tok_num">2f</span> * -<span class="tok_type">Physics</span>.gravity.y * jumpHeight);</span>
+<span class="code_line">}</span></code></pre>
+                                </figure>
+                            </div>
                         </div>
                     </section>
 
@@ -306,8 +324,8 @@ scripts:
                                     <li><label><input type="checkbox"> <span>Press <kbd>Esc</kbd> to get your mouse pointer back. While it is still playing, change <strong>Movement Speed</strong> and <strong>Jump Height</strong>. Write down the numbers that feel best</span></label></li>
                                     <li><label><input type="checkbox"> <span>Press Play again to stop, and set those numbers again</span></label></li>
                                     <li><label><input type="checkbox"> <span>Play your level to the end. Move any platform that is too far away, or too easy to reach</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Ask someone else to try it, without giving them any help. Where do they get stuck?</span></label></li>
                                     <li><label><input type="checkbox"> <span>Save the scene</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Get other people to <strong>try out your level</strong>, and go around the room and try theirs!</span></label></li>
                                 </ol>
                                 <details class="lesson_hint">
                                     <summary>The player falls through the floor</summary>
@@ -323,7 +341,7 @@ scripts:
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>My changes disappeared</summary>
-                                    <p>You were in Play mode when you made them. Stop, and then make them again.</p>
+                                    <p>You were in Play mode when you made them. Stop, and then make them again. To make it easier to spot, choose Edit &gt; Preferences &gt; Colors, and change the Playmode tint to a bright colour.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>The camera doesn’t follow the player</summary>

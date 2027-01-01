@@ -53,7 +53,7 @@ scripts:
                             <li>To recap the terminology for 3D modelling basics</li>
                             <li>To understand the terminology used in UV mapping, and why it’s necessary</li>
                             <li>To learn how to use both smart UV projection and to manually unwrap a model in Blender</li>
-                            <li>To end by cleanly unwrapping your own geometry ready for texture painting</li>
+                            <li>To end by cleanly unwrapping a model ready for texture painting</li>
                         </ol>
                     </section>
 
@@ -245,8 +245,17 @@ scripts:
 
                     <section class="page_section complex_only" id="slide_clean" data-slide-label="Clean UVs" data-transition="stack" data-code="uv.IsClean == true">
                         <h2>Why clean UVs matter</h2>
-                        <p class="lesson_lead">It makes creating the textures <strong>easier</strong>.</p>
-                        <p class="lesson_lead">It also avoids colours accidentally <strong>bleeding</strong> from one part of the model into another.</p>
+                        <div class="lesson_split lesson_split_wide">
+                            <div class="deck_piece">
+                                <p class="lesson_lead">It makes creating the textures <strong>easier</strong>.</p>
+                                <p class="lesson_lead">It also avoids colours accidentally <strong>bleeding</strong> from one part of the model into another.</p>
+                                <p>Pixels are blended with the ones beside them. If two islands touch, each one picks up some of the other’s colour at its edge.</p>
+                            </div>
+                            <figure class="lesson_figure deck_piece">
+                                <img src="/Assets/Images/Lessons/UV%20Mapping/Colour%20Bleeding.webp" alt="Two cubes beside their textures. Where the UV islands touch, thin lines of the wrong colours show along the edges of the cube. Where there is a gap around each island, the edges are clean" width="1536" height="1294" loading="lazy">
+                                <figcaption>Top: the islands touch, so their colours bleed. Bottom: a gap around each island keeps the edges clean</figcaption>
+                            </figure>
+                        </div>
                     </section>
 
                     <!-- Part 2: unwrapping in Blender -->
@@ -380,8 +389,8 @@ scripts:
                         <ol class="lesson_numbers lesson_numbers_small lesson_answers">
                             <li>
                                 <details>
-                                    <summary>What do the letters U and V stand for a position on?</summary>
-                                    <p>A 2D texture. U is how far across it is, and V is how far up. X, Y and Z were already taken by 3D space.</p>
+                                    <summary>What do U and V measure?</summary>
+                                    <p>A position on a 2D texture. U is how far across it is, and V is how far up. X, Y and Z were already taken by 3D space.</p>
                                 </details>
                             </li>
                             <li>
@@ -432,7 +441,7 @@ scripts:
                                     <li><label><input type="checkbox"> <span>In <strong>Edit</strong> mode, switch to selecting <strong>edges</strong></span></label></li>
                                     <li><label><input type="checkbox"> <span>Select a loop of edges where a cut would be hard to notice, such as around the neck or behind an ear</span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <kbd>U</kbd>, and choose <strong>Mark Seam</strong>. The edges are now highlighted</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select everything, then <kbd>U</kbd>, and choose <strong>Unwrap</strong></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Press <kbd>A</kbd> to select everything, then <kbd>U</kbd>, and choose <strong>Unwrap Angle Based</strong></span></label></li>
                                     <li><label><input type="checkbox"> <span>Look for stretching. Add another seam where it is worst, and unwrap again</span></label></li>
                                     <li><label><input type="checkbox"> <span>Compare it with your Smart UV Project from exercise 1</span></label></li>
                                 </ol>

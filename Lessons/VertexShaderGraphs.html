@@ -130,44 +130,6 @@ scripts:
                                     <svg class="lesson_space" viewBox="0 0 320 220" aria-hidden="true"><path class="cam" d="M34 96h44v30h-44z M78 104l20 -10v34l-20 -10z"/><path class="obj" d="M212 96h44v44h-44z M212 96l18 -18h44l-18 18 M274 78v44l-18 18"/><path class="link" d="M56 111L242 109"/><circle class="origin" cx="56" cy="111" r="5"/></svg>
                                 </div>
                             </div>
-                            <div>
-                                <div class="lesson_split">
-                                    <div>
-                                        <h3>Clip Space</h3>
-                                        <p class="lesson_lead">The position of vertices after <strong>projection</strong> has been applied, used to work out what is inside the camera’s viewing volume.</p>
-                                    </div>
-                                    <svg class="lesson_space" viewBox="0 0 320 220" aria-hidden="true"><path class="cam" d="M34 96h44v30h-44z M78 104l20 -10v34l-20 -10z"/><path class="axis" d="M98 111L286 30V192z M178 76v70"/><path class="obj" d="M200 98h30v30h-30z M200 98l13 -13h30l-13 13 M243 85v30l-13 13"/><path class="out" d="M262 10h26v26h-26z M262 10l11 -11h26l-11 11 M299 -1v26l-11 11"/></svg>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="lesson_split">
-                                    <div>
-                                        <h3>Normalized Device Coordinates</h3>
-                                        <p class="page_meta">NDC</p>
-                                        <p class="lesson_lead">The position of vertices after <strong>perspective division</strong>, mapped into a normalised range (typically -1 to 1).</p>
-                                    </div>
-                                    <svg class="lesson_space" viewBox="0 0 320 220" aria-hidden="true"><path class="axis" d="M90 30h140v140h-140z M160 30v140 M90 100h140"/><path class="obj" d="M140 84h30v30h-30z M140 84l13 -13h30l-13 13 M183 71v30l-13 13"/><circle class="origin" cx="160" cy="100" r="4"/><text x="62" y="192">-1, -1</text><text x="214" y="22">1, 1</text></svg>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="lesson_split">
-                                    <div>
-                                        <h3>Screen Space</h3>
-                                        <p class="lesson_lead">The position of vertices or pixels relative to the <strong>screen</strong> or render target, in pixel coordinates.</p>
-                                    </div>
-                                    <svg class="lesson_space" viewBox="0 0 320 220" aria-hidden="true"><path class="axis" d="M40 26h240v136h-240z M130 162l-8 28h76l-8 -28"/><path class="obj" d="M140 80h40v40h-40z M140 80l17 -17h40l-17 17 M197 63v40l-17 17"/><text x="48" y="156">0, 0</text><text x="186" y="44">1920, 1080</text></svg>
-                                </div>
-                            </div>
-                            <div>
-                                <div class="lesson_split">
-                                    <div>
-                                        <h3>Fragment Space</h3>
-                                        <p class="page_meta">Also called pixel space</p>
-                                        <p class="lesson_lead">The coordinates of the <strong>individual pixels</strong> made during rasterisation, used for per-pixel shading and rendering.</p>
-                                    </div>
-                                    <svg class="lesson_space" viewBox="0 0 320 220" aria-hidden="true"><rect class="cell" x="70" y="20" width="17" height="17"/><rect class="cell" x="88" y="20" width="17" height="17"/><rect class="cell" x="106" y="20" width="17" height="17"/><rect class="cell" x="124" y="20" width="17" height="17"/><rect class="cell" x="142" y="20" width="17" height="17"/><rect class="cell" x="160" y="20" width="17" height="17"/><rect class="cell" x="178" y="20" width="17" height="17"/><rect class="cell" x="196" y="20" width="17" height="17"/><rect class="cell" x="214" y="20" width="17" height="17"/><rect class="cell" x="232" y="20" width="17" height="17"/><rect class="cell" x="70" y="38" width="17" height="17"/><rect class="cell" x="88" y="38" width="17" height="17"/><rect class="cell" x="106" y="38" width="17" height="17"/><rect class="cell" x="124" y="38" width="17" height="17"/><rect class="px" x="142" y="38" width="17" height="17"/><rect class="px" x="160" y="38" width="17" height="17"/><rect class="cell" x="178" y="38" width="17" height="17"/><rect class="cell" x="196" y="38" width="17" height="17"/><rect class="cell" x="214" y="38" width="17" height="17"/><rect class="cell" x="232" y="38" width="17" height="17"/><rect class="cell" x="70" y="56" width="17" height="17"/><rect class="cell" x="88" y="56" width="17" height="17"/><rect class="cell" x="106" y="56" width="17" height="17"/><rect class="cell" x="124" y="56" width="17" height="17"/><rect class="px" x="142" y="56" width="17" height="17"/><rect class="px" x="160" y="56" width="17" height="17"/><rect class="cell" x="178" y="56" width="17" height="17"/><rect class="cell" x="196" y="56" width="17" height="17"/><rect class="cell" x="214" y="56" width="17" height="17"/><rect class="cell" x="232" y="56" width="17" height="17"/><rect class="cell" x="70" y="74" width="17" height="17"/><rect class="cell" x="88" y="74" width="17" height="17"/><rect class="cell" x="106" y="74" width="17" height="17"/><rect class="px" x="124" y="74" width="17" height="17"/><rect class="px" x="142" y="74" width="17" height="17"/><rect class="px" x="160" y="74" width="17" height="17"/><rect class="px" x="178" y="74" width="17" height="17"/><rect class="cell" x="196" y="74" width="17" height="17"/><rect class="cell" x="214" y="74" width="17" height="17"/><rect class="cell" x="232" y="74" width="17" height="17"/><rect class="cell" x="70" y="92" width="17" height="17"/><rect class="cell" x="88" y="92" width="17" height="17"/><rect class="cell" x="106" y="92" width="17" height="17"/><rect class="px" x="124" y="92" width="17" height="17"/><rect class="px" x="142" y="92" width="17" height="17"/><rect class="px" x="160" y="92" width="17" height="17"/><rect class="px" x="178" y="92" width="17" height="17"/><rect class="cell" x="196" y="92" width="17" height="17"/><rect class="cell" x="214" y="92" width="17" height="17"/><rect class="cell" x="232" y="92" width="17" height="17"/><rect class="cell" x="70" y="110" width="17" height="17"/><rect class="cell" x="88" y="110" width="17" height="17"/><rect class="px" x="106" y="110" width="17" height="17"/><rect class="px" x="124" y="110" width="17" height="17"/><rect class="px" x="142" y="110" width="17" height="17"/><rect class="px" x="160" y="110" width="17" height="17"/><rect class="px" x="178" y="110" width="17" height="17"/><rect class="px" x="196" y="110" width="17" height="17"/><rect class="cell" x="214" y="110" width="17" height="17"/><rect class="cell" x="232" y="110" width="17" height="17"/><rect class="cell" x="70" y="128" width="17" height="17"/><rect class="cell" x="88" y="128" width="17" height="17"/><rect class="px" x="106" y="128" width="17" height="17"/><rect class="px" x="124" y="128" width="17" height="17"/><rect class="px" x="142" y="128" width="17" height="17"/><rect class="px" x="160" y="128" width="17" height="17"/><rect class="px" x="178" y="128" width="17" height="17"/><rect class="px" x="196" y="128" width="17" height="17"/><rect class="cell" x="214" y="128" width="17" height="17"/><rect class="cell" x="232" y="128" width="17" height="17"/><rect class="cell" x="70" y="146" width="17" height="17"/><rect class="px" x="88" y="146" width="17" height="17"/><rect class="px" x="106" y="146" width="17" height="17"/><rect class="px" x="124" y="146" width="17" height="17"/><rect class="px" x="142" y="146" width="17" height="17"/><rect class="px" x="160" y="146" width="17" height="17"/><rect class="px" x="178" y="146" width="17" height="17"/><rect class="px" x="196" y="146" width="17" height="17"/><rect class="px" x="214" y="146" width="17" height="17"/><rect class="cell" x="232" y="146" width="17" height="17"/><rect class="cell" x="70" y="164" width="17" height="17"/><rect class="px" x="88" y="164" width="17" height="17"/><rect class="px" x="106" y="164" width="17" height="17"/><rect class="px" x="124" y="164" width="17" height="17"/><rect class="px" x="142" y="164" width="17" height="17"/><rect class="px" x="160" y="164" width="17" height="17"/><rect class="px" x="178" y="164" width="17" height="17"/><rect class="px" x="196" y="164" width="17" height="17"/><rect class="px" x="214" y="164" width="17" height="17"/><rect class="cell" x="232" y="164" width="17" height="17"/><rect class="cell" x="70" y="182" width="17" height="17"/><rect class="cell" x="88" y="182" width="17" height="17"/><rect class="cell" x="106" y="182" width="17" height="17"/><rect class="cell" x="124" y="182" width="17" height="17"/><rect class="cell" x="142" y="182" width="17" height="17"/><rect class="cell" x="160" y="182" width="17" height="17"/><rect class="cell" x="178" y="182" width="17" height="17"/><rect class="cell" x="196" y="182" width="17" height="17"/><rect class="cell" x="214" y="182" width="17" height="17"/><rect class="cell" x="232" y="182" width="17" height="17"/><path class="axis" d="M160 32L250 188H70z"/></svg>
-                                </div>
-                            </div>
                         </div>
                     </section>
 
@@ -183,7 +145,7 @@ scripts:
                         <div class="lesson_split">
                             <div class="deck_piece">
                                 <p class="lesson_lead">The vertex shader starts in object space where objects are relative to their own <strong>origins</strong>, or pivots.</p>
-                                <p>By the end of the vertex shader the vertices will end in clip space.</p>
+                                <p>By the end of the vertex shader the vertices will end in <strong>clip space</strong>, which comes after view space.</p>
                                 <p> For our use case within the Unity shader graph, we will just worry about object space.</p>
                             </div>
                             <div class="lesson_demo lesson_demo_plain deck_piece" data-demo="crystal">
@@ -558,8 +520,7 @@ scripts:
                     <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
                         <p>
                             In this exercise you will learn how to build up a simple vertex shader for running a simple animation on a piece of geometry.
-                            First to make sure your shader is working, try creating a new shader graph and assigning a colour to it. Then create a material based on the shader and apply it to an object.
-                            Once the colour is shown, you know your shader is applied, and you can start on the animation.
+                            You will start with just a colour, to make sure your shader is working, and then add the movement.
                         </p>
                         <p>
                             You can use the crystal above, or any model of your own.
@@ -569,37 +530,31 @@ scripts:
                         </p>
                     </section>
 
-                    <section class="page_section exercise exercise_1_only" id="exercise_properties" data-partner="slide_properties">
-                        <h2>Warm-up: Add some properties</h2>
-                        <p class="exercise_goal"><strong>Goal:</strong> make a material you can change from the Inspector. <span data-exercise-count></span></p>
-                        {% include exercise-help.html %}
-                        <ol class="exercise_steps">
-                            <li><label><input type="checkbox"> <span>Create a new <strong>Lit Shader Graph</strong> and open it</span></label></li>
-                            <li><label><input type="checkbox"> <span>In the Blackboard, add a <strong>Color</strong> property</span></label></li>
-                            <li><label><input type="checkbox"> <span>Connect the colour to <strong>Base Color</strong></span></label></li>
-                            <li><label><input type="checkbox"> <span>Press <strong>Save Asset</strong></span></label></li>
-                            <li><label><input type="checkbox"> <span>Make a material that uses your shader, and put it on an object</span></label></li>
-                            <li><label><input type="checkbox"> <span>Change the colour property in the Inspector, and watch the object update</span></label></li>
-                        </ol>
-                        <details class="lesson_hint">
-                            <summary>My properties aren’t in the Inspector</summary>
-                            <p>Check that you pressed Save Asset, and that the property is set to show in the Inspector in its settings.</p>
-                        </details>
-                    </section>
-
                     <section class="page_section exercise exercise_1_only" id="exercise_crystal" data-partner="slide_task_crystal">
                         <h2>Task 1: Create a floating crystal</h2>
-                        <p class="exercise_goal"><strong>Goal:</strong> make the crystal float up and down using only the vertex shader. No scripts, and no animation clips. <span data-exercise-count></span></p>
+                        <p class="exercise_goal"><strong>Goal:</strong> make a crystal that you can recolour in the Inspector, and that floats up and down using only the vertex shader. No scripts, and no animation clips. <span data-exercise-count></span></p>
                         <div class="exercise_body">
                             <div>
+                                {% include exercise-help.html %}
                                 <ol class="exercise_steps">
-                            <li><label><input type="checkbox"> <span>Put the provided crystal mesh in your scene, with a material made from a new shader graph</span></label></li>
-                            <li><label><input type="checkbox"> <span>Add a <strong>Position</strong> node, set to <strong>Object</strong> space</span></label></li>
+                            <li><label><input type="checkbox"> <span>Create a new <strong>Lit Shader Graph</strong> and open it</span></label></li>
+                            <li><label><input type="checkbox"> <span>In the Blackboard, add a <strong>Color</strong> property. Connect it to <strong>Base Color</strong>, and press <strong>Save Asset</strong></span></label></li>
+                            <li><label><input type="checkbox"> <span>Put the provided crystal mesh in your scene, with a material that uses your shader</span></label></li>
+                            <li><label><input type="checkbox"> <span>Change the colour in the Inspector. If the crystal changes too, your shader is working</span></label></li>
+                            <li><label><input type="checkbox"> <span>Now make it move. Back in the graph, add a <strong>Position</strong> node, set to <strong>Object</strong> space</span></label></li>
                             <li><label><input type="checkbox"> <span>Add a <strong>Time</strong> node</span></label></li>
                             <li><label><input type="checkbox"> <span>Using the Sine Time output from the time node, create an offset that goes up and down</span></label></li>
                             <li><label><input type="checkbox"> <span>Add the offset to the <strong>Y</strong> of the position only</span></label></li>
                             <li><label><input type="checkbox"> <span>Connect the result to <strong>Position</strong> in the Vertex block, then save</span></label></li>
                                 </ol>
+                        <details class="lesson_hint">
+                            <summary>Nothing changed?</summary>
+                            <p>Press Save Asset at the top left of the Shader Graph window. Your changes don’t show in the scene until you do.</p>
+                        </details>
+                        <details class="lesson_hint">
+                            <summary>My properties aren’t in the Inspector</summary>
+                            <p>Check that you pressed Save Asset, and that the property is set to show in the Inspector in its settings.</p>
+                        </details>
                         <details class="lesson_hint">
                             <summary>It flies away and never comes back</summary>
                             <p>Time only ever gets bigger. Check you are using the Sine Time output of the Time node.</p>
@@ -683,6 +638,10 @@ scripts:
                             <li><label><input type="checkbox"> <span>Add <strong>Time</strong> to the UV before sampling, so that the waves travel</span></label></li>
                             <li><label><input type="checkbox"> <span>Use <strong>Split</strong> before adding to the UV coordinate, to only add to its <strong>V</strong> (the G output), and <strong>Combine</strong> to merge them again, so that the wave only moves along one direction of the noise texture.</span></label></li>
                                 </ol>
+                        <details class="lesson_hint">
+                            <summary>Nothing changed?</summary>
+                            <p>Press Save Asset at the top left of the Shader Graph window. Your changes don’t show in the scene until you do.</p>
+                        </details>
                         <details class="lesson_hint">
                             <summary>The whole plane moves up and down together</summary>
                             <p>Every vertex is getting the same value. Check that the noise is what you are adding to the position, and that Sine Time is no longer connected.</p>

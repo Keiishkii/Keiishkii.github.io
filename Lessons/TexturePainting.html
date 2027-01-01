@@ -82,8 +82,9 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <h3>Albedo maps</h3>
-                                        <p class="page_meta">Also called base colour. Diffuse maps are similar, but often have some lighting and shadows baked into their colours</p>
+                                        <p class="page_meta">Also called base colour</p>
                                         <p class="lesson_lead">The plain <strong>colour</strong> of the surface, without any lighting or shadows.</p>
+                                        <p>Diffuse maps are similar, but often have some lighting and shadows baked into their colours.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/Texture%20Painting/Albedo%20Map.webp" alt="A smiley face on a texture, and on the side of a cube" width="1400" height="737" loading="lazy">
@@ -391,6 +392,10 @@ scripts:
                                     <li><label><input type="checkbox"> <span>In the image editor on the left, choose <strong>Image &gt; Save As</strong> to save your texture, then save your Blender file too</span></label></li>
                                 </ol>
                                 <details class="lesson_hint">
+                                    <summary>My painting disappeared when I reopened the file</summary>
+                                    <p>Saving your Blender file doesn’t save the texture. Choose Image &gt; Save As in the image editor before you close Blender. A * beside the Image menu means there are changes you haven’t saved.</p>
+                                </details>
+                                <details class="lesson_hint">
                                     <summary>How do I change the size of my brush?</summary>
                                     <p>Press <kbd>F</kbd>, move the mouse, and click. <kbd>Shift</kbd> + <kbd>F</kbd> changes its strength in the same way.</p>
                                 </details>
@@ -414,7 +419,7 @@ scripts:
                                 <figcaption>An example. Yours can look completely different</figcaption>
                             </figure>
                         </div>
-                        <p class="exercise_extend"><strong>Extend it:</strong> have a play with making other types of maps, and see how they work. For instance, what happens if you use an emission map or a roughness map?</p>
+                        <p class="exercise_extend"><strong>Extend it:</strong> have a play with making other types of maps, and see how they work. For instance, what happens if you use an emission map or a roughness map? For emission, raise the material’s <strong>Emission Strength</strong> too, as it starts at 0.</p>
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
