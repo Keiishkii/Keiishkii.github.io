@@ -7,3 +7,8 @@ _site/
 .sass-cache/
 vendor/
 .bundle/
+
+# The to-do list. It is only for the local copy of the site, and must never be published
+/Todo.md
+/_layouts/todo.html
+/Code/CSS/Pages/Todo.css

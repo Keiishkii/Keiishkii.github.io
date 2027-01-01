@@ -19,6 +19,10 @@
  *   data-storyboard="[{ name, frames, text }, ...]"  data-storyboard-folder="<folder of the moves>"  data-text="<about it>"
  * The frames of a move are side by side in one picture, <folder>/<name>.webp
  *
+ * Or more than one drawing, with a button for each (the first is its main picture):
+ *   data-views="[{ name, file, alt }, ...]"  data-views-folder="<folder of the drawings>"
+ * Each is <folder>/<file>.webp
+ *
  * And a link to a related piece in another gallery:
  *   data-link="<address>"  data-link-text="<what it says>"
  * An address that ends with # and the id of a tile opens the viewer at that tile.
@@ -296,7 +300,11 @@
         message.setAttribute('role', 'status');
         bar.appendChild(message);
         stage.appendChild(image);
+        var views = element('div', 'gallery_viewer_views');      // a button for each drawing of the piece
+        views.setAttribute('role', 'group');
+        views.setAttribute('aria-label', 'Drawings');
         frame.appendChild(bar);
+        frame.appendChild(views);
         frame.appendChild(stage);
 
         var controls = element('div', 'gallery_viewer_controls');
@@ -361,11 +369,34 @@
             count.textContent = (current + 1) + ' / ' + tiles.length;
             showModel(tile);
             showStoryboard(tile);
+            showViews(tile);
             link.hidden = !tile.getAttribute('data-link');
             link.href = tile.getAttribute('data-link') || '';
             link.textContent = tile.getAttribute('data-link-text') || '';
 
             return image.decode ? image.decode().catch(function () {}) : Promise.resolve();
+        }
+
+        // Adds a button for each of the tile's drawings, if it has more than one
+        function showViews(tile) {
+            var items = JSON.parse(tile.getAttribute('data-views') || '[]');
+            views.textContent = '';
+            frame.classList.toggle('has_views', items.length > 0);
+            items.forEach(function (item, index) {
+                var button = element('button', '', item.name);
+                var address = encodeURI(tile.getAttribute('data-views-folder') + '/' + item.file + '.webp');
+                button.type = 'button';
+                button.setAttribute('aria-pressed', index === 0 ? 'true' : 'false');
+                button.addEventListener('click', function () {
+                    image.src = address;
+                    image.alt = item.alt;
+                    Array.prototype.forEach.call(views.children, function (other) {
+                        other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+                    });
+                });
+                views.appendChild(button);
+                new Image().src = address;      // loaded now, so that changing drawing is instant
+            });
         }
 
         // Plays the tile's storyboard in place of the image, if it has one

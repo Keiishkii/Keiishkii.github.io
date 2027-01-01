@@ -220,7 +220,7 @@ scripts:
                         <h2>What is white boxing?</h2>
                         <div class="lesson_split lesson_split_wide">
                             <div class="deck_piece">
-                                <p class="lesson_lead">Before building a level properly, we build it out of <strong>simple shapes</strong>, this is to test how it plays before anyone spends any time on how it looks.</p>
+                                <p class="lesson_lead">Before building a level properly, we build it out of <strong>simple shapes</strong>. This is to test how it plays before anyone spends any time on how it looks.</p>
                                 <p>It is also called grey boxing, or a blockout.</p>
                                 <p>If a jump is too far, or a room is too small, it only takes a few seconds to fix. That isn’t true once it is full of finished art.</p>
                             </div>
@@ -302,7 +302,7 @@ scripts:
                                     <li><label><input type="checkbox"> <span>Build it in Unity, using only <strong>primitives</strong>. Get the whole path in place before you add any detail</span></label></li>
                                     <li><label><input type="checkbox"> <span>Give it something <strong>interesting</strong>, such as a tricky jump, a choice of route or a secret to find</span></label></li>
                                     <li><label><input type="checkbox"> <span>Fly along the path as if you were the player, and change anything that is unclear or dull</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Populate your level with primitives representing different decorations, if your making a platforming section going through a city add some cubes to represent buildings.</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Populate your level with primitives representing different decorations. If you’re making a platforming section going through a city, add some cubes to represent buildings.</span></label></li>
                                     <li><label><input type="checkbox"> <span>Name and organise your objects, then <strong>save</strong> your scene</span></label></li>
                                 </ol>
                                 <details class="lesson_hint">
@@ -333,16 +333,31 @@ scripts:
                                 <figcaption>Just one example: yours can look completely different. The green capsule shows the size of the player</figcaption>
                             </figure>
                         </div>
-                        <p class="exercise_extend"><strong>Extend it:</strong> at the top of the page is a unity package for the player character, we will eventually be brining them in. But if your ready now, why not have a look at importing them?</p>
+                        <p class="exercise_extend"><strong>Extend it:</strong> at the top of the page is a Unity package for the player character. We will eventually be bringing them in, but if you’re ready now, why not have a look at importing them?</p>
                     </section>
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>What is the difference between the Hierarchy and the Project window?</li>
-                            <li>What does every game object have?</li>
-                            <li>Why do level designers start with plain boxes?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>What is the difference between the Hierarchy and the Project window?</summary>
+                                    <p>The Hierarchy lists the game objects in the open scene. The Project window holds every file that the game could use, whether or not it is in the scene.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>What does every game object have?</summary>
+                                    <p>A Transform component, which stores its position, rotation and scale.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Why do level designers start with plain boxes?</summary>
+                                    <p>To test how the level plays before anyone spends time on how it looks. Boxes are quick to move, resize or throw away.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
                     </section>

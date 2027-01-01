@@ -56,7 +56,7 @@ scripts:
                         <h2>Learning objectives</h2>
                         <ol class="lesson_numbers deck_piece">
                             <li>To understand the terminology used for 3D: spaces, axes and transformations</li>
-                            <li>To understand what a vertex, edge and face is, and how they used to make a mesh</li>
+                            <li>To understand what a vertex, edge and face is, and how they are used to make a mesh</li>
                             <li>To understand what modes exist within Blender and how they are used in creating geometry</li>
                             <li>To understand the difference between perspective and orthographic projections</li>
                             <li>To be able to create and modify your own models within Blender</li>
@@ -97,7 +97,7 @@ scripts:
                                 <div class="lesson_split">
                                     <div class="deck_piece">
                                         <p class="lesson_lead">In <strong>3D</strong> space, we need a third number: the <strong>Z</strong> component.</p>
-                                        <p>In Blender, X and Y are used to describe the where the point is across the ground, then Z is used for how far up or down it is. Unity on the other hand uses Y as up.</p>
+                                        <p>In Blender, X and Y are used to describe where the point is across the ground, then Z is used for how far up or down it is. Unity, on the other hand, uses Y as up.</p>
                                         <p>The point where all three components are 0 is called the <strong>origin</strong>.</p>
                                     </div>
                                     <div class="lesson_demo deck_piece" data-demo="space">
@@ -250,7 +250,7 @@ scripts:
                                         <p class="lesson_note">It is a hierarchy, so objects can be put inside collections, or be <button type="button" aria-describedby="children_note">parented to other objects</button>.
                                             <span class="lesson_note_box" id="children_note">
                                                 <span>A <strong>child</strong> follows its <strong>parent</strong>. Move, rotate or scale the parent, and the child goes with it. Moving the child leaves the parent where it is.</span>
-                                                <span>Hiding is different. Hiding a parent does not hide its children, unless you hold <kbd>Shift</kbd> as you click the eye. Whereas, hiding a <strong>collection</strong> does hide everything inside it.</span>
+                                                <span>Hiding is different. Hiding a parent does not hide its children, unless you hold <kbd>Shift</kbd> as you click the eye, whereas hiding a <strong>collection</strong> does hide everything inside it.</span>
                                             </span></p>
                                         <p>The eye hides an object while you work. The camera hides it from renders.</p>
                                     </div>
@@ -411,8 +411,8 @@ scripts:
                         <h2>Edit mode</h2>
                         <div class="lesson_split">
                             <div class="deck_piece">
-                                <p class="lesson_lead">Press <kbd>Tab</kbd> to go into edit mode, this will let you change the <strong>shape</strong> of the selected mesh.</p>
-                                <p>You can also change mode, by clicking on the mode dropdown at the top right of the 3D viewport.</p>
+                                <p class="lesson_lead">Press <kbd>Tab</kbd> to go into Edit mode. This will let you change the <strong>shape</strong> of the selected mesh.</p>
+                                <p>You can also change mode by clicking on the mode dropdown at the top left of the 3D viewport.</p>
                                 <p>Move, rotate and scale work here too, on whichever parts of your geometry you have selected.</p>
                             </div>
                             <dl class="lesson_terms deck_piece">
@@ -423,7 +423,7 @@ scripts:
                                 <dt><kbd>Tab</kbd></dt><dd>Back to Object mode</dd>
                             </dl>
                         </div>
-                        <p>You can use the numbers along the top of the keyboard to change what you are selecting between vertices, edges and faces. Remember, the numbers on the numpad pad move the view, not change selection.</p>
+                        <p>You can use the numbers along the top of the keyboard to change what you are selecting between vertices, edges and faces. Remember, the numbers on the numpad move the view, not change selection.</p>
                     </section>
 
                     <section class="page_section complex_only" id="slide_pivot" data-slide-label="Pivot points" data-transition="push" data-code="scene.tool_settings.transform_pivot_point">
@@ -443,8 +443,8 @@ scripts:
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
-                                        <p class="lesson_lead">The <strong>3D cursor</strong> is the red and white ring, new objects appear there.</p>
-                                        <p>You can press <kbd>Shift</kbd> + <kbd>S</kbd> to move it to your active selection, such as to the corner or a door. With it set as the pivot point, said door can then turn around its hinge.</p>
+                                        <p class="lesson_lead">The <strong>3D cursor</strong> is the red and white ring. New objects appear there.</p>
+                                        <p>You can press <kbd>Shift</kbd> + <kbd>S</kbd> to move it to your active selection, such as to the corner of a door. With it set as the pivot point, said door can then turn around its hinge.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/3D%20Modelling/Snap%20Menu.webp" alt="The Shift and S menu, a ring of choices that move the cursor or the selection" width="1027" height="630" loading="lazy">
@@ -788,11 +788,26 @@ scripts:
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>What does extruding a face do?</li>
-                            <li>What is the difference between Object mode and Edit mode?</li>
-                            <li>How do you move something along only one axis?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>What does extruding a face do?</summary>
+                                    <p>It pulls a new piece of geometry out of the face. The face moves, and new faces fill in the sides to join it to where it started.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>What is the difference between Object mode and Edit mode?</summary>
+                                    <p>Object mode moves, rotates and scales whole objects. Edit mode changes the parts of a mesh: its vertices, edges and faces.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>How do you move something along only one axis?</summary>
+                                    <p>Press G to move it, then X, Y or Z for the axis. You can also type a number to move it an exact distance.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_house" data-view-link="complex">Back to the slides</a>
                     </section>
@@ -808,7 +823,7 @@ scripts:
 
                     <section class="page_section exercise_intro exercise_2_only" id="exercise_intro_2">
                         <p>
-                            Go online and search up some house-hold objects, or look into other simple low poly models. Find something you can use as a reference and try to recreate it.
+                            Go online and search for some household objects, or look into other simple low poly models. Find something you can use as a reference and try to recreate it.
                         </p>
                     </section>
 
@@ -821,14 +836,14 @@ scripts:
                                 <ol class="exercise_steps">
                                     <li><label><input type="checkbox"> <span>Choose your object. A mug, chair, sword, tree, rocket or boat are all good first models</span></label></li>
                                     <li><label><input type="checkbox"> <span>Consider which <strong>primitive</strong> would work best to start your model from then add it to your scene: a cube, a cylinder, a cone or a sphere</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Go into Edit mode, use <strong>loop cuts</strong>, <strong>extrusion</strong>, the <strong>knife tool</strong> and the <strong>inset tool</strong> to modify your primitives geometry to try and match your model</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Go into Edit mode, use <strong>loop cuts</strong>, <strong>extrusion</strong>, the <strong>knife tool</strong> and the <strong>inset tool</strong> to modify your primitive’s geometry to try and match your model</span></label></li>
                                     <li><label><input type="checkbox"> <span>Check it from the front, side and top with the number pad</span></label></li>
                                     <li><label><input type="checkbox"> <span>Orbit all the way around it, looking for holes and stray vertices</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Once your happy with what you have made, make sure to save your file</span></label></li>
+                                    <li><label><input type="checkbox"> <span>Once you’re happy with what you have made, make sure to save your file</span></label></li>
                                 </ol>
                                 <details class="lesson_hint">
                                     <summary>I don’t know where to start</summary>
-                                    <p>Ignore the details. Focus on the overall shape your model if you are unsure a cube is usually a good choice to start with.</p>
+                                    <p>Ignore the details. Focus on the overall shape of your model. If you are unsure, a cube is usually a good choice to start with.</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>There is a hole in my model</summary>
@@ -846,16 +861,31 @@ scripts:
                                 <figcaption>Even without any textures, you can still tell the model is a boomerang</figcaption>
                             </figure>
                         </div>
-                        <p class="exercise_extend"><strong>Extend it:</strong> try making another model with slightly more complex geometry? Or add more details to the model you are currently working on.</p>
+                        <p class="exercise_extend"><strong>Extend it:</strong> try making another model with slightly more complex geometry, or add more details to the model you are currently working on.</p>
                     </section>
 
                     <section class="page_section exercise exercise_2_only" id="exercise_check_2">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>What does low poly mean?</li>
-                            <li>Why is it better to start with the overall shape than with the details?</li>
-                            <li>When would you use an orthographic view?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>What does low poly mean?</summary>
+                                    <p>Made from only a few faces, so you can often see the flat sides.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Why is it better to start with the overall shape than with the details?</summary>
+                                    <p>A simple shape has few vertices, so it is quick to change. If you find that the proportions are wrong after adding the details, you may have to do the details again.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>When would you use an orthographic view?</summary>
+                                    <p>When you need to line things up or compare sizes, as things stay the same size however far away they are. Perspective is better for seeing how the model will really look.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
                     </section>

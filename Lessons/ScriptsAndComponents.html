@@ -47,7 +47,7 @@ scripts:
                         <ol class="lesson_numbers deck_piece">
                             <li>To understand what assets and packages are, and where to get them</li>
                             <li>To be able to import our own packages into a project</li>
-                            <li>To Understand what a prefab is and why we would need them</li>
+                            <li>To understand what a prefab is and why we would need them</li>
                             <li>To recognise the components on a simple player and learn what they do</li>
                             <li>To change a script’s properties in the Inspector</li>
                         </ol>
@@ -72,7 +72,7 @@ scripts:
                             <div class="deck_piece">
                                 <p class="lesson_lead">Any <strong>file</strong> in the Project window that your game can use.</p>
                                 <p>There are two ways to get them: <strong>make</strong> them yourself, or <strong>find</strong> ones that other people have made. Some cost money, but many are free.</p>
-                                <p>If you do plan on using someone else's, always check an asset’s licence, to see what you are allowed to do with it.</p>
+                                <p>If you do plan on using someone else’s, always check an asset’s licence to see what you are allowed to do with it.</p>
                             </div>
                             <ul class="lesson_tiles deck_piece">
                                 <li>Models</li>
@@ -349,11 +349,26 @@ scripts:
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>What is the difference between a prefab and a game object?</li>
-                            <li>What would happen if the player had no collider?</li>
-                            <li>Why can we change the jump height without opening the script?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>What is the difference between a prefab and a game object?</summary>
+                                    <p>A game object is in a scene. A prefab is a game object saved as an asset, so you can place as many copies of it as you like. Change the prefab, and every copy changes too.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>What would happen if the player had no collider?</summary>
+                                    <p>It would fall through the floor and pass through walls, as there would be nothing solid to bump into them.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Why can we change the jump height without opening the script?</summary>
+                                    <p>The script shares it as a setting, so it appears in the Inspector. We can change the number there, without touching the code.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
                     </section>

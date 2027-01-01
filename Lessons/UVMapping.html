@@ -51,7 +51,7 @@ scripts:
                         <h2>Learning objectives</h2>
                         <ol class="lesson_numbers deck_piece">
                             <li>To recap the terminology for 3D modelling basics</li>
-                            <li>To understand the terminology used in UV and why its necessary</li>
+                            <li>To understand the terminology used in UV mapping, and why it’s necessary</li>
                             <li>To learn how to use both smart UV projection and to manually unwrap a model in Blender</li>
                             <li>To end by cleanly unwrapping your own geometry ready for texture painting</li>
                         </ol>
@@ -220,7 +220,7 @@ scripts:
                         <div class="lesson_split lesson_split_wide">
                             <div class="deck_piece">
                                 <p class="lesson_lead">The same model and the same texture, but a <strong>different unwrap</strong>.</p>
-                                <p>You can see how different parts of the monkeys face are now different colours from the last slide, even with the same texture.</p>
+                                <p>You can see how different parts of the monkey’s face are now different colours from the last slide, even with the same texture.</p>
                                 <p>A general rule is to always do your unwrapping before you start working on your textures. This can be broken in some situations though.</p>
                             </div>
                             <figure class="lesson_figure deck_piece">
@@ -229,11 +229,11 @@ scripts:
                         </div>
                     </section>
 
-                    <section class="page_section complex_only" id="slide_pipeline" data-slide-label="How it works" data-transition="cube" data-code="Rasterize(triangles);">
+                    <section class="page_section complex_only" id="slide_pipeline" data-slide-label="How it works" data-transition="cube" data-code="Rasterise(triangles);">
                         <h2>But how does it actually work?</h2>
                         <div class="deck_piece">
                             <h3>The Rasterisation Pipeline</h3>
-                            {% include lesson-pipeline.html rasterization="Rasterisation" %}
+                            {% include lesson-pipeline.html %}
                         </div>
                         <ol class="lesson_numbers lesson_numbers_small deck_piece">
                             <li>The 3D model is flattened into 2D, based on where the camera is facing</li>
@@ -277,7 +277,7 @@ scripts:
                                 <ol class="lesson_numbers lesson_numbers_small">
                                     <li>Select the edges you wish to cut along</li>
                                     <li>Press <kbd>U</kbd> to open the UV mapping menu</li>
-                                    <li>Choose <strong>Mark Seam</strong> to let Blender know this is where you want the model to be cut, do this for all seams you want to mark.</li>
+                                    <li>Choose <strong>Mark Seam</strong> to let Blender know this is where you want the model to be cut. Do this for all seams you want to mark.</li>
                                     <li>Press <kbd>U</kbd> to open the UV mapping menu again</li>
                                     <li>And finally choose <strong>Unwrap Angle Based</strong></li>
                                 </ol>
@@ -336,7 +336,7 @@ scripts:
                     <section class="page_section exercise_intro exercise_1_only" id="exercise_intro_1">
                         <p>
                             Smart UV Projection is the fast and easy way of unwrapping your models.
-                            This gives the burden of untangling the geometry over to Blender, which can be useful but usually ends up with somewhat messy UV's.
+                            This gives the burden of untangling the geometry over to Blender, which can be useful but usually ends up with somewhat messy UVs.
                             This is still an important skill to understand, so have a go at trying it yourself.
                         </p>
                     </section>
@@ -376,11 +376,26 @@ scripts:
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>What do the letters U and V stand for a position on?</li>
-                            <li>What is a UV island?</li>
-                            <li>Why would you leave a gap between islands?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>What do the letters U and V stand for a position on?</summary>
+                                    <p>A 2D texture. U is how far across it is, and V is how far up. X, Y and Z were already taken by 3D space.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>What is a UV island?</summary>
+                                    <p>A group of connected faces, laid out as one flat piece.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Why would you leave a gap between islands?</summary>
+                                    <p>To stop colours bleeding from one part of the model into another. It also makes the texture easier to paint, as you can go slightly over the edge of an island.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_smart_uv" data-view-link="complex">Back to the slides</a>
                     </section>
@@ -400,8 +415,8 @@ scripts:
                         <p>
                             You would have seen how unwrapping with <strong>Smart UV Project</strong> has a habit of creating many UV islands, separating out the geometry all over the place.
                             This is to avoid distorting the faces as much as possible.
-                            Sometimes however, distortion should be allowed and its actually more beneficial to keep specific faces connected on your texture maps.
-                            Think of an example where you are working on a design for a characters t-shirt, you would not want half the design to be on the opposite side of the texture map.
+                            Sometimes, however, distortion should be allowed, and it’s actually more beneficial to keep specific faces connected on your texture maps.
+                            Think of an example where you are working on a design for a character’s t-shirt: you would not want half the design to be on the opposite side of the texture map.
                             Instead, use seams to plan out where you want to <strong>cut</strong> the geometry and unwrap manually.
                         </p>
                     </section>
@@ -450,11 +465,26 @@ scripts:
 
                     <section class="page_section exercise exercise_2_only" id="exercise_check_2">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>Why does a sphere always stretch, or need cuts, while a cube doesn’t?</li>
-                            <li>Where are good places to hide a seam on a character?</li>
-                            <li>When would Smart UV Project be good enough?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>Why does a sphere always stretch when you unwrap it, while a cube doesn’t?</summary>
+                                    <p>Every part of a sphere curves in two directions at once, so no piece of it can lie perfectly flat. Cutting it into smaller pieces only makes the stretching smaller. On a cube, the only places that can’t lie flat are its corners, and cutting along a few edges reaches them all, so it unfolds perfectly.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Where are good places to hide a seam on a character?</summary>
+                                    <p>Where people rarely look, or where there is already an edge: under the arms, down the inside of the legs, at the back of the head under the hair, or where clothing meets skin.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>When would Smart UV Project be good enough?</summary>
+                                    <p>When you want a quick unwrap, and don’t mind lots of small islands. For example, for a prop in the background, or a hard-edged object with a simple texture.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task_seams" data-view-link="complex">Back to the slides</a>
                     </section>

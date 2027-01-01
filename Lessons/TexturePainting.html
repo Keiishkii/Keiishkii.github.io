@@ -219,7 +219,7 @@ scripts:
                             <div class="deck_piece">
                                 <p class="lesson_lead">Once you have a material, you will be able to see all the different <strong>properties</strong> for how it is rendered.</p>
                                 <p>For starters, try changing the <strong>Base Color</strong> of the material. Your object will change to that colour too.</p>
-                                <p>If it doesn’t, switch the 3D view to <strong>Material Preview</strong> by pressing the <kbd>Z</kbd>.</p>
+                                <p>If it doesn’t, switch the 3D view to <strong>Material Preview</strong> by pressing <kbd>Z</kbd>.</p>
                             </div>
                             <figure class="lesson_figure deck_piece">
                                 <img src="/Assets/Images/Lessons/Texture%20Painting/Material%20Properties.webp" alt="The properties of a material in Blender, with a blue Base Color, and sliders such as Metallic, Roughness and Alpha" width="524" height="484" loading="lazy">
@@ -419,11 +419,26 @@ scripts:
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>What is the difference between a material and a texture?</li>
-                            <li>What does an albedo map store, and what should it leave out?</li>
-                            <li>Why does a model need UVs before you can paint a texture for it?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>What is the difference between a material and a texture?</summary>
+                                    <p>A texture is an image. A material is the set of properties that decides how a surface is rendered, and it can use several textures, such as one for colour and one for roughness.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>What does an albedo map store, and what should it leave out?</summary>
+                                    <p>It stores the plain colour of the surface. It should leave out lighting and shadows, as those are calculated when the model is rendered.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Why does a model need UVs before you can paint a texture for it?</summary>
+                                    <p>The texture is flat, and the model is not. UVs link each point on the model to a place on the texture, so without them Blender wouldn’t know where on the image your paint should go.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
                     </section>

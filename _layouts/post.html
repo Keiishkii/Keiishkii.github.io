@@ -1,0 +1,46 @@
+---
+layout: default
+---
+{%- comment -%}
+    A post in the dev log. Write each one as _posts/<year>-<month>-<day>-<name>.md, with this at the top:
+
+      layout:       post
+      title:        its title
+      permalink:    its address, e.g. /Posts/DrawingTheBackground
+      description:  a sentence about it, shown in the list of posts, and for search results and link previews
+      image:        a picture for the list and link previews
+      image_alt:    describes that picture
+      tags:         a list, e.g. [Maths, JavaScript]
+      styles:       always /Code/CSS/Pages/Dev Log.css
+{%- endcomment %}
+<main id="content_container_root">
+    <section id="content_container_center">
+        <article id="content_container">
+            <header class="page_title">
+                <h1>{{ page.title }}</h1>
+            </header>
+
+            <section class="content">
+                <article class="page_content page_roomy">
+                    <section class="page_section post">
+                        <p class="page_meta">Dev Log | <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: '%-d %B %Y' }}</time></p>
+                        {%- if page.tags.size > 0 %}
+                        <ul class="page_tags">{% for tag in page.tags %}<li>{{ tag }}</li>{% endfor %}</ul>
+                        {%- endif %}
+
+                        <div class="post_text">
+{{ content }}
+                        </div>
+
+                        <div class="page_links">
+                            <a class="page_button is_back" href="/DevLog">All posts</a>
+                            {%- if page.next %}
+                            <a class="page_button" href="{{ page.next.url }}">Next: {{ page.next.title }}</a>
+                            {%- endif %}
+                        </div>
+                    </section>
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

@@ -70,7 +70,7 @@ scripts:
                             <div class="deck_piece">
                                 <p class="lesson_lead">It decides how a surface <strong>looks</strong>: its colour, how shiny it is, and which textures it uses.</p>
                                 <p>A <strong>shader</strong> holds the instructions for drawing the surface, and a material holds the settings for it.</p>
-                                <p>In Unity, materials are a type of <strong>asset</strong>, so many objects can share them. Changing the original material effects everything using it.</p>
+                                <p>In Unity, materials are a type of <strong>asset</strong>, so many objects can share them. Changing the original material affects everything using it.</p>
                             </div>
                             <figure class="lesson_figure deck_piece">
                                 <img src="/Assets/Images/Lessons/Unity%20Materials/New%20Material.webp" alt="A new material in the Inspector, with Base Map underlined in red" width="442" height="487" loading="lazy">
@@ -166,7 +166,7 @@ scripts:
                             <div class="deck_piece">
                                 <p class="lesson_lead">Take your white box, and give it <strong>colour</strong>.</p>
                                 <p>Use materials to show the player what is safe, what is dangerous, and where to go.</p>
-                                <p>Then bringing have a go at replacing some of the boxes with <strong>3D models</strong>, from Blender or the Asset Store.</p>
+                                <p>Then have a go at replacing some of the boxes with <strong>3D models</strong>, from Blender or the Asset Store.</p>
                                 <a class="page_button" href="?view=exercise_1#exercise_polish" data-view-link="exercise_1">Open the exercise</a>
                             </div>
                             <figure class="lesson_figure is_large deck_piece">
@@ -264,11 +264,26 @@ scripts:
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>What is the difference between a material and a shader?</li>
-                            <li>Why should the colour be white when you use a texture?</li>
-                            <li>How can colour help a player find their way?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>What is the difference between a material and a shader?</summary>
+                                    <p>A shader holds the instructions for drawing a surface. A material holds the settings for it, such as its colour and textures, so many materials can use the same shader.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Why should the colour be white when you use a texture?</summary>
+                                    <p>The texture is multiplied by the colour. White is 1, so it changes nothing. Any other colour would tint the texture, and black would hide it completely.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>How can colour help a player find their way?</summary>
+                                    <p>If each colour always means the same thing, such as green for safe ground and red for danger, players soon learn to read the level.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
                     </section>

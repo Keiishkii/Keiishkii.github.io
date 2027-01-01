@@ -51,7 +51,7 @@ scripts:
                             <li>To understand why rigging takes place in the animation pipeline</li>
                             <li>To understand what a rig is, and why we use one</li>
                             <li>To learn how bone transformations are used to apply modifications to geometry</li>
-                            <li>To learn how paint bone weights onto geometry, and understand why it is needed</li>
+                            <li>To learn how to paint bone weights onto geometry, and understand why it is needed</li>
                             <li>To create a humanoid character rig in Blender</li>
                         </ol>
                     </section>
@@ -163,7 +163,7 @@ scripts:
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
-                                        <p class="lesson_lead">The act of <strong>Binding</strong> a mesh, or a 2D drawing, to a set of simpler controls.</p>
+                                        <p class="lesson_lead">The act of <strong>binding</strong> a mesh, or a 2D drawing, to a set of simpler controls.</p>
                                         <p>Those controls are usually <strong>bones</strong>. Together they make a skeleton, which Blender calls an <strong>armature</strong>.</p>
                                         <p>Once rigged, you can then move a bone, and the part of the model surrounding it follows.</p>
                                     </div>
@@ -187,8 +187,8 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <p class="lesson_lead">Each slider represents the rotation for <strong>one bone</strong> of the model.</p>
-                                        <p>This is an example of an animation method called <strong>Forwards Kinematics</strong>.</p>
-                                        <p>Turning the shoulder, also moves the elbow and hand too. This is because the those bones are <strong>children</strong> of the shoulder bone, so they follow their parent.</p>
+                                        <p>This is an example of an animation method called <strong>forward kinematics</strong>.</p>
+                                        <p>Turning the shoulder also moves the elbow and hand. This is because those bones are <strong>children</strong> of the shoulder bone, so they follow their parent.</p>
                                     </div>
                                     <div class="lesson_demo deck_piece" data-demo="arm">
                                         <canvas width="760" height="520" role="img" aria-label="The Boss, see-through, with three bones inside his arm. The bones and the arm bend together as the sliders are moved"></canvas>
@@ -287,7 +287,7 @@ scripts:
                                     <div class="deck_piece">
                                         <h3>KPop Demon Hunters</h3>
                                         <p class="lesson_lead">The faces have rigs too, for <strong>big, cartoon expressions</strong>.</p>
-                                        <p>Since exaggerated expressions in 3D require pulling the models into quite strange poses, think when a character opens their mouth wider than possible, it can cause some very strange looking visuals when viewed from any angle other than the main camera.</p>
+                                        <p>Since exaggerated expressions in 3D require pulling the models into quite strange poses, such as when a character opens their mouth wider than possible, it can cause some very strange-looking visuals when viewed from any angle other than the main camera.</p>
                                         <p class="lesson_note">Luca had a great behind the scenes photo of <button type="button" aria-describedby="luca_note">exactly this</button>.
                                             <span class="lesson_note_box is_picture" id="luca_note">
                                                 <img src="/Assets/Images/Lessons/Rigging/Luca.webp" alt="Two pictures of Alberto from Luca, shouting at the dinner table. From the film’s camera his open mouth looks normal. From the side, his jaw and teeth are stretched far out of his face" width="419" height="220">
@@ -339,7 +339,7 @@ scripts:
                         <h2>The transformation matrix</h2>
                         <div data-steps>
                             <div>
-                                <p class="lesson_lead">This is the <strong>identity</strong> matrix, it changes nothing when multiplied by the position vector of a vertex.</p>
+                                <p class="lesson_lead">This is the <strong>identity</strong> matrix. It changes nothing when multiplied by the position vector of a vertex.</p>
                                 <p>Multiply a point by it, and you get the same point back.</p>
                                 <math class="lesson_matrix deck_piece" display="block" aria-label="The identity matrix times the point x, y, z gives x, y, z"><mrow><mo>[</mo><mtable><mtr><mtd><mn class="hot">1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn class="hot">1</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn class="hot">1</mn></mtd><mtd><mn>0</mn></mtd></mtr><mtr><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn>0</mn></mtd><mtd><mn class="hot">1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>×</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>x</mn></mtd></mtr><mtr><mtd><mn>y</mn></mtd></mtr><mtr><mtd><mn>z</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow><mo>=</mo><mrow><mo>[</mo><mtable><mtr><mtd><mn>x</mn></mtd></mtr><mtr><mtd><mn>y</mn></mtd></mtr><mtr><mtd><mn>z</mn></mtd></mtr><mtr><mtd><mn>1</mn></mtd></mtr></mtable><mo>]</mo></mrow></math>
                             </div>
@@ -388,7 +388,7 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <p class="lesson_lead">A <strong>weight</strong> is how much of an effect a bone has on part of a model.</p>
-                                        <p>Blender shows it as a colour. When <strong>Red</strong> the vertices will follow the bone completely, and when <strong>blue</strong> vertices completely ignore it.</p>
+                                        <p>Blender shows it as a colour. When <strong>red</strong>, the vertices follow the bone completely, and when <strong>blue</strong>, they completely ignore it.</p>
                                         <p>These are the weights of one upper arm. See how they fade at the shoulder and the elbow.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
@@ -417,7 +417,7 @@ scripts:
                                     <div class="deck_piece">
                                         <p class="lesson_lead">In <strong>Weight Paint</strong> mode, you paint weights on with a brush, much like painting a texture.</p>
                                         <p>You rarely start from nothing. Blender can work out <strong>automatic weights</strong>, and then you fix the parts that don’t bend well.</p>
-                                        <p>For this example though, I have a weightless cube in which I paint onto its vertices. Telling them to completely follow the bones' movement.</p>
+                                        <p>For this example though, I have a weightless cube and I paint onto its vertices, telling them to completely follow the bones’ movement.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Weight%20Painting.webp" src="/Assets/Videos/Lessons/Weight%20Painting.mp4" width="960" height="574" aria-label="A cube in Blender being painted with weights, from blue to red"></video>
@@ -557,7 +557,7 @@ scripts:
                     <section class="page_section exercise_materials exercise_1_only" id="exercise_materials_1">
                         <h2>Exercise materials</h2>
                         <div>
-                            <a class="exercise_material" href="https://www.mixamo.com/#/?page=1&amp;query=the+boss&amp;type=Character" target="_blank" rel="noopener noreferrer"><span>The Boss</span> <small>Download from Mixamo, free with an Adobe account</small></a>
+                            <a class="exercise_material" href="https://www.mixamo.com/#/?page=1&amp;query=the+boss&amp;type=Character" target="_blank" rel="noopener noreferrer"><span>The Boss</span> <small>Get it from Mixamo, free with an Adobe account</small></a>
                         </div>
                     </section>
 
@@ -581,7 +581,7 @@ scripts:
                                     <li><label><input type="checkbox"> <span>Go into wireframe mode so you can see through the geometry, and press <kbd>Numpad 1</kbd> to look at him from the <strong>front</strong></span></label></li>
 
                                     <li><label><input type="checkbox"> <span>Add a new <strong>armature</strong> to the scene</span></label></li>
-                                    <li><label><input type="checkbox"> <span>Go into edit mode and start extruding your <strong>armature</strong> you can do this by selecting the bone and pressing <kbd>E</kbd></span></label></li>
+                                    <li><label><input type="checkbox"> <span>Go into Edit mode and start extruding your <strong>armature</strong>. You can do this by selecting the bone and pressing <kbd>E</kbd></span></label></li>
                                     <li><label><input type="checkbox"> <span>Build up your character’s skeleton, working up through the spine, adding a head, arms and legs. Bones pulled from the bottom of the hips won’t be attached to them. Select the first bone of each leg, then the hips <strong>last</strong>, press <kbd>Ctrl</kbd> + <kbd>P</kbd> and choose <strong>Keep Offset</strong></span></label></li>
                                     <li><label><input type="checkbox"> <span class="lesson_note">Name each bone in the Bone tab of the Properties editor, or by pressing <kbd>F2</kbd>. It is good practice to end the names of any bones on the left or right side of the body with <strong>.L</strong> or <strong>.R</strong>, such as <strong>Upper Arm.L</strong>. This makes it easy to tell the two sides apart when you come to animate, and is important for <button type="button" aria-describedby="mirroring_note">mirroring</button><span class="lesson_note_box" id="mirroring_note"><span>Blender reads <strong>.L</strong> and <strong>.R</strong> to know which side a bone is on. This lets it copy the bones from one side of a symmetrical model to the other, and rename them for you. You can try it in the Extend task.</span></span></span></label></li>
                                     <li><label><input type="checkbox"> <span>Press <kbd>Numpad 3</kbd> to look from the <strong>side</strong>. Use <kbd>G</kbd> <kbd>Y</kbd> to move any joints that aren’t inside the mesh</span></label></li>
@@ -608,7 +608,7 @@ scripts:
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>Part of the body moves with the wrong bone</summary>
-                                    <p>Select the armature, then the mesh, and switch to Weight Paint mode. Hold <kbd>Ctrl</kbd> + <kbd>Shift</kbd> and click a bone to see its weights, then paint over the parts that are wrong. Remember you want to make any bones you don't want active have zero effect (A blue colour).</p>
+                                    <p>Select the armature, then the mesh, and switch to Weight Paint mode. Hold <kbd>Ctrl</kbd> + <kbd>Shift</kbd> and click a bone to see its weights, then paint over the parts that are wrong. Remember, any bones you don’t want active should have zero effect (a blue colour).</p>
                                 </details>
                                 <details class="lesson_hint">
                                     <summary>How do I get back to the T-pose?</summary>
@@ -633,11 +633,26 @@ scripts:
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>What is the difference between a mesh and an armature?</li>
-                            <li>What does a weight of 0.5 mean?</li>
-                            <li>Why do we end the names of bones with .L and .R?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>What is the difference between a mesh and an armature?</summary>
+                                    <p>The mesh is the model that you see, made of vertices, edges and faces. The armature is the skeleton of bones that moves it.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>What does a weight of 0.5 mean?</summary>
+                                    <p>The bone has half of the control over that vertex, so the vertex only partly follows it. The other half usually comes from another bone, as the weights of a vertex add up to 1.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Why do we end the names of bones with .L and .R?</summary>
+                                    <p>To tell the left and right sides apart. Blender reads them too, so it can match up the two sides when mirroring.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
                     </section>

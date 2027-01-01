@@ -5,7 +5,7 @@ sitemap: false
 ---
 {%- comment -%}
     What the search in the navigation looks through (Search.js), written by Jekyll each time the site is built, so new
-    pages and lessons are added by themselves. Each page has its title, description and views, and each of its sections
+    pages, lessons and posts are added by themselves (a post by its title and description only). Each page has its title, description and views, and each of its sections
     with an id: that id, the view it belongs to, and its heading and words.
     Left out: pages with "sitemap: false", riddles (it would give away the answer), and the introductions to
     lessons and exercises, and the note on how to use the steps (exercise-help.html).
@@ -13,8 +13,10 @@ sitemap: false
 {%- capture exercise_help -%}{% include exercise-help.html %}{%- endcapture -%}
 {%- assign first_page = true -%}
 [
-{%- for entry in site.html_pages -%}
-{%- if entry.layout == "default" and entry.sitemap != false -%}
+{%- assign entries = site.html_pages | concat: site.posts -%}
+{%- for entry in entries -%}
+{%- if entry.layout == "default" or entry.layout == "post" -%}
+{%- if entry.sitemap != false -%}
 {%- unless first_page %},{% endunless -%}{%- assign first_page = false %}
 {"url":{{ entry.url | jsonify }},"title":{{ entry.title | default: "My Profile" | jsonify }},"description":{{ entry.description | jsonify }},"views":{% if entry.view_modes.first %}{{ entry.view_modes | jsonify }}{% else %}[]{% endif %},"sections":[
 {%- assign first_section = true -%}
@@ -37,6 +39,7 @@ sitemap: false
 {%- endunless -%}
 {%- endfor -%}
 ]}
+{%- endif -%}
 {%- endif -%}
 {%- endfor %}
 ]

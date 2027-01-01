@@ -3,7 +3,7 @@ layout: default
 title: Introduction to Shaders
 permalink: /Lessons/IntroductionToShaders
 theme: unity
-description: "A lesson on shaders and the role of a technical artist: what a GPU does, how rasterization works, and what fragment and vertex shaders can make."
+description: "A lesson on shaders and the role of a technical artist: what a GPU does, how rasterisation works, and what fragment and vertex shaders can make."
 image: /Assets/Videos/Lessons/Fireball.webp
 image_alt: "A ball of fire made with a single quad and a fragment shader"
 # The first view is the one the page opens in. With only one, there is no switch
@@ -46,8 +46,8 @@ scripts:
                     <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
                         <h2>Learning objectives</h2>
                         <ol class="lesson_numbers deck_piece">
-                            <li>To understand what shaders are, and how where they fit in the computer graphics pipeline</li>
-                            <li>To learn how shaders can be used to affect our models <strong>geometry</strong></li>
+                            <li>To understand what shaders are, and where they fit in the computer graphics pipeline</li>
+                            <li>To learn how shaders can be used to affect our models’ <strong>geometry</strong></li>
                             <li>To learn how shaders can be used to <strong>colour</strong> our geometry</li>
                         </ol>
                     </section>
@@ -154,8 +154,8 @@ scripts:
                     </section>
 
                     <!-- Part 2: what it means for us -->
-                    <section class="page_section complex_only" id="slide_rasterization" data-slide-label="Rasterization" data-transition="wipe" data-code="what.DoesThisMean(forUs);">
-                        <h2>Rasterization</h2>
+                    <section class="page_section complex_only" id="slide_rasterization" data-slide-label="Rasterisation" data-transition="wipe" data-code="what.DoesThisMean(forUs);">
+                        <h2>Rasterisation</h2>
                         <p class="lesson_lead">The rendering method most games use. It converts 3D models, images and text into a <strong>grid of pixels</strong>. For us, those go to the screen.</p>
                         <div class="deck_piece">
                             {% include lesson-pipeline.html %}
@@ -499,11 +499,20 @@ scripts:
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>What is the difference between a vertex shader and a fragment shader?</li>
-                            <li>Why are GPUs good at running shaders?</li>
-                            <li>How can a flat quad look like a ball of fire?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>What is the difference between a vertex shader and a fragment shader?</summary>
+                                    <p>A vertex shader runs for each vertex, and can move it to change the shape. A fragment shader runs for each fragment, and works out its colour.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Why are GPUs good at running shaders?</summary>
+                                    <p>They do a huge number of calculations in parallel. A shader runs the same small program for every vertex or fragment, so many of them can be worked out at the same time.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
                     </section>

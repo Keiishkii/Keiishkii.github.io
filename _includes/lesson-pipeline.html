@@ -1,6 +1,5 @@
 {%- comment -%}
     How a model gets to the screen, stage by stage: for the lessons about materials and shaders (styles: Lesson.css).
-    rasterization: how that stage is spelt, if the page uses "Rasterisation".
     The two stages with a green outline are the ones a shader can program.
 {%- endcomment -%}
 <svg class="lesson_pipeline" viewBox="0 0 906 216" role="img" aria-label="Vertices go through the vertex shader, are joined into triangles, turned into pixels, coloured by the fragment shader, then drawn on the screen">
@@ -33,7 +32,7 @@
     <rect class="box " x="378" y="10" width="150" height="150" rx="5"/>
     <path class="px" d="M440 33h13v13h-13zM453 33h13v13h-13zM427 46h13v13h-13zM440 46h13v13h-13zM453 46h13v13h-13zM466 46h13v13h-13zM414 59h13v13h-13zM427 59h13v13h-13zM440 59h13v13h-13zM453 59h13v13h-13zM466 59h13v13h-13zM479 59h13v13h-13zM401 72h13v13h-13zM414 72h13v13h-13zM427 72h13v13h-13zM440 72h13v13h-13zM453 72h13v13h-13zM466 72h13v13h-13zM479 72h13v13h-13zM492 72h13v13h-13zM401 85h13v13h-13zM414 85h13v13h-13zM427 85h13v13h-13zM440 85h13v13h-13zM453 85h13v13h-13zM466 85h13v13h-13zM479 85h13v13h-13zM492 85h13v13h-13zM401 98h13v13h-13zM414 98h13v13h-13zM427 98h13v13h-13zM440 98h13v13h-13zM453 98h13v13h-13zM466 98h13v13h-13zM479 98h13v13h-13zM492 98h13v13h-13zM401 111h13v13h-13zM414 111h13v13h-13zM427 111h13v13h-13zM440 111h13v13h-13zM453 111h13v13h-13zM466 111h13v13h-13zM479 111h13v13h-13zM492 111h13v13h-13zM427 124h13v13h-13zM440 124h13v13h-13zM453 124h13v13h-13zM466 124h13v13h-13z"/>
     <path class="grid" d="M388 20v130M388 20h130M401 20v130M388 33h130M414 20v130M388 46h130M427 20v130M388 59h130M440 20v130M388 72h130M453 20v130M388 85h130M466 20v130M388 98h130M479 20v130M388 111h130M492 20v130M388 124h130M505 20v130M388 137h130M518 20v130M388 150h130"/>
-    <text x="453" y="186">{{ include.rasterization | default: "Rasterization" }}</text><text class="note" x="453" y="206">finds the pixels</text>
+    <text x="453" y="186">Rasterisation</text><text class="note" x="453" y="206">finds the pixels</text>
     <path class="arrow" d="M534 85h20m-7 -6l7 6l-7 6"/>
     <rect class="box shader" x="562" y="10" width="150" height="150" rx="5"/>
     <path class="px" d="M637 33h13v13h-13zM637 46h13v13h-13zM650 46h13v13h-13zM637 59h13v13h-13zM650 59h13v13h-13zM663 59h13v13h-13zM637 72h13v13h-13zM650 72h13v13h-13zM663 72h13v13h-13zM676 72h13v13h-13zM637 85h13v13h-13zM650 85h13v13h-13zM663 85h13v13h-13zM676 85h13v13h-13zM637 98h13v13h-13zM650 98h13v13h-13zM663 98h13v13h-13zM676 98h13v13h-13zM637 111h13v13h-13zM650 111h13v13h-13zM663 111h13v13h-13zM676 111h13v13h-13zM637 124h13v13h-13zM650 124h13v13h-13z"/>

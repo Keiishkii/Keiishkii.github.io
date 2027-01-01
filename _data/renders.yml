@@ -10,6 +10,7 @@
 
 - name: Player Character
   series: The Deep Dark
+  concept: Protagonist
   alt: A horned, masked character with long white hair, a fur collar, tattered wings, and four arms, two of them in bronze armour
   size: [600, 600]
   model: { yaw: 24, pitch: 6, distance: 1.07, glow: 0, exposure: 1.27 }

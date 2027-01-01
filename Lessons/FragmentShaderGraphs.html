@@ -54,11 +54,11 @@ scripts:
                     <section class="page_section complex_only" id="slide_objectives" data-slide-label="Objectives" data-transition="stack" data-code="lesson.Objectives();">
                         <h2>Learning objectives</h2>
                         <ol class="lesson_numbers deck_piece">
-                            <li>Recap some terminology and use cases of a fragment shader</li>
-                            <li>Create a new material using a custom shader within Unity</li>
-                            <li>Modify a custom shader to scroll a texture</li>
-                            <li>Modify a custom shader to blend between two textures</li>
-                            <li>Modify a custom shader to produce a <strong>flame effect</strong></li>
+                            <li>To recap some terminology and use cases of a fragment shader</li>
+                            <li>To create a new material using a custom shader within Unity</li>
+                            <li>To modify a custom shader to scroll a texture</li>
+                            <li>To modify a custom shader to blend between two textures</li>
+                            <li>To modify a custom shader to produce a <strong>flame effect</strong></li>
                         </ol>
                     </section>
 
@@ -538,7 +538,7 @@ scripts:
                         </p>
                         <p>
                             You can use the arrows above, or a texture of your own. Pick one that <strong>repeats</strong>, such as water or bricks, so that there is no visible seam as it scrolls.
-                            Textures with these properties are often also labeled '<strong>tileable</strong>'.
+                            Textures with these properties are often also labelled '<strong>tileable</strong>'.
                         </p>
                         <p>
                             There is also a finished example, but have a go yourself first. If you get stuck, open your project and choose <strong>Assets &gt; Import Package &gt; Custom Package</strong> to import it, then compare its graph with yours.
@@ -589,10 +589,20 @@ scripts:
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>Why can’t you connect a texture straight to Base Color?</li>
-                            <li>Adding to the Y of the UV moves the picture down. Why?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>Why can’t you connect a texture straight to Base Color?</summary>
+                                    <p>Base Color needs one colour for each fragment, and a texture is a whole image. Sample Texture 2D reads the colour at that fragment’s UV.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Adding to the Y of the UV moves the picture down. Why?</summary>
+                                    <p>We change where each fragment reads from, and not the picture itself. Each fragment now reads from a little further up the texture, so everything appears lower down.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task_scroll" data-view-link="complex">Back to the slides</a>
                     </section>
@@ -665,10 +675,20 @@ scripts:
 
                     <section class="page_section exercise exercise_2_only" id="exercise_check_2">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>What does a Lerp give you when T is 0? What about 0.25?</li>
-                            <li>What else could you blend between, besides textures?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>What does a Lerp give you when T is 0? What about 0.25?</summary>
+                                    <p>At 0, it gives you A. At 0.25, it is a quarter of the way from A to B: 75% of A and 25% of B.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>What else could you blend between, besides textures?</summary>
+                                    <p>Anything made of numbers: two colours, two positions, two sizes, or how smooth a surface is. For example, a health bar could blend from red to green.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task_blend" data-view-link="complex">Back to the slides</a>
                     </section>
@@ -742,10 +762,20 @@ scripts:
 
                     <section class="page_section exercise exercise_3_only" id="exercise_check_3">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>Why does the flame bend smoothly, instead of breaking into dots?</li>
-                            <li>What is the difference between a lit and an unlit shader? Which one suits fire, and why?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>Why does the flame bend smoothly, instead of breaking into dots?</summary>
+                                    <p>Neighbouring points of the noise have similar values, so neighbouring fragments are moved by similar amounts. If each value were completely random, the flame would break up into dots.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>What is the difference between a lit and an unlit shader? Which one suits fire, and why?</summary>
+                                    <p>A lit shader uses Unity’s lighting, so it is darker in shadow. An unlit shader always outputs the exact colour you give it. Unlit suits fire, as fire makes its own light and shouldn’t have shadows on it.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task_fire" data-view-link="complex">Back to the slides</a>
                     </section>

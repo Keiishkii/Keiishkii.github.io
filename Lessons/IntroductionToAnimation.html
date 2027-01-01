@@ -51,7 +51,7 @@ scripts:
                         <ol class="lesson_numbers deck_piece">
                             <li>To understand the terminology behind animation timelines</li>
                             <li>To explore the different methods of producing key framed animations</li>
-                            <li>To understand the purpose of keyframes</li>
+                            <li>To understand the purpose of key frames</li>
                             <li>To understand why we apply in-between frames and how interpolation is used in animation</li>
                             <li>To create a walk cycle in Blender</li>
                         </ol>
@@ -111,7 +111,7 @@ scripts:
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
-                                        <p class="lesson_lead">The first animations had no shortcuts. Each frame was drawn frame by frame as a <strong>new drawing</strong> on individual sheets of paper.</p>
+                                        <p class="lesson_lead">The first animations had no shortcuts. Each frame was a <strong>new drawing</strong> on individual sheets of paper.</p>
                                         <p><em>Gertie the Dinosaur</em>, from 1914, took about 10,000 of them. Even the background had to be traced again onto every sheet.</p>
                                         <p>This is the same way you would go about making a flip book, each page a separate drawing.</p>
                                     </div>
@@ -165,7 +165,7 @@ scripts:
                                         <ul>
                                             <li>One background could last for a whole shot</li>
                                             <li>Only the parts that moved had to be drawn again</li>
-                                            <li>Once drawn cels could also be used again for other shots, such as for a walk cycle</li>
+                                            <li>Once drawn, cels could also be used again for other shots, such as for a walk cycle</li>
                                         </ul>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
@@ -187,7 +187,7 @@ scripts:
                                         <p class="lesson_note"><button type="button" aria-describedby="miles_note">Miles</button> is a 3D model with a rig. To move his arm, the timeline only needs its new angle. He doesn’t have to be drawn again for each frame.
                                             <span class="lesson_note_box is_first_line" id="miles_note">
                                                 <span>Much of the film animates its characters at only <strong>12 poses per second</strong>, each held for two frames as a stylistic choice.</span>
-                                                <span>The artists also would add hand drawn lines and other details over the 3D frames, to make it look more like a comic book.</span>
+                                                <span>The artists would also add hand-drawn lines and other details over the 3D frames, to make it look more like a comic book.</span>
                                             </span>
                                         </p>
                                     </div>
@@ -202,8 +202,8 @@ scripts:
                                     <div class="deck_piece">
                                         <p class="lesson_lead">Each stored change is a <strong>key frame</strong>. It could be an object’s position, or the pose of a whole rig.</p>
                                         <p>So that we don't have to track every vertex in a model, usually we store only the changes to its bones.</p>
-                                        <p>We also only set the poses that matter, the computer can then fill in the missing frames.</p>
-                                        <p>The pictures are ever made when the animation is then played back or finally rendered.</p>
+                                        <p>We also only set the poses that matter. The computer can then fill in the missing frames.</p>
+                                        <p>The pictures are only made when the animation is played back or finally rendered.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/Rigging/Gauntlet%20Key%20Poses.webp" alt="Four poses of a robotic hand, each with its frame number: fingers spread out, an open hand, a fist, and pointing" width="1208" height="968" loading="lazy">
@@ -293,9 +293,9 @@ scripts:
                             <div>
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
-                                        <p class="lesson_lead">Cameras or sensors follow an <strong>actor</strong>, and their movements are then recorded and then copied onto a rig.</p>
+                                        <p class="lesson_lead">Cameras or sensors follow an <strong>actor</strong>, and their movements are recorded and then copied onto a rig.</p>
                                         <p>This is very common in films and games. But it needs equipment, and an animator usually has to clean up the recording.</p>
-                                        <p>More recently video to animation software has been able to replicate this kind of tracking, but it also requires a lot of cleanup</p>
+                                        <p>More recently, video-to-animation software has been able to replicate this kind of tracking, but it also requires a lot of cleaning up.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <img src="/Assets/Images/Lessons/Animation/Planet%20Of%20The%20Apes.webp" alt="On the left, Andy Serkis in a grey capture suit, with a small camera held in front of his face. On the right, the same shot from the film, where he is Caesar the ape" width="1280" height="633" loading="lazy">
@@ -329,7 +329,7 @@ scripts:
                                 <div class="lesson_split lesson_split_wide">
                                     <div class="deck_piece">
                                         <p class="lesson_lead">Some things are too complicated to animate by hand. Instead, we can get the computer to <strong>simulate</strong> them.</p>
-                                        <p>Here, only the ball was animated, and only until it hits the wall. After which, gravity and physics collisions do the rest.</p>
+                                        <p>Here, only the ball was animated, and only until it hits the wall. After that, gravity and physics collisions do the rest.</p>
                                     </div>
                                     <figure class="lesson_figure is_large deck_piece">
                                         <video data-loop muted loop playsinline preload="none" poster="/Assets/Videos/Lessons/Physics%20Wall.webp" src="/Assets/Videos/Lessons/Physics%20Wall.mp4" width="1280" height="720" aria-label="A heavy black ball flies into a wall of orange bricks, which breaks apart and falls"></video>
@@ -354,7 +354,7 @@ scripts:
                         <h2>What we will be using</h2>
                         <p class="lesson_lead">For the purposes of this lesson, we will focus on <strong>forward kinematics</strong>.</p>
                         <p>We will pose The Boss by rotating his bones, one at a time.</p>
-                        <p>IK is often used for posing a characters legs, but it takes extra setup requiring an IK rig.</p>
+                        <p>IK is often used for posing a character’s legs, but it takes extra setup requiring an IK rig.</p>
                         <p>Whereas FK lets us start posing straight away.</p>
                     </section>
 
@@ -377,7 +377,7 @@ scripts:
                         <div class="lesson_split lesson_split_wide">
                             <div class="deck_piece">
                                 <p class="lesson_lead">What could we do to <strong>improve</strong> this?</p>
-                                <p>Here is an 8 frame animation playing back the previously mentioned step poses, four for each foot.</p>
+                                <p>Here is an 8-frame animation playing back the previously mentioned step poses, four for each foot.</p>
                                 <p>You can recognise the motion, but it looks choppy.</p>
                             </div>
                             <figure class="lesson_figure is_large deck_piece">
@@ -431,7 +431,7 @@ scripts:
                                     <div class="deck_piece">
                                         <p class="lesson_lead">We can’t rely on interpolation alone. We often add our own <strong>in-betweens</strong>, or <strong>tweens</strong>, by hand.</p>
                                         <p>The computer only knows how to get from one pose to the next. It doesn’t know how a body pushes off the ground.</p>
-                                        <p>Even with the same key poses, the tweens add to the animation, stretching the legs for take-off, and then reach for the ground before landing.</p>
+                                        <p>Even with the same key poses, the tweens add to the animation, stretching the legs for take-off, and then reaching for the ground before landing.</p>
                                     </div>
                                     <div class="lesson_demo deck_piece" data-demo="tweens">
                                         <canvas width="760" height="520" role="img" aria-label="A stick figure crouching, jumping and landing. On the timeline below, key poses are yellow diamonds, manual in-betweens are blue rings, and interpolated frames are small dots"></canvas>
@@ -484,7 +484,7 @@ scripts:
                     <section class="page_section exercise_materials exercise_1_only" id="exercise_materials_1">
                         <h2>Exercise materials</h2>
                         <div>
-                            <a class="exercise_material" href="https://www.mixamo.com/#/?page=1&amp;query=the+boss&amp;type=Character" target="_blank" rel="noopener noreferrer"><span>The Boss</span> <small>Download from Mixamo, free with an Adobe account</small></a>
+                            <a class="exercise_material" href="https://www.mixamo.com/#/?page=1&amp;query=the+boss&amp;type=Character" target="_blank" rel="noopener noreferrer"><span>The Boss</span> <small>Get it from Mixamo, free with an Adobe account</small></a>
                             <a class="exercise_material" href="/Assets/Images/Lessons/Animation/Walk%20Cycle%20Poses.png" download><span>Walk cycle poses</span> <small>Download PNG image</small></a>
                         </div>
                     </section>
@@ -544,12 +544,32 @@ scripts:
 
                     <section class="page_section exercise exercise_1_only" id="exercise_check_1">
                         <h2>Check your knowledge</h2>
-                        <p>Can you answer these without looking at the slides?</p>
-                        <ol class="lesson_numbers lesson_numbers_small">
-                            <li>What is the difference between a key frame and an in-between?</li>
-                            <li>When would inverse kinematics be more useful than forward?</li>
-                            <li>Why does the last frame need to match the first?</li>
-                            <li>In which pose of a walk is the body at its lowest, and why?</li>
+                        <p>Can you answer these without looking at the slides? Click a question to reveal its answer.</p>
+                        <ol class="lesson_numbers lesson_numbers_small lesson_answers">
+                            <li>
+                                <details>
+                                    <summary>What is the difference between a key frame and an in-between?</summary>
+                                    <p>A key frame stores a pose or value that matters, at a set time. In-betweens are the frames that get you from one key pose to the next. The computer can fill them in, or you can add your own by hand.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>When would inverse kinematics be more useful than forward?</summary>
+                                    <p>When the end of a limb has to stay put, such as a foot on the ground or a hand on a door. You place the hand or foot, and the computer works out the rest.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>Why does the last frame need to match the first?</summary>
+                                    <p>So that the walk can repeat without a jump. The animation then ends one frame before the matching pose, so the same pose isn’t shown twice.</p>
+                                </details>
+                            </li>
+                            <li>
+                                <details>
+                                    <summary>In which pose of a walk is the body at its lowest, and why?</summary>
+                                    <p>The down pose, just after contact. The front knee bends to take the weight of the body.</p>
+                                </details>
+                            </li>
                         </ol>
                         <a class="page_button" href="?view=complex#slide_task" data-view-link="complex">Back to the slides</a>
                     </section>

@@ -1,0 +1,172 @@
+/* Dev Log.css: the list of posts (DevLog.html), a post (_layouts/post.html), and the parametric renderer */
+
+/* ----- List of posts ----- */
+
+#content_container .page_content .post_list
+{
+    display: grid;
+    gap: 28px;
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+#content_container .page_content .post_entry
+{
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    gap: 28px;
+    align-items: center;
+    margin: 0;
+    padding: 18px;
+    background-color: #00000066;
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-left: 3px solid var(--UI_chrome_accent_colour);
+    border-radius: 5px;
+    box-shadow: 0 0 10px black;
+    transition: border-color 0.2s ease;
+
+    &:is(:hover, :focus-within) { border-color: var(--UI_chrome_accent_colour); }
+
+    .page_image { margin: 0; }
+    img { display: block; width: 100%; height: auto; border-radius: 5px; }
+    h2 { margin: 4px 0 10px; padding: 0; border: 0; background: none; font-size: var(--font_size_xl); text-decoration: none; }
+    h2::after { content: none; }
+    h2 a:not([class]), h2 a:not([class]):visited { color: inherit; text-decoration: none; }
+    h2 a::after { content: ""; position: absolute; inset: 0; }        /* the whole entry can be clicked */
+    h2 a:focus-visible { outline: none; }
+    &:has(h2 a:focus-visible) { outline: 2px solid var(--UI_hightlight_secondary_colour); outline-offset: 3px; }
+    p { margin: 0; }
+}
+
+@media (max-width: 800px)
+{
+    #content_container .page_content .post_entry { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+}
+
+/* ----- A post ----- */
+
+#content_container .page_content .post { max-width: 1000px; margin-inline: auto; }
+
+#content_container .page_content .post_text
+{
+    margin: 28px 0 48px;
+
+    h2 { margin-top: 52px; font-size: var(--font_size_xl); }
+
+    pre
+    {
+        margin: 20px 0;
+        padding: 16px 20px;
+        overflow-x: auto;
+        background-color: var(--UI_chrome_back_colour);
+        border: 1px solid var(--UI_chrome_line_colour);
+        border-radius: 5px;
+        color: whitesmoke;
+        line-height: 1.7;
+    }
+
+    code { color: whitesmoke; font-family: var(--font_mono); font-size: var(--font_size_sm); letter-spacing: 0; }
+    :is(p, li) > code { padding: 1px 6px; background-color: var(--UI_chrome_front_colour); border: 1px solid var(--UI_chrome_line_colour); border-radius: 3px; }
+}
+
+/* ----- The renderer ----- */
+
+#content_container .page_content .parametric
+{
+    margin: 28px 0;
+    overflow: hidden;
+    background-color: var(--UI_chrome_front_colour);
+    border: 1px solid var(--UI_chrome_line_colour);
+    border-radius: 5px;
+    box-shadow: 0 0 10px black;
+
+    canvas { display: block; width: 100%; aspect-ratio: 16 / 9; background-color: #020708; cursor: grab; }
+    canvas:active { cursor: grabbing; }
+    &.is_unavailable > :not(.parametric_message) { display: none; }
+
+    button
+    {
+        min-height: 36px;
+        padding: 6px 14px;
+        background-color: var(--UI_chrome_back_colour);
+        border: 1px solid var(--UI_chrome_line_colour);
+        border-radius: 5px;
+        color: var(--UI_chrome_text_colour);
+        font-family: var(--font_mono);
+        font-size: var(--font_size_sm);
+        cursor: pointer;
+        transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+
+        &:is(:hover, :focus-visible, [aria-pressed="true"]) { color: whitesmoke; background-color: var(--UI_chrome_hover_colour); border-color: var(--UI_chrome_accent_colour); }
+        &:focus-visible { outline: 2px solid var(--UI_hightlight_secondary_colour); outline-offset: 2px; }
+    }
+
+    label
+    {
+        display: grid;
+        align-items: center;
+        gap: 12px;
+        color: var(--UI_chrome_text_colour);
+        font-family: var(--font_mono);
+        font-size: var(--font_size_sm);
+    }
+
+    textarea
+    {
+        display: block;
+        overflow: hidden;
+        resize: none;
+        line-height: 1.5;
+        box-sizing: border-box;
+        width: 100%;
+        min-width: 0;
+        padding: 8px 12px;
+        background-color: var(--UI_chrome_back_colour);
+        border: 1px solid var(--UI_chrome_line_colour);
+        border-radius: 5px;
+        color: whitesmoke;
+        font-family: var(--font_mono);
+        font-size: var(--font_size_md);
+
+        &:focus { outline: none; border-color: var(--UI_hightlight_secondary_colour); }
+        &[aria-invalid] { border-color: #d98a5b; }
+    }
+
+    input[type="range"] { width: 100%; min-width: 0; height: 24px; margin: 0; color-scheme: dark; accent-color: var(--UI_hightlight_secondary_colour); cursor: pointer; }
+    output { text-align: right; }
+}
+
+#content_container .page_content :is(.parametric_presets, .parametric_buttons)
+{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 12px 16px;
+}
+
+#content_container .page_content .parametric_presets { border-bottom: 1px solid var(--UI_chrome_line_colour); }
+#content_container .page_content .parametric_buttons { padding-bottom: 16px; }
+
+/* Room is kept for it, so nothing moves while an equation is being typed */
+#content_container .page_content .parametric_message { min-height: 1.5em; margin: 0; padding: 8px 16px 0; color: #eba67d; font-size: var(--font_size_sm); line-height: 1.5; }
+
+#content_container .page_content .parametric_equations
+{
+    display: grid;
+    gap: 8px;
+    padding: 6px 16px 8px;
+    label { grid-template-columns: 2.2em 1fr; }
+}
+
+#content_container .page_content .parametric_sliders
+{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 32px;
+    padding: 8px 16px;
+    label { grid-template-columns: 6em 1fr 3.4em; }
+
+    @media (max-width: 800px) { grid-template-columns: minmax(0, 1fr); }
+}

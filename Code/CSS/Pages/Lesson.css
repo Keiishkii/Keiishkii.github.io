@@ -267,6 +267,45 @@
     &.lesson_numbers_small li { font-size: clamp(17px, min(1.45vw, 2.6vh), 24px); }
 }
 
+/* The questions at the end of an exercise. Each is a <details>, which opens to show its answer */
+#content_container_center #content_container .page_content .page_section .lesson_answers
+{
+    margin-bottom: 24px;
+
+    summary
+    {
+        position: relative;
+        padding-right: 2em;
+        list-style: none;
+        cursor: pointer;
+
+        &::-webkit-details-marker { display: none; }
+        &::before { content: ""; position: absolute; inset: -0.5em 0 -0.5em -2.2em; }       /* the whole row can be clicked */
+        &::after        /* a plus, then a minus */
+        {
+            content: "+" / "";
+            position: absolute;
+            top: 0;
+            right: 0.5em;
+            color: var(--UI_chrome_accent_colour);
+            font-family: var(--font_mono);
+        }
+        &:hover::before { background-color: color-mix(in srgb, var(--UI_hightlight_secondary_colour) 7.8%, transparent); }
+        &:focus-visible { outline: none; }
+        &:focus-visible::before { outline: 2px solid var(--UI_hightlight_secondary_colour); outline-offset: -2px; }
+    }
+
+    details[open] > summary::after { content: "−" / ""; }
+
+    p
+    {
+        margin: 0.6em 2em 0 0;
+        color: var(--UI_hightlight_secondary_colour);
+        font-size: 1em;
+        line-height: 1.45;
+    }
+}
+
 /* Questions that show their answer when clicked (Lesson Questions.js). The rows are all as high as the tallest, and
    room is kept for the answers, so nothing moves when one is shown */
 #content_container_center #content_container .page_content .page_section .lesson_questions

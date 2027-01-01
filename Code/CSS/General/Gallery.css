@@ -130,7 +130,7 @@
     pointer-events: none;
 }
 
-/* On the pieces that open as a 3D model */
+/* On the pieces that open as a 3D model, a storyboard, or several drawings */
 #content_container .page_content .gallery_tile_badge
 {
     position: absolute;
@@ -367,6 +367,54 @@ html:has(.gallery_viewer[open])
     .gallery_viewer_model { transition: none; }
 }
 
+/* ----- Pieces with several drawings: a button for each, beside the one on show ----- */
+
+.gallery_viewer_views { display: none; }
+
+.has_views .gallery_viewer_views
+{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    box-sizing: border-box;
+    width: 190px;
+    padding: 18px;
+}
+
+.gallery_viewer .gallery_viewer_views button { text-align: left; }
+
+.gallery_viewer_frame.has_views
+{
+    display: grid;
+    grid-template-columns: auto auto;
+}
+
+.has_views .gallery_viewer_bar { grid-column: 1 / -1; }
+
+/* Always square, so that the viewer does not change size between drawings */
+.has_views .gallery_viewer_image
+{
+    width: min(90vw - 190px, 100vh - 170px);
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background-color: white;
+}
+
+@media (max-width: 800px)
+{
+    .gallery_viewer_frame.has_views { grid-template-columns: auto; }
+
+    .has_views .gallery_viewer_views
+    {
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: auto;
+        padding: 10px 12px;
+    }
+
+    .has_views .gallery_viewer_image { width: min(90vw, 100vh - 230px); }
+}
+
 /* ----- Storyboards: the moves, the one playing, what it is, and its frames underneath ----- */
 
 .gallery_storyboard { display: none; }
@@ -395,7 +443,8 @@ html:has(.gallery_viewer[open])
 .gallery_viewer .gallery_storyboard_moves button { text-align: left; }
 .gallery_viewer .gallery_storyboard_moves button:last-child { margin-top: 12px; }     /* the weapon, apart from its moves */
 
-.gallery_viewer .gallery_storyboard_moves button[aria-pressed="true"]
+.gallery_viewer .gallery_storyboard_moves button[aria-pressed="true"],
+.gallery_viewer .gallery_viewer_views button[aria-pressed="true"]
 {
     color: whitesmoke;
     background-color: var(--UI_chrome_hover_colour);

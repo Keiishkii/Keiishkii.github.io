@@ -5,6 +5,8 @@
 #   alt      describes the picture for people who cannot see it
 #   size     the size of the thumbnail (600 x 600 if it is left out)
 #   model    the piece in the 3D gallery that was made from it, which it links to (optional)
+#   views    when a piece has more than one drawing: each one's name, file and alt, which get a button each (optional).
+#            The first is the piece's main picture
 #   text     for a weapon: what it is, in a sentence or two
 #   moves    for a weapon: its storyboards. Each has a name, how many frames it has, and what happens in it.
 #            Its frames are side by side in one picture: <folder>/Storyboards/<weapon>/<move>.webp
@@ -39,6 +41,18 @@ characters:
       series: Static Void
       alt: "Static Void concept art: the Theta Shell"
       size: [483, 604]
+    - name: Protagonist
+      file: Deep Dark Protagonist
+      series: The Deep Dark
+      alt: "The Deep Dark character art: a dark-skinned, moth-like figure with feathered antennae, four arms, heavy golden armour on one side, and tattered wings that glow like embers"
+      model: Player Character
+      views:
+        - name: Concept art
+          file: Deep Dark Protagonist
+          alt: "The Deep Dark character art: a dark-skinned, moth-like figure with feathered antennae, four arms, heavy golden armour on one side, and tattered wings that glow like embers"
+        - name: T-pose
+          file: Deep Dark Protagonist T-Pose
+          alt: "A red line drawing of the same character from the front, with all four arms held out to the sides, as a guide for modelling"
 
 weapons:
   folder: /Assets/Images/Gallery Images/Concept Art/Game Studio Project
