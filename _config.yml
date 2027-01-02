@@ -19,6 +19,8 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - README.md
+  - Run.sh
+  - Run.bat
   - .idea
   - vendor
   - .bundle

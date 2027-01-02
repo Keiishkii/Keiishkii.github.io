@@ -1,0 +1,70 @@
+{%- comment -%}
+    Details about the page for search engines, in the form they ask for (schema.org, as JSON-LD): who the site is about
+    (_data/person.yml), and whether the page is the profile, a lesson, a dev log post or any other page. Visitors don't see it.
+    Lessons get their level from _data/lessons.yml. To check a page: https://search.google.com/test/rich-results
+{%- endcomment -%}
+{%- assign person = site.data.person -%}
+{%- assign home = "/" | absolute_url -%}
+{%- assign person_id = home | append: "#person" -%}
+{%- assign site_id = home | append: "#website" -%}
+{%- assign lesson = nil -%}
+{%- for software in site.data.lessons -%}{%- for subject in software.children -%}{%- for entry in subject.children -%}
+{%- if entry.url == page.url -%}{%- assign lesson = entry -%}{%- assign lesson_software = software.label -%}{%- endif -%}
+{%- endfor -%}{%- endfor -%}{%- endfor %}
+    <script type = "application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": {{ person_id | jsonify }},
+          "name": {{ person.name | jsonify }},
+          "alternateName": {{ person.alternate_name | jsonify }},
+          "url": {{ home | jsonify }},
+          "jobTitle": {{ person.job_titles | jsonify }},
+          "worksFor": [{% for place in person.works_for %}{ "@type": {{ place.type | jsonify }}, "name": {{ place.name | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+          "alumniOf": { "@type": "CollegeOrUniversity", "name": {{ person.studied_at | jsonify }} },
+          "knowsAbout": {{ person.knows_about | jsonify }},
+          "sameAs": {{ person.accounts | jsonify }}
+        },
+        {
+          "@type": "WebSite",
+          "@id": {{ site_id | jsonify }},
+          "url": {{ home | jsonify }},
+          "name": {{ person.name | jsonify }},
+          "alternateName": {{ site.site_name | jsonify }},
+          "inLanguage": "en-GB",
+          "publisher": { "@id": {{ person_id | jsonify }} }
+        },
+        {
+          "@id": {{ canonical | append: "#page" | jsonify }},
+          "url": {{ canonical | jsonify }},
+          "name": {{ page.title | default: person.name | jsonify }},
+          "description": {{ description | jsonify }},
+          "image": {{ image | absolute_url | jsonify }},
+          "inLanguage": "en-GB",
+          "isPartOf": { "@id": {{ site_id | jsonify }} },
+          {%- if page.url == "/" %}
+          "@type": "ProfilePage",
+          "mainEntity": { "@id": {{ person_id | jsonify }} }
+          {%- elsif page.layout == "post" %}
+          "@type": "BlogPosting",
+          "headline": {{ page.title | jsonify }},
+          "datePublished": {{ page.date | date: "%Y-%m-%d" | jsonify }},
+          "author": { "@id": {{ person_id | jsonify }} }
+          {%- elsif lesson %}
+          "@type": ["WebPage", "LearningResource"],
+          "learningResourceType": "Lesson",
+          "educationalLevel": {{ lesson.level | jsonify }},
+          "teaches": {{ lesson.about | jsonify }},
+          "about": {{ lesson_software | jsonify }},
+          "isAccessibleForFree": true,
+          "author": { "@id": {{ person_id | jsonify }} }
+          {%- else %}
+          "@type": "WebPage",
+          "author": { "@id": {{ person_id | jsonify }} }
+          {%- endif %}
+        }
+      ]
+    }
+    </script>

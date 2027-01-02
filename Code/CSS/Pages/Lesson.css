@@ -1,5 +1,5 @@
 /* Lesson.css
-   Parts used by the lessons (e.g. Lessons/VertexShaderGraphs.html): slide layouts, live demos and exercises.
+   Parts used by the lessons (e.g. Pages/Lessons/VertexShaderGraphs.html): slide layouts, live demos and exercises.
    Colours are the site's own. Load after Deck.css: #content_container_center is included so these outrank it. */
 
 /* ----- Layouts ----- */
@@ -152,7 +152,7 @@
 }
 #content_container_center #content_container .page_content .page_section p.lesson_pair_note { max-width: none; margin-top: clamp(12px, 3vh, 32px); }
 
-/* The stages of rendering (_includes/lesson-pipeline.html) */
+/* The stages of rendering (_includes/lessons/lesson-pipeline.html) */
 #content_container .page_content .lesson_pipeline
 {
     display: block;
@@ -1206,7 +1206,7 @@ html[data-view="riddle"] { overflow: hidden; }
 }
 .deck_on #content_container .page_content .lesson_figure:has(+ .lesson_poses) img { @media (max-height: 760px) and (min-width: 801px) { max-height: 29vh; } }
 
-/* A shader graph that is built up step by step (_includes/crystal-graph.html), beside what it makes */
+/* A shader graph that is built up step by step (_includes/lessons/crystal-graph.html), beside what it makes */
 #content_container .page_content .lesson_build
 {
     display: grid;

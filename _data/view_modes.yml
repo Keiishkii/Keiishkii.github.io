@@ -1,5 +1,5 @@
 # The views of a page with "view_modes: true". A page can list its own in the same form instead,
-# e.g. Lessons/VertexShaderGraphs.html. The first is the one it opens in.
+# e.g. Pages/Lessons/VertexShaderGraphs.html. The first is the one it opens in.
 # The keys are fixed (simple, complex, riddle, exercise_1 to exercise_4: see Viewing Modes.css); the labels can be anything.
 # Add a "short" label for phones if the full ones don't fit.
 - key: simple

@@ -3,7 +3,7 @@
     The frame shared by every page: head, fonts, shared stylesheets and scripts, title bar, navigation,
     background and footer. A page supplies only its content, and sets these in its front matter:
 
-      title:          shown in the tab before the site title (leave out on the home page)
+      title:          shown in the tab before my name (leave out on the home page, which has the full site title)
       description:    for search results and link previews
       image:          link preview image, e.g. /Assets/Images/Page%20Images/Cleansheet%20VR.jpg
       image_alt:      optional description of that image
@@ -18,7 +18,8 @@
       permalink:      the page's address, without ".html", e.g. /INCISIV
 {%- endcomment -%}
 {%- if page.title -%}
-    {%- assign full_title = page.title | append: " - " | append: site.title -%}
+    {%- comment -%} Only the name after it: search results cut titles off at about 60 characters {%- endcomment -%}
+    {%- assign full_title = page.title | append: " | Charlie Lloyd-Buckingham" -%}
     {%- assign share_title = page.title | append: " - Charlie Lloyd-Buckingham" -%}
 {%- else -%}
     {%- assign full_title = site.title -%}
@@ -41,7 +42,7 @@
     <!-- Security policy. GitHub Pages can't send custom headers, so this is the meta-tag form. It is left out of
          local builds ("jekyll serve"), where it would block the live-reload script. If a page needs something
          from another site (a new embed, font or script), add that site to the matching list here. -->
-    <meta http-equiv = "Content-Security-Policy" content = "default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta http-equiv = "Content-Security-Policy" content = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     {%- endif %}
     <title>{{ full_title | escape }}</title>
     <link rel = "icon" type = "image/png" href = "/Assets/Images/Icons/Favicon.png">
@@ -66,13 +67,15 @@
     <meta property = "og:image:alt" content = "{{ page.image_alt | escape }}">
     {%- endif %}
     <meta name = "twitter:card" content = "{{ page.twitter_card | default: 'summary_large_image' }}">
+    {%- include structured-data.html %}
     {%- endif %}
     <!--#endregion [ Page Meta ] -->
 
     <!--#region [ Fonts ]  -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- Fetched early, as every page uses these two. The rest are fetched when needed (Fonts.css) -->
+    <link rel = "preload" href = "/Assets/Fonts/Space%20Grotesk%20-%20Latin.woff2" as = "font" type = "font/woff2" crossorigin>
+    <link rel = "preload" href = "/Assets/Fonts/IBM%20Plex%20Sans%20-%20Latin.woff2" as = "font" type = "font/woff2" crossorigin>
+    <link rel = "stylesheet" href = "/Code/CSS/Data/Fonts.css">
     <!--#endregion [ Fonts ] -->
 
     <!--#region [ Stylesheets ]  -->

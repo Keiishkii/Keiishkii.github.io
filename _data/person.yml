@@ -1,0 +1,17 @@
+# Who the site is about, for search engines (_includes/structured-data.html). Visitors don't see it, so keep it in step
+# with the profile page: change it when a job or an account does.
+
+name: Charlie Lloyd-Buckingham
+alternate_name: Keiishkii
+job_titles:
+  - Course Lead, Games and Animation
+  - Director and Lead Game Developer
+works_for:
+  - { type: CollegeOrUniversity, name: Brighton Met College }
+  - { type: Organization, name: Grimoire Mathematica }
+studied_at: Bournemouth University
+knows_about: [Game development, Software engineering, Virtual reality, Unity, C#, C++, HLSL, Compute shaders, Blender, Teaching]
+accounts:
+  - https://github.com/Keiishkii/
+  - https://www.youtube.com/user/keiishkii/
+  - https://www.linkedin.com/in/charlie-lloyd-buckingham-4b645b169/

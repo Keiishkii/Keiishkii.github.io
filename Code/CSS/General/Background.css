@@ -33,8 +33,12 @@ body
     background-position: center;
 }
 
+/* Darkens the edges. It is drawn here as it has no detail, so there is no picture to load. The oval's size follows the
+   background picture's, which covers the window: by width (cqw) or by height (cqh), whichever is larger */
 #shadow_container
 {
+    container-type: size;
+
     position: fixed;
     height: 100%;
     width: 100%;
@@ -44,7 +48,13 @@ body
 
 #shadow_image
 {
-    background-image: url('/Assets/Images/Backgrounds/Shadow.webp');
+    background-image: radial-gradient(
+        ellipse max(71.31cqw, 124.75cqh) max(41.60cqw, 72.78cqh) at center,
+        rgb(0 0 0 / 0.004) 0.0%, rgb(0 0 0 / 0.004) 10.6%, rgb(0 0 0 / 0.015) 19.6%, rgb(0 0 0 / 0.041) 25.1%,
+        rgb(0 0 0 / 0.086) 29.6%, rgb(0 0 0 / 0.140) 33.0%, rgb(0 0 0 / 0.244) 37.4%, rgb(0 0 0 / 0.309) 39.7%,
+        rgb(0 0 0 / 0.553) 47.5%, rgb(0 0 0 / 0.616) 49.7%, rgb(0 0 0 / 0.670) 52.0%, rgb(0 0 0 / 0.718) 54.2%,
+        rgb(0 0 0 / 0.755) 56.4%, rgb(0 0 0 / 0.784) 58.7%, rgb(0 0 0 / 0.816) 62.0%, rgb(0 0 0 / 0.842) 66.5%,
+        rgb(0 0 0 / 0.858) 72.1%, rgb(0 0 0 / 0.871) 100.0%);
     position: relative;
     display: block;
     background-position: center;

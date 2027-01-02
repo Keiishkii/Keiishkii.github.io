@@ -33,7 +33,7 @@
     /*endregion*/
 
     /*#region [ Font Families ]*/
-    /* Three roles. Space Grotesk, IBM Plex Sans and IBM Plex Mono are loaded from Google Fonts in each page's <head>. */
+    /* Three roles. Space Grotesk, IBM Plex Sans and IBM Plex Mono are in Assets/Fonts, and set up in Fonts.css. */
     --font_display: 'Space Grotesk', 'Segoe UI', sans-serif;                           /* titles, headers, labels, buttons */
     --font_body: 'IBM Plex Sans', 'Segoe UI', Tahoma, sans-serif;                   /* paragraphs and lists */
     --font_mono: 'IBM Plex Mono', 'Cascadia Code', Consolas, 'DejaVu Sans Mono', monospace;  /* code */
