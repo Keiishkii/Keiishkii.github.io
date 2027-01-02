@@ -37,7 +37,6 @@
               url: /DeepDarkPrototype
             - label: World Generation
               url: /DeepDarkWorldGeneration
-              draft: true
             - label: Player Controller and Lock-on
               url: /DeepDarkPlayerController
               draft: true
