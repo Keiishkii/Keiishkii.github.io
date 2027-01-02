@@ -1,0 +1,40 @@
+/* Game Player.css: a Unity web build filling its frame (PrototypePlayer.html) */
+
+html, body
+{
+    height: 100%;
+    margin: 0;
+    overflow: hidden;
+    background: #0B0F0F;
+}
+
+/* Drawn at 1920 x 1080, as the game was made for, and scaled to fit */
+#unity-canvas
+{
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    outline: none;
+}
+
+#loading
+{
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 20px;
+
+    background: #0B0F0F;
+    color: #D5E0DD;
+    font: 16px/1.5 system-ui, sans-serif;
+    text-align: center;
+}
+
+#loading p { margin: 0; }
+#loading progress { width: min(320px, 70%); accent-color: #5FB59E; }
+#loading[hidden], #loading progress[hidden] { display: none; }

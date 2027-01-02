@@ -1,15 +1,15 @@
 ---
-# EXAMPLE PAGE: the text is lorem ipsum. Before it goes live: write the text and the description, swap the
-# placeholder pictures, and remove "robots" and "sitemap" here and "draft" from its entry in _data/navigation.yml
+# DRAFT PAGE: the ending is still to come. Before it goes live: remove "robots" and "sitemap" here and "draft" from its entry in _data/navigation.yml
 layout: default
 title: World Generation - The Deep Dark
 permalink: /DeepDarkWorldGeneration
-description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+description: "How the world of The Deep Dark is built, from the hand-made map of the game jam prototype to the procedural generation of the full game."
 image: /Assets/Images/Page%20Images/The%20Deep%20Dark.png
 robots: noindex
 sitemap: false
 styles:
   - /Code/CSS/General/Code%20Window.css
+  - /Code/CSS/General/Flow%20Diagram.css
 ---
 <!-- Page Content -->
 <main id="content_container_root">
@@ -22,90 +22,278 @@ styles:
 
             <!-- Content -->
             <section class="content">
-                <article class="page_content page_roomy">
+                <article class="page_content page_roomy page_reading">
 
-                    <!-- The finished result -->
                     <section class="page_section" id="section_overview">
                         <h2>World Generation</h2>
-                        <p class="page_meta">Lorem ipsum | Dolor sit amet</p>
-                        <figure class="page_figure page_banner">
-                            <div class="page_image"><img src="/Assets/Images/Page Images/Placeholder Video.svg" alt="Placeholder: A world being generated" loading="lazy" width="1600" height="900"></div>
-                            <figcaption>A world being generated</figcaption>
-                        </figure>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
+                        <p class="page_meta">The Deep Dark | Grimoire Mathematica</p>
+                        <p>This page follows my journey to the solutions I now use for The Deep Dark’s world generation and rendering, dead ends included. If you would rather skip to a specific part, use the buttons below.</p>
                         <ul class="page_tags"><li>Unity</li><li>Compute Shaders</li><li>HLSL</li><li>Procedural Generation</li><li>Editor Tooling</li></ul>
+                        <nav class="page_links page_jump" aria-label="Sections on this page">
+                            <a class="page_button" href="#section_prototype">The Game Jam Prototype</a>
+                            <a class="page_button" href="#section_real_project">Building a Cave from Nodes</a>
+                            <a class="page_button" href="#section_final">Moving to 3D Chunks</a>
+                            <a class="page_button" href="#section_performance">Performance</a>
+                        </nav>
                     </section>
 
-                    <!-- The problem -->
-                    <section class="page_section" id="section_problem">
-                        <h2>The Problem</h2>
-                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-                        <ul>
-                            <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</li>
-                            <li>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.</li>
-                            <li>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</li>
-                        </ul>
-                    </section>
-
-                    <!-- How it works -->
-                    <section class="page_section" id="section_how">
-                        <h2>How It Works</h2>
-                        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
-                        <h3>1. Lorem ipsum</h3>
-                        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-                        <figure class="page_figure page_banner">
-                            <div class="page_image"><img src="/Assets/Images/Page Images/Placeholder Picture.svg" alt="Placeholder: A diagram of the first stage" loading="lazy" width="1600" height="900"></div>
-                            <figcaption>A diagram of the first stage</figcaption>
-                        </figure>
-                        <h3>2. Dolor sit amet</h3>
-                        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.</p>
-                        <figure class="page_figure page_banner">
-                            <div class="page_image"><img src="/Assets/Images/Page Images/Placeholder Picture.svg" alt="Placeholder: The same place after the second stage" loading="lazy" width="1600" height="900"></div>
-                            <figcaption>The same place after the second stage</figcaption>
-                        </figure>
-                        <h3>3. Consectetur adipiscing</h3>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
-                        <figure class="page_figure page_banner">
-                            <div class="page_image"><img src="/Assets/Images/Page Images/Placeholder Picture.svg" alt="Placeholder: The finished terrain" loading="lazy" width="1600" height="900"></div>
-                            <figcaption>The finished terrain</figcaption>
-                        </figure>
-                    </section>
-
-                    <!-- Code -->
-                    <section class="page_section" id="section_code">
-                        <h2>In the Code</h2>
-                        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
-                        <figure class="page_code page_code_sample" aria-label="Placeholder code, to be replaced with a real compute shader">
-                            <figcaption class="page_code_title"><span>LoremIpsum.compute</span><span>HLSL</span></figcaption>
-                            <pre><code class="code_lines"><span class="code_line"><span class="tok_kw">#pragma</span> kernel <span class="tok_fn">LoremIpsum</span></span>
-<span class="code_line"></span>
-<span class="code_line"><span class="tok_type">RWStructuredBuffer</span>&lt;<span class="tok_type">float</span>&gt; _Dolor;</span>
-<span class="code_line"></span>
-<span class="code_line">[<span class="tok_fn">numthreads</span>(<span class="tok_num">8</span>, <span class="tok_num">8</span>, <span class="tok_num">1</span>)]</span>
-<span class="code_line"><span class="tok_kw">void</span> <span class="tok_fn">LoremIpsum</span>(<span class="tok_type">uint3</span> id : SV_DispatchThreadID)</span>
+                    <!-- The game jam prototype -->
+                    <section class="page_section" id="section_prototype">
+                        <h2>The Game Jam Prototype</h2>
+                        <p>I can describe how the prototype’s world generator worked in two words: “It didn’t”. Sarcasm aside, during the game jam we didn’t have nearly enough time to look into any form of fancy world generation, which is quite noticeable from the lacklustre level design. What we did have, however, was the start of the rendering system that would eventually become what is now used in our ‘World Authoring Tool’.</p>
+                        <p>To avoid the unnecessary memory and processing of thousands of game objects representing the cells within our scene, we avoided using game objects entirely, instead opting to render things directly using the <code>Graphics</code> class.</p>
+                        <figure class="page_code page_code_sample page_code_compact" aria-label="Code from GridManager.cs">
+                            <figcaption class="page_code_title"><span>GridManager.cs</span><span>C#</span></figcaption>
+                            <pre><code class="code_lines"><span class="code_line"><span class="tok_kw">public</span> <span class="tok_kw">void</span> <span class="tok_fn">OnRender</span>()</span>
 <span class="code_line">{</span>
-<span class="code_line">    _Dolor[id.x] = <span class="tok_num">0.0</span>;</span>
+<span class="code_line">    <span class="tok_type">Vector2</span> position = <span class="tok_type">Vector2</span>.zero;</span>
+<span class="code_line"></span>
+<span class="code_line">    <span class="tok_kw">if</span> (<span class="tok_type">CameraController</span>.Instance <span class="tok_kw">is</span> { } cameraController) position = cameraController.Position;</span>
+<span class="code_line">    <span class="tok_type">List</span>&lt;<span class="tok_type">ICell</span>&gt; cells = _mapData.<span class="tok_fn">GetCellListForRendering</span>(position);</span>
+<span class="code_line"></span>
+<span class="code_line">    <span class="tok_kw">foreach</span> (<span class="tok_kw">var</span> cell <span class="tok_kw">in</span> cells) cell.<span class="tok_fn">Render</span>();</span>
+<span class="code_line">    <span class="tok_kw">foreach</span> (<span class="tok_kw">var</span> cell <span class="tok_kw">in</span> cells) cell.<span class="tok_fn">RenderShadow</span>();</span>
 <span class="code_line">}</span></code></pre>
                         </figure>
-                        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.</p>
+                        <figure class="page_code page_code_sample page_code_compact" aria-label="Code from IDefaultCell.cs">
+                            <figcaption class="page_code_title"><span>IDefaultCell.cs</span><span>C#</span></figcaption>
+                            <pre><code class="code_lines"><span class="code_line"><span class="tok_kw">public</span> <span class="tok_kw">override</span> <span class="tok_kw">void</span> <span class="tok_fn">Render</span>()</span>
+<span class="code_line">{</span>
+<span class="code_line">    <span class="tok_type">Matrix4x4</span> matrix = <span class="tok_type">Matrix4x4</span>.<span class="tok_fn">TRS</span>(WorldPosition, <span class="tok_type">Quaternion</span>.identity, <span class="tok_type">Vector3</span>.one);</span>
+<span class="code_line"></span>
+<span class="code_line">    <span class="tok_type">Mesh</span> mesh = MaterialMeshData.mesh;</span>
+<span class="code_line">    <span class="tok_type">Material</span>[] materials = MaterialMeshData.materials;</span>
+<span class="code_line"></span>
+<span class="code_line">    <span class="tok_kw">for</span> (<span class="tok_kw">int</span> subMeshIndex = <span class="tok_num">0</span>; subMeshIndex &lt; mesh.subMeshCount; subMeshIndex++)</span>
+<span class="code_line">    {</span>
+<span class="code_line">        <span class="tok_type">RenderParams</span> renderParams = <span class="tok_kw">new</span> (materials[subMeshIndex]);</span>
+<span class="code_line">        <span class="tok_type">Graphics</span>.<span class="tok_fn">RenderMesh</span>(renderParams, mesh, subMeshIndex, matrix);</span>
+<span class="code_line">    }</span>
+<span class="code_line">}</span></code></pre>
+                        </figure>
+                        <p>This was my first time using the <code>Graphics</code> class, and if you have used it before, you too may have noticed some red flags. Primarily, that every cell in the game was rendered one after another, with no instancing involved whatsoever. But for the purpose of our little 2D game jam project, this worked great. The code was designed so that different cells could override the base <code>Render()</code> function and use their own mesh, even modifying the shadow rendering too if the cell had a special property that could affect it.</p>
+                        <p>The cells were then built on start via a JSON file containing the map’s save data. This was a bit of pre-planning to allow map states to be saved between sessions, though in a horribly inefficient way. We could then modify this through custom editor tools to “design” the cave by hand. In the end, we settled on a very simple large open area to save time and focus on the more important aspect of the game: the shadow propagation.</p>
+                        <!-- Only the start of the file: all 70,231 lines would slow the page down. The button below has the rest -->
+                        <figure class="page_code page_code_sample page_code_compact page_code_scroll">
+                            <figcaption class="page_code_title"><span>Save Data.json</span><span>First 250 of 70,231 lines</span></figcaption>
+                            <pre tabindex="0" role="region" aria-label="The start of Save Data.json"><code class="code_lines">{% include deep-dark-save-data.html %}</code></pre>
+                        </figure>
+                        <div class="page_links"><a class="exercise_material" href="/Assets/Documents/Deep-Dark-Save-Data.json" download><span>Download the full save file</span> <small>JSON, 2 MB</small></a></div>
                     </section>
 
-                    <!-- What went wrong -->
-                    <section class="page_section" id="section_lessons">
-                        <h2>What I’d Do Differently</h2>
-                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-                        <p>Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt.</p>
+                    <!-- The full game -->
+                    <section class="page_section" id="section_real_project">
+                        <h2>Building a Cave from Nodes</h2>
+                        <p>When we started working on the project again, I scrapped everything from the old design and began to build again, fresh with the lessons I had learnt. My first action was to properly decide what the real target was going to be for the world generator: what was it that I was going to be building towards? This started off with me drawing some very crude scenes for the different biomes inside the cave, letting me know what they would ideally look like. One such biome was a large open cavern with a narrow walkway crossing a bottomless pit of shadow. This was the key target: a scene with clear elevation differences, and a vastly different look to what our flat prototype had gone with.</p>
+                        <figure class="page_figure page_figure_small">
+                            <div class="page_image"><img src="/Assets/Images/Project Images/The Deep Dark/Chasm Sketch.webp" alt="A rough line sketch of a large cavern: stalactites above, and a narrow path winding across a deep pit towards an opening in the far wall" loading="lazy" width="800" height="600"></div>
+                            <figcaption>My sketch of the chasm</figcaption>
+                        </figure>
+                        <p>Initially, I still stuck with the solution being two-dimensional, assuming I could get around the height issues using different cell types. This led me to a solution we are now using, though at this point still in 2D: using points to generate a path through the cave. Each point would act as a node that could branch off into side caverns. This would guarantee at least one direct central shaft from the start of the cave to its end.</p>
+                        <p>Once we had the path, I just had to get the nodes connected. I gave each node a radius and connected them together in a chain, with their edges attached from the outside of their radii. Circles were great, but for the game to work with the shadow simulation, I needed to convert back to cells. For this, I started by generating textures based on samples from the path.</p>
+                        <!-- Drawn with the same maths as IsInRadiiProjection, from the 2024 version of Intersections.hlsl -->
+                        <figure class="page_figure page_figure_whole page_geometry">
+                            <ol>
+                                <li>
+                                    <svg viewBox="0 0 262 232" role="img" aria-label="Two circles of different sizes on a path. Lines join their tops and their bottoms, cutting through both circles."><circle class="geo_node" cx="44" cy="113" r="30"/><circle class="geo_node" cx="164" cy="113" r="84"/><line class="geo_guide" x1="44" y1="113" x2="164" y2="113"/><line class="geo_guide" x1="44" y1="83" x2="44" y2="143"/><line class="geo_guide" x1="164" y1="29" x2="164" y2="197"/><line class="geo_line" x1="44" y1="83" x2="164" y2="29"/><line class="geo_line" x1="44" y1="143" x2="164" y2="197"/><circle class="geo_dot" cx="44" cy="83" r="3"/><circle class="geo_dot" cx="164" cy="29" r="3"/><circle class="geo_dot" cx="44" cy="143" r="3"/><circle class="geo_dot" cx="164" cy="197" r="3"/><text x="6" y="180" text-anchor="start">smaller</text><text x="164" y="214" text-anchor="middle">larger</text><text x="128" y="107" text-anchor="middle">path</text></svg>
+                                    <p class="geo_name"><span>1</span> Join the sides</p>
+                                    <p>I started by marking the two sides of each node, at a right angle to the path, then from their circumferences joined them up.</p>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 262 232" role="img" aria-label="A close-up of the larger circle. The line cuts off a thin slice, and its widest point is marked on the edge of the circle."><path class="geo_slice" d="M60.1 123A218.4 218.4 0 0 1 223.6 49.4Z"/><circle class="geo_node" cx="223.6" cy="267.8" r="218.4"/><line class="geo_line" x1="-88.4" y1="189.8" x2="223.6" y2="49.4"/><line class="geo_guide" x1="223.6" y1="267.8" x2="141.9" y2="86.2"/><line class="geo_new" x1="141.9" y1="86.2" x2="134" y2="68.6"/><circle class="geo_dot" cx="223.6" cy="49.4" r="4"/><circle class="geo_dot" cx="141.9" cy="86.2" r="4"/><circle class="geo_dot_new" cx="134" cy="68.6" r="5"/><text x="122" y="62" text-anchor="end" class="geo_text_new">widest point</text><text x="156" y="107" text-anchor="start">projected</text><text x="188" y="218" text-anchor="end">to the centre</text></svg>
+                                    <p class="geo_name"><span>2</span> Find the widest point</p>
+                                    <p>Each line slices a piece off the node producing a segment. Cutting through the midpoint of it gives a new edge.</p>
+                                </li>
+                                <li>
+                                    <svg viewBox="0 0 262 232" role="img" aria-label="The two circles joined by lines along their outer edges, with the tunnel between them filled in."><polygon class="geo_fill" points="31.7,85.6 129.5,36.4 129.5,189.6 31.7,140.4"/><circle class="geo_fill" cx="44" cy="113" r="30"/><circle class="geo_fill" cx="164" cy="113" r="84"/><circle class="geo_node" cx="44" cy="113" r="30"/><circle class="geo_node" cx="164" cy="113" r="84"/><line class="geo_guide" x1="44" y1="113" x2="31.7" y2="85.6"/><line class="geo_guide" x1="44" y1="113" x2="31.7" y2="140.4"/><line class="geo_guide" x1="164" y1="113" x2="129.5" y2="36.4"/><line class="geo_guide" x1="164" y1="113" x2="129.5" y2="189.6"/><line class="geo_new" x1="31.7" y1="85.6" x2="129.5" y2="36.4"/><line class="geo_new" x1="31.7" y1="140.4" x2="129.5" y2="189.6"/><circle class="geo_dot_new" cx="31.7" cy="85.6" r="3.5"/><circle class="geo_dot_new" cx="129.5" cy="36.4" r="3.5"/><circle class="geo_dot_new" cx="129.5" cy="189.6" r="3.5"/><circle class="geo_dot_new" cx="31.7" cy="140.4" r="3.5"/><text x="6" y="180" text-anchor="start">smaller</text><text x="164" y="214" text-anchor="middle">larger</text></svg>
+                                    <p class="geo_name"><span>3</span> Join the new points</p>
+                                    <p>Using these points, the tunnel can now follow the outside of both nodes, whatever their sizes.</p>
+                                </li>
+                            </ol>
+                            <figcaption></figcaption>
+                        </figure>
+                        <p>This isn't perfect, and does still give a slight over hang but its fast and good enough not to be noticeable.</p>
+                        <div class="page_gallery">
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/The Deep Dark/Circle Path.webp" alt="A chain of wireframe circles of different sizes, joined by straight lines along their edges, in the Unity scene view" loading="lazy" width="776" height="582"></div>
+                                <figcaption>The nodes joined into a path</figcaption>
+                            </figure>
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/The Deep Dark/Texture Circle Sample.webp" alt="A black square texture laid over the wireframe path, with two nodes filled in as pixelated grey circles" loading="lazy" width="459" height="344"></div>
+                                <figcaption>Sampling the nodes into a texture</figcaption>
+                            </figure>
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/The Deep Dark/Noise Added.webp" alt="A texture of the path between nodes, filled in grey with rough, uneven edges" loading="lazy" width="661" height="496"></div>
+                                <figcaption>Noise added to roughen the edges</figcaption>
+                            </figure>
+                        </div>
+                        <p>Once I was happy with the basic idea working, I converted everything over to a custom editor window. Here I could apply properties to the path, move nodes and view the whole cave from start to finish.</p>
+                        <figure class="page_figure page_figure_whole">
+                            <div class="page_image"><img src="/Assets/Images/Project Images/The Deep Dark/World Generator Window.webp" alt="A custom Unity editor window named World Generator: a preview of the whole cave path, with biome tabs and sliders for radius, displacement and rotation" loading="lazy" width="999" height="512"></div>
+                            <figcaption>The node editor, with a preview of the whole path</figcaption>
+                        </figure>
+                        <p>This was great, and from this I knew I had a solution for our game’s generation system, or so I thought. Before I realised the underlying issues with this approach, I started working on the rendering.</p>
+                        <p>The rendering began with the same solution I had with the prototype: rendering every cell one after another. This was abysmally slow and looked terrible.</p>
+                        <p>I continued pushing forward, updating the rendering to support offsets for the cave’s height, ending with a solution where two versions of the cave would be sandwiched together, as the floor and ceiling.</p>
+                        <div class="page_gallery">
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/The Deep Dark/First Cave Render.webp" alt="Inside the first cave: a floor and ceiling made of grey blocks at different heights, with daylight at the far end" loading="lazy" width="1218" height="685"></div>
+                                <figcaption>The first render of the cave</figcaption>
+                            </figure>
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/The Deep Dark/Second Cave Render.webp" alt="The second version of the cave from outside: a pale, blocky channel cut into a flat blue surface" loading="lazy" width="1088" height="612"></div>
+                                <figcaption>The second test, seen from outside</figcaption>
+                            </figure>
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/The Deep Dark/Inside the Cave.webp" alt="Inside the second cave: a pale blue floor and a darker blue ceiling, fading into the distance" loading="lazy" width="1600" height="900"></div>
+                                <figcaption>Inside the cave</figcaption>
+                            </figure>
+                        </div>
+                        <p>This included some pretty major performance improvements, specifically, only rendering the cells inside the camera’s view frustum.</p>
+                        <figure class="page_figure page_figure_whole">
+                            <div class="page_image"><img src="/Assets/Images/Project Images/The Deep Dark/View Frustum.webp" alt="The Unity scene view from outside the cave: only the blue cells in front of the camera are drawn, with the rest of the cave left empty" loading="lazy" width="831" height="405"></div>
+                            <figcaption>Only the cells inside the camera’s view are drawn</figcaption>
+                        </figure>
+                        <p>But as I alluded to earlier, there was an issue. All this time I was thinking about what the cave would look like, but the game begins outside. This would mean part of the world would have to be able to have overhanging geometry, something that in the game jam prototype we faked with a separate model sitting on top of the grid. This meant my solution for a generation and rendering system now had to be able to support environments that had actual 3D geometry.</p>
                     </section>
 
-                    <!-- Results -->
-                    <section class="page_section" id="section_results">
+                    <!-- The current system -->
+                    <section class="page_section" id="section_final">
+                        <h2>Moving to 3D Chunks</h2>
+                        <p>While it was frustrating that I had now gone down two dead ends, I wasn’t upset. In both the prototype and my last solution, I had learnt a lot, both in how to design these kinds of systems and how to efficiently render them. This led me to this:</p>
+                        <!-- The stages follow ManagedWorldData.ProcessChunkState in the World Authoring Tool -->
+                        <figure class="page_figure page_flow">
+                            <ol class="flow_phases">
+                                <li class="flow_phase">
+                                    <p class="flow_title"><span>Start</span> A chunk is needed</p>
+                                    <ol class="flow_nodes">
+                                        <li class="flow_node">
+                                            <p class="flow_name">Find nearby chunks <span class="flow_tag">Burst</span></p>
+                                            <ul><li>Checks which chunks are within loading distance of the player</li><li>Compares them with the last frame, so only new ones are generated</li></ul>
+                                        </li>
+                                    </ol>
+                                </li>
+                                <li class="flow_phase">
+                                    <p class="flow_title"><span>Phase 1</span> Generate the cells</p>
+                                    <ol class="flow_nodes">
+                                        <li class="flow_node">
+                                            <p class="flow_name">Shape the land <span class="flow_tag flow_gpu">GPU</span></p>
+                                            <ul><li>Noise picks the biome and height of each column</li><li>Also sets its humidity, foliage and smoothness</li></ul>
+                                        </li>
+                                        <li class="flow_node">
+                                            <p class="flow_name">Smooth the surface <span class="flow_tag">Burst</span></p>
+                                            <ul><li>Averages the heights around each column</li><li>Reads across chunk borders, so there are no seams</li></ul>
+                                        </li>
+                                        <li class="flow_node">
+                                            <p class="flow_name">Fill in the cells <span class="flow_tag">Burst</span></p>
+                                            <ul><li>Sets all 16 × 16 × 16 cells</li><li>Air above the surface, then the biome’s layers by depth, such as grass, dirt and stone</li></ul>
+                                        </li>
+                                        <li class="flow_node">
+                                            <p class="flow_name">Carve the path <span class="flow_tag">Burst</span></p>
+                                            <ul><li>Clears a sphere around each node of the cave’s path</li><li>Joins them with tunnels that blend from one node’s radius to the next</li></ul>
+                                        </li>
+                                    </ol>
+                                </li>
+                                <li class="flow_phase">
+                                    <p class="flow_title"><span>Phase 2</span> Generate the neighbours</p>
+                                    <ol class="flow_nodes">
+                                        <li class="flow_node">
+                                            <p class="flow_name">Prepare the surrounding chunks <span class="flow_tag">C#</span></p>
+                                            <ul><li>Runs Phase 1 on the 26 chunks around this one</li><li>Lets the cells at the edges see what is next to them</li></ul>
+                                        </li>
+                                    </ol>
+                                </li>
+                                <li class="flow_phase">
+                                    <p class="flow_title"><span>Phase 3</span> Initialise the chunk</p>
+                                    <ol class="flow_nodes">
+                                        <li class="flow_node">
+                                            <p class="flow_name">Skip hidden cells <span class="flow_tag">Burst</span></p>
+                                            <ul><li>Keeps only the cells touching air</li><li>Checks the chunk in shells from the outside in, and stops at the first solid one</li></ul>
+                                        </li>
+                                        <li class="flow_node">
+                                            <p class="flow_name">Pick the meshes <span class="flow_tag">Burst</span></p>
+                                            <ul><li>Compares each cell’s neighbours with a list of patterns</li><li>The first match decides its mesh and rotation</li></ul>
+                                        </li>
+                                        <li class="flow_node">
+                                            <p class="flow_name">Build the collision <span class="flow_tag">C#</span></p>
+                                            <ul><li>Combines the cells’ collision meshes into one for the whole chunk</li></ul>
+                                        </li>
+                                        <li class="flow_node">
+                                            <p class="flow_name">Place the trees <span class="flow_tag">Burst</span></p>
+                                            <ul><li>Uses pattern rules too, along with humidity and foliage</li><li>Varies the position, rotation and size of each one</li></ul>
+                                        </li>
+                                    </ol>
+                                </li>
+                                <li class="flow_phase">
+                                    <p class="flow_title"><span>Finish</span> Draw the chunk</p>
+                                    <ol class="flow_nodes">
+                                        <li class="flow_node">
+                                            <p class="flow_name">Render what is in view <span class="flow_tag flow_gpu">GPU</span></p>
+                                            <ul><li>Only includes chunks the camera can see, or that could cast a shadow into view</li><li>Copies of the same mesh are drawn together with GPU instancing</li></ul>
+                                        </li>
+                                    </ol>
+                                </li>
+                            </ol>
+                            <figcaption>How a chunk is generated, from being needed to being drawn</figcaption>
+                        </figure>
+                        <p>This was the first iteration of the chunk based rendering system. The terrain finally had real height and depth to it, it allowed for overhangs, and overlapping caverns. I was happy with it, even if it was looking like a bad version of Minecraft.</p>
+                        <p>After some tweaking, optimisation and a rework to get the seeded noise to generate the crater-like valley shape we wanted, the world looked like the landscape below.</p>
+                        <div class="page_gallery">
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Project Images/The Deep Dark/First 3D Terrain.webp" alt="A blocky hill of grass, dirt and stone cubes rising from a flat field of grass, with gaps showing in the ground" loading="lazy" width="1600" height="899"></div>
+                                <figcaption>The first iteration</figcaption>
+                            </figure>
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Page Images/The Deep Dark.webp" alt="A forested valley below terraced cliffs of grass, dirt and stone, with more trees along the top" loading="lazy" width="544" height="307"></div>
+                                <figcaption>A landscape made with the new generation system</figcaption>
+                            </figure>
+                        </div>
+                        <p>Every mesh was rendered as an instance, where its transformation matrix was added to a global buffer on the GPU. This avoided any allocations or garbage collection except at the beginning or end of the game. The global transform buffer would continuously recycle its indexes as different cells would come into and out of view, while the mesh buffers would store only the indexes of where their transforms existed, making CPU to GPU communication much faster.</p>
+                    </section>
+
+                    <!-- Performance: the steps match the diagram above. Replace each N/A once the tests have been run -->
+                    <section class="page_section" id="section_performance">
                         <h2>Performance</h2>
-                        <ul class="page_stats">
-                            <li><strong>Lorem ipsum</strong><span>Before</span></li>
-                            <li><strong>Lorem ipsum</strong><span>After</span></li>
-                            <li><strong>Lorem ipsum</strong><span>Hardware tested on</span></li>
-                        </ul>
-                        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis praesentium voluptatum deleniti atque corrupti quos dolores et quas molestias excepturi sint occaecati cupiditate non provident.</p>
+                        <figure class="page_figure page_table">
+                            <table>
+                                <thead><tr><th scope="col">Step</th><th scope="col">Time</th><th scope="col">Memory Usage</th><th scope="col">Garbage</th></tr></thead>
+                                <tbody>
+                                    <tr><th class="table_group" scope="rowgroup" colspan="4">Generation</th></tr>
+                                    <tr><th scope="row">Find nearby chunks</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Shape the land</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Smooth the surface</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Fill in the cells</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Carve the path</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Prepare the surrounding chunks</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                </tbody>
+                                <tbody>
+                                    <tr><th class="table_group" scope="rowgroup" colspan="4">Building the chunk</th></tr>
+                                    <tr><th scope="row">Skip hidden cells</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Pick the meshes</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Build the collision</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                </tbody>
+                                <tbody>
+                                    <tr><th class="table_group" scope="rowgroup" colspan="4">Foliage</th></tr>
+                                    <tr><th scope="row">Place the trees</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Draw the trees</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                </tbody>
+                                <tbody>
+                                    <tr><th class="table_group" scope="rowgroup" colspan="4">Rendering</th></tr>
+                                    <tr><th scope="row">Find the chunks in view</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Update the transform buffer</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Update the mesh buffers</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Draw the terrain</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Draw the shadows</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                </tbody>
+                                <tbody>
+                                    <tr><th class="table_group" scope="rowgroup" colspan="4">Overall</th></tr>
+                                    <tr><th scope="row">One chunk, from start to finish</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Loading the starting area</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                    <tr><th scope="row">Average frame</th><td>N/A</td><td>N/A</td><td>N/A</td></tr>
+                                </tbody>
+                            </table>
+                            <figcaption>I still need to run the performance tests, so these values will be filled in soon.</figcaption>
+                        </figure>
                     </section>
 
                     <!-- More -->

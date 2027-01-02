@@ -388,55 +388,6 @@
 }
 #content_container_center #content_container .page_content .page_section:has(.lesson_questions) > p { margin: 0 0 8px; }
 
-/* ----- Keys ----- */
-
-#content_container .page_content kbd
-{
-    display: inline-block;
-    min-width: 1.2em;
-    padding: 0.1em 0.5em;
-    background-color: var(--UI_chrome_front_colour);
-    border: 1px solid var(--UI_chrome_edge_colour);
-    border-bottom-width: 3px;
-    border-radius: 5px;
-    color: whitesmoke;
-    font-family: var(--font_mono);
-    font-size: 0.88em;
-    line-height: 1.4;
-    letter-spacing: 0;
-    text-align: center;
-    white-space: nowrap;
-}
-
-/* A cheat sheet: groups of keys, and what each does */
-#content_container .page_content .key_sheet
-{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-    gap: 20px;
-    margin-top: 20px;
-
-    section { padding: 18px 22px; background-color: #181818AA; border: 1px solid var(--UI_chrome_line_colour); border-radius: 5px; }
-    h3 { margin: 0 0 8px; }
-
-    dl { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); margin: 0; }
-    dt, dd { margin: 0; padding: 7px 0; border-top: 1px solid var(--UI_chrome_line_colour); font-size: var(--font_size_md); line-height: 1.5; }
-    dt { padding-right: 14px; color: whitesmoke; font-family: var(--font_body); }
-    dd { color: whitesmoke; font-family: var(--font_body); }
-    dt:first-of-type, dd:first-of-type { border-top: 0; }
-
-    /* The ones to learn first: larger, and across the whole sheet */
-    .key_first
-    {
-        grid-column: 1 / -1;
-        border-color: var(--UI_hightlight_secondary_colour);
-
-        dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 32px; }
-        dl > div { display: grid; grid-template-columns: 9.5em 1fr; align-items: center; }
-        dt, dd { padding: 10px 0; border: 0; font-size: clamp(18px, 1.5vw, 23px); }
-    }
-}
-
 /* ----- Matrices, written in MathML ----- */
 
 #content_container .page_content .lesson_matrix

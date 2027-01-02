@@ -1,0 +1,99 @@
+---
+layout: default
+title: Game Jam Prototype - The Deep Dark
+permalink: /DeepDarkPrototype
+description: "Play the original prototype of The Deep Dark in your browser, made in two weeks for the 2024 Pirate Software game jam."
+image: /Assets/Images/Page%20Images/The%20Deep%20Dark%20Prototype.jpg
+styles:
+  - /Code/CSS/General/Game%20Embed.css
+scripts:
+  - /Code/Javascript/Game%20Embed.js
+---
+<!-- Page Content -->
+<main id="content_container_root">
+    <section id="content_container_center">
+        <article id="content_container">
+            <!-- Title -->
+            <header class="page_title">
+                <h1>The Deep Dark | Game Jam Prototype</h1>
+            </header>
+
+            <!-- Content -->
+            <section class="content">
+                <article class="page_content page_roomy">
+
+                    <!-- The game -->
+                    <section class="page_section" id="section_play">
+                        <h2>Play the Prototype</h2>
+                        <p class="page_meta">Pirate Software Game Jam 15 | July 2024 | Made in two weeks by a team of three</p>
+                        <p>This is the original build of The Deep Dark, as we submitted it to the Pirate Software game jam. The theme was “shadows and alchemy”.
+                            The shadows that fill the cave are a simple cellular automaton: they spread into nearby cells, and burn away in the light.</p>
+                        <div class="game_embed" data-game="/DeepDarkPrototypePlayer" data-title="The Deep Dark prototype">
+                            <img src="/Assets/Images/Page Images/The Deep Dark Prototype.webp" alt="The prototype: a hooded figure outside a cave, lit by two glowing crystal lanterns" width="1600" height="900">
+                            <button class="game_play" type="button">Play<small>27 MB download</small></button>
+                        </div>
+                        <button class="page_button game_fullscreen" type="button" hidden>Full screen</button>
+                        <p>The game needs a keyboard and mouse. Unfortunately, the intro can’t be skipped, but pressing <kbd>Space</kbd> moves it along.</p>
+                        <p>The prototype was extremely unpolished, and had many flaws. However, you can start to see where some of our ideas began for we started developing the real thing.</p>
+                        <p>You can read the jams design document below, included in it are also some of the ideas that didn’t make it in - but some of which did eventually carry over to the real game.</p>
+                        <div class="page_links">
+                            <a class="exercise_material" href="/Assets/Documents/Deep-Dark-Design-Document.pdf" download><span>Download the design document</span> <small>PDF, 13 pages</small></a>
+                        </div>
+                    </section>
+
+                    <!-- Controls -->
+                    <section class="page_section" id="section_controls">
+                        <h2>Controls</h2>
+                        <div class="key_sheet">
+                            <section>
+                                <h3>Combat Mode</h3>
+                                <dl>
+                                    <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Move</dd>
+                                    <dt><kbd>Space</kbd></dt><dd>Dash</dd>
+                                    <dt><kbd>left mouse button</kbd></dt><dd>Melee attack</dd>
+                                    <dt><kbd>right mouse button</kbd></dt><dd>Shoot</dd>
+                                    <dt><kbd>Tab</kbd></dt><dd>Swap to build mode</dd>
+                                </dl>
+                            </section>
+                            <section>
+                                <h3>Build Mode</h3>
+                                <dl>
+                                    <dt><kbd>W</kbd> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd></dt><dd>Move</dd>
+                                    <dt><kbd>left mouse button</kbd></dt><dd>Place a lantern</dd>
+                                    <dt><kbd>right mouse button</kbd></dt><dd>Remove a building</dd>
+                                    <dt><kbd>Tab</kbd></dt><dd>Swap to combat mode</dd>
+                                </dl>
+                            </section>
+                        </div>
+                    </section>
+
+                    <!-- Credits -->
+                    <section class="page_section" id="section_credits">
+                        <h2>Credits</h2>
+                        <ul>
+                            <li><strong>Charlie Lloyd-Buckingham (Keiishkii):</strong> lead programmer and artist</li>
+                            <li><strong>Paul Brown (AgentArachnid):</strong> technical designer</li>
+                            <li><strong>Areej (KatsukiYiu):</strong> AI, combat and player controller programmer</li>
+                        </ul>
+                        <p>Grimoire Mathematica hadn’t been founded yet, so we agreed to publish the prototype under the name of Paul’s studio at the time, SpyderWeb Studios (Now Attercop Studios).</p>
+                        <p>Sounds, both under the <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">Creative Commons Attribution 4.0</a> licence:</p>
+                        <ul>
+                            <li><a href="https://freesound.org/s/478318/" target="_blank" rel="noopener noreferrer">Soundscape - Dust - Ambient Guitar</a> by Tri-Tachyon</li>
+                            <li><a href="https://freesound.org/s/710251/" target="_blank" rel="noopener noreferrer">Suspense Atmosphere Background</a> by UNIVERSFIELD</li>
+                        </ul>
+                    </section>
+
+                    <!-- More -->
+                    <section class="page_section">
+                        <h2>More From The Deep Dark</h2>
+                        <div class="page_links">
+                            <a class="page_button" href="https://spyderweb-studios.itch.io/deep-dark" target="_blank" rel="noopener noreferrer">The prototype on itch.io</a>
+                            <a class="page_button is_back" href="/TheDeepDark">The Deep Dark overview</a>
+                        </div>
+                    </section>
+
+                </article>
+            </section>
+        </article>
+    </section>
+</main>

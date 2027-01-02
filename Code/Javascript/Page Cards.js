@@ -668,7 +668,8 @@
                 var target = (auto && now >= resumeAt) ? speed : 0;
 
                 if (smooth) {
-                    var tau = target > velocity ? ACCEL_MS : DECEL_MS;
+                    // Compare speeds, not directions, so a flick glides equally far both ways.
+                    var tau = target > Math.abs(velocity) ? ACCEL_MS : DECEL_MS;
                     velocity += (target - velocity) * (1 - Math.exp(-dt / tau));
                 } else {
                     velocity = target;
@@ -681,16 +682,18 @@
             var wrapped = false;
 
             if (loop) {
-                // Forward: the first card has fully left the view, so move it to the end.
-                if (first.getBoundingClientRect().right <= row.getBoundingClientRect().left &&
+                // Forward: the first card has fully left the view, so move it to the end. Only once there is
+                // room to scroll back by its width: otherwise a card just brought round to the front (below)
+                // would be sent straight back, and the row would hit its start and lose its speed.
+                if (pos > step && first.getBoundingClientRect().right <= row.getBoundingClientRect().left &&
                     !first.classList.contains('is_active')) {
                     row.appendChild(first);
                     pos -= step;
                     dragTarget -= step;
                     wrapped = true;
                 }
-                // Backward (manual scrolling only): bring the last card round to the front.
-                else if (pos <= 0 && (dragging || hovering) &&
+                // Backward (manual scrolling, or a flick still gliding): bring the last card round to the front.
+                else if (pos <= 0 && (dragging || hovering || velocity < 0) &&
                     !row.lastElementChild.classList.contains('is_active')) {
                     // The room to make is that card's own width (plus the gap), which is no longer
                     // the same for every card.

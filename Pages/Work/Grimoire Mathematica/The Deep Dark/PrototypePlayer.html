@@ -1,0 +1,29 @@
+---
+# The game on its own, shown inside a frame on Prototype.html (Game Embed.js). It has its own security policy, as
+# Unity needs WebAssembly and blob: addresses, which the rest of the site does not allow.
+layout: null
+permalink: /DeepDarkPrototypePlayer
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {%- if jekyll.environment == "production" %}
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: 'wasm-unsafe-eval'; connect-src 'self' blob: data:; img-src 'self' blob: data:; media-src 'self' blob: data:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'">
+    {%- endif %}
+    <meta name="robots" content="noindex">
+    <title>The Deep Dark prototype</title>
+    <link rel="stylesheet" href="/Code/CSS/Pages/Game%20Player.css">
+</head>
+<body>
+    <canvas id="unity-canvas" width="1920" height="1080" tabindex="-1" aria-label="The Deep Dark prototype"></canvas>
+    <div id="loading" role="status">
+        <p id="loading_text">Loading</p>
+        <progress id="loading_bar" max="1" value="0" aria-label="Loading the game"></progress>
+    </div>
+    <script src="/Assets/Games/The%20Deep%20Dark%20Prototype/Loader.js"></script>
+    <script src="/Code/Javascript/Game%20Player.js" data-build="/Assets/Games/The%20Deep%20Dark%20Prototype/" data-company="SpyderWeb Studios" data-product="Deep Dark"></script>
+</body>
+</html>

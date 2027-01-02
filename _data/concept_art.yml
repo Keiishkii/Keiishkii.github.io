@@ -53,6 +53,15 @@ characters:
         - name: T-pose
           file: Deep Dark Protagonist T-Pose
           alt: "A red line drawing of the same character from the front, with all four arms held out to the sides, as a guide for modelling"
+    - name: Original Protagonist
+      file: Deep Dark Original Protagonist
+      series: The Deep Dark
+      alt: "The Deep Dark character art: the original protagonist from the shoulders up, in a hooded cloak with long trailing ends, and a metal visor that covers the eyes"
+    - name: Cultist
+      file: Deep Dark Cultist
+      series: The Deep Dark
+      alt: "The Deep Dark enemy art: a tall cultist in a hooded robe with folded arms, a single large eye in place of a face, and a hem that breaks apart into black flames"
+      size: [512, 512]
 
 weapons:
   folder: /Assets/Images/Gallery Images/Concept Art/Game Studio Project

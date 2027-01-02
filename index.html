@@ -139,8 +139,8 @@ scripts:
                                 <details class="page_more">
                                     <summary><span class="page_more_closed">Read more</span><span class="page_more_open">Show less</span></summary>
                                     <p>
-                                        The Deep Dark began as a prototype for the 2025 Pirate Software game-jam themed around shadows. From this, we explored simulating shadows as liquid using a <strong>cell‑based fluid simulation</strong>.
-                                        Since then, it has expanded into a larger project with procedural world generation, fully <strong>GPU‑driven</strong> simulation and a field‑based magic system for spell casting.
+                                        The Deep Dark began as a prototype for the July 2024 Pirate Software game jam, themed around shadows and alchemy. From this, we explored simulating shadows as liquid using a <strong>cell‑based fluid simulation</strong>.
+                                        Since then, it has expanded into a larger project with procedural world generation and fully <strong>GPU‑driven</strong> simulation. A field‑based magic system for spell casting is being prototyped, and is not yet in the game.
                                         I also used it as a platform for custom Unity editor tooling, for implementing efficient geometry instancing and material‑driven animation for use in other projects.
                                     </p>
                                 </details>
@@ -167,8 +167,12 @@ scripts:
                                 <details class="page_more">
                                     <summary><span class="page_more_closed">Read more</span><span class="page_more_open">Show less</span></summary>
                                     <p>
-                                        My dissertation focused on the real‑time use of EEG and EMG data as inputs for a neural network. This network was trained by me and then put to use for classifying player behaviour, allowing for
-                                        modifying game states and adapting difficulty to their skill set. A secondary network was also trained for processing motor-imagery information, allowing for simple control over the player character's arms.
+                                        My dissertation explored using brain and muscle activity (EEG and EMG) as game input. I built a Unity system that streams the data over the network and classifies it with neural networks I trained,
+                                        then made two mini-games with it: one where imagined movement raises the avatar's arms, and one where the player's focus sets the difficulty.
+                                    </p>
+                                    <p>
+                                        The full system worked with pre-recorded data, and blink detection was highly accurate. The two EEG networks didn't carry over to data they hadn't been trained on, most likely from overfitting,
+                                        and the system was never tested with live participants.
                                     </p>
                                     <div class="page_links"><a class="page_button" href="/Dissertation">View project</a></div>
                                 </details>
@@ -191,7 +195,7 @@ scripts:
                             </li>
                             <li>
                                 <h3>Director and Lead Game Developer</h3>
-                                <p class="page_meta">Grimoire Mathematica | Jul 2025 – Present</p>
+                                <p class="page_meta">Grimoire Mathematica | Mar 2025 – Present</p>
                                 <ul>
                                     <li>I lead system design and optimisation of cellular‑automata simulations and GPU‑driven procedural world generation</li>
                                     <li>I use compute shaders for simulation and rendering, and vertex shaders to render millions of animated geometry instances</li>

@@ -15,7 +15,8 @@
  *
  * The layout writes the page's views in data-views, and starts it in the first. What the visitor picked is restored
  * here, in the <head>, before the page is painted:
- *   - Simple / Complex is remembered from one visit to the next
+ *   - Simple / Complex is remembered while the visitor looks around the site in the same tab. Opening the site afresh
+ *     always starts in the first
  *   - a page with its own views, such as a lesson, always opens in the first. Only refreshing it, or coming back to it
  *     with the browser's Back button, keeps the view, so nobody loses their place in an exercise
  *
@@ -26,7 +27,7 @@
 (function () {
     'use strict';
 
-    var DEFAULT_VIEWS = 'simple complex';
+    var DEFAULT_VIEWS = 'complex simple';     // in the order of _data/view_modes.yml
     var TOP_DISTANCE = 60;          // pixels scrolled that still count as "at the top"
     var FADE_OUT = 200;             // ms: keep in step with .view_fading in Viewing Modes.css
     var READING_LINE = 160;         // pixels from the top of the window, just below the fixed banners
@@ -63,17 +64,16 @@
     }
 
     // Storage can be blocked by the browser's privacy settings; the switch still works without it.
-    // A page with its own views is only remembered by this tab, and forgotten when it is opened afresh.
+    // Only this tab remembers it, and a page with its own views forgets it when it is opened from a link.
     function load() {
         try {
-            if (!ownViews) { return localStorage.getItem(storageKey); }
-            if (!isReturning()) { sessionStorage.removeItem(storageKey); }
+            if (ownViews && !isReturning()) { sessionStorage.removeItem(storageKey); }
             return sessionStorage.getItem(storageKey);
         } catch (error) { return null; }
     }
 
     function save(mode) {
-        try { (ownViews ? sessionStorage : localStorage).setItem(storageKey, mode); } catch (error) { /* not remembered */ }
+        try { sessionStorage.setItem(storageKey, mode); } catch (error) { /* not remembered */ }
     }
 
     // Refreshed, or reached with Back or Forward, rather than opened from a link

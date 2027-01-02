@@ -42,7 +42,7 @@
     <!-- Security policy. GitHub Pages can't send custom headers, so this is the meta-tag form. It is left out of
          local builds ("jekyll serve"), where it would block the live-reload script. If a page needs something
          from another site (a new embed, font or script), add that site to the matching list here. -->
-    <meta http-equiv = "Content-Security-Policy" content = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+    <meta http-equiv = "Content-Security-Policy" content = "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; frame-src 'self' https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
     {%- endif %}
     <title>{{ full_title | escape }}</title>
     <link rel = "icon" type = "image/png" href = "/Assets/Images/Icons/Favicon.png">

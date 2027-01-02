@@ -715,6 +715,15 @@
     display: none;
 }
 
+/* Cards fade away at both ends of an auto-scrolling row rather than being cut off. On phones the fade is no wider
+   than the row's own padding, so an open card stays readable. Slides in the Complex view are left alone. */
+html:not([data-view="complex"]) #content_container .page_content .page_section .page_cards.page_scroll[data-autoscroll]
+{
+    --edge_fade: clamp(24px, 9%, 90px);
+    -webkit-mask-image: linear-gradient(to right, transparent, black var(--edge_fade), black calc(100% - var(--edge_fade)), transparent);
+    mask-image: linear-gradient(to right, transparent, black var(--edge_fade), black calc(100% - var(--edge_fade)), transparent);
+}
+
 /* Draggable rows (data-autoscroll or data-drag): the grab hand shows on the row itself,
    while cards keep the pointer, since clicking a card opens it */
 #content_container .page_content .page_section .page_cards.page_scroll[data-autoscroll]
@@ -955,6 +964,117 @@
     margin: 0;
 }
 
+/* Pictures of different shapes, all cropped to the same square: <div class="page_gallery page_gallery_even"> */
+#content_container .page_content .page_gallery.page_gallery_even img
+{
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center top;
+}
+
+/* A single picture shown whole, without the banner's crop. "small" is for sketches and other bright pictures */
+#content_container .page_content.page_reading .page_figure:is(.page_figure_whole, .page_figure_small) { margin: 44px 0; }
+#content_container .page_content.page_reading .page_figure.page_figure_small { max-width: 560px; margin-inline: auto; }
+
+/* ----- Quote: a passage of story, set apart from the text ----- */
+/* <blockquote class="page_quote"><p>...</p></blockquote> */
+
+#content_container .page_content .page_quote
+{
+    max-width: 900px;
+    box-sizing: border-box;
+    margin: 24px 0;
+    padding: 4px 0 4px 22px;
+
+    border-left: 3px solid var(--UI_chrome_accent_colour);
+    font-style: italic;
+}
+
+#content_container .page_content .page_section .page_quote p:nth-child(n)
+{
+    margin: 0;
+}
+
+/* ----- Keys: <kbd>Space</kbd> ----- */
+
+#content_container .page_content kbd
+{
+    display: inline-block;
+    min-width: 1.2em;
+    padding: 0.1em 0.5em;
+    background-color: var(--UI_chrome_front_colour);
+    border: 1px solid var(--UI_chrome_edge_colour);
+    border-bottom-width: 3px;
+    border-radius: 5px;
+    color: whitesmoke;
+    font-family: var(--font_mono);
+    font-size: 0.88em;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-align: center;
+    white-space: nowrap;
+}
+
+/* A cheat sheet: groups of keys, and what each does */
+#content_container .page_content .key_sheet
+{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
+    gap: 20px;
+    margin-top: 20px;
+
+    section { padding: 18px 22px; background-color: #181818AA; border: 1px solid var(--UI_chrome_line_colour); border-radius: 5px; }
+    h3 { margin: 0 0 8px; }
+
+    dl { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); margin: 0; }
+    dt, dd { margin: 0; padding: 7px 0; border-top: 1px solid var(--UI_chrome_line_colour); font-size: var(--font_size_md); line-height: 1.5; }
+    dt { padding-right: 14px; color: whitesmoke; font-family: var(--font_body); }
+    dd { color: whitesmoke; font-family: var(--font_body); }
+    dt:first-of-type, dd:first-of-type { border-top: 0; }
+
+    /* The ones to learn first: larger, and across the whole sheet */
+    .key_first
+    {
+        grid-column: 1 / -1;
+        border-color: var(--UI_hightlight_secondary_colour);
+
+        dl { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 0 32px; }
+        dl > div { display: grid; grid-template-columns: 9.5em 1fr; align-items: center; }
+        dt, dd { padding: 10px 0; border: 0; font-size: clamp(18px, 1.5vw, 23px); }
+    }
+}
+
+/* ----- Reading pages (opt-in): <article class="page_content page_roomy page_reading"> ----- */
+/* For pages that are mostly text. The panel stops growing at the width of a comfortable line, so the text fills it
+   on wide screens, and there is more space around the pictures. */
+
+#content_container_center:has(.page_reading)
+{
+    max-width: 1100px;
+}
+
+#content_container .page_content.page_reading :is(.page_figure.page_banner, .page_gallery, .page_cards)
+{
+    margin-top: 44px;
+}
+
+#content_container .page_content.page_reading :is(.page_figure.page_banner, .page_gallery)
+{
+    margin-bottom: 44px;
+}
+
+/* Two cards fit side by side, so the last of an odd number fills its row instead of leaving a gap beside it */
+#content_container .page_content.page_reading .page_cards:not(.page_scroll) > .page_card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+#content_container .page_content.page_reading .page_cards:not(.page_scroll):not(:last-child) { margin-bottom: 32px; }
+
+/* Long lines of code fit without scrolling sideways */
+#content_container .page_content.page_reading .page_code code { font-size: 13.8px; }
+
+/* A button that belongs to the picture above it stays close to it */
+#content_container .page_content.page_reading .page_figure:has(+ .page_links) { margin-bottom: 20px; }
+#content_container .page_content.page_reading .page_figure + .page_links { margin-bottom: 36px; }
+
 /* ----- Spotlight: a name tag over one person in a group photo ----- */
 /* <div class="page_image page_spotlight_frame"><img ...>
        <span class="page_spotlight page_spotlight_mine_team" aria-hidden="true"><span>Me</span></span></div>
@@ -1039,6 +1159,58 @@
     border: 0;
 }
 
+/* ----- Table of figures ----- */
+/* <figure class="page_figure page_table"><table>...</table><figcaption>...</figcaption></figure>
+   Each <tbody> is a group of rows, which opens with a <th class="table_group"> across all of the columns.
+   Only for reading, so the rows have no hover. */
+
+#content_container .page_content .page_table table
+{
+    width: 100%;
+    border-collapse: collapse;
+
+    background-color: var(--UI_chrome_back_colour);
+    border: 1px solid color-mix(in srgb, var(--UI_hightlight_secondary_colour) 35%, transparent);
+
+    color: var(--UI_chrome_text_colour);
+    font-family: var(--font_body);
+    font-size: var(--font_size_sm);
+    line-height: 1.4;
+}
+
+#content_container .page_content .page_table :is(th, td)
+{
+    padding: 9px 16px;
+    border-top: 1px solid color-mix(in srgb, var(--UI_chrome_text_colour) 14%, transparent);
+
+    font-weight: normal;
+    text-align: left;
+}
+
+#content_container .page_content .page_table :is(td, thead th:not(:first-child))
+{
+    width: 19%;
+    text-align: right;
+}
+
+#content_container .page_content .page_table td { font-family: var(--font_mono); }
+
+#content_container .page_content .page_table thead th { font-family: var(--font_display); }
+
+#content_container .page_content .page_table .table_group
+{
+    padding-top: 16px;
+
+    color: var(--UI_hightlight_secondary_colour);
+    font-family: var(--font_display);
+    letter-spacing: 1px;
+}
+
+@media (max-width: 800px)
+{
+    #content_container .page_content .page_table :is(th, td) { padding-inline: 8px; }
+}
+
 /* ----- Link row: page_buttons side by side ----- */
 /* <div class="page_links"><a class="page_button" ...>...</a> ...</div> */
 
@@ -1054,6 +1226,14 @@
 #content_container .page_content .page_links .page_button
 {
     margin: 0;
+}
+
+/* Buttons that jump to a section further down the same page: <nav class="page_links page_jump"> */
+#content_container .page_content .page_jump .page_button::after { content: "↓" / ""; }
+
+@media (prefers-reduced-motion: no-preference)
+{
+    html:has(.page_jump) { scroll-behavior: smooth; }
 }
 
 /* A label in front of a link row, e.g. "Product links" */

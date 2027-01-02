@@ -276,3 +276,31 @@
 {
     margin: 28px 0;
 }
+
+/* A long file (.page_code_scroll): scrolls inside a window of fixed height, and fades out at the bottom to show
+   there is more. The padding lets the last lines scroll clear of the fade. */
+.page_code_scroll pre
+{
+    box-sizing: border-box;
+    max-height: 240px;              /* about 10 lines */
+    padding-bottom: 50px;
+    overflow: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--UI_chrome_accent_colour) #181818AA;
+    -webkit-mask-image: linear-gradient(to bottom, black calc(100% - 50px), transparent);
+    mask-image: linear-gradient(to bottom, black calc(100% - 50px), transparent);
+}
+
+.page_code_scroll pre:focus-visible
+{
+    outline: 2px solid var(--UI_hightlight_secondary_colour);
+    outline-offset: -2px;
+}
+
+/* Tighter lines and padding, for pages with several code windows (.page_code_compact) */
+.page_code_compact .page_code_title { padding-block: 5px; }
+.page_code_compact pre { padding-top: 10px; }
+.page_code_compact:not(.page_code_scroll) pre { padding-bottom: 10px; }
+.page_code_compact code { line-height: 1.45; }
+.page_code_compact .code_line { min-height: 1.45em; }
+#content_container .page_content .page_code_compact + .page_code_compact { margin-top: -10px; }

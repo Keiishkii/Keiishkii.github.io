@@ -1,13 +1,11 @@
 ---
-# EXAMPLE PAGE: the text is lorem ipsum. Before it goes live: write the text and the description, swap the
-# placeholder pictures, and remove "robots" and "sitemap" here and "draft" from its entry in _data/navigation.yml
 layout: default
 title: The Deep Dark
 permalink: /TheDeepDark
-description: "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
+description: "The Deep Dark: a cellular automata fantasy game set in a procedurally generated cave system, where the shadows are a living liquid."
 image: /Assets/Images/Page%20Images/The%20Deep%20Dark.png
-robots: noindex
-sitemap: false
+scripts:
+  - /Code/Javascript/Page%20Cards.js
 ---
 <!-- Page Content -->
 <main id="content_container_root">
@@ -20,75 +18,74 @@ sitemap: false
 
             <!-- Content -->
             <section class="content">
-                <article class="page_content page_roomy">
+                <article class="page_content page_roomy page_reading">
 
                     <!-- Overview -->
                     <section class="page_section" id="section_overview">
                         <h2>The Deep Dark</h2>
                         <p class="page_meta">Cellular Automata Fantasy Game | Windows and Linux | Grimoire Mathematica</p>
-                        <figure class="page_figure page_banner">
-                            <div class="page_image"><img src="/Assets/Images/Page Images/Placeholder Video.svg" alt="Placeholder: Gameplay video" loading="lazy" width="1600" height="900"></div>
-                            <figcaption>Gameplay video</figcaption>
-                        </figure>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p>
-                        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</p>
-                        <ul class="page_stats">
-                            <li><strong>Lorem ipsum</strong><span>Instances drawn</span></li>
-                            <li><strong>Lorem ipsum</strong><span>Frame rate, and on what hardware</span></li>
-                            <li><strong>Lorem ipsum</strong><span>Team size</span></li>
-                            <li><strong>Lorem ipsum</strong><span>My role</span></li>
-                        </ul>
+                        <blockquote class="page_quote">
+                            <p>Our protagonist arrives at her destination, the opening to a large cave system its tunnels veering deep underground. Rumours of disappearance, people being taken away in the darkness, by the darkness. Holding out a torch in front of her, the shadows in the cave do not recede, but creep slowly forward as if challenged the light.</p>
+                        </blockquote>
+                        <p>The Deep Dark is a cellular automata fantasy game, taking place on a procedurally generated 3D grid. The player is tasked with reaching the depths of a cave system while fending off a living shadow, with the goal of finding the secrets behind its source and stopping it. The shadows within the cave themselves act as the main antagonistic force of the game, being simulated as a flowing, intelligent liquid. The liquid simulation is governed by a cellular automata-like rule system, spreading into nearby cells, being burnt away by light sources, and pushing and pulling nearby cell contents to create dense pockets of shadow that form physical enemies.</p>
+                        <p>Our protagonist is an artificer, a mage wielding technology. As they progress through the cavern system they will be crafting new weapons and tools to aid them in defending against the darkness.</p>
+                        <div class="page_gallery page_gallery_even">
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Gallery Images/Concept Art/Deep Dark Protagonist.webp" alt="Concept art of the protagonist: a dark-skinned, moth-like figure with feathered antennae, four arms, heavy golden armour on one side, and tattered wings that glow like embers" loading="lazy" width="1292" height="2000"></div>
+                                <figcaption>Concept art of the protagonist</figcaption>
+                            </figure>
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Gallery Images/Renders/Player Character.webp" alt="A 3D model of the protagonist: a horned, masked character with long white hair, a fur collar, tattered wings, and four arms, two of them in bronze armour" loading="lazy" width="1400" height="1400"></div>
+                                <figcaption>The protagonist as a 3D model</figcaption>
+                            </figure>
+                            <figure class="page_figure">
+                                <div class="page_image"><img src="/Assets/Images/Page Images/The Deep Dark.webp" alt="Procedurally generated forested terrain" loading="lazy" width="544" height="307"></div>
+                                <figcaption>Procedurally generated terrain</figcaption>
+                            </figure>
+                        </div>
                         <ul class="page_tags"><li>Unity</li><li>C#</li><li>Compute Shaders</li><li>HLSL</li><li>Procedural Generation</li><li>Editor Tooling</li></ul>
                     </section>
 
-                    <!-- The game -->
-                    <section class="page_section" id="section_game">
-                        <h2>The Game</h2>
-                        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo.</p>
-                        <div class="page_gallery">
-                            <figure class="page_figure">
-                                <div class="page_image"><img src="/Assets/Images/Page Images/Placeholder Picture.svg" alt="Placeholder: A screenshot of exploring" loading="lazy" width="1600" height="900"></div>
-                                <figcaption>A screenshot of exploring</figcaption>
-                            </figure>
-                            <figure class="page_figure">
-                                <div class="page_image"><img src="/Assets/Images/Page Images/Placeholder Picture.svg" alt="Placeholder: A screenshot of combat" loading="lazy" width="1600" height="900"></div>
-                                <figcaption>A screenshot of combat</figcaption>
-                            </figure>
-                        </div>
+                    <!-- History -->
+                    <section class="page_section" id="section_history">
+                        <h2>Where It Started</h2>
+                        <p>The Deep Dark was a project idea I started designing very early on in my journey as a game developer, dating all the way back to June 28th 2019, with a simple C++ project aiming to have a player explore a cave with cell-based living shadows. At the time, I didn’t get much further than the game design document and an initial cellular demo, without really any gameplay. Fast forward to July 17th 2024, and an opportunity struck: the Pirate Software game jam, themed around “shadows and alchemy”. I had a motive, I had a team, and most importantly, the perfect game concept to fit the jam’s theme. I pitched the game to my team and they all agreed, so we began our two-week endeavour to get The Deep Dark made.</p>
+                        <figure class="page_figure page_banner">
+                            <div class="page_image"><img src="/Assets/Images/Page Images/The Deep Dark Prototype.webp" alt="The game jam prototype: a hooded figure outside a cave, lit by two glowing crystal lanterns" loading="lazy" width="1600" height="900"></div>
+                            <figcaption>Have a look at the game jam’s prototype build</figcaption>
+                        </figure>
+                        <div class="page_links"><a class="page_button" href="/DeepDarkPrototype">Play the prototype</a></div>
+                        <p>Unfortunately, one of our team members had to pull out, and while we were full of optimism, we were naive to think a project like this could be completed in under two weeks, especially given our inexperience building anything like it. We completed the jam with a playable game, or at the very least a tech demo for the idea, but it wasn’t received all that well due to its very limited content.</p>
+                        <p>After the jam we stepped back and discussed what went wrong, and how we could improve for future game jams. One thing we all agreed on, though, was that the idea was there, and it was something we wanted to build. Things got busy for the team after that, so the project remained a promise to come back to, until March 6th 2025, when I incorporated Grimoire Mathematica with Companies House. This was the moment we would start again with the project, learning from our mistakes and developing it as a full game, not just rushing something out in a two-week time limit. While all of us have full-time jobs, our project is still slowly in development, being built up piece by piece.</p>
                     </section>
 
-                    <!-- My part -->
+                    <!-- My part, and the deep dives -->
                     <section class="page_section" id="section_role">
-                        <h2>What I Built</h2>
-                        <ul>
-                            <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</li>
-                            <li>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.</li>
-                            <li>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</li>
-                        </ul>
-                    </section>
-
-                    <!-- Deep dives -->
-                    <section class="page_section" id="section_deep_dives">
-                        <h2>How It Works</h2>
-                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
-                        <div class="page_cards">
+                        <h2>What I Built and How It Works</h2>
+                        <p>Being the primary game designer, programmer and 3D modeller for the project, I have had my fair share of development challenges: primarily the world generation system, shadow fluid system and player controller. Below are linked pages going into detail on parts of the project, with the shadow fluid system to follow once it is ready to be shown.</p>
+                        <div class="page_cards page_cards_wide page_cards_aligned page_scroll" tabindex="0" aria-label="How parts of The Deep Dark work" data-autoscroll="24">
                             <article class="page_card">
                                 <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/The Deep Dark.webp" alt="The Deep Dark: procedurally generated forested terrain" loading="lazy" width="544" height="307"></div>
                                 <h3>World Generation</h3>
-                                <p class="page_meta">Lorem ipsum dolor sit amet</p>
-                                <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.</p>
+                                <p class="page_meta">Building the procedurally generated 3D grid</p>
                                 <ul class="page_tags"><li>Compute Shaders</li><li>HLSL</li><li>Editor Tooling</li></ul>
                                 <div class="page_links"><a class="page_button" href="/DeepDarkWorldGeneration">See how it works</a></div>
                             </article>
                             <article class="page_card">
                                 <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Placeholder Picture.svg" alt="Placeholder picture" loading="lazy" width="1600" height="900"></div>
                                 <h3>Player Controller and Lock-on</h3>
-                                <p class="page_meta">Lorem ipsum dolor sit amet</p>
-                                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</p>
+                                <p class="page_meta">Moving, and locking on to enemies</p>
                                 <ul class="page_tags"><li>C#</li><li>State Machines</li><li>IK</li></ul>
                                 <div class="page_links"><a class="page_button" href="/DeepDarkPlayerController">See how it works</a></div>
                             </article>
                         </div>
+                    </section>
+
+                    <!-- What is next -->
+                    <section class="page_section" id="section_future">
+                        <h2>Where It’s Going</h2>
+                        <p>The Deep Dark is a passion project first, above anything. I would love to be able to develop this full time; however, at this point in my life it is not possible. Instead, small targets for the project are my focus. I have just come off rewriting the world generator to be net zero in memory allocations for creating and rendering chunks. My next goal is to convert the generation stages into a node graph for a more dynamic generation system, primarily to increase development speed and to allow non-technical designers to take charge in authoring how the game’s world should look.</p>
+                        <p>Following this, I also plan on working on a new magic system. The main goal of this project is the focus on emergent gameplay systems, giving players the goal to reach the bottom of the cave but not a required progression route. As such, a problem I find in many fantasy games is that of their magic systems: take away the ‘fire’ from a fireball spell, and all you are left with is a collider moving across the game world. This in itself is no different to a rocket fired by the Soldier from Team Fortress 2. Instead, we have been designing a new magic system based on fields from physics, with the idea that a source of magic will affect other sources of magic as they move around the game world. This is still early in its conceptual phase at the moment, but soon I hope to be able to share it too.</p>
                     </section>
 
                     <!-- More -->

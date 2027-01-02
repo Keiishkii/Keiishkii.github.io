@@ -2,7 +2,7 @@
 # e.g. Pages/Lessons/VertexShaderGraphs.html. The first is the one it opens in.
 # The keys are fixed (simple, complex, riddle, exercise_1 to exercise_4: see Viewing Modes.css); the labels can be anything.
 # Add a "short" label for phones if the full ones don't fit.
-- key: simple
-  label: Page
 - key: complex
   label: Slides
+- key: simple
+  label: Page
