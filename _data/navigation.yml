@@ -4,6 +4,8 @@
 # "from" puts in the entries of another file in _data, which numbers its lessons.
 # Addresses have no ".html": GitHub Pages finds the file. Each entry is its own page: a role's "Overview"
 # is the page for the role as a whole, and each of its projects has a page of its own.
+# A project with deep dives has a url and children: its own page is then listed first, as "Overview".
+# "draft: true" shows an entry (and its children) only on my own computer, not on the published site.
 
 - key: AboutMe
   label: About
@@ -22,6 +24,24 @@
 - key: Work
   label: Work
   items:
+    - label: Grimoire Mathematica
+      draft: true
+      children:
+        - label: Overview
+          url: /GrimoireMathematica
+        - label: The Deep Dark
+          children:
+            - label: Overview
+              url: /TheDeepDark
+            - label: World Generation
+              url: /DeepDarkWorldGeneration
+            - label: Player Controller and Lock-on
+              url: /DeepDarkPlayerController
+        - label: Absolute Zero
+          url: /AbsoluteZero
+          children:
+            - label: "Somnium-Six: Elpis"
+              url: /SomniumSix
     - label: Brighton Met College
       url: /BrightonMet
     - label: INCISIV Ltd
@@ -30,14 +50,32 @@
           url: /INCISIV
         - label: Cleansheet VR
           url: /Cleansheet
+          children:
+            - label: "Full Body IK"
+              url: /CleansheetFullBodyIK
+              draft: true
+            - label: "Trajectory Prediction"
+              url: /CleansheetTrajectoryPrediction
+              draft: true
+            - label: "Handling Collision in Multiplayer"
+              url: /CleansheetMultiplayerCollision
+              draft: true
         - label: MOViR
           url: /MOViR
+          children:
+            - label: "Mesh Generation and Custom Shaders"
+              url: /MOViRMeshesAndShaders
+              draft: true
     - label: MINE Research Cluster
       children:
         - label: Overview
           url: /MineCluster
         - label: Embodied N170
           url: /EmbodiedN170
+          children:
+            - label: "Managing Experiment Runtime"
+              url: /EmbodiedN170Runtime
+              draft: true
         - label: Football in VR
           url: /FootballVR
 

@@ -114,6 +114,41 @@ image: /Assets/Images/Page%20Images/Cleansheet%20VR.jpg
                         <ul class="page_tags"><li>Unity</li><li>C#</li><li>HTC Vive</li><li>Full-body IK</li><li>Timeline tooling</li></ul>
                     </section>
 
+                    <!-- Deep dives -->
+                    {%- comment -%} EXAMPLE: lorem ipsum, so only shown on my own computer. Take out the "if" and "endif" lines once the pages are written {%- endcomment -%}
+                    {%- if jekyll.environment != "production" %}
+                    <section class="page_section" id="section_deep_dives">
+                        <h2>How It Works</h2>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                        <div class="page_cards">
+                            <article class="page_card">
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Placeholder Picture.svg" alt="Placeholder picture" loading="lazy" width="1600" height="900"></div>
+                                <h3>Full Body IK</h3>
+                                <p class="page_meta">Lorem ipsum dolor sit amet</p>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                                <ul class="page_tags"><li>C#</li><li>VR</li><li>Inverse Kinematics</li></ul>
+                                <div class="page_links"><a class="page_button" href="/CleansheetFullBodyIK">See how it works</a></div>
+                            </article>
+                            <article class="page_card">
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Placeholder Picture.svg" alt="Placeholder picture" loading="lazy" width="1600" height="900"></div>
+                                <h3>Trajectory Prediction</h3>
+                                <p class="page_meta">Lorem ipsum dolor sit amet</p>
+                                <p>Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi.</p>
+                                <ul class="page_tags"><li>C#</li><li>Physics</li><li>Procedural Meshes</li></ul>
+                                <div class="page_links"><a class="page_button" href="/CleansheetTrajectoryPrediction">See how it works</a></div>
+                            </article>
+                            <article class="page_card">
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Placeholder Picture.svg" alt="Placeholder picture" loading="lazy" width="1600" height="900"></div>
+                                <h3>Handling Collision in Multiplayer</h3>
+                                <p class="page_meta">Lorem ipsum dolor sit amet</p>
+                                <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum.</p>
+                                <ul class="page_tags"><li>C#</li><li>Multiplayer</li><li>Physics</li></ul>
+                                <div class="page_links"><a class="page_button" href="/CleansheetMultiplayerCollision">See how it works</a></div>
+                            </article>
+                        </div>
+                    </section>
+                    {%- endif %}
+
                     <!-- More -->
                     <section class="page_section">
                         <h2>More From INCISIV</h2>

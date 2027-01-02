@@ -2,15 +2,25 @@
     Dropdown entries for one menu group. Pages are links; entries with children open a sub-menu, which this file
     writes by including itself, so menus can go as deep as they need to.
     "from" names a file in _data whose entries are put in its place. Entries with a level are lessons, and are numbered.
+    An entry with a url as well as children is a project with deep dives: its own page comes first, as "Overview".
+    Entries with "draft" are left out of the published site.
 {%- endcomment -%}
 {%- for item in include.items -%}
+{%- if item.draft and jekyll.environment == "production" -%}{%- continue -%}{%- endif -%}
 {%- if item.from -%}
 {%- assign entries = site.data[item.from] -%}
 {% include navigation-items.html items=entries %}
-{%- elsif item.children -%}
+{%- endif -%}
+{%- assign children = item.children -%}
+{%- if children and jekyll.environment == "production" -%}{%- assign children = children | where_exp: "child", "child.draft != true" -%}{%- endif -%}
+{%- if item.from -%}
+{%- elsif children.size > 0 -%}
 <button type = "button" class = "dropdown_item has-children" aria-expanded = "false"><span class = "dropdown_label">{{ item.label }}</span></button>
 <div class = "submenu">
-    {% include navigation-items.html items=item.children %}
+    {%- if item.url %}
+    <a class = "dropdown_item" href = "{{ item.url }}"{% if item.url == page.url %} aria-current = "page"{% endif %}><span class = "dropdown_label">Overview</span></a>
+    {%- endif %}
+    {% include navigation-items.html items=children %}
 </div>
 {%- else %}
 <a class = "dropdown_item" href = "{{ item.url }}"{% if item.url == page.url %} aria-current = "page"{% endif %}><span class = "dropdown_label">{% if item.level %}<span class = "dropdown_number">{{ forloop.index }}</span> {% endif %}{{ item.label }}</span></a>

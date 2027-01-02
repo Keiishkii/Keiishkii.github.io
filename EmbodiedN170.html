@@ -139,6 +139,25 @@ styles:
                         </div>
                     </section>
 
+                    <!-- Deep dives -->
+                    {%- comment -%} EXAMPLE: lorem ipsum, so only shown on my own computer. Take out the "if" and "endif" lines once the pages are written {%- endcomment -%}
+                    {%- if jekyll.environment != "production" %}
+                    <section class="page_section" id="section_deep_dives">
+                        <h2>How It Works</h2>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                        <div class="page_cards">
+                            <article class="page_card">
+                                <div class="page_image"><img class="page_card_image" src="/Assets/Images/Page Images/Placeholder Picture.svg" alt="Placeholder picture" loading="lazy" width="1600" height="900"></div>
+                                <h3>Managing Experiment Runtime</h3>
+                                <p class="page_meta">Lorem ipsum dolor sit amet</p>
+                                <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.</p>
+                                <ul class="page_tags"><li>C#</li><li>State Machines</li><li>LSL</li></ul>
+                                <div class="page_links"><a class="page_button" href="/EmbodiedN170Runtime">See how it works</a></div>
+                            </article>
+                        </div>
+                    </section>
+                    {%- endif %}
+
                     <!-- More -->
                     <section class="page_section">
                         <h2>More From the MINE Research Cluster</h2>
